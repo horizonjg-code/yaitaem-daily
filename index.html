@@ -55,3 +55,1026 @@
       background: var(--surface);
       padding: 14px 12px;
       border-radius: var(--radius-lg);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      margin-bottom: 12px;
+    }
+
+    .shop-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .shop-header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .date-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hold-hint {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin: 0 0 10px 0;
+    }
+
+    .section {
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 6px 2px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .section-title.sweet {
+      color: var(--sweet);
+    }
+
+    .section-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .menu-chip {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 36px;
+      line-height: 1.22;
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .menu-chip:active {
+      transform: scale(0.96);
+    }
+
+    .menu-chip.selected {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent-dark);
+      color: var(--accent-dark);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px var(--accent-ring);
+    }
+
+    .menu-chip.sweet-chip.selected {
+      background: var(--sweet-soft);
+      border: 2px solid var(--sweet);
+      color: var(--sweet);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.16);
+    }
+
+    .chip-label-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .price-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-dark);
+      color: #ffffff;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .sweet-chip .price-pill {
+      background: var(--sweet);
+    }
+
+    .check-box {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      color: transparent;
+    }
+
+    .menu-chip.selected .check-box {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .menu-chip.sweet-chip.selected .check-box {
+      background: var(--sweet);
+      border-color: var(--sweet);
+      color: #ffffff;
+    }
+
+    /* Add custom item box (อยู่ท้ายสุดของการ์ดเมนู) */
+    .add-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px;
+      margin-top: 14px;
+    }
+
+    .add-box-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 0 0 6px 2px;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .add-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      -webkit-touch-callout: default !important;
+    }
+
+    .add-input:focus {
+      outline: none;
+      border-color: var(--accent-dark);
+    }
+
+    .btn-add-custom {
+      background: var(--accent-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-add-custom:active {
+      transform: scale(0.96);
+    }
+
+    .cat-toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .cat-toggle-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cat-toggle-btn.active-savory {
+      background: var(--accent-soft);
+      border-color: var(--accent-dark);
+      color: var(--accent-dark);
+    }
+
+    .cat-toggle-btn.active-sweet {
+      background: var(--sweet-soft);
+      border-color: var(--sweet);
+      color: var(--sweet);
+    }
+
+    /* Export Card Preview */
+    .preview-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 4px 4px 6px 4px;
+    }
+
+    #capture-card {
+      background: var(--surface);
+      border: 2px solid var(--accent-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: 0 4px 16px var(--accent-ring);
+    }
+
+    .capture-header {
+      text-align: center;
+      border-bottom: 1.5px dashed var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .capture-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin: 0 0 2px 0;
+    }
+
+    .capture-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .capture-group {
+      margin-bottom: 12px;
+    }
+
+    .capture-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .capture-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin: 0 0 6px 0;
+    }
+
+    .capture-group-title.sweet {
+      color: var(--sweet);
+      background: var(--sweet-soft);
+    }
+
+    .capture-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 4px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .capture-list li {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 2px 0;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+      padding: 16px 0;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: rgba(243, 247, 244, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0px)) 10px;
+    }
+
+    .bottom-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr 1.2fr;
+      gap: 7px;
+    }
+
+    .action-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn.clear {
+      background: #fff1f0;
+      border-color: #ffccc7;
+      color: #cf1322;
+    }
+
+    .action-btn.save {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    /* Price Picker Modal (Long press 1s) */
+    .price-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 38, 28, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1500;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .price-backdrop.show {
+      display: flex;
+    }
+
+    .price-modal {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      width: 100%;
+      max-width: 310px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      animation: popIn 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .price-modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 4px 0;
+    }
+
+    .price-modal-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin: 0 0 16px 0;
+    }
+
+    .price-circles {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .price-circle-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-dark);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .price-circle-btn:active,
+    .price-circle-btn.active {
+      background: var(--accent-dark);
+      color: #ffffff;
+      transform: scale(0.95);
+    }
+
+    .price-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .price-cancel-btn,
+    .price-remove-btn {
+      flex: 1;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-primary);
+    }
+
+    .price-remove-btn {
+      border-color: #ffccc7;
+      background: #fff1f0;
+      color: #cf1322;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(20, 38, 28, 0.92);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 2000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="shop-header">
+      <h1>รายการอาหารวันนี้</h1>
+      <div class="date-badge" id="header-date"></div>
+    </div>
+
+    <p class="hold-hint">💡 แตะเพื่อเลือกเมนู · กดค้าง 1 วินาทีเพื่อใส่ราคา (30 / 35 / 40)</p>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">แกง / ต้ม / ผัด / ของคาว</h2>
+        <span class="section-count" id="count-savory">0 รายการ</span>
+      </div>
+      <div class="menu-grid" id="grid-savory"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title sweet">ขนมหวาน / เครื่องดื่ม</h2>
+        <span class="section-count" id="count-sweet">0 รายการ</span>
+      </div>
+      <div class="menu-grid" id="grid-sweet"></div>
+    </div>
+
+    <!-- ช่องเพิ่มเมนูพิเศษ ย้ายมาอยู่ท้ายสุด -->
+    <div class="add-box">
+      <div class="add-box-title">เพิ่มเมนูพิเศษ</div>
+      <div class="add-row">
+        <input type="text" id="custom-input" class="add-input" placeholder="พิมพ์ชื่อเมนูพิเศษ..." />
+        <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
+      </div>
+      <div class="cat-toggle-row">
+        <button type="button" class="cat-toggle-btn active-savory" id="pick-savory">ของคาว / แกง</button>
+        <button type="button" class="cat-toggle-btn" id="pick-sweet">ขนมหวาน</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="preview-label">ตัวอย่างภาพที่จะส่งเข้า LINE</div>
+  <div id="capture-card">
+    <div class="capture-header">
+      <div class="capture-title">รายการอาหารวันนี้</div>
+      <div class="capture-date" id="card-date"></div>
+    </div>
+    <div id="card-body">
+      <div class="empty-msg">แตะเลือกเมนูด้านบนได้เลย</div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="action-btn clear" id="btn-clear">ล้างค่า</button>
+      <button type="button" class="action-btn" id="btn-copy">คัดลอกข้อความ</button>
+      <button type="button" class="action-btn save" id="btn-save">บันทึกภาพ (PNG)</button>
+    </div>
+  </div>
+
+  <!-- ป๊อปอัปวงกลมเลือกราคาเมื่อกดค้าง 1 วินาที -->
+  <div class="price-backdrop" id="price-backdrop">
+    <div class="price-modal">
+      <div class="price-modal-title" id="price-modal-title">เลือกราคา</div>
+      <div class="price-modal-sub">กดตัวเลขเพื่อใส่ราคาต่อท้ายชื่อเมนู</div>
+      <div class="price-circles">
+        <button type="button" class="price-circle-btn" data-price="30">30</button>
+        <button type="button" class="price-circle-btn" data-price="35">35</button>
+        <button type="button" class="price-circle-btn" data-price="40">40</button>
+      </div>
+      <div class="price-actions">
+        <button type="button" class="price-remove-btn" id="price-remove-btn">เอาออก</button>
+        <button type="button" class="price-cancel-btn" id="price-cancel-btn">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var savoryItems = [
+      "กะเพราไก่",
+      "กะเพราหมูกรอบ",
+      "กะเพราหมูกับตับ",
+      "กะเพราหมูสับหมูกรอบ",
+      "กระเพาะปลา",
+      "แกงขี้เหล็กหมูย่าง",
+      "แกงเขียวหวานไก่",
+      "แกงคั่วแฟงปลาโอ",
+      "แกงคั่วมะระกอ",
+      "แกงบอน",
+      "แกงปลาสร้อยส้มมะระ",
+      "แกงปลาสวายสายบัว",
+      "แกงปลากรายมะเขือพวง",
+      "แกงปลากรายมะระ",
+      "แกงปลากรายหน่อไม้สับ",
+      "แกงผักบุ้งเทโพ",
+      "แกงมะพร้าวอ่อน",
+      "แกงเลียงผักรวม",
+      "แกงส้มผักรวมกุ้ง",
+      "แกงส้มสับปะรดหอย",
+      "แกงหมูฟักทอง",
+      "แกงหมูหน่อไม้ดอง",
+      "แกงหมูหน่อไม้สับ",
+      "แกงหอยขมหน่อไม้สับ",
+      "แกงใบยอปลาดุก",
+      "ข้าวสวย",
+      "คั่วกลิ้งหมูสับ",
+      "ต้มกะทิวุ้นเส้น",
+      "ต้มข่าไก่เห็ดฟาง",
+      "ต้มข่าหมูไข่",
+      "ต้มจืดซี่โครงเยื่อไผ่",
+      "ต้มจืดผักกาดดองซี่โครงหมู",
+      "ต้มจืดมะระยัดไส้",
+      "ต้มจืดสาหร่ายเต้าหู้",
+      "ต้มจืดไข่เต้าหู้โครงหมู",
+      "ต้มแซ่บกระดูกหมู",
+      "ต้มแซ่บเล้ง",
+      "ต้มปลาร้า",
+      "ต้มปลาร้าหน่อไม้",
+      "ต้มยำกุ้งเห็ด",
+      "ต้มยำขาหมู",
+      "ต้มยำปลากระพง",
+      "ต้มยำรวมมิตร",
+      "ตุ๋นฟักน่องไก่",
+      "เต้าเจี้ยวหลน",
+      "ทอดมันปลากราย",
+      "น่องไก่คั่วเกลือ",
+      "น้ำพริกกะปิปลาทู",
+      "น้ำพริกเผา",
+      "ปลาดุกฟู",
+      "ปลานิลทอดน้ำจิ้ม",
+      "ปลาร้าทรงเครื่อง",
+      "ปลาร้าหลนหมูสับ",
+      "ปลาสวายผัดกะเพรา",
+      "ปลาสลิด",
+      "ปลาเค็มทอด",
+      "ปูหลน",
+      "ผัดกระหล่ำปลีหมูกุ้ง",
+      "ผัดกุ้งอบวุ้นเส้น",
+      "ผัดขิงไก่",
+      "ผัดฉ่าปลากราย",
+      "ผัดบวบใส่ไข่",
+      "ผัดเปรี้ยวหวาน",
+      "ผัดผักรวมหมูกุ้ง",
+      "ผัดเผ็ดไก่หน่อไม้",
+      "ผัดเผ็ดซี่โครงหมู",
+      "ผัดเผ็ดหมูป่า",
+      "ผัดพริกปลาแขยง",
+      "ผัดพริกผักบุ้งกุ้งฝอย",
+      "ผัดพริกหมูถั่ว",
+      "ผัดฟักทองใส่ไข่",
+      "ผัดหมี่หมู",
+      "พะแนงไก่",
+      "พะแนงเนื้อ",
+      "พะแนงหมู",
+      "พะโล้ขาหมูผักกาดดอง",
+      "พะโล้ขาหมูไข่",
+      "มัสมั่นน่องไก่",
+      "มัสมั่นหมู",
+      "ยำวุ้นเส้นโบราณ",
+      "ยำหมูพริกเผา",
+      "ยำหมูย่าง",
+      "หมูกระเทียม",
+      "หมูแดดเดียว",
+      "หมูสามชั้นคั่วเกลือ"
+    ];
+
+    var sweetItems = [
+      "กล้วยบวชชี",
+      "ขนมขวดเผือก",
+      "ขนมตาล",
+      "ขนมถ้วย",
+      "ขนมต้ม",
+      "ขนมฟักทอง",
+      "ขนมมัน",
+      "ข้าวเหนียวเปียกข้าวโพด",
+      "ข้าวเหนียวเปียกลำไย",
+      "ข้าวเหนียวหมูปิ้ง",
+      "ครองแครง",
+      "ไข่หงส์",
+      "เค้กกล้วยหอม",
+      "โดนัทน้ำตาล",
+      "ตะโก้",
+      "ถั่วแปป",
+      "ทองม้วน",
+      "น้ำมะพร้าว",
+      "บวชเผือก",
+      "บวชฟักทอง",
+      "บัวลอย",
+      "บัวลอยแก้ว",
+      "บัวลอยไข่หวาน",
+      "บัวลอยมะพร้าวอ่อน",
+      "เปียกปูน",
+      "มันต้มน้ำขิง",
+      "มันสำปะหลังเชื่อม",
+      "โรตีกรอบ",
+      "ลอดช่องเผือกกะทิ",
+      "ลอดช่องสิงคโปร์",
+      "วุ้นกะทิมะพร้าวอ่อน",
+      "วุ้นกะทิสลิ่ม",
+      "สาคูไส้หมู",
+      "หัวต้มมัด"
+    ];
+
+    var selectedSavory = new Set();
+    var selectedSweet = new Set();
+    var itemPrices = {};
+    var customCategory = "savory";
+    var activePriceItem = null;
+
+    function formatThaiDate() {
+      var now = new Date();
+      return now.toLocaleDateString("th-TH", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(function() {
+        el.classList.remove("show");
+      }, 1800);
+    }
+
+    function getDisplayName(name) {
+      var p = itemPrices[name];
+      return p ? (name + " (" + p + ".-)") : name;
+    }
+
+    function openPriceModal(name, isSweet) {
+      activePriceItem = { name: name, isSweet: isSweet };
+      document.getElementById("price-modal-title").textContent = name;
+      var currentPrice = itemPrices[name] || "";
+      var btns = document.querySelectorAll(".price-circle-btn");
+      btns.forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-price") === currentPrice);
+      });
+      document.getElementById("price-backdrop").classList.add("show");
+    }
+
+    function closePriceModal() {
+      document.getElementById("price-backdrop").classList.remove("show");
+      activePriceItem = null;
+    }
+
+    function renderGrid(containerId, items, selectedSet, isSweet) {
+      var grid = document.getElementById(containerId);
+      grid.innerHTML = "";
+      items.forEach(function(name) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-chip" + (isSweet ? " sweet-chip" : "") + (selectedSet.has(name) ? " selected" : "");
+
+        var wrap = document.createElement("span");
+        wrap.className = "chip-label-wrap";
+
+        var label = document.createElement("span");
+        label.textContent = name;
+        wrap.appendChild(label);
+
+        if (itemPrices[name]) {
+          var pill = document.createElement("span");
+          pill.className = "price-pill";
+          pill.textContent = itemPrices[name] + ".-";
+          wrap.appendChild(pill);
+        }
+
+        var box = document.createElement("span");
+        box.className = "check-box";
+        box.textContent = "✓";
+
+        btn.appendChild(wrap);
+        btn.appendChild(box);
+
+        var holdTimer = null;
+        var longPressed = false;
+        var startX = 0;
+        var startY = 0;
+
+        function startHold(e) {
+          longPressed = false;
+          if (e.touches && e.touches.length === 1) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+          }
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(function() {
+            longPressed = true;
+            if (navigator.vibrate) navigator.vibrate(25);
+            openPriceModal(name, isSweet);
+          }, 950);
+        }
+
+        function cancelHold() {
+          clearTimeout(holdTimer);
+        }
+
+        function moveHold(e) {
+          if (e.touches && e.touches.length === 1) {
+            var dx = Math.abs(e.touches[0].clientX - startX);
+            var dy = Math.abs(e.touches[0].clientY - startY);
+            if (dx > 8 || dy > 8) cancelHold();
+          }
+        }
+
+        btn.addEventListener("touchstart", startHold, { passive: true });
+        btn.addEventListener("touchmove", moveHold, { passive: true });
+        btn.addEventListener("touchend", cancelHold);
+        btn.addEventListener("touchcancel", cancelHold);
+        btn.addEventListener("mousedown", startHold);
+        btn.addEventListener("mouseup", cancelHold);
+        btn.addEventListener("mouseleave", cancelHold);
+
+        btn.addEventListener("contextmenu", function(e) {
+          e.preventDefault();
+          cancelHold();
+          openPriceModal(name, isSweet);
+        });
+
+        btn.addEventListener("click", function() {
+          if (longPressed) {
+            longPressed = false;
+            return;
+          }
+          if (selectedSet.has(name)) {
+            selectedSet.delete(name);
+          } else {
+            selectedSet.add(name);
+          }
+          renderAll();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCard() {
+      var body = document.getElementById("card-body");
+      var sList = savoryItems.filter(function(item) { return selectedSavory.has(item); });
+      var wList = sweetItems.filter(function(item) { return selectedSweet.has(item); });
+
+      document.getElementById("count-savory").textContent = sList.length + " รายการ";
+      document.getElementById("count-sweet").textContent = wList.length + " รายการ";
+
+      if (sList.length === 0 && wList.length === 0) {
+        body.innerHTML = '<div class="empty-msg">แตะเลือกเมนูด้านบนได้เลย</div>';
+        return;
+      }
+
+      var html = "";
+      if (sList.length > 0) {
+        html += '<div class="capture-group">' +
+          '<div class="capture-group-title">แกง / ต้ม / ผัด / ของคาว (' + sList.length + ')</div>' +
+          '<ul class="capture-list">' +
+          sList.map(function(item, i) { return "<li>" + (i + 1) + ". " + getDisplayName(item) + "</li>"; }).join("") +
+          "</ul></div>";
+      }
+      if (wList.length > 0) {
+        html += '<div class="capture-group">' +
+          '<div class="capture-group-title sweet">ขนมหวาน / เครื่องดื่ม (' + wList.length + ')</div>' +
+          '<ul class="capture-list">' +
+          wList.map(function(item, i) { return "<li>" + (i + 1) + ". " + getDisplayName(item) + "</li>"; }).join("") +
+          "</ul></div>";
+      }
+      body.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderGrid("grid-savory", savoryItems, selectedSavory, false);
+      renderGrid("grid-sweet", sweetItems, selectedSweet, true);
+      renderCard();
+    }
+
+    document.querySelectorAll(".price-circle-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        if (!activePriceItem) return;
+        var price = btn.getAttribute("data-price");
+        itemPrices[activePriceItem.name] = price;
+        if (activePriceItem.isSweet) {
+          selectedSweet.add(activePriceItem.name);
+        } else {
+          selectedSavory.add(activePriceItem.name);
+        }
+        var label = activePriceItem.name;
+        closePriceModal();
+        renderAll();
+        showToast("ใส่ราคา " + label + " (" + price + ".-) แล้ว");
+      });
+    });
+
+    document.getElementById("price-remove-btn").addEventListener("click", function() {
+      if (!activePriceItem) return;
+      delete itemPrices[activePriceItem.name];
+      closePriceModal();
+      renderAll();
+      showToast("นำราคาออกแล้ว");
+    });
+
+    document.getElementById("price-cancel-btn").addEventListener("click", closePriceModal);
+    document.getElementById("price-backdrop").addEventListener("click", function(e) {
+      if (e.target.id === "price-backdrop") closePriceModal();
+    });
+
+    var pickSavory = document.getElementById("pick-savory");
+    var pickSweet = document.getElementById("pick-sweet");
+
+    pickSavory.addEventListener("click", function() {
+      customCategory = "savory";
+      pickSavory.classList.add("active-savory");
+      pickSweet.classList.remove("active-sweet");
+    });
+
+    pickSweet.addEventListener("click", function() {
+      customCategory = "sweet";
+      pickSweet.classList.add("active-sweet");
+      pickSavory.classList.remove("active-savory");
+    });
+
+    function addCustomItem() {
+      var input = document.getElementById("custom-input");
+      var val = input.value.trim();
+      if (!val) {
+        showToast("พิมพ์ชื่อเมนูก่อนนะครับ");
+        return;
+      }
+      if (customCategory === "savory") {
+        if (savoryItems.indexOf(val) === -1) savoryItems.unshift(val);
+        selectedSavory.add(val);
+      } else {
+        if (sweetItems.indexOf(val) === -1) sweetItems.unshift(val);
+        selectedSweet.add(val);
+      }
+      input.value = "";
+      renderAll();
+      showToast('เพิ่ม "' + val + '" แล้ว');
+    }
+
+    document.getElementById("btn-add-custom").addEventListener("click", addCustomItem);
+    document.getElementById("custom-input").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") addCustomItem();
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", function() {
+      selectedSavory.clear();
+      selectedSweet.clear();
+      itemPrices = {};
+      renderAll();
+      showToast("ล้างรายการที่เลือกแล้ว");
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", async function() {
+      var sList = savoryItems.filter(function(item) { return selectedSavory.has(item); });
+      var wList = sweetItems.filter(function(item) { return selectedSweet.has(item); });
+      if (sList.length === 0 && wList.length === 0) {
+        showToast("ยังไม่ได้เลือกเมนูเลยครับ");
+        return;
+      }
+      var dateStr = formatThaiDate();
+      var text = "รายการอาหารวันนี้\n" + dateStr + "\n";
+      if (sList.length > 0) {
+        text += "\n[แกง / ต้ม / ผัด / ของคาว]\n" + sList.map(function(item, i) { return (i + 1) + ". " + getDisplayName(item); }).join("\n") + "\n";
+      }
+      if (wList.length > 0) {
+        text += "\n[ขนมหวาน / เครื่องดื่ม]\n" + wList.map(function(item, i) { return (i + 1) + ". " + getDisplayName(item); }).join("\n");
+      }
+      try {
+        await navigator.clipboard.writeText(text.trim());
+        showToast("คัดลอกข้อความแล้ว");
+      } catch (err) {
+        showToast("คัดลอกไม่สำเร็จ");
+      }
+    });
+
+    document.getElementById("btn-save").addEventListener("click", async function() {
+      if (selectedSavory.size === 0 && selectedSweet.size === 0) {
+        showToast("กรุณาเลือกเมนูก่อนบันทึกภาพ");
+        return;
+      }
+      var card = document.getElementById("capture-card");
+      try {
+        var canvas = await html2canvas(card, {
+          scale: 3,
+          backgroundColor: "#ffffff",
+          useCORS: true
+        });
+        var link = document.createElement("a");
+        var today = new Date().toISOString().slice(0, 10);
+        link.download = "menu-" + today + ".png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("บันทึกภาพเรียบร้อย");
+      } catch (err) {
+        showToast("บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ");
+      }
+    });
+
+    var thaiDate = formatThaiDate();
+    document.getElementById("header-date").textContent = thaiDate;
+    document.getElementById("card-date").textContent = thaiDate;
+    renderAll();
+  </script>
+</body>
+</html>
