@@ -3,149 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f3f7f4" />
   <title>รายการอาหารวันนี้</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg: #FAF7F2;
-      --surface: #FFFFFF;
-      --primary: #2F5D3A;
-      --primary-soft: #E9F2EB;
-      --accent: #D97742;
-      --accent-soft: #FBF0E9;
-      --text: #2A2420;
-      --muted: #6E655E;
-      --border: #E8E1D7;
-      --radius: 12px;
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --surface-alt: #eef4f0;
+      --text-primary: #14261c;
+      --text-secondary: #52665a;
+      --accent: #1b6b3a;
+      --accent-dark: #14532d;
+      --accent-soft: #e6f2ea;
+      --accent-ring: rgba(20, 83, 45, 0.22);
+      --border: #d8e4dc;
+      --sweet: #c2410c;
+      --sweet-soft: #ffedd5;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.35;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      margin: 0;
-      padding: 12px 12px 92px;
-      font-family: 'Noto Sans Thai', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.35;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(86px + env(safe-area-inset-bottom, 0px)) 10px;
+      max-width: 480px;
+      margin: auto;
     }
 
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
+    .card {
+      background: var(--surface);
+      padding: 14px 12px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      margin-bottom: 12px;
     }
 
     /* Header */
-    .app-header {
+    .shop-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
-      padding: 2px 2px;
     }
 
-    .app-header h1 {
+    .shop-header h1 {
       margin: 0;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
-      color: var(--primary);
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
     .date-badge {
       font-size: 12px;
-      color: var(--muted);
-      background: var(--surface);
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
-      font-weight: 500;
+      white-space: nowrap;
     }
 
-    /* Add custom menu box */
+    /* Add custom item box */
     .add-box {
-      background: var(--surface);
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px;
+      border-radius: var(--radius-md);
+      padding: 8px;
       margin-bottom: 12px;
     }
 
     .add-row {
       display: flex;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .add-input {
       flex: 1;
       min-width: 0;
-      font-family: inherit;
-      font-size: 14px;
       padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      user-select: text !important;
+      -webkit-user-select: text !important;
     }
 
     .add-input:focus {
-      border-color: var(--primary);
-      background: #fff;
+      outline: none;
+      border-color: var(--accent-dark);
     }
 
-    .btn-add {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 0 14px;
+    .btn-add-custom {
+      background: var(--accent-dark);
+      color: #ffffff;
       border: none;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 0 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .btn-add:active {
-      opacity: 0.85;
+    .btn-add-custom:active {
+      transform: scale(0.96);
     }
 
-    .cat-toggle {
+    .cat-toggle-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
     }
 
-    .cat-btn {
+    .cat-toggle-btn {
       font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 6px 8px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
+      background: var(--surface);
+      color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
 
-    .cat-btn.active-savory {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .cat-btn.active-sweet {
+    .cat-toggle-btn.active-savory {
       background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--accent-dark);
+      color: var(--accent-dark);
+    }
+
+    .cat-toggle-btn.active-sweet {
+      background: var(--sweet-soft);
+      border-color: var(--sweet);
+      color: var(--sweet);
     }
 
     /* Menu Sections */
@@ -153,231 +173,246 @@
       margin-bottom: 14px;
     }
 
+    .section:last-child {
+      margin-bottom: 2px;
+    }
+
     .section-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin: 0 2px 6px;
+      justify-content: space-between;
+      margin: 0 2px 6px 2px;
     }
 
     .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary);
       margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
     }
 
     .section-title.sweet {
-      color: var(--accent);
+      color: var(--sweet);
     }
 
     .section-count {
       font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
-    /* Compact readable grid */
+    /* Compact high-density readable grid */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      gap: 5px;
     }
 
-    @media (min-width: 480px) {
+    @media (min-width: 410px) {
       .menu-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    .menu-btn {
+    .menu-chip {
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       text-align: left;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       background: var(--surface);
-      color: var(--text);
+      color: var(--text-primary);
       cursor: pointer;
-      line-height: 1.25;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      min-height: 40px;
+      gap: 5px;
+      min-height: 36px;
+      line-height: 1.22;
       transition: all 0.12s ease;
     }
 
-    .menu-btn:active {
-      transform: scale(0.98);
+    .menu-chip:active {
+      transform: scale(0.97);
     }
 
-    .menu-btn.selected {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
-      font-weight: 600;
+    .menu-chip.selected {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent-dark);
+      color: var(--accent-dark);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px var(--accent-ring);
     }
 
-    .menu-btn.sweet-btn.selected {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
+    .menu-chip.sweet-chip.selected {
+      background: var(--sweet-soft);
+      border: 2px solid var(--sweet);
+      color: var(--sweet);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.16);
     }
 
-    .check-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border);
+    .check-box {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
       flex-shrink: 0;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 10px;
+      font-weight: 800;
       line-height: 1;
+      color: transparent;
     }
 
-    .menu-btn.selected .check-dot {
-      background: #FFFFFF;
-      border-color: #FFFFFF;
-      color: var(--primary);
+    .menu-chip.selected .check-box {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
     }
 
-    .menu-btn.sweet-btn.selected .check-dot {
-      color: var(--accent);
+    .menu-chip.sweet-chip.selected .check-box {
+      background: var(--sweet);
+      border-color: var(--sweet);
+      color: #ffffff;
     }
 
-    /* Summary Card for PNG export */
+    /* Export Card Preview */
     .preview-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin: 16px 2px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 4px 4px 6px 4px;
     }
 
     #capture-card {
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
+      border: 2px solid var(--accent-dark);
+      border-radius: var(--radius-lg);
       padding: 18px 16px;
-      box-shadow: 0 2px 10px rgba(42, 36, 32, 0.04);
+      box-shadow: 0 4px 16px var(--accent-ring);
     }
 
-    .card-header {
+    .capture-header {
+      text-align: center;
       border-bottom: 1.5px dashed var(--border);
       padding-bottom: 10px;
       margin-bottom: 12px;
-      text-align: center;
     }
 
-    .card-title {
+    .capture-title {
       font-size: 20px;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 2px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin: 0 0 2px 0;
     }
 
-    .card-date {
+    .capture-date {
       font-size: 13px;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--text-secondary);
       margin: 0;
     }
 
-    .card-group {
+    .capture-group {
       margin-bottom: 12px;
     }
 
-    .card-group:last-child {
+    .capture-group:last-child {
       margin-bottom: 0;
     }
 
-    .card-group-title {
+    .capture-group-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 6px;
-      padding-bottom: 3px;
-      border-bottom: 1px solid var(--primary-soft);
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin: 0 0 6px 0;
     }
 
-    .card-group-title.sweet {
-      color: var(--accent);
-      border-bottom-color: var(--accent-soft);
+    .capture-group-title.sweet {
+      color: var(--sweet);
+      background: var(--sweet-soft);
     }
 
-    .card-list {
-      margin: 0;
-      padding: 0;
+    .capture-list {
       list-style: none;
+      margin: 0;
+      padding: 0 4px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 4px;
     }
 
-    .card-list li {
+    .capture-list li {
       font-size: 15px;
-      font-weight: 500;
-      color: var(--text);
+      font-weight: 600;
+      color: var(--text-primary);
       padding: 2px 0;
     }
 
     .empty-msg {
       text-align: center;
-      color: var(--muted);
+      color: var(--text-secondary);
       font-size: 14px;
       padding: 16px 0;
     }
 
-    /* Sticky Bottom Action Bar */
+    /* Bottom Action Bar */
     .bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(250, 247, 242, 0.96);
+      z-index: 900;
+      background: rgba(243, 247, 244, 0.94);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      z-index: 100;
+      padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0px)) 10px;
     }
 
     .bottom-inner {
-      max-width: 600px;
+      max-width: 480px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: auto 1fr 1.2fr;
-      gap: 8px;
+      gap: 7px;
     }
 
     .action-btn {
       font-family: inherit;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 11px 12px;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
       background: var(--surface);
-      color: var(--text);
+      color: var(--text-primary);
       cursor: pointer;
     }
 
     .action-btn:active {
-      opacity: 0.85;
+      transform: scale(0.97);
     }
 
     .action-btn.clear {
-      color: #A63A3A;
-      border-color: #E8D0D0;
-      background: #FFF9F9;
+      background: #fff1f0;
+      border-color: #ffccc7;
+      color: #cf1322;
     }
 
     .action-btn.save {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
     }
 
     /* Toast */
@@ -385,17 +420,18 @@
       position: fixed;
       top: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      background: rgba(42, 36, 32, 0.92);
-      color: #fff;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(20, 38, 28, 0.92);
+      color: #ffffff;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       padding: 8px 16px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 200;
+      transition: all 0.18s ease;
+      z-index: 2000;
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -405,21 +441,21 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="app-header">
+  <div class="card">
+    <div class="shop-header">
       <h1>รายการอาหารวันนี้</h1>
       <div class="date-badge" id="header-date"></div>
     </div>
 
-    <!-- เพิ่มเมนูพิเศษ (เลือกของคาว / ขนมหวาน เห็นทั้ง 2 ปุ่ม) -->
+    <!-- เพิ่มเมนูพิเศษ: เห็นทั้ง 2 หมวดตลอดเวลา -->
     <div class="add-box">
       <div class="add-row">
         <input type="text" id="custom-input" class="add-input" placeholder="เพิ่มเมนูพิเศษ..." />
-        <button class="btn-add" id="btn-add-custom">+ เพิ่ม</button>
+        <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
       </div>
-      <div class="cat-toggle">
-        <button type="button" class="cat-btn active-savory" id="pick-savory">ของคาว / แกง</button>
-        <button type="button" class="cat-btn" id="pick-sweet">ขนมหวาน</button>
+      <div class="cat-toggle-row">
+        <button type="button" class="cat-toggle-btn active-savory" id="pick-savory">ของคาว / แกง</button>
+        <button type="button" class="cat-toggle-btn" id="pick-sweet">ขนมหวาน</button>
       </div>
     </div>
 
@@ -440,148 +476,153 @@
       </div>
       <div class="menu-grid" id="grid-sweet"></div>
     </div>
+  </div>
 
-    <!-- ตัวอย่างการ์ดสำหรับบันทึกเป็นภาพ -->
-    <div class="preview-label">ตัวอย่างภาพที่จะส่งเข้า LINE</div>
-    <div id="capture-card">
-      <div class="card-header">
-        <div class="card-title">รายการอาหารวันนี้</div>
-        <div class="card-date" id="card-date"></div>
-      </div>
-      <div id="card-body">
-        <div class="empty-msg">แตะเลือกเมนูด้านบนได้เลย</div>
-      </div>
+  <!-- ตัวอย่างภาพสำหรับส่งเข้า LINE -->
+  <div class="preview-label">ตัวอย่างภาพที่จะส่งเข้า LINE</div>
+  <div id="capture-card">
+    <div class="capture-header">
+      <div class="capture-title">รายการอาหารวันนี้</div>
+      <div class="capture-date" id="card-date"></div>
+    </div>
+    <div id="card-body">
+      <div class="empty-msg">แตะเลือกเมนูด้านบนได้เลย</div>
     </div>
   </div>
 
   <!-- แถบปุ่มด้านล่าง -->
   <div class="bottom-bar">
     <div class="bottom-inner">
-      <button class="action-btn clear" id="btn-clear">ล้างค่า</button>
-      <button class="action-btn" id="btn-copy">คัดลอกข้อความ</button>
-      <button class="action-btn save" id="btn-save">บันทึกภาพ (PNG)</button>
+      <button type="button" class="action-btn clear" id="btn-clear">ล้างค่า</button>
+      <button type="button" class="action-btn" id="btn-copy">คัดลอกข้อความ</button>
+      <button type="button" class="action-btn save" id="btn-save">บันทึกภาพ (PNG)</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const savoryItems = [
-      'แกงหมูหน่อไม้สับ',
-      'แกงปลากรายใส่มะระ',
-      'แกงคั่วแฟงปลาโอ',
-      'แกงคั่วมะระกอ',
-      'แกงมัสมั่นน่องไก่ (40)',
-      'แกงหมูใส่ฟักทอง',
-      'แกงส้มประรดหอย',
-      'แกงส้มผักรวมใส่กุ้ง',
-      'แกงพะแนงไก่',
-      'แกงพะแนงหมู (40)',
-      'แกงหมูหน่อไม้ดอง',
-      'แกงหอยขมหน่อไม้สับ',
-      'แกงปลาสวายส้มใส่สายบัว',
-      'แกงเลียงผักรวม',
-      'ต้มจืดผักกาดดองซี่โครงหมู',
-      'ต้มจืดไข่เต้าหู้โครงหมู',
-      'ต้มจืดซี่โครงหมูเยื่อไผ่',
-      'ต้มยำรวมมิตร',
-      'ต้มยำปลากระพง',
-      'ต้มยำขาหมู',
-      'ต้มกะทิวุ้นเส้น',
-      'ต้มแซ่บเล้ง (กระดูกใหญ่)',
-      'ต้มขาใส่หมูไข่',
-      'ต้มขาไก่ใส่เห็ดฟาง',
-      'ต้มปลาร้า',
-      'ต้มปลาร้าหน่อไม้',
-      'ปลาร้าทรงเครื่องใส่ผักรวม',
-      'ปลาร้าหลนใส่หมูสับ',
-      'เต้าเจี้ยวหลน',
-      'ปูหลนพร้อมผัก',
-      'แกงมะพร้าวอ่อน',
-      'ยำหมูพริกเผา',
-      'ยำหมูย่างมัด',
-      'ผัดกุ้งอบวุ้นเส้น',
-      'ปลาสวายทอดผัดกระเพรา',
-      'ผัดพริกผักบุ้งใส่กุ้งฝอย',
-      'ผัดเปรี้ยวหวาน',
-      'ผัดพริกหมูใส่ถั่ว',
-      'ผัดฉ่าปลากราย',
-      'ผัดบวบใส่ไข่',
-      'ผัดเผ็ดไก่ใส่หน่อไม้',
-      'ผัดเผ็ดซี่โครงหมู',
-      'ผัดกะเพราหมูกรอบ',
-      'หมูแดดเดียว',
-      'หมูกระเทียมมันก้อน',
-      'ทอดมันปลากราย',
-      'ปลาดุกฟู',
-      'ปลาเค็มทอด',
-      'ข้าวสวย (10 บาท)'
+    var savoryItems = [
+      "แกงหมูหน่อไม้สับ",
+      "แกงปลากรายใส่มะระ",
+      "แกงคั่วแฟงปลาโอ",
+      "แกงคั่วมะระกอ",
+      "แกงมัสมั่นน่องไก่ (40)",
+      "แกงหมูใส่ฟักทอง",
+      "แกงส้มประรดหอย",
+      "แกงส้มผักรวมใส่กุ้ง",
+      "แกงพะแนงไก่",
+      "แกงพะแนงหมู (40)",
+      "แกงหมูหน่อไม้ดอง",
+      "แกงหอยขมหน่อไม้สับ",
+      "แกงปลาสวายส้มใส่สายบัว",
+      "แกงเลียงผักรวม",
+      "ต้มจืดผักกาดดองซี่โครงหมู",
+      "ต้มจืดไข่เต้าหู้โครงหมู",
+      "ต้มจืดซี่โครงหมูเยื่อไผ่",
+      "ต้มยำรวมมิตร",
+      "ต้มยำปลากระพง",
+      "ต้มยำขาหมู",
+      "ต้มกะทิวุ้นเส้น",
+      "ต้มแซ่บเล้ง (กระดูกใหญ่)",
+      "ต้มขาใส่หมูไข่",
+      "ต้มขาไก่ใส่เห็ดฟาง",
+      "ต้มปลาร้า",
+      "ต้มปลาร้าหน่อไม้",
+      "ปลาร้าทรงเครื่องใส่ผักรวม",
+      "ปลาร้าหลนใส่หมูสับ",
+      "เต้าเจี้ยวหลน",
+      "ปูหลนพร้อมผัก",
+      "แกงมะพร้าวอ่อน",
+      "ยำหมูพริกเผา",
+      "ยำหมูย่างมัด",
+      "ผัดกุ้งอบวุ้นเส้น",
+      "ปลาสวายทอดผัดกระเพรา",
+      "ผัดพริกผักบุ้งใส่กุ้งฝอย",
+      "ผัดเปรี้ยวหวาน",
+      "ผัดพริกหมูใส่ถั่ว",
+      "ผัดฉ่าปลากราย",
+      "ผัดบวบใส่ไข่",
+      "ผัดเผ็ดไก่ใส่หน่อไม้",
+      "ผัดเผ็ดซี่โครงหมู",
+      "ผัดกะเพราหมูกรอบ",
+      "หมูแดดเดียว",
+      "หมูกระเทียมมันก้อน",
+      "ทอดมันปลากราย",
+      "ปลาดุกฟู",
+      "ปลาเค็มทอด",
+      "ข้าวสวย (10 บาท)"
     ];
 
-    const sweetItems = [
-      'ขนมต้ม',
-      'ถั่วแปป',
-      'สาคูไส้หมู',
-      'ขนมถ้วย',
-      'ข้าวเหนียวเปียกข้าวโพด',
-      'ข้าวเหนียวเปียกลำไย',
-      'ขนมมัน',
-      'ไข่หงส์',
-      'มันสำปะหลังเชื่อม',
-      'ข้าวเหนียวหมูปิ้ง',
-      'น้ำมะพร้าว (20)',
-      'โรตีกรอบ (20)',
-      'เค้กกล้วยหอม (ถุงละ 30)',
-      'เค้กกล้วยหอม (กล่องละ 50)',
-      'บวชเผือก',
-      'ลอดช่องเผือกน้ำกะทิ',
-      'หัวต้มมัด',
-      'กล้วยบวชชี',
-      'บวชฟักทอง',
-      'เปียกปูน',
-      'ขนมตาล',
-      'ขนมฟักทอง',
-      'วุ้นกะทิมะพร้าวอ่อน'
+    var sweetItems = [
+      "ขนมต้ม",
+      "ถั่วแปป",
+      "สาคูไส้หมู",
+      "ขนมถ้วย",
+      "ข้าวเหนียวเปียกข้าวโพด",
+      "ข้าวเหนียวเปียกลำไย",
+      "ขนมมัน",
+      "ไข่หงส์",
+      "มันสำปะหลังเชื่อม",
+      "ข้าวเหนียวหมูปิ้ง",
+      "น้ำมะพร้าว (20)",
+      "โรตีกรอบ (20)",
+      "เค้กกล้วยหอม (ถุงละ 30)",
+      "เค้กกล้วยหอม (กล่องละ 50)",
+      "บวชเผือก",
+      "ลอดช่องเผือกน้ำกะทิ",
+      "หัวต้มมัด",
+      "กล้วยบวชชี",
+      "บวชฟักทอง",
+      "เปียกปูน",
+      "ขนมตาล",
+      "ขนมฟักทอง",
+      "วุ้นกะทิมะพร้าวอ่อน"
     ];
 
-    const selectedSavory = new Set();
-    const selectedSweet = new Set();
-    let customCategory = 'savory';
+    var selectedSavory = new Set();
+    var selectedSweet = new Set();
+    var customCategory = "savory";
 
     function formatThaiDate() {
-      const now = new Date();
-      return now.toLocaleDateString('th-TH', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
+      var now = new Date();
+      return now.toLocaleDateString("th-TH", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
       });
     }
 
     function showToast(msg) {
-      const el = document.getElementById('toast');
+      var el = document.getElementById("toast");
       el.textContent = msg;
-      el.classList.add('show');
+      el.classList.add("show");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.remove('show'), 1800);
+      showToast._timer = setTimeout(function() {
+        el.classList.remove("show");
+      }, 1800);
     }
 
     function renderGrid(containerId, items, selectedSet, isSweet) {
-      const grid = document.getElementById(containerId);
-      grid.innerHTML = '';
-      items.forEach((name) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'menu-btn' + (isSweet ? ' sweet-btn' : '') + (selectedSet.has(name) ? ' selected' : '');
-        const label = document.createElement('span');
-        label.textContent = name;
-        const dot = document.createElement('span');
-        dot.className = 'check-dot';
-        dot.textContent = selectedSet.has(name) ? '✓' : '';
-        btn.appendChild(label);
-        btn.appendChild(dot);
+      var grid = document.getElementById(containerId);
+      grid.innerHTML = "";
+      items.forEach(function(name) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-chip" + (isSweet ? " sweet-chip" : "") + (selectedSet.has(name) ? " selected" : "");
 
-        btn.addEventListener('click', () => {
+        var label = document.createElement("span");
+        label.textContent = name;
+
+        var box = document.createElement("span");
+        box.className = "check-box";
+        box.textContent = "✓";
+
+        btn.appendChild(label);
+        btn.appendChild(box);
+
+        btn.addEventListener("click", function() {
           if (selectedSet.has(name)) {
             selectedSet.delete(name);
           } else {
@@ -589,150 +630,143 @@
           }
           renderAll();
         });
+
         grid.appendChild(btn);
       });
     }
 
     function renderCard() {
-      const body = document.getElementById('card-body');
-      const sList = savoryItems.filter((item) => selectedSavory.has(item));
-      const wList = sweetItems.filter((item) => selectedSweet.has(item));
+      var body = document.getElementById("card-body");
+      var sList = savoryItems.filter(function(item) { return selectedSavory.has(item); });
+      var wList = sweetItems.filter(function(item) { return selectedSweet.has(item); });
 
-      document.getElementById('count-savory').textContent = `${sList.length} รายการ`;
-      document.getElementById('count-sweet').textContent = `${wList.length} รายการ`;
+      document.getElementById("count-savory").textContent = sList.length + " รายการ";
+      document.getElementById("count-sweet").textContent = wList.length + " รายการ";
 
       if (sList.length === 0 && wList.length === 0) {
         body.innerHTML = '<div class="empty-msg">แตะเลือกเมนูด้านบนได้เลย</div>';
         return;
       }
 
-      let html = '';
+      var html = "";
       if (sList.length > 0) {
-        html += `<div class="card-group">
-          <div class="card-group-title">แกง / ต้ม / ผัด / ของคาว (${sList.length})</div>
-          <ul class="card-list">
-            ${sList.map((item, i) => `<li>${i + 1}. ${item}</li>`).join('')}
-          </ul>
-        </div>`;
+        html += '<div class="capture-group">' +
+          '<div class="capture-group-title">แกง / ต้ม / ผัด / ของคาว (' + sList.length + ')</div>' +
+          '<ul class="capture-list">' +
+          sList.map(function(item, i) { return "<li>" + (i + 1) + ". " + item + "</li>"; }).join("") +
+          "</ul></div>";
       }
       if (wList.length > 0) {
-        html += `<div class="card-group">
-          <div class="card-group-title sweet">ขนมหวาน / เครื่องดื่ม (${wList.length})</div>
-          <ul class="card-list">
-            ${wList.map((item, i) => `<li>${i + 1}. ${item}</li>`).join('')}
-          </ul>
-        </div>`;
+        html += '<div class="capture-group">' +
+          '<div class="capture-group-title sweet">ขนมหวาน / เครื่องดื่ม (' + wList.length + ')</div>' +
+          '<ul class="capture-list">' +
+          wList.map(function(item, i) { return "<li>" + (i + 1) + ". " + item + "</li>"; }).join("") +
+          "</ul></div>";
       }
       body.innerHTML = html;
     }
 
     function renderAll() {
-      renderGrid('grid-savory', savoryItems, selectedSavory, false);
-      renderGrid('grid-sweet', sweetItems, selectedSweet, true);
+      renderGrid("grid-savory", savoryItems, selectedSavory, false);
+      renderGrid("grid-sweet", sweetItems, selectedSweet, true);
       renderCard();
     }
 
-    // Category switch for custom item
-    const pickSavory = document.getElementById('pick-savory');
-    const pickSweet = document.getElementById('pick-sweet');
+    var pickSavory = document.getElementById("pick-savory");
+    var pickSweet = document.getElementById("pick-sweet");
 
-    pickSavory.addEventListener('click', () => {
-      customCategory = 'savory';
-      pickSavory.classList.add('active-savory');
-      pickSweet.classList.remove('active-sweet');
+    pickSavory.addEventListener("click", function() {
+      customCategory = "savory";
+      pickSavory.classList.add("active-savory");
+      pickSweet.classList.remove("active-sweet");
     });
 
-    pickSweet.addEventListener('click', () => {
-      customCategory = 'sweet';
-      pickSweet.classList.add('active-sweet');
-      pickSavory.classList.remove('active-savory');
+    pickSweet.addEventListener("click", function() {
+      customCategory = "sweet";
+      pickSweet.classList.add("active-sweet");
+      pickSavory.classList.remove("active-savory");
     });
 
-    // Add custom item
     function addCustomItem() {
-      const input = document.getElementById('custom-input');
-      const val = input.value.trim();
+      var input = document.getElementById("custom-input");
+      var val = input.value.trim();
       if (!val) {
-        showToast('พิมพ์ชื่อเมนูก่อนนะครับ');
+        showToast("พิมพ์ชื่อเมนูก่อนนะครับ");
         return;
       }
-      if (customCategory === 'savory') {
-        if (!savoryItems.includes(val)) savoryItems.unshift(val);
+      if (customCategory === "savory") {
+        if (savoryItems.indexOf(val) === -1) savoryItems.unshift(val);
         selectedSavory.add(val);
       } else {
-        if (!sweetItems.includes(val)) sweetItems.unshift(val);
+        if (sweetItems.indexOf(val) === -1) sweetItems.unshift(val);
         selectedSweet.add(val);
       }
-      input.value = '';
+      input.value = "";
       renderAll();
-      showToast(`เพิ่ม "${val}" แล้ว`);
+      showToast('เพิ่ม "' + val + '" แล้ว');
     }
 
-    document.getElementById('btn-add-custom').addEventListener('click', addCustomItem);
-    document.getElementById('custom-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') addCustomItem();
+    document.getElementById("btn-add-custom").addEventListener("click", addCustomItem);
+    document.getElementById("custom-input").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") addCustomItem();
     });
 
-    // Clear all
-    document.getElementById('btn-clear').addEventListener('click', () => {
+    document.getElementById("btn-clear").addEventListener("click", function() {
       selectedSavory.clear();
       selectedSweet.clear();
       renderAll();
-      showToast('ล้างรายการที่เลือกแล้ว');
+      showToast("ล้างรายการที่เลือกแล้ว");
     });
 
-    // Copy text
-    document.getElementById('btn-copy').addEventListener('click', async () => {
-      const sList = savoryItems.filter((item) => selectedSavory.has(item));
-      const wList = sweetItems.filter((item) => selectedSweet.has(item));
+    document.getElementById("btn-copy").addEventListener("click", async function() {
+      var sList = savoryItems.filter(function(item) { return selectedSavory.has(item); });
+      var wList = sweetItems.filter(function(item) { return selectedSweet.has(item); });
       if (sList.length === 0 && wList.length === 0) {
-        showToast('ยังไม่ได้เลือกเมนูเลยครับ');
+        showToast("ยังไม่ได้เลือกเมนูเลยครับ");
         return;
       }
-      const dateStr = formatThaiDate();
-      let text = `รายการอาหารวันนี้\n${dateStr}\n`;
+      var dateStr = formatThaiDate();
+      var text = "รายการอาหารวันนี้\n" + dateStr + "\n";
       if (sList.length > 0) {
-        text += `\n[แกง / ต้ม / ผัด / ของคาว]\n` + sList.map((item, i) => `${i + 1}. ${item}`).join('\n') + '\n';
+        text += "\n[แกง / ต้ม / ผัด / ของคาว]\n" + sList.map(function(item, i) { return (i + 1) + ". " + item; }).join("\n") + "\n";
       }
       if (wList.length > 0) {
-        text += `\n[ขนมหวาน / เครื่องดื่ม]\n` + wList.map((item, i) => `${i + 1}. ${item}`).join('\n');
+        text += "\n[ขนมหวาน / เครื่องดื่ม]\n" + wList.map(function(item, i) { return (i + 1) + ". " + item; }).join("\n");
       }
       try {
         await navigator.clipboard.writeText(text.trim());
-        showToast('คัดลอกข้อความแล้ว');
-      } catch {
-        showToast('คัดลอกไม่สำเร็จ');
+        showToast("คัดลอกข้อความแล้ว");
+      } catch (err) {
+        showToast("คัดลอกไม่สำเร็จ");
       }
     });
 
-    // Save PNG
-    document.getElementById('btn-save').addEventListener('click', async () => {
+    document.getElementById("btn-save").addEventListener("click", async function() {
       if (selectedSavory.size === 0 && selectedSweet.size === 0) {
-        showToast('กรุณาเลือกเมนูก่อนบันทึกภาพ');
+        showToast("กรุณาเลือกเมนูก่อนบันทึกภาพ");
         return;
       }
-      const card = document.getElementById('capture-card');
+      var card = document.getElementById("capture-card");
       try {
-        const canvas = await html2canvas(card, {
+        var canvas = await html2canvas(card, {
           scale: 3,
-          backgroundColor: '#FFFFFF',
+          backgroundColor: "#ffffff",
           useCORS: true
         });
-        const link = document.createElement('a');
-        const today = new Date().toISOString().slice(0, 10);
-        link.download = `menu-${today}.png`;
-        link.href = canvas.toDataURL('image/png');
+        var link = document.createElement("a");
+        var today = new Date().toISOString().slice(0, 10);
+        link.download = "menu-" + today + ".png";
+        link.href = canvas.toDataURL("image/png");
         link.click();
-        showToast('บันทึกภาพเรียบร้อย');
-      } catch {
-        showToast('บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ');
+        showToast("บันทึกภาพเรียบร้อย");
+      } catch (err) {
+        showToast("บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ");
       }
     });
 
-    // Init
-    const thaiDate = formatThaiDate();
-    document.getElementById('header-date').textContent = thaiDate;
-    document.getElementById('card-date').textContent = thaiDate;
+    var thaiDate = formatThaiDate();
+    document.getElementById("header-date").textContent = thaiDate;
+    document.getElementById("card-date").textContent = thaiDate;
     renderAll();
   </script>
 </body>
