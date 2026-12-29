@@ -20,9 +20,10 @@
       --border: #d8e4dc;
       --sweet: #c2410c;
       --sweet-soft: #ffedd5;
+      --sweet-border: #fdba74;
       --radius-lg: 20px;
       --radius-md: 14px;
-      --radius-sm: 10px;
+      --radius-sm: 11px;
       --ref-panel-h: 0px;
     }
 
@@ -47,11 +48,12 @@
     }
 
     body {
-      padding: calc(10px + env(safe-area-inset-top, 0px) + var(--ref-panel-h)) 10px calc(86px + env(safe-area-inset-bottom, 0px)) 10px;
+      padding: calc(10px + env(safe-area-inset-top, 0px) + var(--ref-panel-h)) 10px calc(88px + env(safe-area-inset-bottom, 0px)) 10px;
       max-width: 480px;
       margin: auto;
     }
 
+    /* แถบรูปอ้างอิงฟิกซ์นิ่งด้านบนสุด: รองรับหลายรูป + ปัดซ้าย-ขวาวน + ซูมขยาย */
     .ref-fixed-wrap {
       position: fixed;
       top: 0;
@@ -81,19 +83,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 6px 10px;
+      gap: 4px;
+      padding: 6px 8px;
       background: var(--accent-soft);
       border-bottom: 1px solid var(--border);
     }
 
     .ref-fixed-label {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--accent-dark);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
 
     .ref-count-pill {
@@ -101,17 +104,79 @@
       color: #ffffff;
       font-size: 11px;
       font-weight: 700;
-      padding: 1px 8px;
+      padding: 1px 7px;
       border-radius: 999px;
     }
 
-    .ref-bar-actions { display: inline-flex; gap: 5px; }
+    .ref-bar-actions { display: inline-flex; gap: 4px; align-items: center; }
 
     .ref-mini-btn {
       font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ref-mini-btn.add { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+    .ref-mini-btn.close { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
+
+    .ref-img-box {
+      position: relative;
+      padding: 6px;
+      background: #f8faf9;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .ref-img-box.collapsed { display: none; }
+
+    .ref-img-viewport {
+      max-height: 44vh;
+      max-height: 44dvh;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+      background: #eef2ef;
+      touch-action: pan-x pan-y;
+    }
+
+    .ref-img-viewport img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      height: auto;
+      max-height: 43vh;
+      max-height: 43dvh;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: width 0.16s ease, max-height 0.16s ease;
+    }
+
+    .ref-img-viewport.is-zoomed img {
+      max-height: none;
+    }
+
+    .ref-nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .ref-nav-group { display: inline-flex; align-items: center; gap: 4px; }
+
+    .ref-nav-btn {
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #ffffff;
@@ -119,20 +184,12 @@
       cursor: pointer;
     }
 
-    .ref-mini-btn.close { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
-    .ref-img-box { padding: 6px; background: #f8faf9; text-align: center; overflow: hidden; }
-    .ref-img-box.collapsed { display: none; }
-
-    .ref-img-box img {
-      max-width: 100%;
-      max-height: 44vh;
-      max-height: 44dvh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
+    .ref-page-ind {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 34px;
+      text-align: center;
     }
 
     .card {
@@ -150,13 +207,13 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0 42px;
+      padding: 0 44px;
       margin-bottom: 12px;
     }
 
     .shop-header h1 {
       margin: 0;
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -179,8 +236,8 @@
     .btn-header-right {
       position: absolute;
       top: 2px;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -208,16 +265,16 @@
       margin-bottom: 10px;
     }
 
-    .add-box-title { font-size: 13px; font-weight: 700; color: var(--accent-dark); margin: 0 0 6px 2px; }
-    .add-row { display: flex; gap: 6px; margin-bottom: 7px; }
+    .add-box-title { font-size: 14px; font-weight: 700; color: var(--accent-dark); margin: 0 0 6px 2px; }
+    .add-row { display: flex; gap: 6px; margin-bottom: 8px; }
 
     .add-input {
       flex: 1;
       min-width: 0;
-      padding: 9px 10px;
+      padding: 10px 11px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 15px;
+      font-size: 15.5px;
       background: var(--surface);
       color: var(--text-primary);
       font-family: inherit;
@@ -233,8 +290,8 @@
       color: #ffffff;
       border: none;
       border-radius: var(--radius-sm);
-      padding: 0 15px;
-      font-size: 14px;
+      padding: 0 16px;
+      font-size: 14.5px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -245,9 +302,9 @@
 
     .cat-toggle-btn {
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 7px 8px;
+      padding: 8px 8px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       background: var(--surface);
@@ -258,24 +315,25 @@
     .cat-toggle-btn.active-savory { background: var(--accent-soft); border-color: var(--accent-dark); color: var(--accent-dark); }
     .cat-toggle-btn.active-sweet { background: var(--sweet-soft); border-color: var(--sweet); color: var(--sweet); }
 
+    /* กล่องเมนูที่ใช้บ่อย (สูงสุด 30 รายการ) */
     .freq-box {
       display: none;
       margin-bottom: 10px;
-      padding: 8px 9px;
+      padding: 9px;
       background: #f8faf9;
       border: 1px dashed var(--border);
       border-radius: var(--radius-md);
     }
 
     .freq-box.show { display: block; }
-    .freq-title { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 0 0 6px 2px; }
+    .freq-title { font-size: 13px; font-weight: 700; color: var(--text-secondary); margin: 0 0 7px 2px; }
 
     .btn-toggle-all-menus {
       width: 100%;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 9px 12px;
+      padding: 11px 12px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       background: var(--surface-alt);
@@ -295,35 +353,54 @@
 
     .all-menus-wrap.show { display: block; }
 
-    .section { margin-bottom: 14px; }
+    /* แยกสีโซน แกง (เขียว) / ขนมหวาน (ส้ม) ชัดเจน */
+    .section {
+      margin-bottom: 12px;
+      padding: 9px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #f2f8f4;
+    }
+
+    .section.sweet-section {
+      background: #fff7ed;
+      border-color: var(--sweet-border);
+    }
+
     .section:last-child { margin-bottom: 0; }
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 6px 2px; }
-    .section-title { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--accent-dark); }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 7px 2px; }
+    .section-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--accent-dark); }
     .section-title.sweet { color: var(--sweet); }
-    .section-count { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .section-count { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
 
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 
+    /* ขยายปุ่มเมนูให้ใหญ่ขึ้น กดง่ายเต็มนิ้ว */
     .menu-chip {
       position: relative;
       overflow: hidden;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       text-align: left;
-      padding: 7px 8px;
+      padding: 10px 9px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      background: var(--surface);
+      border: 1.5px solid #bfd3c6;
+      background: #ffffff;
       color: var(--text-primary);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      min-height: 36px;
-      line-height: 1.22;
+      gap: 5px;
+      min-height: 44px;
+      line-height: 1.24;
       touch-action: pan-y;
+    }
+
+    .menu-chip.sweet-chip {
+      border-color: #fdba74;
+      background: #fffaf5;
     }
 
     .menu-chip .hold-fill-bar {
@@ -354,7 +431,7 @@
       border: 2px solid var(--sweet);
       color: var(--sweet);
       font-weight: 700;
-      box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.16);
+      box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.18);
     }
 
     .chip-label-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
@@ -375,16 +452,16 @@
     .sweet-chip .price-pill { background: var(--sweet); }
 
     .check-box {
-      width: 15px;
-      height: 15px;
-      border-radius: 4px;
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
       border: 1.5px solid #94a3b8;
       background: #ffffff;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       line-height: 1;
       color: transparent;
@@ -444,8 +521,8 @@
     }
 
     .btn-del-card-item {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       border: 1px solid #fecaca;
       background: #fee2e2;
@@ -464,6 +541,7 @@
     #capture-card.is-capturing .btn-del-card-item { display: none !important; }
     .empty-msg { text-align: center; color: var(--text-secondary); font-size: 14px; padding: 14px 0; }
 
+    /* แถบล่างสุด: ลดปุ่มคัดลอกให้เล็ก + บันทึกภาพไม่มีตัวเลข */
     .bottom-bar {
       position: fixed;
       left: 0;
@@ -477,22 +555,30 @@
       padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0px)) 10px;
     }
 
-    .bottom-inner { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr 1.2fr; gap: 7px; }
+    .bottom-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 0.85fr 1.45fr;
+      gap: 7px;
+    }
 
     .action-btn {
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
-      padding: 11px 12px;
+      padding: 12px 10px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text-primary);
       cursor: pointer;
+      white-space: nowrap;
     }
 
+    .action-btn.copy { font-size: 13px; }
     .action-btn.clear { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
-    .action-btn.save { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+    .action-btn.save { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; font-size: 15px; }
 
     .price-backdrop {
       position: fixed;
@@ -587,19 +673,34 @@
           <span class="ref-count-pill" id="ref-count-pill">เลือก 0</span>
         </span>
         <div class="ref-bar-actions">
+          <button type="button" class="ref-mini-btn add" id="ref-add-more-btn">+ รูป</button>
           <button type="button" class="ref-mini-btn" id="ref-toggle-btn">พับเก็บ</button>
           <button type="button" class="ref-mini-btn close" id="ref-close-btn">ปิด</button>
         </div>
       </div>
       <div class="ref-img-box" id="ref-img-box">
-        <img id="ref-img-el" alt="รูปใบรายการอาหาร" />
+        <div class="ref-img-viewport" id="ref-img-viewport">
+          <img id="ref-img-el" alt="รูปใบรายการอาหาร" />
+        </div>
+        <div class="ref-nav-controls">
+          <div class="ref-nav-group">
+            <button type="button" class="ref-nav-btn" id="ref-prev-btn">‹</button>
+            <span class="ref-page-ind" id="ref-page-ind">1 / 1</span>
+            <button type="button" class="ref-nav-btn" id="ref-next-btn">›</button>
+          </div>
+          <div class="ref-nav-group">
+            <button type="button" class="ref-nav-btn" id="ref-zoom-out-btn">−</button>
+            <button type="button" class="ref-nav-btn" id="ref-zoom-reset-btn">100%</button>
+            <button type="button" class="ref-nav-btn" id="ref-zoom-in-btn">+</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="card">
     <div class="shop-header">
-      <input type="file" id="ref-file-input" accept="image/*" style="display:none" />
+      <input type="file" id="ref-file-input" accept="image/*" multiple style="display:none" />
       <button type="button" class="btn-header-left" id="ref-upload-btn" title="แนบรูปใบรายการเพื่อดูเทียบ">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
@@ -624,9 +725,8 @@
       </button>
     </div>
 
-    <!-- ช่องเพิ่มเมนู (พูดไมค์ / พิมพ์) -->
     <div class="add-box">
-      <div class="add-box-title">เพิ่มเมนู (พูดไมค์หรือพิมพ์แล้วกด + เพิ่ม)</div>
+      <div class="add-box-title">เพิ่มเมนู</div>
       <div class="add-row">
         <input type="text" id="custom-input" class="add-input" placeholder="พูดไมค์หรือพิมพ์ชื่อเมนู..." />
         <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
@@ -637,13 +737,11 @@
       </div>
     </div>
 
-    <!-- กล่องเมนูที่ใช้บ่อย (ดึงจากประวัติในเครื่องอัตโนมัติ) -->
     <div class="freq-box" id="freq-box">
-      <div class="freq-title">เมนูที่ใช้บ่อย (กดเลือกได้เลย)</div>
+      <div class="freq-title">เมนูที่ใช้บ่อย (สูงสุด 30 อันดับ)</div>
       <div class="menu-grid" id="grid-freq"></div>
     </div>
 
-    <!-- ปุ่มพับ/กาง รายการเมนูทั้งหมด -->
     <button type="button" class="btn-toggle-all-menus" id="btn-toggle-all-menus">
       <span id="toggle-all-label">ดูรายการเมนูทั้งหมด</span>
       <span id="toggle-all-arrow">▼</span>
@@ -658,7 +756,7 @@
         <div class="menu-grid" id="grid-savory"></div>
       </div>
 
-      <div class="section">
+      <div class="section sweet-section">
         <div class="section-header">
           <h2 class="section-title sweet">ขนมหวาน</h2>
           <span class="section-count" id="count-sweet">0 รายการ</span>
@@ -682,12 +780,11 @@
   <div class="bottom-bar">
     <div class="bottom-inner">
       <button type="button" class="action-btn clear" id="btn-clear">ล้างค่า</button>
-      <button type="button" class="action-btn" id="btn-copy">คัดลอกข้อความ</button>
+      <button type="button" class="action-btn copy" id="btn-copy">คัดลอก</button>
       <button type="button" class="action-btn save" id="btn-save">บันทึกภาพ</button>
     </div>
   </div>
 
-  <!-- วงกลมราคา 20 / 30 / 40 / 50 -->
   <div class="price-backdrop" id="price-backdrop">
     <div class="price-modal">
       <div class="price-modal-title" id="price-modal-title">เลือกราคา</div>
@@ -719,15 +816,15 @@
       "ต้มจืดผักกาดดองซี่โครงหมู", "ต้มจืดมะระยัดไส้", "ต้มจืดหน่อไม้กระดูกหมู", "ต้มจืดไข่เต้าหู้โครงหมู", "ต้มแซ่บกระดูกหมู",
       "ต้มแซ่บเล้ง", "ต้มปลาร้า", "ต้มปลาร้าหน่อไม้", "ต้มพะโล้หมูไข่", "ต้มยำกุ้งเห็ด",
       "ต้มยำขาหมู", "ต้มยำไก่", "ต้มยำปลากระพง", "ต้มยำรวมมิตร", "ตุ๋นฟักน่องไก่",
-      "เต้าเจี้ยวหลน", "ทอดมันปลากราย", "น่องไก่คั่วเกลือ", "น่องไก่ทอดคั่วเกลือ", "น้ำพริกกะปิปลาทู",
-      "น้ำพริกเผา", "ปลาดุกฟู", "ปลานิลทอดน้ำจิ้ม", "ปลาร้าทรงเครื่อง", "ปลาร้าหลนหมูสับ",
-      "ปลาสวายผัดกะเพรา", "ปลาสลิด", "ปลาเค็มทอด", "ปูหลน", "ผัดกะเพราหมูสับหมูกรอบ",
-      "ผัดกระหล่ำปลีหมูกุ้ง", "ผัดกุ้งอบวุ้นเส้น", "ผัดขิงไก่", "ผัดฉ่าปลากราย", "ผัดบวบใส่ไข่",
-      "ผัดเปรี้ยวหวาน", "ผัดผักรวมหมูกุ้ง", "ผัดผักรวมใส่หมู", "ผัดเผ็ดไก่หน่อไม้", "ผัดเผ็ดซี่โครงหมู",
-      "ผัดเผ็ดหมูป่า", "ผัดพริกปลาแขยง", "ผัดพริกผักบุ้งกุ้งฝอย", "ผัดพริกหมูถั่ว", "ผัดฟักทองใส่ไข่",
-      "ผัดหมี่หมู", "พริกเผาหมูสับ", "พะแนงไก่", "พะแนงเนื้อ", "พะแนงหมู",
-      "พะโล้ขาหมูผักกาดดอง", "พะโล้ขาหมูไข่", "มัสมั่นน่องไก่", "มัสมั่นหมู", "ยำวุ้นเส้นโบราณ",
-      "ยำหมูพริกเผา", "ยำหมูย่าง", "หมูกระเทียม", "หมูแดดเดียว", "หมูสามชั้นคั่วเกลือ"
+      "เต้าเจี้ยวหลน", "ทอดมันปลากราย", "น่องไก่ทอดคั่วเกลือ", "น้ำพริกกะปิปลาทู", "น้ำพริกเผา",
+      "ปลาดุกฟู", "ปลานิลทอดน้ำจิ้ม", "ปลาร้าทรงเครื่อง", "ปลาร้าหลนหมูสับ", "ปลาสวายผัดกะเพรา",
+      "ปลาสลิด", "ปลาเค็มทอด", "ปูหลน", "ผัดกะเพราหมูสับหมูกรอบ", "ผัดกระหล่ำปลีหมูกุ้ง",
+      "ผัดกุ้งอบวุ้นเส้น", "ผัดขิงไก่", "ผัดฉ่าปลากราย", "ผัดบวบใส่ไข่", "ผัดเปรี้ยวหวาน",
+      "ผัดผักรวมหมูกุ้ง", "ผัดผักรวมใส่หมู", "ผัดเผ็ดไก่หน่อไม้", "ผัดเผ็ดซี่โครงหมู", "ผัดเผ็ดหมูป่า",
+      "ผัดพริกปลาแขยง", "ผัดพริกผักบุ้งกุ้งฝอย", "ผัดพริกหมูถั่ว", "ผัดฟักทองใส่ไข่", "ผัดหมี่หมู",
+      "พริกเผาหมูสับ", "พะแนงไก่", "พะแนงเนื้อ", "พะแนงหมู", "พะโล้ขาหมูผักกาดดอง",
+      "พะโล้ขาหมูไข่", "มัสมั่นน่องไก่", "มัสมั่นหมู", "ยำวุ้นเส้นโบราณ", "ยำหมูพริกเผา",
+      "ยำหมูย่าง", "หมูกระเทียม", "หมูแดดเดียว", "หมูสามชั้นคั่วเกลือ"
     ];
 
     var defaultSweetItems = [
@@ -777,7 +874,6 @@
     var itemPrices = {};
     var customCategory = "savory";
     var activePriceItem = null;
-    var refObjectUrl = null;
     var isAllMenusExpanded = false;
 
     function getHistoryObject() {
@@ -830,7 +926,7 @@
           if (countMap[b] !== countMap[a]) return countMap[b] - countMap[a];
           return a.localeCompare(b, "th");
         })
-        .slice(0, 12)
+        .slice(0, 30)
         .map(function(name) { return { name: name, isSweet: Boolean(catMap[name]) }; });
     }
 
@@ -894,11 +990,21 @@
       toggleAllArrow.textContent = isAllMenusExpanded ? "▲" : "▼";
     });
 
+    // ระบบรูปใบรายการหลายรูป + ปัดซ้าย-ขวาวน + ซูมขยายในกรอบ
+    var refImages = [];
+    var refCurrentIdx = 0;
+    var refZoomLevel = 1;
+    var swipeStartX = 0;
+    var swipeStartY = 0;
+
     var refFileInput = document.getElementById("ref-file-input");
     var refFixedWrap = document.getElementById("ref-fixed-wrap");
     var refImgBox = document.getElementById("ref-img-box");
+    var refImgViewport = document.getElementById("ref-img-viewport");
     var refImgEl = document.getElementById("ref-img-el");
     var refToggleBtn = document.getElementById("ref-toggle-btn");
+    var refPageInd = document.getElementById("ref-page-ind");
+    var refZoomResetBtn = document.getElementById("ref-zoom-reset-btn");
 
     function updateRefPanelOffset() {
       if (refFixedWrap.classList.contains("show")) {
@@ -908,23 +1014,75 @@
       }
     }
 
+    function applyRefZoom() {
+      refImgEl.style.width = (refZoomLevel * 100) + "%";
+      refImgViewport.classList.toggle("is-zoomed", refZoomLevel > 1);
+      refZoomResetBtn.textContent = Math.round(refZoomLevel * 100) + "%";
+      updateRefPanelOffset();
+    }
+
+    function showRefImage(idx) {
+      if (refImages.length === 0) return;
+      refCurrentIdx = (idx + refImages.length) % refImages.length;
+      refImgEl.src = refImages[refCurrentIdx];
+      refPageInd.textContent = (refCurrentIdx + 1) + " / " + refImages.length;
+      refZoomLevel = 1;
+      applyRefZoom();
+    }
+
     refImgEl.addEventListener("load", updateRefPanelOffset);
     window.addEventListener("resize", updateRefPanelOffset);
     document.getElementById("ref-upload-btn").addEventListener("click", function() { refFileInput.click(); });
+    document.getElementById("ref-add-more-btn").addEventListener("click", function() { refFileInput.click(); });
 
     refFileInput.addEventListener("change", function(e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (refObjectUrl) URL.revokeObjectURL(refObjectUrl);
-      refObjectUrl = URL.createObjectURL(file);
-      refImgEl.src = refObjectUrl;
+      var files = e.target.files ? Array.from(e.target.files) : [];
+      if (files.length === 0) return;
+      files.forEach(function(file) {
+        refImages.push(URL.createObjectURL(file));
+      });
       refImgBox.classList.remove("collapsed");
       refToggleBtn.textContent = "พับเก็บ";
       refFixedWrap.classList.add("show");
-      updateRefPanelOffset();
+      showRefImage(refImages.length - files.length);
       playDailySound("confirm");
       refFileInput.value = "";
     });
+
+    document.getElementById("ref-prev-btn").addEventListener("click", function() { showRefImage(refCurrentIdx - 1); });
+    document.getElementById("ref-next-btn").addEventListener("click", function() { showRefImage(refCurrentIdx + 1); });
+
+    document.getElementById("ref-zoom-in-btn").addEventListener("click", function() {
+      refZoomLevel = Math.min(3, +(refZoomLevel + 0.5).toFixed(2));
+      applyRefZoom();
+    });
+    document.getElementById("ref-zoom-out-btn").addEventListener("click", function() {
+      refZoomLevel = Math.max(1, +(refZoomLevel - 0.5).toFixed(2));
+      applyRefZoom();
+    });
+    refZoomResetBtn.addEventListener("click", function() {
+      refZoomLevel = 1;
+      applyRefZoom();
+    });
+
+    // ปัดซ้าย-ขวาเปลี่ยนรูป (ทำงานเมื่อไม่ได้ซูมอยู่)
+    refImgViewport.addEventListener("touchstart", function(e) {
+      if (e.touches.length === 1) {
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    refImgViewport.addEventListener("touchend", function(e) {
+      if (refZoomLevel > 1 || refImages.length <= 1) return;
+      if (e.changedTouches.length !== 1) return;
+      var dx = e.changedTouches[0].clientX - swipeStartX;
+      var dy = e.changedTouches[0].clientY - swipeStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) showRefImage(refCurrentIdx + 1);
+        else showRefImage(refCurrentIdx - 1);
+      }
+    }, { passive: true });
 
     refToggleBtn.addEventListener("click", function() {
       var isCollapsed = refImgBox.classList.toggle("collapsed");
@@ -935,7 +1093,10 @@
     document.getElementById("ref-close-btn").addEventListener("click", function() {
       refFixedWrap.classList.remove("show");
       updateRefPanelOffset();
-      if (refObjectUrl) { URL.revokeObjectURL(refObjectUrl); refObjectUrl = null; }
+      refImages.forEach(function(url) { URL.revokeObjectURL(url); });
+      refImages = [];
+      refCurrentIdx = 0;
+      refZoomLevel = 1;
       refImgEl.removeAttribute("src");
     });
 
@@ -1118,11 +1279,8 @@
       document.getElementById("count-savory").textContent = sList.length + " รายการ";
       document.getElementById("count-sweet").textContent = wList.length + " รายการ";
 
-      // อัปเดตสถานะจำนวนที่เลือกไว้บนแถบรูปและปุ่มบันทึกภาพ
       var refPill = document.getElementById("ref-count-pill");
       if (refPill) refPill.textContent = "เลือกแล้ว " + totalCount;
-      var btnSave = document.getElementById("btn-save");
-      if (btnSave) btnSave.textContent = totalCount > 0 ? "บันทึกภาพ (" + totalCount + ")" : "บันทึกภาพ";
 
       body.innerHTML = "";
 
