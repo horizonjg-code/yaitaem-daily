@@ -1,684 +1,739 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>รายการอาหารวันนี้</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans Thai -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- html2canvas for exporting PNG -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Noto Sans Thai', 'sans-serif'],
-                        body: ['Noto Sans Thai', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FAF7F2',
-                        leaf: {
-                            DEFAULT: '#2F5D3A',
-                            dark: '#23472C',
-                            light: '#E7EFE9',
-                        },
-                        terra: {
-                            DEFAULT: '#D97742',
-                            light: '#FBECE4',
-                        },
-                        ink: '#2B2B2B',
-                        muted: '#6B7280',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FAF7F2;
-            color: #2B2B2B;
-            font-family: 'Noto Sans Thai', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        h1, h2, h3, h4, .font-display {
-            font-family: 'Noto Sans Thai', sans-serif;
-        }
-        /* Hide scrollbar for category pills on mobile */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        /* Smooth button tap */
-        .menu-btn {
-            transition: all 0.15s ease;
-        }
-        .menu-btn:active {
-            transform: scale(0.97);
-        }
-        /* Toast animation */
-        #toast {
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>รายการอาหารวันนี้</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --primary: #2F5D3A;
+      --primary-soft: #E9F2EB;
+      --accent: #D97742;
+      --accent-soft: #FBF0E9;
+      --text: #2A2420;
+      --muted: #6E655E;
+      --border: #E8E1D7;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px 12px 92px;
+      font-family: 'Noto Sans Thai', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 2px 2px;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .date-badge {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Add custom menu box */
+    .add-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .add-input {
+      flex: 1;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .add-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn-add {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-add:active {
+      opacity: 0.85;
+    }
+
+    .cat-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .cat-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn.active-savory {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-btn.active-sweet {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Menu Sections */
+    .section {
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 2px 6px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .section-title.sweet {
+      color: var(--accent);
+    }
+
+    .section-count {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Compact readable grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 480px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .menu-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 40px;
+      transition: all 0.12s ease;
+    }
+
+    .menu-btn:active {
+      transform: scale(0.98);
+    }
+
+    .menu-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .menu-btn.sweet-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .check-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .menu-btn.selected .check-dot {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: var(--primary);
+    }
+
+    .menu-btn.sweet-btn.selected .check-dot {
+      color: var(--accent);
+    }
+
+    /* Summary Card for PNG export */
+    .preview-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 16px 2px 6px;
+    }
+
+    #capture-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 10px rgba(42, 36, 32, 0.04);
+    }
+
+    .card-header {
+      border-bottom: 1.5px dashed var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 2px;
+    }
+
+    .card-date {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .card-group {
+      margin-bottom: 12px;
+    }
+
+    .card-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--primary-soft);
+    }
+
+    .card-group-title.sweet {
+      color: var(--accent);
+      border-bottom-color: var(--accent-soft);
+    }
+
+    .card-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .card-list li {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      padding: 2px 0;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 16px 0;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .bottom-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr 1.2fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .action-btn:active {
+      opacity: 0.85;
+    }
+
+    .action-btn.clear {
+      color: #A63A3A;
+      border-color: #E8D0D0;
+      background: #FFF9F9;
+    }
+
+    .action-btn.save {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(42, 36, 32, 0.92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
-<body class="min-h-screen pb-32">
-
-    <!-- Main Container -->
-    <div class="max-w-3xl mx-auto px-4 pt-5 pb-6 space-y-6">
-
-        <!-- 1. Header Section -->
-        <header class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200/70 space-y-4">
-            <div class="space-y-1.5">
-                <label class="text-xs font-medium text-muted tracking-wide">ชื่อหัวข้อ (แตะเพื่อแก้ไขได้)</label>
-                <input
-                    id="titleInput"
-                    type="text"
-                    value="รายการอาหารวันนี้"
-                    class="w-full text-2xl sm:text-3xl font-bold text-leaf bg-transparent border-b border-dashed border-stone-300 focus:border-leaf focus:outline-none pb-1"
-                />
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                <div class="flex-1">
-                    <label class="text-xs font-medium text-muted">วันที่</label>
-                    <input
-                        id="dateInput"
-                        type="text"
-                        class="w-full mt-0.5 text-base font-medium text-ink bg-cream rounded-xl px-3 py-2 border border-stone-200 focus:border-leaf focus:outline-none"
-                    />
-                </div>
-                <div class="flex-1">
-                    <label class="text-xs font-medium text-muted">ค้นหาเมนู</label>
-                    <div class="relative mt-0.5">
-                        <input
-                            id="searchInput"
-                            type="text"
-                            placeholder="พิมพ์ชื่อแกงหรือขนม..."
-                            class="w-full text-base bg-cream rounded-xl pl-3 pr-9 py-2 border border-stone-200 focus:border-leaf focus:outline-none"
-                        />
-                        <button
-                            id="clearSearchBtn"
-                            type="button"
-                            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1 text-sm"
-                            aria-label="ล้างคำค้นหา"
-                        >✕</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Category Tabs -->
-            <div class="flex gap-2 overflow-x-auto no-scrollbar pt-1">
-                <button data-tab="all" class="tab-btn shrink-0 text-sm font-medium px-4 py-2 rounded-full bg-leaf text-white shadow-sm">
-                    ทั้งหมด
-                </button>
-                <button data-tab="savory" class="tab-btn shrink-0 text-sm font-medium px-4 py-2 rounded-full bg-cream text-ink border border-stone-200">
-                    แกง / กับข้าว
-                </button>
-                <button data-tab="sweet" class="tab-btn shrink-0 text-sm font-medium px-4 py-2 rounded-full bg-cream text-ink border border-stone-200">
-                    ขนมหวาน / เครื่องดื่ม
-                </button>
-            </div>
-        </header>
-
-        <!-- 2. Menu Button Grids -->
-        <main class="space-y-6">
-            <!-- Savory Section -->
-            <section id="section-savory" class="space-y-3">
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="text-lg font-bold text-leaf flex items-center gap-2">
-                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-leaf"></span>
-                        แกง / ต้ม / ผัด / ของคาว
-                    </h2>
-                    <span id="savoryCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-leaf-light text-leaf">
-                        เลือก 0
-                    </span>
-                </div>
-                <div id="savoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5"></div>
-            </section>
-
-            <!-- Sweet Section -->
-            <section id="section-sweet" class="space-y-3">
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="text-lg font-bold text-terra flex items-center gap-2">
-                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-terra"></span>
-                        ขนมหวาน / ของหวาน / เครื่องดื่ม
-                    </h2>
-                    <span id="sweetCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-terra-light text-terra">
-                        เลือก 0
-                    </span>
-                </div>
-                <div id="sweetGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5"></div>
-            </section>
-        </main>
-
-        <!-- 3. Add Custom Menu & Note Section -->
-        <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-stone-200/70 space-y-4">
-            <div class="space-y-2.5">
-                <h3 class="text-base font-bold text-ink">+ เพิ่มเมนูพิเศษชั่วคราว</h3>
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                    <input
-                        id="customMenuName"
-                        type="text"
-                        placeholder="เช่น แกงเขียวหวานลูกชิ้นปลา (40)"
-                        class="flex-1 text-base bg-cream rounded-xl px-3.5 py-2.5 border border-stone-200 focus:border-leaf focus:outline-none"
-                    />
-                    <select
-                        id="customMenuCategory"
-                        class="text-base bg-cream rounded-xl px-3 py-2.5 border border-stone-200 focus:border-leaf focus:outline-none text-sm font-medium"
-                    >
-                        <option value="savory">กับข้าว</option>
-                        <option value="sweet">ขนมหวาน</option>
-                    </select>
-                    <button
-                        id="addCustomMenuBtn"
-                        type="button"
-                        class="font-semibold text-sm bg-leaf hover:bg-leaf-dark text-white px-5 py-2.5 rounded-xl shadow-sm active:scale-95 transition"
-                    >
-                        + เพิ่ม
-                    </button>
-                </div>
-            </div>
-
-            <div class="pt-3 border-t border-stone-100 space-y-1.5">
-                <label class="text-xs font-medium text-muted">ข้อความหมายเหตุท้ายการ์ด (แก้ไขได้)</label>
-                <input
-                    id="noteInput"
-                    type="text"
-                    value="สั่งได้ทางไลน์เลยครับ"
-                    placeholder="เช่น สั่งได้ทางไลน์เลยครับ / ส่งฟรีในหมู่บ้าน"
-                    class="w-full text-sm sm:text-base bg-cream rounded-xl px-3.5 py-2 border border-stone-200 focus:border-leaf focus:outline-none"
-                />
-            </div>
-        </section>
-
-        <!-- 4. Preview Card for PNG Export -->
-        <section class="space-y-3 pt-2">
-            <div class="flex items-center justify-between px-1">
-                <h2 class="text-base font-bold text-muted">การ์ดสรุปรายการประจำวัน</h2>
-                <span id="totalSelectedText" class="text-xs font-bold text-leaf">รวม 0 รายการ</span>
-            </div>
-
-            <!-- Actual Export Area -->
-            <div class="flex justify-center">
-                <div
-                    id="exportCard"
-                    class="w-full max-w-md bg-white rounded-[28px] border-2 border-stone-200/90 shadow-md overflow-hidden"
-                >
-                    <!-- Card Header -->
-                    <div class="bg-leaf text-white px-6 py-5 text-center space-y-1">
-                        <h3 id="cardTitle" class="text-2xl font-bold tracking-wide leading-snug">
-                            รายการอาหารวันนี้
-                        </h3>
-                        <p id="cardDate" class="text-sm text-leaf-light font-medium"></p>
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="px-6 py-5 space-y-5 bg-white">
-                        <!-- Empty State -->
-                        <div id="cardEmptyState" class="py-8 text-center text-stone-400 space-y-1">
-                            <p class="text-base font-semibold">ยังไม่ได้เลือกเมนู</p>
-                            <p class="text-sm">แตะปุ่มชื่อเมนูด้านบนเพื่อเพิ่มรายการ</p>
-                        </div>
-
-                        <!-- Savory List -->
-                        <div id="cardSavorySection" class="hidden space-y-2.5">
-                            <div class="flex items-center gap-2 border-b border-stone-200 pb-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-leaf"></span>
-                                <h4 class="text-base font-bold text-leaf">กับข้าว (แกง / ต้ม / ผัด / ของคาว)</h4>
-                            </div>
-                            <ul id="cardSavoryList" class="space-y-1.5 text-[17px] leading-relaxed text-ink font-medium"></ul>
-                        </div>
-
-                        <!-- Sweet List -->
-                        <div id="cardSweetSection" class="hidden space-y-2.5">
-                            <div class="flex items-center gap-2 border-b border-stone-200 pb-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-terra"></span>
-                                <h4 class="text-base font-bold text-terra">ขนมหวาน / เครื่องดื่ม</h4>
-                            </div>
-                            <ul id="cardSweetList" class="space-y-1.5 text-[17px] leading-relaxed text-ink font-medium"></ul>
-                        </div>
-                    </div>
-
-                    <!-- Card Footer -->
-                    <div class="bg-cream px-6 py-3.5 border-t border-stone-200/80 flex items-center justify-between gap-3 text-xs font-medium text-muted">
-                        <span id="cardTotalFooter" class="shrink-0 font-semibold text-ink/70">รวมทั้งหมด 0 รายการ</span>
-                        <span id="cardNote" class="text-right text-terra font-semibold">สั่งได้ทางไลน์เลยครับ</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+<body>
+  <div class="container">
+    <div class="app-header">
+      <h1>รายการอาหารวันนี้</h1>
+      <div class="date-badge" id="header-date"></div>
     </div>
 
-    <!-- 5. Sticky Bottom Action Bar -->
-    <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-stone-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] z-40">
-        <div class="max-w-3xl mx-auto px-3 py-3 flex items-center gap-2">
-            <button
-                id="clearAllBtn"
-                type="button"
-                class="text-sm font-medium px-3.5 py-3 rounded-2xl border border-stone-300 text-stone-600 bg-white hover:bg-stone-50 active:scale-95 transition shrink-0"
-            >
-                ล้างที่เลือก
-            </button>
-            <button
-                id="copyTextBtn"
-                type="button"
-                class="text-sm font-semibold px-3.5 py-3 rounded-2xl border border-leaf/30 text-leaf bg-leaf-light hover:bg-leaf-light/80 active:scale-95 transition shrink-0"
-            >
-                คัดลอกข้อความ
-            </button>
-            <button
-                id="saveImageBtn"
-                type="button"
-                class="flex-1 text-sm sm:text-base font-bold px-4 py-3 rounded-2xl bg-terra hover:opacity-95 text-white shadow-sm active:scale-95 transition"
-            >
-                บันทึกเป็นภาพ (PNG)
-            </button>
-        </div>
+    <!-- เพิ่มเมนูพิเศษ (เลือกของคาว / ขนมหวาน เห็นทั้ง 2 ปุ่ม) -->
+    <div class="add-box">
+      <div class="add-row">
+        <input type="text" id="custom-input" class="add-input" placeholder="เพิ่มเมนูพิเศษ..." />
+        <button class="btn-add" id="btn-add-custom">+ เพิ่ม</button>
+      </div>
+      <div class="cat-toggle">
+        <button type="button" class="cat-btn active-savory" id="pick-savory">ของคาว / แกง</button>
+        <button type="button" class="cat-btn" id="pick-sweet">ขนมหวาน</button>
+      </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div
-        id="toast"
-        class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none translate-y-[-10px]"
-    >
-        ข้อความแจ้งเตือน
+    <!-- หมวดของคาว -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">แกง / ต้ม / ผัด / ของคาว</h2>
+        <span class="section-count" id="count-savory">0 รายการ</span>
+      </div>
+      <div class="menu-grid" id="grid-savory"></div>
     </div>
 
-    <script>
-        // --- Initial Menu Data ---
-        const initialSavory = [
-            "แกงหมูหน่อไม้สับ",
-            "แกงปลากรายใส่มะระ",
-            "แกงคั่วแฟงปลาโอ",
-            "แกงคั่วมะระกอ",
-            "แกงมัสมั่นน่องไก่ (40)",
-            "แกงหมูใส่ฟักทอง",
-            "แกงส้มประรดหอย",
-            "แกงส้มผักรวมใส่กุ้ง",
-            "แกงพะแนงไก่",
-            "แกงพะแนงหมู (40)",
-            "แกงหมูหน่อไม้ดอง",
-            "แกงหอยขมหน่อไม้สับ",
-            "แกงปลาสวายส้มใส่สายบัว",
-            "แกงเลียงผักรวม",
-            "ต้มจืดผักกาดดองซี่โครงหมู",
-            "ต้มจืดไข่เต้าหู้โครงหมู",
-            "ต้มจืดซี่โครงหมูเยื่อไผ่",
-            "ต้มยำรวมมิตร",
-            "ต้มยำปลากระพง",
-            "ต้มยำขาหมู",
-            "ต้มกะทิวุ้นเส้น",
-            "ต้มแซ่บเล้ง (กระดูกใหญ่)",
-            "ต้มขาใส่หมูไข่",
-            "ต้มขาไก่ใส่เห็ดฟาง",
-            "ต้มปลาร้า / ต้มปลาร้าหน่อไม้",
-            "ปลาร้าทรงเครื่องใส่ผักรวม",
-            "ปลาร้าหลนใส่หมูสับ",
-            "เต้าเจี้ยวหลน",
-            "ปูหลนพร้อมผัก",
-            "ยำหมูพริกเผา",
-            "ยำหมูย่างมัด",
-            "ผัดกุ้งอบวุ้นเส้น",
-            "ปลาสวายทอดผัดกระเพรา",
-            "ผัดพริกผักบุ้งใส่กุ้งฝอย",
-            "ผัดเปรี้ยวหวาน",
-            "ผัดพริกหมูใส่ถั่ว",
-            "ผัดฉ่าปลากราย",
-            "ผัดบวบใส่ไข่",
-            "ผัดเผ็ดไก่ใส่หน่อไม้",
-            "ผัดเผ็ดซี่โครงหมู",
-            "ผัดกะเพราหมูกรอบ",
-            "หมูแดดเดียว",
-            "หมูกระเทียมมันก้อน",
-            "ทอดมันปลากราย",
-            "ปลาดุกฟู",
-            "ปลาเค็มทอด",
-            "ข้าวสวย (10 บาท)"
-        ];
+    <!-- หมวดขนมหวาน -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title sweet">ขนมหวาน / เครื่องดื่ม</h2>
+        <span class="section-count" id="count-sweet">0 รายการ</span>
+      </div>
+      <div class="menu-grid" id="grid-sweet"></div>
+    </div>
 
-        const initialSweet = [
-            "ขนมต้ม",
-            "ถั่วแปป",
-            "สาคูไส้หมู",
-            "ขนมถ้วย",
-            "ข้าวเหนียวเปียกข้าวโพด",
-            "ข้าวเหนียวเปียกลำไย",
-            "ขนมมัน",
-            "ไข่หงส์",
-            "มันสำปะหลังเชื่อม",
-            "ข้าวเหนียวหมูปิ้ง",
-            "น้ำมะพร้าว (ถุงละ 20 บาท)",
-            "โรตีกรอบ (ถุงละ 20 บาท)",
-            "เค้กกล้วยหอม (ถุงละ 30 บาท)",
-            "เค้กกล้วยหอม (กล่องละ 50 บาท)",
-            "บวชเผือก",
-            "ลอดช่องเผือกน้ำกะทิ",
-            "หัวต้มมัด",
-            "กล้วยบวชชี",
-            "บวชฟักทอง",
-            "เปียกปูน",
-            "ขนมตาล",
-            "ขนมฟักทอง",
-            "วุ้นกะทิมะพร้าวอ่อน"
-        ];
+    <!-- ตัวอย่างการ์ดสำหรับบันทึกเป็นภาพ -->
+    <div class="preview-label">ตัวอย่างภาพที่จะส่งเข้า LINE</div>
+    <div id="capture-card">
+      <div class="card-header">
+        <div class="card-title">รายการอาหารวันนี้</div>
+        <div class="card-date" id="card-date"></div>
+      </div>
+      <div id="card-body">
+        <div class="empty-msg">แตะเลือกเมนูด้านบนได้เลย</div>
+      </div>
+    </div>
+  </div>
 
-        // --- App State ---
-        let savoryItems = [...initialSavory];
-        let sweetItems = [...initialSweet];
-        let selectedSavory = new Set();
-        let selectedSweet = new Set();
-        let currentTab = 'all';
-        let searchQuery = '';
+  <!-- แถบปุ่มด้านล่าง -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="action-btn clear" id="btn-clear">ล้างค่า</button>
+      <button class="action-btn" id="btn-copy">คัดลอกข้อความ</button>
+      <button class="action-btn save" id="btn-save">บันทึกภาพ (PNG)</button>
+    </div>
+  </div>
 
-        // --- DOM Elements ---
-        const titleInput = document.getElementById('titleInput');
-        const dateInput = document.getElementById('dateInput');
-        const noteInput = document.getElementById('noteInput');
-        const searchInput = document.getElementById('searchInput');
-        const clearSearchBtn = document.getElementById('clearSearchBtn');
-        const tabBtns = document.querySelectorAll('.tab-btn');
+  <div class="toast" id="toast"></div>
 
-        const sectionSavory = document.getElementById('section-savory');
-        const sectionSweet = document.getElementById('section-sweet');
-        const savoryGrid = document.getElementById('savoryGrid');
-        const sweetGrid = document.getElementById('sweetGrid');
-        const savoryCountBadge = document.getElementById('savoryCountBadge');
-        const sweetCountBadge = document.getElementById('sweetCountBadge');
+  <script>
+    const savoryItems = [
+      'แกงหมูหน่อไม้สับ',
+      'แกงปลากรายใส่มะระ',
+      'แกงคั่วแฟงปลาโอ',
+      'แกงคั่วมะระกอ',
+      'แกงมัสมั่นน่องไก่ (40)',
+      'แกงหมูใส่ฟักทอง',
+      'แกงส้มประรดหอย',
+      'แกงส้มผักรวมใส่กุ้ง',
+      'แกงพะแนงไก่',
+      'แกงพะแนงหมู (40)',
+      'แกงหมูหน่อไม้ดอง',
+      'แกงหอยขมหน่อไม้สับ',
+      'แกงปลาสวายส้มใส่สายบัว',
+      'แกงเลียงผักรวม',
+      'ต้มจืดผักกาดดองซี่โครงหมู',
+      'ต้มจืดไข่เต้าหู้โครงหมู',
+      'ต้มจืดซี่โครงหมูเยื่อไผ่',
+      'ต้มยำรวมมิตร',
+      'ต้มยำปลากระพง',
+      'ต้มยำขาหมู',
+      'ต้มกะทิวุ้นเส้น',
+      'ต้มแซ่บเล้ง (กระดูกใหญ่)',
+      'ต้มขาใส่หมูไข่',
+      'ต้มขาไก่ใส่เห็ดฟาง',
+      'ต้มปลาร้า',
+      'ต้มปลาร้าหน่อไม้',
+      'ปลาร้าทรงเครื่องใส่ผักรวม',
+      'ปลาร้าหลนใส่หมูสับ',
+      'เต้าเจี้ยวหลน',
+      'ปูหลนพร้อมผัก',
+      'แกงมะพร้าวอ่อน',
+      'ยำหมูพริกเผา',
+      'ยำหมูย่างมัด',
+      'ผัดกุ้งอบวุ้นเส้น',
+      'ปลาสวายทอดผัดกระเพรา',
+      'ผัดพริกผักบุ้งใส่กุ้งฝอย',
+      'ผัดเปรี้ยวหวาน',
+      'ผัดพริกหมูใส่ถั่ว',
+      'ผัดฉ่าปลากราย',
+      'ผัดบวบใส่ไข่',
+      'ผัดเผ็ดไก่ใส่หน่อไม้',
+      'ผัดเผ็ดซี่โครงหมู',
+      'ผัดกะเพราหมูกรอบ',
+      'หมูแดดเดียว',
+      'หมูกระเทียมมันก้อน',
+      'ทอดมันปลากราย',
+      'ปลาดุกฟู',
+      'ปลาเค็มทอด',
+      'ข้าวสวย (10 บาท)'
+    ];
 
-        const customMenuName = document.getElementById('customMenuName');
-        const customMenuCategory = document.getElementById('customMenuCategory');
-        const addCustomMenuBtn = document.getElementById('addCustomMenuBtn');
+    const sweetItems = [
+      'ขนมต้ม',
+      'ถั่วแปป',
+      'สาคูไส้หมู',
+      'ขนมถ้วย',
+      'ข้าวเหนียวเปียกข้าวโพด',
+      'ข้าวเหนียวเปียกลำไย',
+      'ขนมมัน',
+      'ไข่หงส์',
+      'มันสำปะหลังเชื่อม',
+      'ข้าวเหนียวหมูปิ้ง',
+      'น้ำมะพร้าว (20)',
+      'โรตีกรอบ (20)',
+      'เค้กกล้วยหอม (ถุงละ 30)',
+      'เค้กกล้วยหอม (กล่องละ 50)',
+      'บวชเผือก',
+      'ลอดช่องเผือกน้ำกะทิ',
+      'หัวต้มมัด',
+      'กล้วยบวชชี',
+      'บวชฟักทอง',
+      'เปียกปูน',
+      'ขนมตาล',
+      'ขนมฟักทอง',
+      'วุ้นกะทิมะพร้าวอ่อน'
+    ];
 
-        const exportCard = document.getElementById('exportCard');
-        const cardTitle = document.getElementById('cardTitle');
-        const cardDate = document.getElementById('cardDate');
-        const cardNote = document.getElementById('cardNote');
-        const cardEmptyState = document.getElementById('cardEmptyState');
-        const cardSavorySection = document.getElementById('cardSavorySection');
-        const cardSavoryList = document.getElementById('cardSavoryList');
-        const cardSweetSection = document.getElementById('cardSweetSection');
-        const cardSweetList = document.getElementById('cardSweetList');
-        const cardTotalFooter = document.getElementById('cardTotalFooter');
-        const totalSelectedText = document.getElementById('totalSelectedText');
+    const selectedSavory = new Set();
+    const selectedSweet = new Set();
+    let customCategory = 'savory';
 
-        const clearAllBtn = document.getElementById('clearAllBtn');
-        const copyTextBtn = document.getElementById('copyTextBtn');
-        const saveImageBtn = document.getElementById('saveImageBtn');
-        const toast = document.getElementById('toast');
+    function formatThaiDate() {
+      const now = new Date();
+      return now.toLocaleDateString('th-TH', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
 
-        // --- Helpers ---
-        function getThaiDateString() {
-            const now = new Date();
-            const days = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
-            const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-            return `${days[now.getDay()]}ที่ ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear() + 543}`;
-        }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
 
-        let toastTimer = null;
-        function showToast(message) {
-            toast.textContent = message;
-            toast.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
-            }, 2200);
-        }
+    function renderGrid(containerId, items, selectedSet, isSweet) {
+      const grid = document.getElementById(containerId);
+      grid.innerHTML = '';
+      items.forEach((name) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'menu-btn' + (isSweet ? ' sweet-btn' : '') + (selectedSet.has(name) ? ' selected' : '');
+        const label = document.createElement('span');
+        label.textContent = name;
+        const dot = document.createElement('span');
+        dot.className = 'check-dot';
+        dot.textContent = selectedSet.has(name) ? '✓' : '';
+        btn.appendChild(label);
+        btn.appendChild(dot);
 
-        // --- Rendering ---
-        function renderGrid(container, items, selectedSet, category) {
-            container.innerHTML = '';
-            const filtered = items.filter(item =>
-                item.toLowerCase().includes(searchQuery.toLowerCase())
-            );
-
-            if (filtered.length === 0) {
-                container.innerHTML = `<p class="col-span-full text-sm text-stone-400 py-3 px-1">ไม่พบเมนูที่ค้นหา</p>`;
-                return;
-            }
-
-            filtered.forEach(name => {
-                const isSelected = selectedSet.has(name);
-                const btn = document.createElement('button');
-                btn.type = 'button';
-
-                // Active vs Inactive styles (Dark Green highlight with checkmark)
-                const activeClasses = 'bg-leaf text-white border-leaf shadow-sm font-semibold';
-                const inactiveClasses = category === 'savory'
-                    ? 'bg-white text-ink border-stone-200 hover:border-leaf/40'
-                    : 'bg-white text-ink border-stone-200 hover:border-terra/40';
-
-                btn.className = `menu-btn w-full min-h-[56px] px-3 py-2.5 rounded-2xl border text-left text-[15px] leading-snug flex items-center gap-2 ${isSelected ? activeClasses : inactiveClasses}`;
-                btn.innerHTML = `
-                    <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${isSelected ? 'bg-white/25 text-white' : 'bg-cream text-transparent border border-stone-200'}">✓</span>
-                    <span class="break-words">${name}</span>
-                `;
-
-                btn.addEventListener('click', () => {
-                    if (selectedSet.has(name)) {
-                        selectedSet.delete(name);
-                    } else {
-                        selectedSet.add(name);
-                    }
-                    renderAll();
-                });
-
-                container.appendChild(btn);
-            });
-        }
-
-        function renderPreviewCard() {
-            const title = titleInput.value.trim() || 'รายการอาหารวันนี้';
-            const date = dateInput.value.trim();
-            const note = noteInput.value.trim();
-            cardTitle.textContent = title;
-            cardDate.textContent = date;
-            cardNote.textContent = note;
-
-            const savorySelectedArr = Array.from(selectedSavory);
-            const sweetSelectedArr = Array.from(selectedSweet);
-            const total = savorySelectedArr.length + sweetSelectedArr.length;
-
-            savoryCountBadge.textContent = `เลือก ${savorySelectedArr.length}`;
-            sweetCountBadge.textContent = `เลือก ${sweetSelectedArr.length}`;
-            totalSelectedText.textContent = `รวม ${total} รายการ`;
-            cardTotalFooter.textContent = `รวมทั้งหมด ${total} รายการ`;
-
-            if (total === 0) {
-                cardEmptyState.classList.remove('hidden');
-                cardSavorySection.classList.add('hidden');
-                cardSweetSection.classList.add('hidden');
-                return;
-            }
-
-            cardEmptyState.classList.add('hidden');
-
-            if (savorySelectedArr.length > 0) {
-                cardSavorySection.classList.remove('hidden');
-                cardSavoryList.innerHTML = savorySelectedArr
-                    .map((item, idx) => `<li class="flex items-start gap-2"><span class="text-leaf font-bold text-sm mt-0.5 w-6 shrink-0">${idx + 1}.</span><span>${item}</span></li>`)
-                    .join('');
-            } else {
-                cardSavorySection.classList.add('hidden');
-            }
-
-            if (sweetSelectedArr.length > 0) {
-                cardSweetSection.classList.remove('hidden');
-                cardSweetList.innerHTML = sweetSelectedArr
-                    .map((item, idx) => `<li class="flex items-start gap-2"><span class="text-terra font-bold text-sm mt-0.5 w-6 shrink-0">${idx + 1}.</span><span>${item}</span></li>`)
-                    .join('');
-            } else {
-                cardSweetSection.classList.add('hidden');
-            }
-        }
-
-        function renderAll() {
-            sectionSavory.classList.toggle('hidden', currentTab === 'sweet');
-            sectionSweet.classList.toggle('hidden', currentTab === 'savory');
-
-            renderGrid(savoryGrid, savoryItems, selectedSavory, 'savory');
-            renderGrid(sweetGrid, sweetItems, selectedSweet, 'sweet');
-            renderPreviewCard();
-        }
-
-        // --- Events ---
-        titleInput.addEventListener('input', renderPreviewCard);
-        dateInput.addEventListener('input', renderPreviewCard);
-        noteInput.addEventListener('input', renderPreviewCard);
-
-        searchInput.addEventListener('input', () => {
-            searchQuery = searchInput.value.trim();
-            clearSearchBtn.classList.toggle('hidden', !searchQuery);
-            renderAll();
+        btn.addEventListener('click', () => {
+          if (selectedSet.has(name)) {
+            selectedSet.delete(name);
+          } else {
+            selectedSet.add(name);
+          }
+          renderAll();
         });
+        grid.appendChild(btn);
+      });
+    }
 
-        clearSearchBtn.addEventListener('click', () => {
-            searchInput.value = '';
-            searchQuery = '';
-            clearSearchBtn.classList.add('hidden');
-            renderAll();
+    function renderCard() {
+      const body = document.getElementById('card-body');
+      const sList = savoryItems.filter((item) => selectedSavory.has(item));
+      const wList = sweetItems.filter((item) => selectedSweet.has(item));
+
+      document.getElementById('count-savory').textContent = `${sList.length} รายการ`;
+      document.getElementById('count-sweet').textContent = `${wList.length} รายการ`;
+
+      if (sList.length === 0 && wList.length === 0) {
+        body.innerHTML = '<div class="empty-msg">แตะเลือกเมนูด้านบนได้เลย</div>';
+        return;
+      }
+
+      let html = '';
+      if (sList.length > 0) {
+        html += `<div class="card-group">
+          <div class="card-group-title">แกง / ต้ม / ผัด / ของคาว (${sList.length})</div>
+          <ul class="card-list">
+            ${sList.map((item, i) => `<li>${i + 1}. ${item}</li>`).join('')}
+          </ul>
+        </div>`;
+      }
+      if (wList.length > 0) {
+        html += `<div class="card-group">
+          <div class="card-group-title sweet">ขนมหวาน / เครื่องดื่ม (${wList.length})</div>
+          <ul class="card-list">
+            ${wList.map((item, i) => `<li>${i + 1}. ${item}</li>`).join('')}
+          </ul>
+        </div>`;
+      }
+      body.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderGrid('grid-savory', savoryItems, selectedSavory, false);
+      renderGrid('grid-sweet', sweetItems, selectedSweet, true);
+      renderCard();
+    }
+
+    // Category switch for custom item
+    const pickSavory = document.getElementById('pick-savory');
+    const pickSweet = document.getElementById('pick-sweet');
+
+    pickSavory.addEventListener('click', () => {
+      customCategory = 'savory';
+      pickSavory.classList.add('active-savory');
+      pickSweet.classList.remove('active-sweet');
+    });
+
+    pickSweet.addEventListener('click', () => {
+      customCategory = 'sweet';
+      pickSweet.classList.add('active-sweet');
+      pickSavory.classList.remove('active-savory');
+    });
+
+    // Add custom item
+    function addCustomItem() {
+      const input = document.getElementById('custom-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('พิมพ์ชื่อเมนูก่อนนะครับ');
+        return;
+      }
+      if (customCategory === 'savory') {
+        if (!savoryItems.includes(val)) savoryItems.unshift(val);
+        selectedSavory.add(val);
+      } else {
+        if (!sweetItems.includes(val)) sweetItems.unshift(val);
+        selectedSweet.add(val);
+      }
+      input.value = '';
+      renderAll();
+      showToast(`เพิ่ม "${val}" แล้ว`);
+    }
+
+    document.getElementById('btn-add-custom').addEventListener('click', addCustomItem);
+    document.getElementById('custom-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addCustomItem();
+    });
+
+    // Clear all
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      selectedSavory.clear();
+      selectedSweet.clear();
+      renderAll();
+      showToast('ล้างรายการที่เลือกแล้ว');
+    });
+
+    // Copy text
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      const sList = savoryItems.filter((item) => selectedSavory.has(item));
+      const wList = sweetItems.filter((item) => selectedSweet.has(item));
+      if (sList.length === 0 && wList.length === 0) {
+        showToast('ยังไม่ได้เลือกเมนูเลยครับ');
+        return;
+      }
+      const dateStr = formatThaiDate();
+      let text = `รายการอาหารวันนี้\n${dateStr}\n`;
+      if (sList.length > 0) {
+        text += `\n[แกง / ต้ม / ผัด / ของคาว]\n` + sList.map((item, i) => `${i + 1}. ${item}`).join('\n') + '\n';
+      }
+      if (wList.length > 0) {
+        text += `\n[ขนมหวาน / เครื่องดื่ม]\n` + wList.map((item, i) => `${i + 1}. ${item}`).join('\n');
+      }
+      try {
+        await navigator.clipboard.writeText(text.trim());
+        showToast('คัดลอกข้อความแล้ว');
+      } catch {
+        showToast('คัดลอกไม่สำเร็จ');
+      }
+    });
+
+    // Save PNG
+    document.getElementById('btn-save').addEventListener('click', async () => {
+      if (selectedSavory.size === 0 && selectedSweet.size === 0) {
+        showToast('กรุณาเลือกเมนูก่อนบันทึกภาพ');
+        return;
+      }
+      const card = document.getElementById('capture-card');
+      try {
+        const canvas = await html2canvas(card, {
+          scale: 3,
+          backgroundColor: '#FFFFFF',
+          useCORS: true
         });
+        const link = document.createElement('a');
+        const today = new Date().toISOString().slice(0, 10);
+        link.download = `menu-${today}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('บันทึกภาพเรียบร้อย');
+      } catch {
+        showToast('บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ');
+      }
+    });
 
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                currentTab = btn.dataset.tab;
-                tabBtns.forEach(b => {
-                    const active = b.dataset.tab === currentTab;
-                    b.className = active
-                        ? 'tab-btn shrink-0 text-sm font-medium px-4 py-2 rounded-full bg-leaf text-white shadow-sm'
-                        : 'tab-btn shrink-0 text-sm font-medium px-4 py-2 rounded-full bg-cream text-ink border border-stone-200';
-                });
-                renderAll();
-            });
-        });
-
-        addCustomMenuBtn.addEventListener('click', () => {
-            const name = customMenuName.value.trim();
-            if (!name) {
-                showToast('กรุณาพิมพ์ชื่อเมนูก่อนกดเพิ่ม');
-                customMenuName.focus();
-                return;
-            }
-            const cat = customMenuCategory.value;
-            if (cat === 'savory') {
-                if (!savoryItems.includes(name)) savoryItems.unshift(name);
-                selectedSavory.add(name);
-            } else {
-                if (!sweetItems.includes(name)) sweetItems.unshift(name);
-                selectedSweet.add(name);
-            }
-            customMenuName.value = '';
-            renderAll();
-            showToast(`เพิ่ม "${name}" และเลือกให้แล้ว`);
-        });
-
-        customMenuName.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') addCustomMenuBtn.click();
-        });
-
-        clearAllBtn.addEventListener('click', () => {
-            if (selectedSavory.size === 0 && selectedSweet.size === 0) {
-                showToast('ยังไม่มีรายการที่เลือก');
-                return;
-            }
-            selectedSavory.clear();
-            selectedSweet.clear();
-            renderAll();
-            showToast('ล้างรายการที่เลือกแล้ว');
-        });
-
-        copyTextBtn.addEventListener('click', () => {
-            const savoryArr = Array.from(selectedSavory);
-            const sweetArr = Array.from(selectedSweet);
-            if (savoryArr.length === 0 && sweetArr.length === 0) {
-                showToast('กรุณาเลือกเมนูก่อนคัดลอก');
-                return;
-            }
-
-            const lines = [];
-            lines.push(titleInput.value.trim() || 'รายการอาหารวันนี้');
-            if (dateInput.value.trim()) lines.push(dateInput.value.trim());
-            lines.push('');
-
-            if (savoryArr.length > 0) {
-                lines.push('【 กับข้าว (แกง / ต้ม / ผัด / ของคาว) 】');
-                savoryArr.forEach((item, i) => lines.push(`${i + 1}. ${item}`));
-                lines.push('');
-            }
-            if (sweetArr.length > 0) {
-                lines.push('【 ขนมหวาน / เครื่องดื่ม 】');
-                sweetArr.forEach((item, i) => lines.push(`${i + 1}. ${item}`));
-                lines.push('');
-            }
-            lines.push(`รวมทั้งหมด ${savoryArr.length + sweetArr.length} รายการ`);
-            if (noteInput.value.trim()) lines.push(noteInput.value.trim());
-
-            const text = lines.join('\n');
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast('คัดลอกข้อความแล้ว วางใน LINE ได้เลย!');
-            } catch (err) {
-                showToast('ไม่สามารถคัดลอกได้');
-            }
-            document.body.removeChild(textarea);
-        });
-
-        saveImageBtn.addEventListener('click', async () => {
-            const total = selectedSavory.size + selectedSweet.size;
-            if (total === 0) {
-                showToast('กรุณาเลือกอย่างน้อย 1 เมนูก่อนบันทึกภาพ');
-                return;
-            }
-
-            const originalText = saveImageBtn.textContent;
-            saveImageBtn.textContent = 'กำลังสร้างภาพ...';
-            saveImageBtn.disabled = true;
-
-            try {
-                if (document.fonts && document.fonts.ready) {
-                    await document.fonts.ready;
-                }
-                const canvas = await html2canvas(exportCard, {
-                    scale: 2,
-                    backgroundColor: '#FFFFFF',
-                    useCORS: true,
-                    logging: false
-                });
-                const link = document.createElement('a');
-                const safeDate = new Date().toISOString().slice(0, 10);
-                link.download = `menu-${safeDate}.png`;
-                link.href = canvas.toDataURL('image/png');
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showToast('บันทึกภาพสำเร็จ! ส่งเข้า LINE ได้เลย');
-            } catch (err) {
-                showToast('เกิดข้อผิดพลาดในการสร้างภาพ');
-            } finally {
-                saveImageBtn.textContent = originalText;
-                saveImageBtn.disabled = false;
-            }
-        });
-
-        // --- Initialize ---
-        dateInput.value = getThaiDateString();
-        renderAll();
-    </script>
+    // Init
+    const thaiDate = formatThaiDate();
+    document.getElementById('header-date').textContent = thaiDate;
+    document.getElementById('card-date').textContent = thaiDate;
+    renderAll();
+  </script>
 </body>
 </html>
