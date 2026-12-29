@@ -51,7 +51,7 @@
       margin: auto;
     }
 
-    /* แถบรูปอ้างอิงลอยค้างด้านบน (Sticky) ไม่ติดไปในภาพ */
+    /* แถบรูปอ้างอิงลอยค้างด้านบน (Sticky) สัดส่วนออโต้ ไม่ติดไปในภาพ */
     .ref-sticky-wrap {
       position: sticky;
       top: calc(6px + env(safe-area-inset-top, 0px));
@@ -114,8 +114,9 @@
     }
 
     .ref-img-box {
-      max-height: 220px;
-      overflow: auto;
+      max-height: 75vh;
+      max-height: 75dvh;
+      overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 6px;
       background: #f8faf9;
@@ -127,8 +128,9 @@
     }
 
     .ref-img-box img {
-      max-width: 100%;
+      width: 100%;
       height: auto;
+      object-fit: contain;
       border-radius: 8px;
       display: block;
       margin: 0 auto;
@@ -838,8 +840,7 @@
   </div>
 
   <div class="toast" id="toast"></div>
-
-  <script>
+    <script>
     var savoryItems = [
       "กะเพราไก่",
       "กะเพราหมูกรอบ",
@@ -1045,7 +1046,7 @@
       if (dailySoundEnabled) playDailySound("select");
     });
 
-    // อัปโหลดรูปอ้างอิงด้านบน (Sticky)
+    // อัปโหลดรูปอ้างอิงด้านบน (Sticky) สัดส่วนจริงแนวตั้งยาวอัตโนมัติ
     var refFileInput = document.getElementById("ref-file-input");
     var refStickyWrap = document.getElementById("ref-sticky-wrap");
     var refImgBox = document.getElementById("ref-img-box");
@@ -1280,24 +1281,28 @@
       });
     }
 
+    // แสดงปุ่มกากบาทเฉพาะเมนูพิเศษที่พิมพ์เพิ่มเท่านั้น
     function buildCardList(listEl, items, isSweet) {
+      var customSet = isSweet ? customSweetSet : customSavorySet;
       items.forEach(function(item, i) {
         var li = document.createElement("li");
 
         var textSpan = document.createElement("span");
         textSpan.textContent = (i + 1) + ". " + getDisplayName(item);
-
-        var delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "btn-del-card-item";
-        delBtn.textContent = "×";
-        delBtn.setAttribute("aria-label", "ลบรายการ");
-        delBtn.addEventListener("click", function() {
-          removeFromCard(item, isSweet);
-        });
-
         li.appendChild(textSpan);
-        li.appendChild(delBtn);
+
+        if (customSet.has(item)) {
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del-card-item";
+          delBtn.textContent = "×";
+          delBtn.setAttribute("aria-label", "ลบเมนูพิเศษ");
+          delBtn.addEventListener("click", function() {
+            removeFromCard(item, isSweet);
+          });
+          li.appendChild(delBtn);
+        }
+
         listEl.appendChild(li);
       });
     }
