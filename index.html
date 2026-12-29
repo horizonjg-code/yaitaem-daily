@@ -51,47 +51,169 @@
       margin: auto;
     }
 
+    /* แถบรูปอ้างอิงลอยค้างด้านบน (Sticky) ไม่ติดไปใน PNG */
+    .ref-sticky-wrap {
+      position: sticky;
+      top: calc(6px + env(safe-area-inset-top, 0px));
+      z-index: 800;
+      display: none;
+      margin-bottom: 10px;
+    }
+
+    .ref-sticky-wrap.show {
+      display: block;
+    }
+
+    .ref-sticky-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid var(--accent-dark);
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(20, 38, 28, 0.14);
+      overflow: hidden;
+    }
+
+    .ref-sticky-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ref-sticky-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .ref-bar-actions {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .ref-mini-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .ref-mini-btn.close {
+      background: #fff1f0;
+      border-color: #ffccc7;
+      color: #cf1322;
+    }
+
+    .ref-img-box {
+      max-height: 220px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px;
+      background: #f8faf9;
+      text-align: center;
+    }
+
+    .ref-img-box.collapsed {
+      display: none;
+    }
+
+    .ref-img-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
     .card {
       background: var(--surface);
-      padding: 14px 12px;
+      padding: 16px 12px 14px;
       border-radius: var(--radius-lg);
       box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
       margin-bottom: 12px;
     }
 
+    /* Header: รายการอาหารวันนี้กึ่งกลาง + ฟอนต์เท่า yaitaem-order (23px) + วันที่กึ่งกลางใต้ล่าง */
     .shop-header {
+      position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+      justify-content: center;
+      text-align: center;
+      padding: 0 42px;
+      margin-bottom: 14px;
     }
 
     .shop-header h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 23px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
+      line-height: 1.25;
     }
 
-    .date-badge {
-      font-size: 12px;
+    .date-sub {
+      margin-top: 4px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--accent-dark);
       background: var(--accent-soft);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .hold-hint {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      text-align: center;
-      margin: 0 0 10px 0;
+    .btn-header-left,
+    .btn-header-right {
+      position: absolute;
+      top: 2px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, background-color 0.14s ease;
     }
+
+    .btn-header-left {
+      left: 0;
+    }
+
+    .btn-header-right {
+      right: 0;
+    }
+
+    .btn-header-left:active,
+    .btn-header-right:active {
+      transform: scale(0.92);
+    }
+
+    .btn-header-right.is-muted {
+      color: #94a3b8;
+    }
+
+    .btn-header-right .icon-on { display: block; }
+    .btn-header-right .icon-off { display: none; }
+    .btn-header-right.is-muted .icon-on { display: none; }
+    .btn-header-right.is-muted .icon-off { display: block; }
 
     .section {
       margin-bottom: 14px;
@@ -150,7 +272,7 @@
       transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
     }
 
-    /* หลอดโหลดสไตล์เดียวกับจอครัว (kitchen.css) */
+    /* หลอดโหลดสไตล์จอครัว */
     .menu-chip .hold-fill-bar {
       position: absolute;
       top: 0;
@@ -172,7 +294,7 @@
     }
 
     .menu-chip .chip-label-wrap,
-    .menu-chip .check-box {
+    .menu-chip .chip-right-wrap {
       position: relative;
       z-index: 2;
     }
@@ -203,6 +325,34 @@
       align-items: center;
       gap: 4px;
       min-width: 0;
+    }
+
+    .chip-right-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-del-custom {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .btn-del-custom:active {
+      transform: scale(0.88);
     }
 
     .price-pill {
@@ -363,10 +513,11 @@
     }
 
     .capture-title {
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--accent-dark);
-      margin: 0 0 2px 0;
+      margin: 0 0 3px 0;
     }
 
     .capture-date {
@@ -601,13 +752,48 @@
   </style>
 </head>
 <body>
+  <!-- แถบรูปอ้างอิงที่ลอยค้างด้านบน (ไม่ติดในภาพ PNG) -->
+  <div class="ref-sticky-wrap" id="ref-sticky-wrap">
+    <div class="ref-sticky-card">
+      <div class="ref-sticky-bar">
+        <span class="ref-sticky-label">รูปใบรายการ (ดูเทียบ)</span>
+        <div class="ref-bar-actions">
+          <button type="button" class="ref-mini-btn" id="ref-toggle-btn">พับเก็บ</button>
+          <button type="button" class="ref-mini-btn close" id="ref-close-btn">ปิด</button>
+        </div>
+      </div>
+      <div class="ref-img-box" id="ref-img-box">
+        <img id="ref-img-el" alt="รูปใบรายการอาหาร" />
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <div class="shop-header">
-      <h1>รายการอาหารวันนี้</h1>
-      <div class="date-badge" id="header-date"></div>
-    </div>
+      <input type="file" id="ref-file-input" accept="image/*" style="display:none" />
+      <button type="button" class="btn-header-left" id="ref-upload-btn" title="แนบรูปใบรายการเพื่อดูเทียบ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+      </button>
 
-    <p class="hold-hint">💡 แตะเพื่อเลือกเมนู · กดค้าง 1 วินาทีเพื่อใส่ราคา (30 / 35 / 40)</p>
+      <h1>รายการอาหารวันนี้</h1>
+      <div class="date-sub" id="header-date"></div>
+
+      <button type="button" class="btn-header-right" id="sound-toggle-btn" title="เปิด/ปิดเสียง">
+        <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
 
     <div class="section">
       <div class="section-header">
@@ -801,13 +987,122 @@
       "สาคูไส้หมู"
     ];
 
+    var customSavorySet = new Set();
+    var customSweetSet = new Set();
     var selectedSavory = new Set();
     var selectedSweet = new Set();
     var itemPrices = {};
     var customCategory = "savory";
     var activePriceItem = null;
+    var refObjectUrl = null;
 
-    // ตัวแปรคุมหลอดโหลดสไตล์เดียวกับจอครัว (kitchen.js)
+    // เอกลักษณ์เสียงเฉพาะของหน้า yaitaem-daily (โทนอุ่นนุ่ม คนละคีย์กับ yaitaem-order และ kitchen)
+    var dailySoundEnabled = true;
+    var dailyAudioCtx = null;
+
+    function getDailyAudioCtx() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!dailyAudioCtx || dailyAudioCtx.state === "closed") {
+        dailyAudioCtx = new AudioCtx();
+      }
+      if (dailyAudioCtx.state === "suspended" && typeof dailyAudioCtx.resume === "function") {
+        dailyAudioCtx.resume().catch(function() {});
+      }
+      return dailyAudioCtx;
+    }
+
+    function playDailySound(type) {
+      if (!dailySoundEnabled) return;
+      try {
+        var ctx = getDailyAudioCtx();
+        if (!ctx) return;
+        var now = ctx.currentTime + 0.005;
+
+        function tone(freq, startOffset, dur, vol, wave, slideTo) {
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = wave || "sine";
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, now + startOffset + dur);
+          }
+          g.gain.setValueAtTime(0.0001, now + startOffset);
+          g.gain.exponentialRampToValueAtTime(vol, now + startOffset + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + dur + 0.02);
+        }
+
+        if (type === "select") {
+          tone(523.25, 0, 0.09, 0.14, "triangle", 659.25);
+        } else if (type === "unselect") {
+          tone(440, 0, 0.08, 0.10, "sine", 349.23);
+        } else if (type === "priceOpen") {
+          tone(659.25, 0, 0.12, 0.14, "sine");
+          tone(987.77, 0.07, 0.18, 0.12, "sine");
+        } else if (type === "confirm") {
+          tone(587.33, 0, 0.11, 0.13, "triangle");
+          tone(880, 0.08, 0.22, 0.15, "sine");
+        } else if (type === "delete") {
+          tone(330, 0, 0.10, 0.11, "triangle", 220);
+        } else if (type === "saved") {
+          tone(523.25, 0, 0.14, 0.13, "triangle");
+          tone(659.25, 0.09, 0.16, 0.14, "triangle");
+          tone(783.99, 0.18, 0.30, 0.15, "sine");
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById("sound-toggle-btn").addEventListener("click", function() {
+      dailySoundEnabled = !dailySoundEnabled;
+      this.classList.toggle("is-muted", !dailySoundEnabled);
+      if (dailySoundEnabled) {
+        playDailySound("select");
+      }
+    });
+
+    // อัปโหลดรูปอ้างอิงด้านบน (Sticky)
+    var refFileInput = document.getElementById("ref-file-input");
+    var refStickyWrap = document.getElementById("ref-sticky-wrap");
+    var refImgBox = document.getElementById("ref-img-box");
+    var refImgEl = document.getElementById("ref-img-el");
+    var refToggleBtn = document.getElementById("ref-toggle-btn");
+
+    document.getElementById("ref-upload-btn").addEventListener("click", function() {
+      refFileInput.click();
+    });
+
+    refFileInput.addEventListener("change", function(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (refObjectUrl) URL.revokeObjectURL(refObjectUrl);
+      refObjectUrl = URL.createObjectURL(file);
+      refImgEl.src = refObjectUrl;
+      refImgBox.classList.remove("collapsed");
+      refToggleBtn.textContent = "พับเก็บ";
+      refStickyWrap.classList.add("show");
+      playDailySound("confirm");
+      refFileInput.value = "";
+    });
+
+    refToggleBtn.addEventListener("click", function() {
+      var isCollapsed = refImgBox.classList.toggle("collapsed");
+      refToggleBtn.textContent = isCollapsed ? "เปิดดูรูป" : "พับเก็บ";
+    });
+
+    document.getElementById("ref-close-btn").addEventListener("click", function() {
+      refStickyWrap.classList.remove("show");
+      if (refObjectUrl) {
+        URL.revokeObjectURL(refObjectUrl);
+        refObjectUrl = null;
+      }
+      refImgEl.removeAttribute("src");
+    });
+
+    // หลอดโหลดสไตล์จอครัว
     var HOLD_START_DELAY_MS = 220;
     var HOLD_FILL_MS = 720;
     var activeHoldDelayTimer = null;
@@ -834,6 +1129,9 @@
     }
 
     function startChipHold(btn, name, isSweet, ev) {
+      if (ev && ev.target && ev.target.closest && ev.target.closest(".btn-del-custom")) {
+        return;
+      }
       cancelChipHold();
       didJustCompleteHold = false;
       tapMoved = false;
@@ -854,6 +1152,7 @@
           didJustCompleteHold = true;
           cancelChipHold();
           if (navigator.vibrate) navigator.vibrate(25);
+          playDailySound("priceOpen");
           openPriceModal(name, isSweet);
         }, HOLD_FILL_MS);
       }, HOLD_START_DELAY_MS);
@@ -917,7 +1216,29 @@
       activePriceItem = null;
     }
 
-    function renderGrid(containerId, items, selectedSet, isSweet) {
+    function deleteCustomItem(name, isSweet, ev) {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      if (isSweet) {
+        var idxW = sweetItems.indexOf(name);
+        if (idxW !== -1) sweetItems.splice(idxW, 1);
+        customSweetSet.delete(name);
+        selectedSweet.delete(name);
+      } else {
+        var idxS = savoryItems.indexOf(name);
+        if (idxS !== -1) savoryItems.splice(idxS, 1);
+        customSavorySet.delete(name);
+        selectedSavory.delete(name);
+      }
+      delete itemPrices[name];
+      playDailySound("delete");
+      renderAll();
+      showToast('ลบ "' + name + '" แล้ว');
+    }
+
+    function renderGrid(containerId, items, selectedSet, customSet, isSweet) {
       var grid = document.getElementById(containerId);
       grid.innerHTML = "";
       items.forEach(function(name) {
@@ -943,12 +1264,28 @@
           wrap.appendChild(pill);
         }
 
+        var rightWrap = document.createElement("span");
+        rightWrap.className = "chip-right-wrap";
+
+        if (customSet.has(name)) {
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del-custom";
+          delBtn.textContent = "×";
+          delBtn.setAttribute("aria-label", "ลบเมนูพิเศษ");
+          delBtn.addEventListener("click", function(ev) {
+            deleteCustomItem(name, isSweet, ev);
+          });
+          rightWrap.appendChild(delBtn);
+        }
+
         var box = document.createElement("span");
         box.className = "check-box";
         box.textContent = "✓";
+        rightWrap.appendChild(box);
 
         btn.appendChild(wrap);
-        btn.appendChild(box);
+        btn.appendChild(rightWrap);
 
         btn.onpointerdown = function(ev) {
           startChipHold(btn, name, isSweet, ev);
@@ -965,9 +1302,13 @@
         btn.oncontextmenu = function(ev) {
           ev.preventDefault();
           cancelChipHold();
+          playDailySound("priceOpen");
           openPriceModal(name, isSweet);
         };
-        btn.onclick = function() {
+        btn.onclick = function(ev) {
+          if (ev && ev.target && ev.target.closest && ev.target.closest(".btn-del-custom")) {
+            return;
+          }
           if (didJustCompleteHold) {
             didJustCompleteHold = false;
             return;
@@ -978,8 +1319,10 @@
           }
           if (selectedSet.has(name)) {
             selectedSet.delete(name);
+            playDailySound("unselect");
           } else {
             selectedSet.add(name);
+            playDailySound("select");
           }
           renderAll();
         };
@@ -1020,8 +1363,8 @@
     }
 
     function renderAll() {
-      renderGrid("grid-savory", savoryItems, selectedSavory, false);
-      renderGrid("grid-sweet", sweetItems, selectedSweet, true);
+      renderGrid("grid-savory", savoryItems, selectedSavory, customSavorySet, false);
+      renderGrid("grid-sweet", sweetItems, selectedSweet, customSweetSet, true);
       renderCard();
     }
 
@@ -1037,6 +1380,7 @@
         }
         var label = activePriceItem.name;
         closePriceModal();
+        playDailySound("confirm");
         renderAll();
         showToast("ใส่ราคา " + label + " (" + price + ".-) แล้ว");
       });
@@ -1046,6 +1390,7 @@
       if (!activePriceItem) return;
       delete itemPrices[activePriceItem.name];
       closePriceModal();
+      playDailySound("unselect");
       renderAll();
       showToast("นำราคาออกแล้ว");
     });
@@ -1078,13 +1423,20 @@
         return;
       }
       if (customCategory === "savory") {
-        if (savoryItems.indexOf(val) === -1) savoryItems.unshift(val);
+        if (savoryItems.indexOf(val) === -1) {
+          savoryItems.unshift(val);
+          customSavorySet.add(val);
+        }
         selectedSavory.add(val);
       } else {
-        if (sweetItems.indexOf(val) === -1) sweetItems.unshift(val);
+        if (sweetItems.indexOf(val) === -1) {
+          sweetItems.unshift(val);
+          customSweetSet.add(val);
+        }
         selectedSweet.add(val);
       }
       input.value = "";
+      playDailySound("confirm");
       renderAll();
       showToast('เพิ่ม "' + val + '" แล้ว');
     }
@@ -1098,6 +1450,7 @@
       selectedSavory.clear();
       selectedSweet.clear();
       itemPrices = {};
+      playDailySound("delete");
       renderAll();
       showToast("ล้างรายการที่เลือกแล้ว");
     });
@@ -1119,6 +1472,7 @@
       }
       try {
         await navigator.clipboard.writeText(text.trim());
+        playDailySound("saved");
         showToast("คัดลอกข้อความแล้ว");
       } catch (err) {
         showToast("คัดลอกไม่สำเร็จ");
@@ -1145,6 +1499,7 @@
             showToast("บันทึกภาพไม่สำเร็จ");
             return;
           }
+          playDailySound("saved");
           var file = new File([blob], filename, { type: "image/png" });
 
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
