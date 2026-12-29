@@ -51,7 +51,7 @@
       margin: auto;
     }
 
-    /* แถบรูปอ้างอิงลอยค้างด้านบน (Sticky) ไม่ติดไปใน PNG */
+    /* แถบรูปอ้างอิงลอยค้างด้านบน (Sticky) ไม่ติดไปในภาพ */
     .ref-sticky-wrap {
       position: sticky;
       top: calc(6px + env(safe-area-inset-top, 0px));
@@ -142,7 +142,6 @@
       margin-bottom: 12px;
     }
 
-    /* Header: รายการอาหารวันนี้กึ่งกลาง + ฟอนต์เท่า yaitaem-order (23px) + วันที่กึ่งกลางใต้ล่าง */
     .shop-header {
       position: relative;
       display: flex;
@@ -193,31 +192,21 @@
       transition: transform 0.14s ease, background-color 0.14s ease;
     }
 
-    .btn-header-left {
-      left: 0;
-    }
-
-    .btn-header-right {
-      right: 0;
-    }
+    .btn-header-left { left: 0; }
+    .btn-header-right { right: 0; }
 
     .btn-header-left:active,
     .btn-header-right:active {
       transform: scale(0.92);
     }
 
-    .btn-header-right.is-muted {
-      color: #94a3b8;
-    }
-
+    .btn-header-right.is-muted { color: #94a3b8; }
     .btn-header-right .icon-on { display: block; }
     .btn-header-right .icon-off { display: none; }
     .btn-header-right.is-muted .icon-on { display: none; }
     .btn-header-right.is-muted .icon-off { display: block; }
 
-    .section {
-      margin-bottom: 14px;
-    }
+    .section { margin-bottom: 14px; }
 
     .section-header {
       display: flex;
@@ -233,9 +222,7 @@
       color: var(--accent-dark);
     }
 
-    .section-title.sweet {
-      color: var(--sweet);
-    }
+    .section-title.sweet { color: var(--sweet); }
 
     .section-count {
       font-size: 12px;
@@ -299,9 +286,7 @@
       z-index: 2;
     }
 
-    .menu-chip:active {
-      transform: scale(0.97);
-    }
+    .menu-chip:active { transform: scale(0.97); }
 
     .menu-chip.selected {
       background: var(--accent-soft);
@@ -334,27 +319,6 @@
       flex-shrink: 0;
     }
 
-    .btn-del-custom {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: none;
-      background: #fee2e2;
-      color: #dc2626;
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .btn-del-custom:active {
-      transform: scale(0.88);
-    }
-
     .price-pill {
       display: inline-block;
       font-size: 11px;
@@ -367,9 +331,7 @@
       white-space: nowrap;
     }
 
-    .sweet-chip .price-pill {
-      background: var(--sweet);
-    }
+    .sweet-chip .price-pill { background: var(--sweet); }
 
     .check-box {
       width: 15px;
@@ -399,7 +361,7 @@
       color: #ffffff;
     }
 
-    /* Add custom item box (อยู่ท้ายสุดของการ์ดเมนู) */
+    /* Add custom item box */
     .add-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -454,9 +416,7 @@
       white-space: nowrap;
     }
 
-    .btn-add-custom:active {
-      transform: scale(0.96);
-    }
+    .btn-add-custom:active { transform: scale(0.96); }
 
     .cat-toggle-row {
       display: grid;
@@ -527,13 +487,8 @@
       margin: 0;
     }
 
-    .capture-group {
-      margin-bottom: 12px;
-    }
-
-    .capture-group:last-child {
-      margin-bottom: 0;
-    }
+    .capture-group { margin-bottom: 12px; }
+    .capture-group:last-child { margin-bottom: 0; }
 
     .capture-group-title {
       font-size: 14px;
@@ -556,7 +511,7 @@
       padding: 0 4px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 4px;
+      gap: 6px;
     }
 
     .capture-list li {
@@ -564,6 +519,37 @@
       font-weight: 600;
       color: var(--text-primary);
       padding: 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-del-card-item {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid #fecaca;
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .btn-del-card-item:active {
+      transform: scale(0.88);
+    }
+
+    /* ซ่อนปุ่มกากบาทตอนจับภาพส่งเข้า LINE */
+    #capture-card.is-capturing .btn-del-card-item {
+      display: none !important;
     }
 
     .empty-msg {
@@ -607,9 +593,7 @@
       cursor: pointer;
     }
 
-    .action-btn:active {
-      transform: scale(0.97);
-    }
+    .action-btn:active { transform: scale(0.97); }
 
     .action-btn.clear {
       background: #fff1f0;
@@ -637,9 +621,7 @@
       -webkit-backdrop-filter: blur(2px);
     }
 
-    .price-backdrop.show {
-      display: flex;
-    }
+    .price-backdrop.show { display: flex; }
 
     .price-modal {
       background: var(--surface);
@@ -701,10 +683,7 @@
       transform: scale(0.95);
     }
 
-    .price-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .price-actions { display: flex; gap: 8px; }
 
     .price-cancel-btn,
     .price-remove-btn {
@@ -752,7 +731,6 @@
   </style>
 </head>
 <body>
-  <!-- แถบรูปอ้างอิงที่ลอยค้างด้านบน (ไม่ติดในภาพ PNG) -->
   <div class="ref-sticky-wrap" id="ref-sticky-wrap">
     <div class="ref-sticky-card">
       <div class="ref-sticky-bar">
@@ -839,7 +817,7 @@
     <div class="bottom-inner">
       <button type="button" class="action-btn clear" id="btn-clear">ล้างค่า</button>
       <button type="button" class="action-btn" id="btn-copy">คัดลอกข้อความ</button>
-      <button type="button" class="action-btn save" id="btn-save">บันทึกภาพ (PNG)</button>
+      <button type="button" class="action-btn save" id="btn-save">บันทึกภาพ</button>
     </div>
   </div>
 
@@ -987,6 +965,12 @@
       "สาคูไส้หมู"
     ];
 
+    function sortThaiItems() {
+      savoryItems.sort(function(a, b) { return a.localeCompare(b, "th"); });
+      sweetItems.sort(function(a, b) { return a.localeCompare(b, "th"); });
+    }
+    sortThaiItems();
+
     var customSavorySet = new Set();
     var customSweetSet = new Set();
     var selectedSavory = new Set();
@@ -996,7 +980,6 @@
     var activePriceItem = null;
     var refObjectUrl = null;
 
-    // เอกลักษณ์เสียงเฉพาะของหน้า yaitaem-daily (โทนอุ่นนุ่ม คนละคีย์กับ yaitaem-order และ kitchen)
     var dailySoundEnabled = true;
     var dailyAudioCtx = null;
 
@@ -1059,9 +1042,7 @@
     document.getElementById("sound-toggle-btn").addEventListener("click", function() {
       dailySoundEnabled = !dailySoundEnabled;
       this.classList.toggle("is-muted", !dailySoundEnabled);
-      if (dailySoundEnabled) {
-        playDailySound("select");
-      }
+      if (dailySoundEnabled) playDailySound("select");
     });
 
     // อัปโหลดรูปอ้างอิงด้านบน (Sticky)
@@ -1129,9 +1110,6 @@
     }
 
     function startChipHold(btn, name, isSweet, ev) {
-      if (ev && ev.target && ev.target.closest && ev.target.closest(".btn-del-custom")) {
-        return;
-      }
       cancelChipHold();
       didJustCompleteHold = false;
       tapMoved = false;
@@ -1216,29 +1194,29 @@
       activePriceItem = null;
     }
 
-    function deleteCustomItem(name, isSweet, ev) {
-      if (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-      }
+    function removeFromCard(name, isSweet) {
       if (isSweet) {
-        var idxW = sweetItems.indexOf(name);
-        if (idxW !== -1) sweetItems.splice(idxW, 1);
-        customSweetSet.delete(name);
         selectedSweet.delete(name);
+        if (customSweetSet.has(name)) {
+          var idxW = sweetItems.indexOf(name);
+          if (idxW !== -1) sweetItems.splice(idxW, 1);
+          customSweetSet.delete(name);
+        }
       } else {
-        var idxS = savoryItems.indexOf(name);
-        if (idxS !== -1) savoryItems.splice(idxS, 1);
-        customSavorySet.delete(name);
         selectedSavory.delete(name);
+        if (customSavorySet.has(name)) {
+          var idxS = savoryItems.indexOf(name);
+          if (idxS !== -1) savoryItems.splice(idxS, 1);
+          customSavorySet.delete(name);
+        }
       }
       delete itemPrices[name];
       playDailySound("delete");
       renderAll();
-      showToast('ลบ "' + name + '" แล้ว');
+      showToast('นำ "' + name + '" ออกแล้ว');
     }
 
-    function renderGrid(containerId, items, selectedSet, customSet, isSweet) {
+    function renderGrid(containerId, items, selectedSet, isSweet) {
       var grid = document.getElementById(containerId);
       grid.innerHTML = "";
       items.forEach(function(name) {
@@ -1267,18 +1245,6 @@
         var rightWrap = document.createElement("span");
         rightWrap.className = "chip-right-wrap";
 
-        if (customSet.has(name)) {
-          var delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-del-custom";
-          delBtn.textContent = "×";
-          delBtn.setAttribute("aria-label", "ลบเมนูพิเศษ");
-          delBtn.addEventListener("click", function(ev) {
-            deleteCustomItem(name, isSweet, ev);
-          });
-          rightWrap.appendChild(delBtn);
-        }
-
         var box = document.createElement("span");
         box.className = "check-box";
         box.textContent = "✓";
@@ -1287,36 +1253,19 @@
         btn.appendChild(wrap);
         btn.appendChild(rightWrap);
 
-        btn.onpointerdown = function(ev) {
-          startChipHold(btn, name, isSweet, ev);
-        };
-        btn.onpointermove = function(ev) {
-          checkChipHoldMove(btn, ev);
-        };
-        btn.onpointerup = function() {
-          cancelChipHold();
-        };
-        btn.onpointercancel = function() {
-          cancelChipHold();
-        };
+        btn.onpointerdown = function(ev) { startChipHold(btn, name, isSweet, ev); };
+        btn.onpointermove = function(ev) { checkChipHoldMove(btn, ev); };
+        btn.onpointerup = function() { cancelChipHold(); };
+        btn.onpointercancel = function() { cancelChipHold(); };
         btn.oncontextmenu = function(ev) {
           ev.preventDefault();
           cancelChipHold();
           playDailySound("priceOpen");
           openPriceModal(name, isSweet);
         };
-        btn.onclick = function(ev) {
-          if (ev && ev.target && ev.target.closest && ev.target.closest(".btn-del-custom")) {
-            return;
-          }
-          if (didJustCompleteHold) {
-            didJustCompleteHold = false;
-            return;
-          }
-          if (tapMoved) {
-            tapMoved = false;
-            return;
-          }
+        btn.onclick = function() {
+          if (didJustCompleteHold) { didJustCompleteHold = false; return; }
+          if (tapMoved) { tapMoved = false; return; }
           if (selectedSet.has(name)) {
             selectedSet.delete(name);
             playDailySound("unselect");
@@ -1331,6 +1280,28 @@
       });
     }
 
+    function buildCardList(listEl, items, isSweet) {
+      items.forEach(function(item, i) {
+        var li = document.createElement("li");
+
+        var textSpan = document.createElement("span");
+        textSpan.textContent = (i + 1) + ". " + getDisplayName(item);
+
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-del-card-item";
+        delBtn.textContent = "×";
+        delBtn.setAttribute("aria-label", "ลบรายการ");
+        delBtn.addEventListener("click", function() {
+          removeFromCard(item, isSweet);
+        });
+
+        li.appendChild(textSpan);
+        li.appendChild(delBtn);
+        listEl.appendChild(li);
+      });
+    }
+
     function renderCard() {
       var body = document.getElementById("card-body");
       var sList = savoryItems.filter(function(item) { return selectedSavory.has(item); });
@@ -1339,32 +1310,45 @@
       document.getElementById("count-savory").textContent = sList.length + " รายการ";
       document.getElementById("count-sweet").textContent = wList.length + " รายการ";
 
+      body.innerHTML = "";
+
       if (sList.length === 0 && wList.length === 0) {
         body.innerHTML = '<div class="empty-msg">แตะเลือกเมนูด้านบนได้เลย</div>';
         return;
       }
 
-      var html = "";
       if (sList.length > 0) {
-        html += '<div class="capture-group">' +
-          '<div class="capture-group-title">แกง / ต้ม / ผัด / ของคาว (' + sList.length + ')</div>' +
-          '<ul class="capture-list">' +
-          sList.map(function(item, i) { return "<li>" + (i + 1) + ". " + getDisplayName(item) + "</li>"; }).join("") +
-          "</ul></div>";
+        var g1 = document.createElement("div");
+        g1.className = "capture-group";
+        var t1 = document.createElement("div");
+        t1.className = "capture-group-title";
+        t1.textContent = "แกง / ต้ม / ผัด / ของคาว (" + sList.length + ")";
+        var ul1 = document.createElement("ul");
+        ul1.className = "capture-list";
+        buildCardList(ul1, sList, false);
+        g1.appendChild(t1);
+        g1.appendChild(ul1);
+        body.appendChild(g1);
       }
+
       if (wList.length > 0) {
-        html += '<div class="capture-group">' +
-          '<div class="capture-group-title sweet">ขนมหวาน / เครื่องดื่ม (' + wList.length + ')</div>' +
-          '<ul class="capture-list">' +
-          wList.map(function(item, i) { return "<li>" + (i + 1) + ". " + getDisplayName(item) + "</li>"; }).join("") +
-          "</ul></div>";
+        var g2 = document.createElement("div");
+        g2.className = "capture-group";
+        var t2 = document.createElement("div");
+        t2.className = "capture-group-title sweet";
+        t2.textContent = "ขนมหวาน / เครื่องดื่ม (" + wList.length + ")";
+        var ul2 = document.createElement("ul");
+        ul2.className = "capture-list";
+        buildCardList(ul2, wList, true);
+        g2.appendChild(t2);
+        g2.appendChild(ul2);
+        body.appendChild(g2);
       }
-      body.innerHTML = html;
     }
 
     function renderAll() {
-      renderGrid("grid-savory", savoryItems, selectedSavory, customSavorySet, false);
-      renderGrid("grid-sweet", sweetItems, selectedSweet, customSweetSet, true);
+      renderGrid("grid-savory", savoryItems, selectedSavory, false);
+      renderGrid("grid-sweet", sweetItems, selectedSweet, true);
       renderCard();
     }
 
@@ -1424,17 +1408,18 @@
       }
       if (customCategory === "savory") {
         if (savoryItems.indexOf(val) === -1) {
-          savoryItems.unshift(val);
+          savoryItems.push(val);
           customSavorySet.add(val);
         }
         selectedSavory.add(val);
       } else {
         if (sweetItems.indexOf(val) === -1) {
-          sweetItems.unshift(val);
+          sweetItems.push(val);
           customSweetSet.add(val);
         }
         selectedSweet.add(val);
       }
+      sortThaiItems();
       input.value = "";
       playDailySound("confirm");
       renderAll();
@@ -1485,12 +1470,15 @@
         return;
       }
       var card = document.getElementById("capture-card");
+      card.classList.add("is-capturing");
       try {
         var canvas = await html2canvas(card, {
           scale: 3,
           backgroundColor: "#ffffff",
           useCORS: true
         });
+        card.classList.remove("is-capturing");
+
         var today = new Date().toISOString().slice(0, 10);
         var filename = "menu-" + today + ".png";
 
@@ -1523,6 +1511,7 @@
           showToast("บันทึกภาพเรียบร้อย");
         }, "image/png");
       } catch (err) {
+        card.classList.remove("is-capturing");
         showToast("บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ");
       }
     });
