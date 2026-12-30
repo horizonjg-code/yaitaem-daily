@@ -95,12 +95,6 @@
       letter-spacing: -0.01em;
       line-height: 1.1;
     }
-
-    .home-circle-sub {
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0.9;
-    }
   </style>
 </head>
 <body>
@@ -117,7 +111,6 @@
           <path d="M14 4c0 1.5 1 2 1 3.5"></path>
         </svg>
         <span class="home-circle-label">จดแกง</span>
-        <span class="home-circle-sub">รายการอาหารวันนี้</span>
       </a>
 
       <a href="ice.html" class="home-circle-btn ice" data-sound="ice" data-page="ice">
@@ -128,7 +121,6 @@
           <path d="M12 12L4 7.5"></path>
         </svg>
         <span class="home-circle-label">จดน้ำแข็ง</span>
-        <span class="home-circle-sub">สั่งน้ำแข็ง 4 อย่าง</span>
       </a>
     </div>
   </div>
@@ -201,6 +193,7 @@
           var totalDurationMs = 550;
 
           if (mode === "ice") {
+            // โทนใสกริ๊งสไตล์น้ำแข็ง 3 จังหวะ
             var iceNotes = [1046.5, 1318.5, 1567.98];
             iceNotes.forEach(function(freq, i) {
               var t = now + i * 0.085;
@@ -228,22 +221,35 @@
             });
             totalDurationMs = 520;
           } else {
-            var curryNotes = [523.25, 659.25, 783.99];
+            // โทนไม้เคาะ/มาริมบา อุ่นทุ้ม 3 จังหวะ (เร-ฟา-ลา ไม่ซ้ำเสียงออเดอร์)
+            var curryNotes = [293.66, 349.23, 440.0];
             curryNotes.forEach(function(freq, i) {
-              var t = now + i * 0.09;
+              var t = now + i * 0.095;
               var osc = ctx.createOscillator();
+              var body = ctx.createOscillator();
               var g = ctx.createGain();
-              osc.type = i === 2 ? "sine" : "triangle";
+              var gBody = ctx.createGain();
+              osc.type = "triangle";
+              body.type = "sine";
               osc.frequency.setValueAtTime(freq, t);
+              osc.frequency.exponentialRampToValueAtTime(freq * 0.985, t + 0.16);
+              body.frequency.setValueAtTime(freq * 0.5, t);
               g.gain.setValueAtTime(0.0001, t);
-              g.gain.exponentialRampToValueAtTime(0.13, t + 0.012);
-              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+              g.gain.exponentialRampToValueAtTime(0.18, t + 0.008);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+              gBody.gain.setValueAtTime(0.0001, t);
+              gBody.gain.exponentialRampToValueAtTime(0.09, t + 0.006);
+              gBody.gain.exponentialRampToValueAtTime(0.0001, t + 0.10);
               osc.connect(g);
+              body.connect(gBody);
               g.connect(ctx.destination);
+              gBody.connect(ctx.destination);
               osc.start(t);
-              osc.stop(t + 0.24);
+              body.start(t);
+              osc.stop(t + 0.20);
+              body.stop(t + 0.12);
             });
-            totalDurationMs = 540;
+            totalDurationMs = 520;
           }
 
           navTimer = setTimeout(done, totalDurationMs);
