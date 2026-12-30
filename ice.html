@@ -487,6 +487,25 @@
       return iceAudioCtx;
     }
 
+    // ปลดล็อกเสียงทันทีที่นิ้วแตะจอครั้งแรก (แก้บัค Safari บล็อกเสียงใน setTimeout)
+    function unlockIceAudioNow() {
+      var ctx = getIceAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+        ctx.resume().catch(function() {});
+      }
+      try {
+        var buf = ctx.createBuffer(1, 1, 22050);
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) {}
+    }
+
+    document.addEventListener("touchstart", unlockIceAudioNow, { passive: true, once: true });
+    document.addEventListener("pointerdown", unlockIceAudioNow, { passive: true, once: true });
+
     function playIceSound(type) {
       if (!iceSoundEnabled) return;
       try {
@@ -560,6 +579,7 @@
     }
 
     document.getElementById("sound-toggle-btn").addEventListener("click", function() {
+      unlockIceAudioNow();
       iceSoundEnabled = !iceSoundEnabled;
       this.classList.toggle("is-muted", !iceSoundEnabled);
       if (iceSoundEnabled) playIceSound("unlock");
@@ -687,6 +707,7 @@
         slider.addEventListener("touchstart", function(e) {
           if (!e.touches || e.touches.length !== 1) return;
           e.preventDefault();
+          unlockIceAudioNow();
           isUnlocked = false;
           startX = e.touches[0].clientX;
           startY = e.touches[0].clientY;
@@ -724,12 +745,14 @@
         slider.addEventListener("touchcancel", endTouch);
 
         minusBtn.addEventListener("click", function() {
+          unlockIceAudioNow();
           iceQty[name] = Math.max(0, (iceQty[name] || 0) - 1);
           playIceSound("minus");
           renderIceAll();
         });
 
         plusBtn.addEventListener("click", function() {
+          unlockIceAudioNow();
           iceQty[name] = (iceQty[name] || 0) + 1;
           playIceSound("plus");
           renderIceAll();
@@ -823,6 +846,7 @@
     }
 
     document.getElementById("btn-ice-clear").addEventListener("click", function() {
+      unlockIceAudioNow();
       ICE_ITEMS.forEach(function(item) { iceQty[item.name] = 0; });
       playIceSound("clear");
       renderIceAll();
@@ -830,6 +854,7 @@
     });
 
     document.getElementById("btn-ice-save").addEventListener("click", async function() {
+      unlockIceAudioNow();
       var total = 0;
       ICE_ITEMS.forEach(function(item) { total += (iceQty[item.name] || 0); });
       if (total === 0) {
