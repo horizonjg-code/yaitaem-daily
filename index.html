@@ -11,7 +11,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="จดแกง" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <style>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style id="home-style">
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -103,38 +104,65 @@
   </style>
 </head>
 <body>
-  <h1 class="home-title">ร้านยายแต้ม</h1>
+  <div id="home-view">
+    <h1 class="home-title">ร้านยายแต้ม</h1>
 
-  <div class="home-circles">
-    <a href="curry.html" class="home-circle-btn curry" data-sound="curry">
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3z"></path>
-        <path d="M2 11h2"></path>
-        <path d="M20 11h2"></path>
-        <path d="M9 5c0 1.5 1 2 1 3"></path>
-        <path d="M14 4c0 1.5 1 2 1 3.5"></path>
-      </svg>
-      <span class="home-circle-label">จดแกง</span>
-      <span class="home-circle-sub">รายการอาหารวันนี้</span>
-    </a>
+    <div class="home-circles">
+      <a href="curry.html" class="home-circle-btn curry" data-sound="curry" data-page="curry">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3z"></path>
+          <path d="M2 11h2"></path>
+          <path d="M20 11h2"></path>
+          <path d="M9 5c0 1.5 1 2 1 3"></path>
+          <path d="M14 4c0 1.5 1 2 1 3.5"></path>
+        </svg>
+        <span class="home-circle-label">จดแกง</span>
+        <span class="home-circle-sub">รายการอาหารวันนี้</span>
+      </a>
 
-    <a href="ice.html" class="home-circle-btn ice" data-sound="ice">
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
-        <path d="M12 12l8-4.5"></path>
-        <path d="M12 12v9"></path>
-        <path d="M12 12L4 7.5"></path>
-      </svg>
-      <span class="home-circle-label">จดน้ำแข็ง</span>
-      <span class="home-circle-sub">สั่งน้ำแข็ง 4 อย่าง</span>
-    </a>
+      <a href="ice.html" class="home-circle-btn ice" data-sound="ice" data-page="ice">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+          <path d="M12 12l8-4.5"></path>
+          <path d="M12 12v9"></path>
+          <path d="M12 12L4 7.5"></path>
+        </svg>
+        <span class="home-circle-label">จดน้ำแข็ง</span>
+        <span class="home-circle-sub">สั่งน้ำแข็ง 4 อย่าง</span>
+      </a>
+    </div>
   </div>
 
+  <div id="subpage-view" style="display:none; width:100%;"></div>
+
   <script>
-    var homeAudioCtx = null;
+    // ===== แชร์ AudioContext ตัวเดียวกันทั้ง 3 หน้า (เสียงไม่หลับตอนเปลี่ยนหน้า) =====
+    var NativeAudioCtx = window.AudioContext || window.webkitAudioContext;
+    var sharedAudioCtx = null;
+
+    function getSharedAudioCtx() {
+      if (!NativeAudioCtx) return null;
+      if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
+        sharedAudioCtx = new NativeAudioCtx();
+      }
+      return sharedAudioCtx;
+    }
+
+    if (NativeAudioCtx) {
+      var SharedAudioCtor = function() {
+        return getSharedAudioCtx();
+      };
+      window.AudioContext = SharedAudioCtor;
+      window.webkitAudioContext = SharedAudioCtor;
+    }
+
     var isNavigating = false;
     var navTimer = null;
     var resumeFallbackTimer = null;
+    var homeView = document.getElementById("home-view");
+    var subpageView = document.getElementById("subpage-view");
+    var homeStyle = document.getElementById("home-style");
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
 
     function resetHomeState() {
       isNavigating = false;
@@ -151,32 +179,17 @@
       });
     }
 
-    function getAudioCtx() {
-      var AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!homeAudioCtx || homeAudioCtx.state === "closed") {
-        homeAudioCtx = new AudioCtx();
-      }
-      return homeAudioCtx;
-    }
-
     function playThreeBeatAndWait(mode, onDone) {
       var finished = false;
       function done() {
         if (finished) return;
         finished = true;
-        if (navTimer) {
-          clearTimeout(navTimer);
-          navTimer = null;
-        }
-        if (resumeFallbackTimer) {
-          clearTimeout(resumeFallbackTimer);
-          resumeFallbackTimer = null;
-        }
+        if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+        if (resumeFallbackTimer) { clearTimeout(resumeFallbackTimer); resumeFallbackTimer = null; }
         onDone();
       }
 
-      var ctx = getAudioCtx();
+      var ctx = getSharedAudioCtx();
       if (!ctx) {
         done();
         return;
@@ -188,7 +201,6 @@
           var totalDurationMs = 550;
 
           if (mode === "ice") {
-            // โทนใสกริ๊งสไตล์น้ำแข็ง 3 จังหวะ
             var iceNotes = [1046.5, 1318.5, 1567.98];
             iceNotes.forEach(function(freq, i) {
               var t = now + i * 0.085;
@@ -216,7 +228,6 @@
             });
             totalDurationMs = 520;
           } else {
-            // โทนอุ่นนุ่มสำหรับจดแกง 3 จังหวะ
             var curryNotes = [523.25, 659.25, 783.99];
             curryNotes.forEach(function(freq, i) {
               var t = now + i * 0.09;
@@ -244,16 +255,103 @@
       if (ctx.state === "suspended" && typeof ctx.resume === "function") {
         resumeFallbackTimer = setTimeout(done, 650);
         ctx.resume().then(function() {
-          if (resumeFallbackTimer) {
-            clearTimeout(resumeFallbackTimer);
-            resumeFallbackTimer = null;
-          }
+          if (resumeFallbackTimer) { clearTimeout(resumeFallbackTimer); resumeFallbackTimer = null; }
           scheduleNotes();
         }).catch(function() {
           done();
         });
       } else {
         scheduleNotes();
+      }
+    }
+
+    function clearSubpage() {
+      document.querySelectorAll("[data-subpage-asset]").forEach(function(el) {
+        el.remove();
+      });
+      subpageView.innerHTML = "";
+      subpageView.style.display = "none";
+      homeStyle.disabled = false;
+      homeView.style.display = "";
+      document.title = "จดแกง • จดน้ำแข็ง";
+      if (themeMeta) themeMeta.setAttribute("content", "#f4f6f8");
+      document.documentElement.style.removeProperty("--ref-panel-h");
+      window.scrollTo(0, 0);
+      resetHomeState();
+    }
+
+    async function loadSubpage(url, pageKey, updateHash) {
+      try {
+        var res = await fetch(url, { cache: "no-cache" });
+        if (!res.ok) throw new Error("fetch failed");
+        var html = await res.text();
+        var doc = new DOMParser().parseFromString(html, "text/html");
+
+        // ล้างหน้าย่อยเก่าก่อน
+        document.querySelectorAll("[data-subpage-asset]").forEach(function(el) {
+          el.remove();
+        });
+        subpageView.innerHTML = "";
+
+        // สลับ CSS ไปใช้ของหน้าย่อย
+        homeStyle.disabled = true;
+        doc.head.querySelectorAll("style").forEach(function(st) {
+          var newStyle = document.createElement("style");
+          newStyle.setAttribute("data-subpage-asset", "1");
+          newStyle.textContent = st.textContent;
+          document.head.appendChild(newStyle);
+        });
+
+        // อัปเดต title และสีแถบด้านบนมือถือ
+        if (doc.title) document.title = doc.title;
+        var subTheme = doc.querySelector('meta[name="theme-color"]');
+        if (themeMeta && subTheme) {
+          themeMeta.setAttribute("content", subTheme.getAttribute("content"));
+        }
+
+        // ซ่อนหน้าแรก แล้วเอาเนื้อหาหน้าย่อยมาวาง
+        homeView.style.display = "none";
+        subpageView.style.display = "block";
+
+        var scriptsToRun = [];
+        Array.from(doc.body.childNodes).forEach(function(node) {
+          if (node.tagName === "SCRIPT") {
+            if (!node.getAttribute("src")) {
+              scriptsToRun.push(node.textContent);
+            }
+          } else {
+            subpageView.appendChild(document.importNode(node, true));
+          }
+        });
+
+        // ดักปุ่ม "← กลับหน้าแรก" ให้สลับกลับแทนการโหลดหน้าใหม่
+        subpageView.querySelectorAll('a[href="index.html"]').forEach(function(backLink) {
+          backLink.addEventListener("click", function(ev) {
+            ev.preventDefault();
+            if (window.location.hash) {
+              window.location.hash = "";
+            } else {
+              clearSubpage();
+            }
+          });
+        });
+
+        // รันสคริปต์ของหน้าย่อยในกรอบแยก กันตัวแปรชนกัน
+        scriptsToRun.forEach(function(code) {
+          var s = document.createElement("script");
+          s.setAttribute("data-subpage-asset", "1");
+          s.textContent = "(function(){\n" + code + "\n})();";
+          document.body.appendChild(s);
+        });
+
+        if (updateHash && window.location.hash !== "#" + pageKey) {
+          history.pushState({ page: pageKey }, "", "#" + pageKey);
+        }
+        window.scrollTo(0, 0);
+        resetHomeState();
+      } catch (err) {
+        // กรณีโหลดผ่าน fetch ไม่ได้ ให้เปิดหน้าแบบปกติแทน
+        window.location.href = url;
       }
     }
 
@@ -267,20 +365,38 @@
         isNavigating = true;
         var targetUrl = btn.getAttribute("href");
         var mode = btn.getAttribute("data-sound");
+        var pageKey = btn.getAttribute("data-page");
         btn.classList.add("is-pressed");
         playThreeBeatAndWait(mode, function() {
-          window.location.href = targetUrl;
+          loadSubpage(targetUrl, pageKey, true);
         });
       });
     });
 
-    // รีเซ็ตทุกครั้งที่กดย้อนกลับมา หรือสลับแท็บกลับมาหน้านี้
+    window.addEventListener("hashchange", function() {
+      var h = window.location.hash;
+      if (h === "#ice") {
+        loadSubpage("ice.html", "ice", false);
+      } else if (h === "#curry") {
+        loadSubpage("curry.html", "curry", false);
+      } else {
+        clearSubpage();
+      }
+    });
+
     window.addEventListener("pageshow", resetHomeState);
     document.addEventListener("visibilitychange", function() {
-      if (document.visibilityState === "visible") {
+      if (document.visibilityState === "visible" && homeView.style.display !== "none") {
         resetHomeState();
       }
     });
+
+    // รองรับกรณีรีเฟรชหน้าตอนค้างอยู่ที่ #ice หรือ #curry
+    if (window.location.hash === "#ice") {
+      loadSubpage("ice.html", "ice", false);
+    } else if (window.location.hash === "#curry") {
+      loadSubpage("curry.html", "curry", false);
+    }
   </script>
 </body>
 </html>
