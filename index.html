@@ -342,7 +342,7 @@
     .cat-toggle-btn.active-savory { background: var(--accent-soft); border-color: var(--accent-dark); color: var(--accent-dark); }
     .cat-toggle-btn.active-sweet { background: var(--sweet-soft); border-color: var(--sweet); color: var(--sweet); }
 
-    /* กล่องเมนูที่ใช้บ่อย & กล่องรายการทั้งหมด (ลดกรอบซ้อน เหลือแค่เส้นคั่นบาง ๆ ด้านใน) */
+    /* กล่องเมนูที่ใช้บ่อย & กล่องรายการทั้งหมด */
     .freq-box,
     .all-menus-box {
       border: 1.5px solid var(--border);
@@ -526,7 +526,7 @@
     .menu-chip.selected .check-box { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
     .menu-chip.sweet-chip.selected .check-box { background: var(--sweet); border-color: var(--sweet); color: #ffffff; }
 
-    /* ===== ดีไซน์ใบเมนูสไตล์ Minimal Clean (ส่งเข้า LINE อ่านง่าย ไม่หรูเกินไป) ===== */
+    /* ===== ดีไซน์ใบเมนูสไตล์ Minimal Clear (สีชัด อ่านง่ายใน LINE) ===== */
     .preview-wrap {
       width: 100%;
       margin: 0 auto;
@@ -542,42 +542,44 @@
     #capture-card {
       width: 100%;
       background: #ffffff;
-      border: 1px solid #dfe6e1;
+      border: 1px solid #cddad1;
+      border-top: 5px solid #14532d;
       border-radius: 0;
       padding: 0;
-      box-shadow: 0 4px 16px rgba(20, 38, 28, 0.06);
+      box-shadow: 0 4px 16px rgba(20, 38, 28, 0.08);
     }
 
     #capture-card.is-capturing {
       box-shadow: none !important;
-      border-color: #e4ebe6;
+      border-color: #d6e2d9;
+      border-top: 5px solid #14532d;
     }
 
     .capture-inner-frame {
       background: #ffffff;
-      padding: 20px 16px 22px;
+      padding: 18px 16px 20px;
     }
 
     .capture-header {
       text-align: center;
       padding: 0 0 12px;
       margin-bottom: 14px;
-      border-bottom: 1px solid #e3eae5;
+      border-bottom: 1.5px solid #d5e2d9;
     }
 
     .capture-title {
-      font-size: clamp(22px, 5.4vw, 26px);
+      font-size: clamp(23px, 5.6vw, 27px);
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #14532d;
+      color: #0f4725;
       margin: 0 0 4px 0;
       line-height: 1.2;
     }
 
     .capture-date {
-      font-size: 13px;
-      font-weight: 500;
-      color: #5f6f65;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #425549;
       margin: 0;
     }
 
@@ -587,34 +589,41 @@
 
     .capture-group-title {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
-      color: #14532d;
-      padding: 0 0 5px 0;
+      color: #0f4725;
+      background: #e2f1e7;
+      border-left: 4px solid #14532d;
+      padding: 6px 10px;
       margin: 0 0 8px 0;
-      border-bottom: 1.5px solid #d7e4dc;
+      border-radius: 0 6px 6px 0;
     }
 
     .capture-group-title .cap-group-count {
-      font-size: 12px;
-      font-weight: 600;
-      color: #64756a;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #14532d;
     }
 
     .capture-group-title.sweet {
-      color: #c2410c;
-      border-bottom-color: #f6d5bc;
+      color: #9a3412;
+      background: #ffe8d1;
+      border-left-color: #c2410c;
+    }
+
+    .capture-group-title.sweet .cap-group-count {
+      color: #9a3412;
     }
 
     .capture-list {
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 0 2px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px 14px;
+      gap: 0 16px;
     }
 
     .capture-list li {
@@ -622,16 +631,21 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 4px;
-      padding: 2px 0;
-      line-height: 1.32;
+      padding: 6px 0;
+      border-bottom: 1px solid #e6eee8;
+      line-height: 1.3;
       word-break: keep-all;
       overflow-wrap: break-word;
+    }
+
+    .capture-group.sweet-group .capture-list li {
+      border-bottom-color: #f6e2d0;
     }
 
     .cap-item-left {
       display: flex;
       align-items: flex-start;
-      gap: 4px;
+      gap: 5px;
       min-width: 0;
       flex: 1;
     }
@@ -639,18 +653,21 @@
     .cap-num {
       flex-shrink: 0;
       font-size: clamp(13px, 3.2vw, 14px);
-      font-weight: 600;
-      color: #64756a;
-      min-width: 18px;
+      font-weight: 700;
+      color: #14532d;
+      min-width: 24px;
+      text-align: right;
       font-variant-numeric: tabular-nums;
     }
 
-    .capture-group.sweet-group .cap-num { color: #b45309; }
+    .capture-group.sweet-group .cap-num {
+      color: #c2410c;
+    }
 
     .cap-name {
       font-size: clamp(13.5px, 3.4vw, 15px);
       font-weight: 600;
-      color: #1c2821;
+      color: #111b15;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
@@ -660,9 +677,9 @@
       margin-left: 4px;
       font-size: 11px;
       font-weight: 700;
-      color: #14532d;
-      background: #e9f3ed;
-      padding: 0 5px;
+      color: #0f4725;
+      background: #d8efe0;
+      padding: 0 6px;
       border-radius: 999px;
       white-space: nowrap;
       vertical-align: middle;
@@ -670,7 +687,7 @@
 
     .capture-group.sweet-group .cap-price-badge {
       color: #9a3412;
-      background: #ffedd5;
+      background: #fed7aa;
     }
 
     .btn-del-card-item {
@@ -821,7 +838,7 @@
 
     @media (max-width: 359px) {
       .menu-chip { padding: 8px 6px; font-size: 12.5px; }
-      .capture-list { gap: 6px 8px; }
+      .capture-list { gap: 0 8px; }
       .cap-name { font-size: 13px; }
     }
 
@@ -837,8 +854,8 @@
       .preview-wrap {
         max-width: 640px;
       }
-      .capture-inner-frame { padding: 24px 22px 26px; }
-      .capture-list { gap: 8px 18px; }
+      .capture-inner-frame { padding: 22px 22px 24px; }
+      .capture-list { gap: 0 20px; }
     }
 
     @media (min-width: 960px) {
@@ -1404,7 +1421,6 @@
     var refStartX = 0;
     var refDeltaX = 0;
 
-    // สถานะซูมด้วย 2 นิ้วและการแพนตอนซูม
     var refZoom = 1;
     var refPanX = 0;
     var refPanY = 0;
@@ -1568,7 +1584,6 @@
       }
 
       if (total > 1) {
-        // Clone รูปแรกต่อท้ายเพื่อให้ปัดซ้าย–ขวาต่อเนื่องไม่สะดุด
         refTrack.appendChild(createRefSlide(refImages[0], 0));
         refDotsWrap.classList.add("show");
         for (var d = 0; d < total; d++) {
