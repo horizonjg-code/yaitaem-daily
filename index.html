@@ -324,6 +324,102 @@
       touch-action: manipulation;
     }
 
+    /* ===== แถบพรีวิวจับคู่คำจากไมค์/ช่องพิมพ์ ===== */
+    .smart-match-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #cbd9cf;
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    .smart-match-box.show { display: block; }
+
+    .smart-match-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .smart-match-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .btn-select-all-matched {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-dark);
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-select-all-matched:disabled {
+      background: #cbd5d0;
+      color: #4b5d52;
+      cursor: default;
+    }
+
+    .smart-match-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .match-chip {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #9cc2aa;
+      background: #f2f8f4;
+      color: var(--accent-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      touch-action: manipulation;
+    }
+
+    .match-chip.is-sweet {
+      border-color: #fdba74;
+      background: #fff7ed;
+      color: var(--sweet);
+    }
+
+    .match-chip.is-selected {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .match-chip.is-sweet.is-selected {
+      background: var(--sweet);
+      border-color: var(--sweet);
+      color: #ffffff;
+    }
+
+    .smart-leftover-note {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #e2ebe5;
+      font-size: 12px;
+      color: #9a3412;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
     .cat-toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
     .cat-toggle-btn {
@@ -919,9 +1015,20 @@
     <div class="add-box">
       <div class="add-box-title">เพิ่มเมนู</div>
       <div class="add-row">
-        <input type="text" id="custom-input" class="add-input" placeholder="พูดไมค์หรือพิมพ์ชื่อเมนู..." />
+        <input type="text" id="custom-input" class="add-input" placeholder="พูดไมค์ต่อเนื่องหลายอย่าง หรือพิมพ์ชื่อเมนู..." autocomplete="off" />
         <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
       </div>
+
+      <!-- แถบพรีวิวเมนูที่จับคู่เจอจากช่องพิมพ์/ไมค์ -->
+      <div class="smart-match-box" id="smart-match-box">
+        <div class="smart-match-head">
+          <span class="smart-match-label" id="smart-match-label">จับคู่เจอ 0 อย่าง</span>
+          <button type="button" class="btn-select-all-matched" id="btn-select-all-matched">เลือกทั้งหมด</button>
+        </div>
+        <div class="smart-match-chips" id="smart-match-chips"></div>
+        <div class="smart-leftover-note" id="smart-leftover-note" style="display:none"></div>
+      </div>
+
       <div class="cat-toggle-row">
         <button type="button" class="cat-toggle-btn active-savory" id="pick-savory">แกง / ต้ม / ผัด</button>
         <button type="button" class="cat-toggle-btn" id="pick-sweet">ขนมหวาน</button>
@@ -1294,6 +1401,222 @@
     var activePriceItem = null;
     var isAllMenusExpanded = false;
     var isFreqExpanded = true;
+
+    // ===== ระบบจับคู่คำจากไมค์ / พิมพ์ต่อเนื่องหลายเมนู =====
+    var SPEECH_TYPO_RULES = [
+      [/กระเพรา/g, "กะเพรา"],
+      [/ปลากะพง/g, "ปลากระพง"],
+      [/กะหล่ำปลี/g, "กระหล่ำปลี"],
+      [/ถั่วแปบ/g, "ถั่วแปป"],
+      [/ขี้เหลก/g, "ขี้เหล็ก"],
+      [/กระทิ/g, "กะทิ"],
+      [/พะโล(?!้)/g, "พะโล้"],
+      [/มะพร้าวอ่อน/g, "มะพร้าวอ่อน"]
+    ];
+
+    function normalizeThaiForMatch(str) {
+      var s = String(str || "").toLowerCase();
+      for (var i = 0; i < SPEECH_TYPO_RULES.length; i++) {
+        s = s.replace(SPEECH_TYPO_RULES[i][0], SPEECH_TYPO_RULES[i][1]);
+      }
+      return s.replace(/[\s,،.·\/|\n\r\t]+/g, "");
+    }
+
+    function normalizeTextWithDisplay(rawText) {
+      // แปลงคำเพี้ยนบนข้อความที่แยกคำด้วยช่องว่างไว้ เพื่อให้ดึงคำที่เหลืออ่านง่าย
+      var clean = String(rawText || "");
+      for (var i = 0; i < SPEECH_TYPO_RULES.length; i++) {
+        clean = clean.replace(SPEECH_TYPO_RULES[i][0], SPEECH_TYPO_RULES[i][1]);
+      }
+      // ตัดเครื่องหมายคั่นทั่วไปให้เป็นช่องว่าง
+      clean = clean.replace(/[,،.·\/|\n\r\t]+/g, " ");
+      return clean;
+    }
+
+    function buildMatchIndex() {
+      var list = [];
+      savoryItems.forEach(function(name) {
+        list.push({ name: name, norm: normalizeThaiForMatch(name), isSweet: false });
+      });
+      sweetItems.forEach(function(name) {
+        list.push({ name: name, norm: normalizeThaiForMatch(name), isSweet: true });
+      });
+      // เรียงจากชื่อยาวไปสั้นเสมอ เพื่อกันการจับคำสั้นตัดหน้าคำเต็ม
+      list.sort(function(a, b) {
+        if (b.norm.length !== a.norm.length) return b.norm.length - a.norm.length;
+        return a.name.localeCompare(b.name, "th");
+      });
+      return list;
+    }
+
+    function parseVoiceInputMatches(rawInput) {
+      var raw = String(rawInput || "").trim();
+      if (!raw) return { matches: [], leftover: "" };
+
+      var typoFixed = normalizeTextWithDisplay(raw);
+      var compact = "";
+      var compactToOrigIdx = [];
+      for (var i = 0; i < typoFixed.length; i++) {
+        var ch = typoFixed[i];
+        if (!/\s/.test(ch)) {
+          compact += ch.toLowerCase();
+          compactToOrigIdx.push(i);
+        }
+      }
+
+      if (!compact) return { matches: [], leftover: "" };
+
+      var catalog = buildMatchIndex();
+      var usedCompact = new Array(compact.length).fill(false);
+      var foundWithPos = [];
+
+      for (var c = 0; c < catalog.length; c++) {
+        var item = catalog[c];
+        if (!item.norm) continue;
+        var searchFrom = 0;
+        while (searchFrom <= compact.length - item.norm.length) {
+          var idx = compact.indexOf(item.norm, searchFrom);
+          if (idx === -1) break;
+          var overlaps = false;
+          for (var k = idx; k < idx + item.norm.length; k++) {
+            if (usedCompact[k]) { overlaps = true; break; }
+          }
+          if (!overlaps) {
+            for (var m = idx; m < idx + item.norm.length; m++) {
+              usedCompact[m] = true;
+            }
+            foundWithPos.push({
+              pos: idx,
+              name: item.name,
+              isSweet: item.isSweet
+            });
+          }
+          searchFrom = idx + item.norm.length;
+        }
+      }
+
+      // เรียงผลลัพธ์ตามลำดับที่พูดจริง และตัดชื่อซ้ำในรอบเดียวกัน
+      foundWithPos.sort(function(a, b) { return a.pos - b.pos; });
+      var seenNames = new Set();
+      var matches = [];
+      foundWithPos.forEach(function(entry) {
+        if (!seenNames.has(entry.name)) {
+          seenNames.add(entry.name);
+          matches.push({ name: entry.name, isSweet: entry.isSweet });
+        }
+      });
+
+      // สร้างข้อความส่วนที่ยังจับคู่ไม่เจอ
+      var usedOrig = new Array(typoFixed.length).fill(false);
+      for (var u = 0; u < usedCompact.length; u++) {
+        if (usedCompact[u]) {
+          usedOrig[compactToOrigIdx[u]] = true;
+        }
+      }
+      var leftoverRaw = "";
+      for (var j = 0; j < typoFixed.length; j++) {
+        leftoverRaw += usedOrig[j] ? " " : typoFixed[j];
+      }
+      // ตัดคำเชื่อมที่คนมักพูดแทรกออก
+      var leftover = leftoverRaw
+        .replace(/(^|\s+)(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ)(\s+|$)/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      // กรณีไม่มีช่องว่างเลยและมีคำเชื่อมติดอยู่ด้านหน้า/ท้าย
+      if (leftover && matches.length > 0) {
+        leftover = leftover.replace(/^(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ)+/, "").replace(/(และ|แล้วก็|แล้ว|กับ)+$/, "").trim();
+      }
+
+      return { matches: matches, leftover: leftover };
+    }
+
+    var latestParsedMatches = { matches: [], leftover: "" };
+
+    function renderSmartMatchPreview() {
+      var inputEl = document.getElementById("custom-input");
+      var boxEl = document.getElementById("smart-match-box");
+      var labelEl = document.getElementById("smart-match-label");
+      var chipsEl = document.getElementById("smart-match-chips");
+      var selectAllBtn = document.getElementById("btn-select-all-matched");
+      var leftoverEl = document.getElementById("smart-leftover-note");
+
+      var parsed = parseVoiceInputMatches(inputEl.value);
+      latestParsedMatches = parsed;
+
+      if (parsed.matches.length === 0) {
+        boxEl.classList.remove("show");
+        chipsEl.innerHTML = "";
+        leftoverEl.style.display = "none";
+        return;
+      }
+
+      boxEl.classList.add("show");
+      var unselectedCount = 0;
+      chipsEl.innerHTML = "";
+
+      parsed.matches.forEach(function(item) {
+        var isSel = item.isSweet ? selectedSweet.has(item.name) : selectedSavory.has(item.name);
+        if (!isSel) unselectedCount += 1;
+
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "match-chip" + (item.isSweet ? " is-sweet" : "") + (isSel ? " is-selected" : "");
+        chip.textContent = (isSel ? "✓ " : "") + item.name;
+        chip.addEventListener("click", function() {
+          if (item.isSweet) {
+            if (selectedSweet.has(item.name)) { selectedSweet.delete(item.name); playDailySound("unselect"); }
+            else { selectedSweet.add(item.name); playDailySound("select"); }
+          } else {
+            if (selectedSavory.has(item.name)) { selectedSavory.delete(item.name); playDailySound("unselect"); }
+            else { selectedSavory.add(item.name); playDailySound("select"); }
+          }
+          renderAll();
+        });
+        chipsEl.appendChild(chip);
+      });
+
+      labelEl.textContent = "จับคู่เจอ " + parsed.matches.length + " อย่าง";
+      if (unselectedCount > 0) {
+        selectAllBtn.disabled = false;
+        selectAllBtn.textContent = "เลือก " + parsed.matches.length + " อย่าง";
+      } else {
+        selectAllBtn.disabled = true;
+        selectAllBtn.textContent = "เลือกครบแล้ว";
+      }
+
+      if (parsed.leftover) {
+        leftoverEl.style.display = "block";
+        leftoverEl.textContent = 'ยังไม่เจอในรายการ: "' + parsed.leftover + '"';
+      } else {
+        leftoverEl.style.display = "none";
+        leftoverEl.textContent = "";
+      }
+    }
+
+    function applyAllMatchedItems() {
+      var inputEl = document.getElementById("custom-input");
+      var parsed = parseVoiceInputMatches(inputEl.value);
+      if (parsed.matches.length === 0) return false;
+
+      parsed.matches.forEach(function(item) {
+        if (item.isSweet) selectedSweet.add(item.name);
+        else selectedSavory.add(item.name);
+      });
+
+      playDailySound("confirm");
+
+      if (parsed.leftover) {
+        inputEl.value = parsed.leftover;
+        renderAll();
+        showToast("เลือก " + parsed.matches.length + " อย่างแล้ว • เหลือคำที่ไม่เจอ");
+      } else {
+        inputEl.value = "";
+        renderAll();
+        showToast("เลือก " + parsed.matches.length + " อย่างเรียบร้อย");
+      }
+      return true;
+    }
 
     function getHistoryObject() {
       try {
@@ -1815,7 +2138,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 1800);
+      showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2000);
     }
 
     function openPriceModal(name, isSweet) {
@@ -2026,6 +2349,7 @@
       renderGrid("grid-savory", savoryItems, selectedSavory, false);
       renderGrid("grid-sweet", sweetItems, selectedSweet, true);
       renderCard();
+      renderSmartMatchPreview();
     }
 
     document.querySelectorAll(".price-circle-btn").forEach(function(btn) {
@@ -2074,6 +2398,12 @@
       var input = document.getElementById("custom-input");
       var val = input.value.trim();
       if (!val) { showToast("พิมพ์หรือพูดชื่อเมนูก่อนนะครับ"); return; }
+
+      // ถ้าจับคู่เมนูเดิมได้ ให้ติ๊กเลือกของเดิมก่อน (ไม่สร้างซ้ำ) และเหลือคำที่ไม่เจอค้างไว้ในช่อง
+      if (applyAllMatchedItems()) {
+        return;
+      }
+
       if (customCategory === "savory") {
         if (savoryItems.indexOf(val) === -1) {
           savoryItems.push(val);
@@ -2097,6 +2427,10 @@
       input.focus();
     }
 
+    document.getElementById("custom-input").addEventListener("input", renderSmartMatchPreview);
+    document.getElementById("btn-select-all-matched").addEventListener("click", function() {
+      applyAllMatchedItems();
+    });
     document.getElementById("btn-add-custom").addEventListener("click", addCustomItem);
     document.getElementById("custom-input").addEventListener("keydown", function(e) {
       if (e.key === "Enter") addCustomItem();
