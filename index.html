@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#f4f6f8" />
-  <title>จดแกง • จดน้ำแข็ง</title>
-  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f0f9ff" />
+  <title>จดน้ำแข็ง</title>
   <link rel="icon" type="image/png" href="images/daily-icon-192.png" />
   <link rel="apple-touch-icon" href="images/daily-icon.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="จดแกง" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <style id="home-style">
+  <style>
+    :root {
+      --ice: #0284c7;
+      --ice-dark: #0369a1;
+      --ice-soft: #e0f2fe;
+      --ice-bg: #f0f9ff;
+      --ice-border: #bae6fd;
+      --ice-ring: rgba(2, 132, 199, 0.22);
+      --text-primary: #14261c;
+      --text-secondary: #52665a;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -24,385 +33,909 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100%;
-      background: #f4f6f8;
-      color: #14171c;
+      overflow-x: hidden;
+      background: var(--ice-bg);
+      color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(14px, 1.8vw, 16px);
+      line-height: 1.35;
     }
 
     body {
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      min-height: 100dvh;
-      text-align: center;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) clamp(8px, 2.4vw, 20px) calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
-    .home-title {
-      margin: 0 0 42px 0;
-      font-size: clamp(26px, 6.2vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .home-circles {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 48px;
+    .top-nav {
       width: 100%;
+      max-width: 640px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .home-circle-btn {
-      width: clamp(164px, 44vw, 186px);
-      height: clamp(164px, 44vw, 186px);
-      border-radius: 50%;
-      border: 4px solid #ffffff;
-      display: flex;
-      flex-direction: column;
+    .btn-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--ice-border);
+      background: #ffffff;
+      color: var(--ice-dark);
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    .btn-sound-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--ice-border);
+      background: #ffffff;
+      color: var(--ice-dark);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      color: #ffffff;
-      text-decoration: none;
       cursor: pointer;
+      padding: 0;
       touch-action: manipulation;
-      transition: transform 0.14s ease, box-shadow 0.18s ease;
     }
 
-    .home-circle-btn:active,
-    .home-circle-btn.is-pressed {
-      transform: scale(0.94);
+    .btn-sound-toggle.is-muted {
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      background: #f8fafc;
     }
 
-    .home-circle-btn.curry {
-      background: linear-gradient(145deg, #1b6b3a, #14532d);
-      box-shadow: 0 12px 28px rgba(20, 83, 45, 0.28);
+    .btn-sound-toggle .icon-on { display: block; }
+    .btn-sound-toggle .icon-off { display: none; }
+    .btn-sound-toggle.is-muted .icon-on { display: none; }
+    .btn-sound-toggle.is-muted .icon-off { display: block; }
+
+    .card {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      padding: clamp(12px, 2.8vw, 16px) clamp(10px, 2.5vw, 14px);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
     }
 
-    .home-circle-btn.ice {
-      background: linear-gradient(145deg, #0ea5e9, #0284c7);
-      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.28);
+    .ice-item-card {
+      background: #f8fbfe;
+      border: 1.5px solid var(--ice-border);
+      border-radius: var(--radius-md);
+      padding: 13px 12px 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .home-circle-label {
-      font-size: clamp(21px, 5vw, 24px);
+    .ice-item-card:last-child { margin-bottom: 0; }
+
+    .ice-item-card.has-qty {
+      background: #ffffff;
+      border-color: var(--ice);
+      box-shadow: 0 0 0 2px var(--ice-ring);
+    }
+
+    .ice-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ice-item-name {
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
+      color: #0c4a6e;
     }
+
+    .ice-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ice-step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ice);
+      background: var(--ice-soft);
+      color: var(--ice-dark);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    .ice-step-btn:active {
+      background: var(--ice);
+      color: #ffffff;
+      transform: scale(0.93);
+    }
+
+    .ice-qty-input {
+      width: 56px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ice-border);
+      background: #ffffff;
+      color: var(--ice-dark);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      padding: 0 4px;
+    }
+
+    .ice-qty-input:focus { outline: none; border-color: var(--ice); }
+
+    .ice-unit-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .ice-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 2px 0;
+    }
+
+    .ice-range-edge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
+      min-width: 24px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ปิดการแตะโดนรางแล้วกระโดด ให้จับลากได้เฉพาะที่ปุ่มกลม */
+    .ice-range-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      touch-action: pan-y;
+      pointer-events: none;
+    }
+
+    .ice-range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ice);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    .ice-range-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ice);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    .ice-range-slider.is-dragging::-webkit-slider-thumb {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.24), 0 3px 10px rgba(2, 132, 199, 0.4);
+      cursor: grabbing;
+    }
+
+    .ice-range-slider.is-dragging::-moz-range-thumb {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.24), 0 3px 10px rgba(2, 132, 199, 0.4);
+      cursor: grabbing;
+    }
+
+    /* ===== ตัวอย่างใบสั่งส่ง LINE ===== */
+    .preview-wrap { width: 100%; max-width: 640px; margin: 0 auto; }
+    .preview-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 4px 4px 6px; }
+
+    #ice-capture-card {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--ice-border);
+      border-top: 5px solid var(--ice);
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.1);
+    }
+
+    #ice-capture-card.is-capturing {
+      box-shadow: none !important;
+      border-color: var(--ice-border);
+      border-top: 5px solid var(--ice);
+    }
+
+    .capture-inner-frame { padding: 18px 16px 20px; background: #ffffff; }
+
+    .capture-header {
+      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--ice-border);
+    }
+
+    .capture-title {
+      font-size: clamp(23px, 5.6vw, 27px);
+      font-weight: 800;
+      color: var(--ice-dark);
+      margin: 0 0 4px;
+    }
+
+    .capture-date { font-size: 13.5px; font-weight: 600; color: #475569; margin: 0; }
+
+    .capture-group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ice-dark);
+      background: var(--ice-soft);
+      border-left: 4px solid var(--ice);
+      padding: 6px 10px;
+      margin: 0 0 8px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .cap-group-count { font-size: 12.5px; font-weight: 700; }
+
+    .capture-list { list-style: none; margin: 0; padding: 0 2px; }
+
+    .capture-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 2px;
+      border-bottom: 1px solid #e0f2fe;
+    }
+
+    .cap-item-left { display: flex; align-items: center; gap: 8px; }
+
+    .cap-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ice);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding-bottom: 1px;
+    }
+
+    .cap-name { font-size: 16.5px; font-weight: 700; color: #111b15; }
+
+    .cap-ice-qty {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ice-dark);
+      background: var(--ice-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ice-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--ice-bg);
+      border: 1.5px solid var(--ice-border);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ice-dark);
+    }
+
+    .empty-msg { text-align: center; color: var(--text-secondary); font-size: 14px; padding: 18px 0; }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: rgba(240, 249, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--ice-border);
+      padding: 9px clamp(8px, 2.4vw, 20px) calc(9px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-inner {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--ice-border);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .action-btn.clear { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
+    .action-btn.save { background: var(--ice); border-color: var(--ice); color: #ffffff; font-size: 15.5px; }
+
+    .toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(12, 74, 110, 0.94);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 2000;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <div id="home-view">
-    <h1 class="home-title">ร้านยายแต้ม</h1>
+  <div class="top-nav">
+    <a href="index.html" class="btn-back-home">← กลับหน้าแรก</a>
+    <button type="button" class="btn-sound-toggle" id="sound-toggle-btn" title="เปิด/ปิดเสียงน้ำแข็ง">
+      <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
 
-    <div class="home-circles">
-      <a href="curry.html" class="home-circle-btn curry" data-sound="curry" data-page="curry">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3z"></path>
-          <path d="M2 11h2"></path>
-          <path d="M20 11h2"></path>
-          <path d="M9 5c0 1.5 1 2 1 3"></path>
-          <path d="M14 4c0 1.5 1 2 1 3.5"></path>
-        </svg>
-        <span class="home-circle-label">จดแกง</span>
-      </a>
+  <div class="card">
+    <div id="ice-controls-list"></div>
+  </div>
 
-      <a href="ice.html" class="home-circle-btn ice" data-sound="ice" data-page="ice">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
-          <path d="M12 12l8-4.5"></path>
-          <path d="M12 12v9"></path>
-          <path d="M12 12L4 7.5"></path>
-        </svg>
-        <span class="home-circle-label">จดน้ำแข็ง</span>
-      </a>
+  <div class="preview-wrap">
+    <div class="preview-label">ตัวอย่างภาพที่จะส่งเข้า LINE</div>
+    <div id="ice-capture-card">
+      <div class="capture-inner-frame">
+        <div class="capture-header">
+          <div class="capture-title">รายการสั่งน้ำแข็ง</div>
+          <div class="capture-date" id="ice-card-date"></div>
+        </div>
+        <div id="ice-card-body">
+          <div class="empty-msg">ลากปุ่มกลมที่แถบเลื่อน หรือกดปุ่ม + ด้านบนได้เลย</div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div id="subpage-view" style="display:none; width:100%;"></div>
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="action-btn clear" id="btn-ice-clear">ล้างจำนวน</button>
+      <button type="button" class="action-btn save" id="btn-ice-save">บันทึกภาพ</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    // ===== แชร์ AudioContext ตัวเดียวกันทั้ง 3 หน้า (เสียงไม่หลับตอนเปลี่ยนหน้า) =====
-    var NativeAudioCtx = window.AudioContext || window.webkitAudioContext;
-    var sharedAudioCtx = null;
+    var ICE_ITEMS = [
+      { name: "หลอดใหญ่", min: 50, max: 150 },
+      { name: "หลอดเล็ก", min: 0, max: 50 },
+      { name: "บดละเอียด", min: 0, max: 50 },
+      { name: "บดหยาบ", min: 0, max: 50 }
+    ];
+    var ICE_SLIDER_STEP = 10; // ตอนเอานิ้วลากจะกระโดดทีละ 10
+    var DRAG_START_PX = 10;   // ต้องขยับนิ้วลากเกิน 10px ถึงจะเริ่มเปลี่ยนค่า
+    var THUMB_SIZE_PX = 28;   // ขนาดวงกลมของแถบเลื่อน (ใช้คำนวณปลายเส้นสีน้ำเงิน)
+    var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
 
-    function getSharedAudioCtx() {
-      if (!NativeAudioCtx) return null;
-      if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
-        sharedAudioCtx = new NativeAudioCtx();
+    // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
+    var iceSoundEnabled = true;
+    var iceAudioCtx = null;
+
+    function getIceAudioCtx() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!iceAudioCtx || iceAudioCtx.state === "closed") iceAudioCtx = new AudioCtx();
+      if (iceAudioCtx.state === "suspended" && typeof iceAudioCtx.resume === "function") {
+        iceAudioCtx.resume().catch(function() {});
       }
-      return sharedAudioCtx;
+      return iceAudioCtx;
     }
 
-    if (NativeAudioCtx) {
-      var SharedAudioCtor = function() {
-        return getSharedAudioCtx();
-      };
-      window.AudioContext = SharedAudioCtor;
-      window.webkitAudioContext = SharedAudioCtor;
+    function unlockIceAudioNow() {
+      var ctx = getIceAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+        ctx.resume().catch(function() {});
+      }
+      try {
+        var buf = ctx.createBuffer(1, 1, 22050);
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) {}
     }
 
-    var isNavigating = false;
-    var navTimer = null;
-    var resumeFallbackTimer = null;
-    var homeView = document.getElementById("home-view");
-    var subpageView = document.getElementById("subpage-view");
-    var homeStyle = document.getElementById("home-style");
-    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    function playIceSound(type) {
+      if (!iceSoundEnabled) return;
+      try {
+        var ctx = getIceAudioCtx();
+        if (!ctx) return;
+        var now = ctx.currentTime + 0.005;
 
-    function resetHomeState() {
-      isNavigating = false;
-      if (navTimer) {
-        clearTimeout(navTimer);
-        navTimer = null;
+        function clink(freq, startOffset, dur, vol) {
+          var osc = ctx.createOscillator();
+          var over = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = "sine";
+          over.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          over.frequency.setValueAtTime(freq * 2.71, now + startOffset);
+          g.gain.setValueAtTime(0.0001, now + startOffset);
+          g.gain.exponentialRampToValueAtTime(vol, now + startOffset + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+          var gOver = ctx.createGain();
+          gOver.gain.setValueAtTime(vol * 0.25, now + startOffset);
+          gOver.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur * 0.55);
+          osc.connect(g);
+          over.connect(gOver);
+          gOver.connect(ctx.destination);
+          g.connect(ctx.destination);
+          osc.start(now + startOffset);
+          over.start(now + startOffset);
+          osc.stop(now + startOffset + dur + 0.02);
+          over.stop(now + startOffset + dur + 0.02);
+        }
+
+        function playCrunch() {
+          var bufSize = Math.floor(ctx.sampleRate * 0.16);
+          var buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          var data = buf.getChannelData(0);
+          for (var i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+          }
+          var src = ctx.createBufferSource();
+          src.buffer = buf;
+          var filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(2800, now);
+          filter.Q.setValueAtTime(2.2, now);
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(0.16, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+          src.connect(filter);
+          filter.connect(g);
+          g.connect(ctx.destination);
+          src.start(now);
+        }
+
+        if (type === "plus") {
+          clink(1480 + Math.random() * 160, 0, 0.11, 0.12);
+        } else if (type === "tick") {
+          clink(1760 + Math.random() * 180, 0, 0.075, 0.085);
+        } else if (type === "minus") {
+          clink(980, 0, 0.095, 0.10);
+        } else if (type === "unlock") {
+          clink(1318.5, 0, 0.14, 0.11);
+          clink(1975.5, 0.045, 0.18, 0.10);
+        } else if (type === "clear") {
+          playCrunch();
+        } else if (type === "save") {
+          clink(1046.5, 0, 0.18, 0.11);
+          clink(1318.5, 0.08, 0.22, 0.12);
+          clink(1567.98, 0.16, 0.32, 0.13);
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById("sound-toggle-btn").addEventListener("click", function() {
+      unlockIceAudioNow();
+      iceSoundEnabled = !iceSoundEnabled;
+      this.classList.toggle("is-muted", !iceSoundEnabled);
+      if (iceSoundEnabled) playIceSound("unlock");
+    });
+
+    function getOrderDate() {
+      var d = new Date();
+      if (d.getHours() >= 18) {
+        d.setDate(d.getDate() + 1);
       }
-      if (resumeFallbackTimer) {
-        clearTimeout(resumeFallbackTimer);
-        resumeFallbackTimer = null;
-      }
-      document.querySelectorAll(".home-circle-btn").forEach(function(btn) {
-        btn.classList.remove("is-pressed");
+      return d;
+    }
+
+    function getLocalDateKey() {
+      var d = getOrderDate();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
+    }
+
+    // วาดเส้นสีน้ำเงินให้หยุดตรงกลางปุ่มกลมพอดีทุกตำแหน่ง
+    function updateSliderTrack(slider, val, minVal, maxVal) {
+      var clamped = Math.min(maxVal, Math.max(minVal, val));
+      var pct = ((clamped - minVal) / (maxVal - minVal)) * 100;
+      var offsetPx = (0.5 - pct / 100) * THUMB_SIZE_PX;
+      var stop = "calc(" + pct.toFixed(2) + "% + " + offsetPx.toFixed(2) + "px)";
+      slider.style.background = "linear-gradient(to right, #0284c7 0%, #0284c7 " + stop + ", #e2e8f0 " + stop + ", #e2e8f0 100%)";
+    }
+
+    function calcSliderValue(slider, clientX, minVal, maxVal) {
+      var rect = slider.getBoundingClientRect();
+      var usable = Math.max(1, rect.width - THUMB_SIZE_PX);
+      var ratio = Math.min(1, Math.max(0, (clientX - rect.left - THUMB_SIZE_PX / 2) / usable));
+      var raw = minVal + ratio * (maxVal - minVal);
+      var stepped = Math.round(raw / ICE_SLIDER_STEP) * ICE_SLIDER_STEP;
+      return Math.min(maxVal, Math.max(minVal, stepped));
+    }
+
+    function renderIceControls() {
+      var listEl = document.getElementById("ice-controls-list");
+      listEl.innerHTML = "";
+
+      ICE_ITEMS.forEach(function(item) {
+        var name = item.name;
+        var minVal = item.min;
+        var maxVal = item.max;
+        var qty = iceQty[name] || 0;
+        var card = document.createElement("div");
+        card.className = "ice-item-card" + (qty > 0 ? " has-qty" : "");
+
+        var top = document.createElement("div");
+        top.className = "ice-item-top";
+
+        var label = document.createElement("div");
+        label.className = "ice-item-name";
+        label.textContent = name;
+        top.appendChild(label);
+
+        var stepper = document.createElement("div");
+        stepper.className = "ice-stepper";
+
+        var minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "ice-step-btn";
+        minusBtn.textContent = "−";
+
+        var input = document.createElement("input");
+        input.type = "number";
+        input.inputMode = "numeric";
+        input.min = "0";
+        input.className = "ice-qty-input";
+        input.value = String(qty);
+
+        var plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "ice-step-btn";
+        plusBtn.textContent = "+";
+
+        var unit = document.createElement("span");
+        unit.className = "ice-unit-label";
+        unit.textContent = "ถุง";
+
+        var sliderWrap = document.createElement("div");
+        sliderWrap.className = "ice-slider-wrap";
+
+        var minLbl = document.createElement("span");
+        minLbl.className = "ice-range-edge";
+        minLbl.textContent = String(minVal);
+
+        var slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = String(minVal);
+        slider.max = String(maxVal);
+        slider.step = "1"; // ให้ปุ่มกลมไปจอดตรงเลขจริงอย่าง 24, 25 ได้พอดี
+        slider.value = String(Math.min(maxVal, Math.max(minVal, qty)));
+        slider.className = "ice-range-slider";
+        updateSliderTrack(slider, qty, minVal, maxVal);
+
+        var maxLbl = document.createElement("span");
+        maxLbl.className = "ice-range-edge";
+        maxLbl.textContent = String(maxVal);
+
+        function applyVal(v, silent) {
+          var changed = (iceQty[name] !== v);
+          iceQty[name] = v;
+          input.value = String(v);
+          slider.value = String(Math.min(maxVal, Math.max(minVal, v)));
+          card.classList.toggle("has-qty", v > 0);
+          updateSliderTrack(slider, v, minVal, maxVal);
+          renderIceCard();
+          if (changed && !silent) playIceSound("tick");
+        }
+
+        // รองรับการลากบนคอมด้วยเมาส์ (แตะเฉย ๆ ไม่กระโดด ลากแล้วขยับทีละ 10)
+        var isMouseDragging = false;
+        var mouseStartX = 0;
+
+        slider.addEventListener("mousedown", function(e) {
+          isMouseDragging = false;
+          mouseStartX = e.clientX;
+        });
+
+        slider.addEventListener("input", function() {
+          if (isMouseDragging) {
+            var raw = parseInt(slider.value, 10) || minVal;
+            var stepped = Math.min(maxVal, Math.max(minVal, Math.round(raw / ICE_SLIDER_STEP) * ICE_SLIDER_STEP));
+            applyVal(stepped, false);
+          } else {
+            slider.value = String(Math.min(maxVal, Math.max(minVal, iceQty[name] || 0)));
+          }
+        });
+
+        slider.addEventListener("mousemove", function(e) {
+          if (e.buttons !== 1) return;
+          if (!isMouseDragging && Math.abs(e.clientX - mouseStartX) >= DRAG_START_PX) {
+            isMouseDragging = true;
+            slider.classList.add("is-dragging");
+          }
+        });
+
+        slider.addEventListener("mouseup", function() {
+          isMouseDragging = false;
+          slider.classList.remove("is-dragging");
+        });
+
+        // รองรับมือถือ: ต้องขยับนิ้วลากแนวนอนจริงเท่านั้น แตะโดนเฉย ๆ ค่าไม่เปลี่ยน
+        var isTouchDragging = false;
+        var touchCancelled = false;
+        var startX = 0, startY = 0;
+
+        slider.addEventListener("touchstart", function(e) {
+          if (!e.touches || e.touches.length !== 1) return;
+          unlockIceAudioNow();
+          isTouchDragging = false;
+          touchCancelled = false;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        slider.addEventListener("touchmove", function(e) {
+          if (!e.touches || e.touches.length !== 1 || touchCancelled) return;
+          var cx = e.touches[0].clientX;
+          var cy = e.touches[0].clientY;
+          var dx = Math.abs(cx - startX);
+          var dy = Math.abs(cy - startY);
+
+          if (!isTouchDragging) {
+            if (dy > 12 && dy > dx) {
+              touchCancelled = true;
+              return;
+            }
+            if (dx >= DRAG_START_PX && dx > dy) {
+              isTouchDragging = true;
+              slider.classList.add("is-dragging");
+              if (navigator.vibrate) navigator.vibrate(12);
+            } else {
+              return;
+            }
+          }
+
+          e.preventDefault();
+          applyVal(calcSliderValue(slider, cx, minVal, maxVal), false);
+        }, { passive: false });
+
+        function endTouch() {
+          isTouchDragging = false;
+          touchCancelled = false;
+          slider.classList.remove("is-dragging");
+        }
+
+        slider.addEventListener("touchend", endTouch);
+        slider.addEventListener("touchcancel", endTouch);
+
+        minusBtn.addEventListener("click", function() {
+          unlockIceAudioNow();
+          iceQty[name] = Math.max(0, (iceQty[name] || 0) - 1);
+          playIceSound("minus");
+          renderIceAll();
+        });
+
+        plusBtn.addEventListener("click", function() {
+          unlockIceAudioNow();
+          iceQty[name] = (iceQty[name] || 0) + 1;
+          playIceSound("plus");
+          renderIceAll();
+        });
+
+        input.addEventListener("change", function() {
+          var v = parseInt(input.value, 10);
+          iceQty[name] = (!isNaN(v) && v >= 0) ? v : 0;
+          playIceSound("tick");
+          renderIceAll();
+        });
+
+        stepper.appendChild(minusBtn);
+        stepper.appendChild(input);
+        stepper.appendChild(plusBtn);
+        stepper.appendChild(unit);
+        top.appendChild(stepper);
+        card.appendChild(top);
+
+        sliderWrap.appendChild(minLbl);
+        sliderWrap.appendChild(slider);
+        sliderWrap.appendChild(maxLbl);
+        card.appendChild(sliderWrap);
+
+        listEl.appendChild(card);
       });
     }
 
-    function playThreeBeatAndWait(mode, onDone) {
-      var finished = false;
-      function done() {
-        if (finished) return;
-        finished = true;
-        if (navTimer) { clearTimeout(navTimer); navTimer = null; }
-        if (resumeFallbackTimer) { clearTimeout(resumeFallbackTimer); resumeFallbackTimer = null; }
-        onDone();
-      }
+    function renderIceCard() {
+      var body = document.getElementById("ice-card-body");
+      body.innerHTML = "";
 
-      var ctx = getSharedAudioCtx();
-      if (!ctx) {
-        done();
+      var activeItems = ICE_ITEMS.filter(function(item) {
+        return (iceQty[item.name] || 0) > 0;
+      });
+
+      if (activeItems.length === 0) {
+        body.innerHTML = '<div class="empty-msg">ลากปุ่มกลมที่แถบเลื่อน หรือกดปุ่ม + ด้านบนได้เลย</div>';
         return;
       }
 
-      function scheduleNotes() {
-        try {
-          var now = ctx.currentTime + 0.01;
-          var totalDurationMs = 550;
+      var totalBags = 0;
+      var title = document.createElement("div");
+      title.className = "capture-group-title";
+      title.innerHTML = '<span>รายการน้ำแข็ง</span><span class="cap-group-count">' + activeItems.length + ' อย่าง</span>';
 
-          if (mode === "ice") {
-            // โทนใสกริ๊งสไตล์น้ำแข็ง 3 จังหวะ
-            var iceNotes = [1046.5, 1318.5, 1567.98];
-            iceNotes.forEach(function(freq, i) {
-              var t = now + i * 0.085;
-              var osc = ctx.createOscillator();
-              var over = ctx.createOscillator();
-              var g = ctx.createGain();
-              var gOver = ctx.createGain();
-              osc.type = "sine";
-              over.type = "triangle";
-              osc.frequency.setValueAtTime(freq, t);
-              over.frequency.setValueAtTime(freq * 2.71, t);
-              g.gain.setValueAtTime(0.0001, t);
-              g.gain.exponentialRampToValueAtTime(0.12, t + 0.006);
-              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-              gOver.gain.setValueAtTime(0.03, t);
-              gOver.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
-              osc.connect(g);
-              over.connect(gOver);
-              gOver.connect(ctx.destination);
-              g.connect(ctx.destination);
-              osc.start(t);
-              over.start(t);
-              osc.stop(t + 0.24);
-              over.stop(t + 0.24);
-            });
-            totalDurationMs = 520;
-          } else {
-            // โทนไม้เคาะ/มาริมบา อุ่นทุ้ม 3 จังหวะ (เร-ฟา-ลา ไม่ซ้ำเสียงออเดอร์)
-            var curryNotes = [293.66, 349.23, 440.0];
-            curryNotes.forEach(function(freq, i) {
-              var t = now + i * 0.095;
-              var osc = ctx.createOscillator();
-              var body = ctx.createOscillator();
-              var g = ctx.createGain();
-              var gBody = ctx.createGain();
-              osc.type = "triangle";
-              body.type = "sine";
-              osc.frequency.setValueAtTime(freq, t);
-              osc.frequency.exponentialRampToValueAtTime(freq * 0.985, t + 0.16);
-              body.frequency.setValueAtTime(freq * 0.5, t);
-              g.gain.setValueAtTime(0.0001, t);
-              g.gain.exponentialRampToValueAtTime(0.18, t + 0.008);
-              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
-              gBody.gain.setValueAtTime(0.0001, t);
-              gBody.gain.exponentialRampToValueAtTime(0.09, t + 0.006);
-              gBody.gain.exponentialRampToValueAtTime(0.0001, t + 0.10);
-              osc.connect(g);
-              body.connect(gBody);
-              g.connect(ctx.destination);
-              gBody.connect(ctx.destination);
-              osc.start(t);
-              body.start(t);
-              osc.stop(t + 0.20);
-              body.stop(t + 0.12);
-            });
-            totalDurationMs = 520;
-          }
+      var ul = document.createElement("ul");
+      ul.className = "capture-list";
 
-          navTimer = setTimeout(done, totalDurationMs);
-        } catch (e) {
-          done();
-        }
-      }
+      activeItems.forEach(function(item, idx) {
+        var name = item.name;
+        var q = iceQty[name];
+        totalBags += q;
 
-      if (ctx.state === "suspended" && typeof ctx.resume === "function") {
-        resumeFallbackTimer = setTimeout(done, 650);
-        ctx.resume().then(function() {
-          if (resumeFallbackTimer) { clearTimeout(resumeFallbackTimer); resumeFallbackTimer = null; }
-          scheduleNotes();
-        }).catch(function() {
-          done();
-        });
-      } else {
-        scheduleNotes();
-      }
-    }
+        var li = document.createElement("li");
+        var left = document.createElement("div");
+        left.className = "cap-item-left";
 
-    function clearSubpage() {
-      document.querySelectorAll("[data-subpage-asset]").forEach(function(el) {
-        el.remove();
+        var num = document.createElement("span");
+        num.className = "cap-num";
+        num.textContent = String(idx + 1);
+
+        var nameSpan = document.createElement("span");
+        nameSpan.className = "cap-name";
+        nameSpan.textContent = name;
+
+        left.appendChild(num);
+        left.appendChild(nameSpan);
+
+        var qtyBadge = document.createElement("span");
+        qtyBadge.className = "cap-ice-qty";
+        qtyBadge.textContent = q + " ถุง";
+
+        li.appendChild(left);
+        li.appendChild(qtyBadge);
+        ul.appendChild(li);
       });
-      subpageView.innerHTML = "";
-      subpageView.style.display = "none";
-      homeStyle.disabled = false;
-      homeView.style.display = "";
-      document.title = "จดแกง • จดน้ำแข็ง";
-      if (themeMeta) themeMeta.setAttribute("content", "#f4f6f8");
-      document.documentElement.style.removeProperty("--ref-panel-h");
-      window.scrollTo(0, 0);
-      resetHomeState();
+
+      body.appendChild(title);
+      body.appendChild(ul);
+
+      var totalBar = document.createElement("div");
+      totalBar.className = "ice-total-bar";
+      totalBar.innerHTML = '<span>รวมทั้งหมด</span><span>' + totalBags + ' ถุง</span>';
+      body.appendChild(totalBar);
     }
 
-    async function loadSubpage(url, pageKey, updateHash) {
+    function renderIceAll() {
+      renderIceControls();
+      renderIceCard();
+    }
+
+    document.getElementById("btn-ice-clear").addEventListener("click", function() {
+      unlockIceAudioNow();
+      ICE_ITEMS.forEach(function(item) { iceQty[item.name] = 0; });
+      playIceSound("clear");
+      renderIceAll();
+      showToast("ล้างจำนวนน้ำแข็งแล้ว");
+    });
+
+    document.getElementById("btn-ice-save").addEventListener("click", async function() {
+      unlockIceAudioNow();
+      var total = 0;
+      ICE_ITEMS.forEach(function(item) { total += (iceQty[item.name] || 0); });
+      if (total === 0) {
+        showToast("กรุณาเลือกจำนวนน้ำแข็งก่อนบันทึกภาพ");
+        return;
+      }
+
+      var cardEl = document.getElementById("ice-capture-card");
+      cardEl.classList.add("is-capturing");
       try {
-        var res = await fetch(url, { cache: "no-cache" });
-        if (!res.ok) throw new Error("fetch failed");
-        var html = await res.text();
-        var doc = new DOMParser().parseFromString(html, "text/html");
-
-        // ล้างหน้าย่อยเก่าก่อน
-        document.querySelectorAll("[data-subpage-asset]").forEach(function(el) {
-          el.remove();
-        });
-        subpageView.innerHTML = "";
-
-        // สลับ CSS ไปใช้ของหน้าย่อย
-        homeStyle.disabled = true;
-        doc.head.querySelectorAll("style").forEach(function(st) {
-          var newStyle = document.createElement("style");
-          newStyle.setAttribute("data-subpage-asset", "1");
-          newStyle.textContent = st.textContent;
-          document.head.appendChild(newStyle);
-        });
-
-        // อัปเดต title และสีแถบด้านบนมือถือ
-        if (doc.title) document.title = doc.title;
-        var subTheme = doc.querySelector('meta[name="theme-color"]');
-        if (themeMeta && subTheme) {
-          themeMeta.setAttribute("content", subTheme.getAttribute("content"));
-        }
-
-        // ซ่อนหน้าแรก แล้วเอาเนื้อหาหน้าย่อยมาวาง
-        homeView.style.display = "none";
-        subpageView.style.display = "block";
-
-        var scriptsToRun = [];
-        Array.from(doc.body.childNodes).forEach(function(node) {
-          if (node.tagName === "SCRIPT") {
-            if (!node.getAttribute("src")) {
-              scriptsToRun.push(node.textContent);
-            }
-          } else {
-            subpageView.appendChild(document.importNode(node, true));
+        var canvas = await html2canvas(cardEl, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
+        cardEl.classList.remove("is-capturing");
+        var filename = "ice-" + getLocalDateKey() + ".png";
+        canvas.toBlob(async function(blob) {
+          if (!blob) { showToast("บันทึกภาพไม่สำเร็จ"); return; }
+          playIceSound("save");
+          var file = new File([blob], filename, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], title: "รายการสั่งน้ำแข็ง" }); return; }
+            catch (err) { if (err.name === "AbortError") return; }
           }
-        });
-
-        // ดักปุ่ม "← กลับหน้าแรก" ให้สลับกลับแทนการโหลดหน้าใหม่
-        subpageView.querySelectorAll('a[href="index.html"]').forEach(function(backLink) {
-          backLink.addEventListener("click", function(ev) {
-            ev.preventDefault();
-            if (window.location.hash) {
-              window.location.hash = "";
-            } else {
-              clearSubpage();
-            }
-          });
-        });
-
-        // รันสคริปต์ของหน้าย่อยในกรอบแยก กันตัวแปรชนกัน
-        scriptsToRun.forEach(function(code) {
-          var s = document.createElement("script");
-          s.setAttribute("data-subpage-asset", "1");
-          s.textContent = "(function(){\n" + code + "\n})();";
-          document.body.appendChild(s);
-        });
-
-        if (updateHash && window.location.hash !== "#" + pageKey) {
-          history.pushState({ page: pageKey }, "", "#" + pageKey);
-        }
-        window.scrollTo(0, 0);
-        resetHomeState();
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.download = filename;
+          link.href = url;
+          link.click();
+          setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+          showToast("บันทึกภาพเรียบร้อยแล้ว");
+        }, "image/png");
       } catch (err) {
-        // กรณีโหลดผ่าน fetch ไม่ได้ ให้เปิดหน้าแบบปกติแทน
-        window.location.href = url;
-      }
-    }
-
-    document.querySelectorAll(".home-circle-btn").forEach(function(btn) {
-      btn.addEventListener("click", function(e) {
-        if (isNavigating) {
-          e.preventDefault();
-          return;
-        }
-        e.preventDefault();
-        isNavigating = true;
-        var targetUrl = btn.getAttribute("href");
-        var mode = btn.getAttribute("data-sound");
-        var pageKey = btn.getAttribute("data-page");
-        btn.classList.add("is-pressed");
-        playThreeBeatAndWait(mode, function() {
-          loadSubpage(targetUrl, pageKey, true);
-        });
-      });
-    });
-
-    window.addEventListener("hashchange", function() {
-      var h = window.location.hash;
-      if (h === "#ice") {
-        loadSubpage("ice.html", "ice", false);
-      } else if (h === "#curry") {
-        loadSubpage("curry.html", "curry", false);
-      } else {
-        clearSubpage();
+        cardEl.classList.remove("is-capturing");
+        showToast("บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ");
       }
     });
 
-    window.addEventListener("pageshow", resetHomeState);
-    document.addEventListener("visibilitychange", function() {
-      if (document.visibilityState === "visible" && homeView.style.display !== "none") {
-        resetHomeState();
-      }
+    var thaiDate = getOrderDate().toLocaleDateString("th-TH", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
     });
-
-    // รองรับกรณีรีเฟรชหน้าตอนค้างอยู่ที่ #ice หรือ #curry
-    if (window.location.hash === "#ice") {
-      loadSubpage("ice.html", "ice", false);
-    } else if (window.location.hash === "#curry") {
-      loadSubpage("curry.html", "curry", false);
-    }
+    document.getElementById("ice-card-date").textContent = thaiDate;
+    renderIceAll();
   </script>
 </body>
 </html>
