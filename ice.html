@@ -456,14 +456,16 @@
     var SLIDER_HOLD_MS = 240; // เวลาแตะค้างก่อนเริ่มลากได้ (มิลลิวินาที)
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
 
-    function getTomorrowDate() {
+    function getOrderDate() {
       var d = new Date();
-      d.setDate(d.getDate() + 1);
+      if (d.getHours() >= 18) {
+        d.setDate(d.getDate() + 1);
+      }
       return d;
     }
 
     function getLocalDateKey() {
-      var d = getTomorrowDate();
+      var d = getOrderDate();
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
 
@@ -563,12 +565,10 @@
           renderIceCard();
         }
 
-        // รองรับการลากบนคอมด้วยเมาส์
         slider.addEventListener("input", function() {
           applyVal(parseInt(slider.value, 10) || minVal);
         });
 
-        // กันมือเผลอไปโดนบนมือถือ: ต้องแตะค้างนิดนึงถึงจะลากเปลี่ยนค่าได้
         var holdTimer = null;
         var isUnlocked = false;
         var startX = 0, startY = 0;
@@ -748,7 +748,7 @@
       }
     });
 
-    var thaiDate = "สำหรับ" + getTomorrowDate().toLocaleDateString("th-TH", {
+    var thaiDate = "สำหรับ" + getOrderDate().toLocaleDateString("th-TH", {
       weekday: "long",
       day: "numeric",
       month: "long",
