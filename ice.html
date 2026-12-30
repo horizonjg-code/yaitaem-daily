@@ -16,10 +16,6 @@
       --ice-bg: #f0f9ff;
       --ice-border: #bae6fd;
       --ice-ring: rgba(2, 132, 199, 0.22);
-      --extra: #d97706;
-      --extra-dark: #b45309;
-      --extra-soft: #fef3c7;
-      --extra-border: #fcd34d;
       --text-primary: #14261c;
       --text-secondary: #52665a;
       --radius-lg: 20px;
@@ -132,47 +128,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .ice-title-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
+      margin-bottom: 14px;
     }
 
     .ice-item-name {
       font-size: 17px;
       font-weight: 800;
       color: #0c4a6e;
-      white-space: nowrap;
-    }
-
-    .btn-item-extra {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px dashed var(--extra);
-      background: #fffbeb;
-      color: var(--extra-dark);
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-    }
-
-    .btn-item-extra:active {
-      background: var(--extra-soft);
-      transform: scale(0.95);
     }
 
     .ice-stepper {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
     }
 
     .ice-step-btn {
@@ -229,7 +197,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 2px 2px 0;
+      padding: 4px 2px 0;
     }
 
     .ice-range-edge {
@@ -241,6 +209,7 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* ปิดการแตะโดนรางแล้วกระโดด ให้จับลากได้เฉพาะที่ปุ่มกลม */
     .ice-range-slider {
       flex: 1;
       -webkit-appearance: none;
@@ -250,6 +219,7 @@
       background: #e2e8f0;
       outline: none;
       touch-action: pan-y;
+      pointer-events: none;
     }
 
     .ice-range-slider::-webkit-slider-thumb {
@@ -261,7 +231,8 @@
       background: var(--ice);
       border: 3px solid #ffffff;
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
-      cursor: pointer;
+      cursor: grab;
+      pointer-events: auto;
     }
 
     .ice-range-slider::-moz-range-thumb {
@@ -271,118 +242,20 @@
       background: var(--ice);
       border: 3px solid #ffffff;
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
-      cursor: pointer;
+      cursor: grab;
+      pointer-events: auto;
     }
 
-    .ice-range-slider.is-unlocked::-webkit-slider-thumb {
+    .ice-range-slider.is-dragging::-webkit-slider-thumb {
       transform: scale(1.18);
       box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.24), 0 3px 10px rgba(2, 132, 199, 0.4);
+      cursor: grabbing;
     }
 
-    .ice-range-slider.is-unlocked::-moz-range-thumb {
+    .ice-range-slider.is-dragging::-moz-range-thumb {
       transform: scale(1.18);
       box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.24), 0 3px 10px rgba(2, 132, 199, 0.4);
-    }
-
-    /* ===== แถบหลอดฝากสั่งที่กางเพิ่มในการ์ด ===== */
-    .ice-extra-box {
-      margin-top: 12px;
-      padding: 10px 10px 12px;
-      border-radius: 12px;
-      background: #fffbeb;
-      border: 1.5px solid var(--extra-border);
-    }
-
-    .ice-extra-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .ice-extra-label {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--extra-dark);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .ice-extra-sum-badge {
-      font-size: 11.5px;
-      font-weight: 800;
-      background: #ffffff;
-      border: 1px solid var(--extra-border);
-      color: var(--extra-dark);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .ice-extra-box .ice-step-btn {
-      width: 32px;
-      height: 32px;
-      font-size: 18px;
-      border-color: var(--extra);
-      background: var(--extra-soft);
-      color: var(--extra-dark);
-    }
-
-    .ice-extra-box .ice-step-btn:active {
-      background: var(--extra);
-      color: #ffffff;
-    }
-
-    .ice-extra-box .ice-qty-input {
-      width: 50px;
-      height: 32px;
-      font-size: 16px;
-      border-color: var(--extra-border);
-      color: var(--extra-dark);
-    }
-
-    .ice-extra-box .ice-qty-input:focus {
-      border-color: var(--extra);
-    }
-
-    .btn-close-extra {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1px solid #fecaca;
-      background: #fee2e2;
-      color: #dc2626;
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      margin-left: 2px;
-      flex-shrink: 0;
-      touch-action: manipulation;
-    }
-
-    .ice-range-slider.is-extra::-webkit-slider-thumb {
-      background: var(--extra);
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
-    }
-
-    .ice-range-slider.is-extra::-moz-range-thumb {
-      background: var(--extra);
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
-    }
-
-    .ice-range-slider.is-extra.is-unlocked::-webkit-slider-thumb {
-      box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.24), 0 3px 10px rgba(217, 119, 6, 0.4);
-    }
-
-    .ice-range-slider.is-extra.is-unlocked::-moz-range-thumb {
-      box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.24), 0 3px 10px rgba(217, 119, 6, 0.4);
+      cursor: grabbing;
     }
 
     /* ===== ตัวอย่างใบสั่งส่ง LINE ===== */
@@ -580,7 +453,7 @@
           <div class="capture-date" id="ice-card-date"></div>
         </div>
         <div id="ice-card-body">
-          <div class="empty-msg">แตะค้างที่แถบเลื่อน หรือกดปุ่ม + ด้านบนได้เลย</div>
+          <div class="empty-msg">ลากปุ่มกลมที่แถบเลื่อน หรือกดปุ่ม + ด้านบนได้เลย</div>
         </div>
       </div>
     </div>
@@ -597,16 +470,14 @@
 
   <script>
     var ICE_ITEMS = [
-      { name: "หลอดใหญ่", min: 50, max: 150, extraMax: 100 },
-      { name: "หลอดเล็ก", min: 0, max: 50, extraMax: 50 },
-      { name: "บดละเอียด", min: 0, max: 50, extraMax: 50 },
-      { name: "บดหยาบ", min: 0, max: 50, extraMax: 50 }
+      { name: "หลอดใหญ่", min: 50, max: 150 },
+      { name: "หลอดเล็ก", min: 0, max: 50 },
+      { name: "บดละเอียด", min: 0, max: 50 },
+      { name: "บดหยาบ", min: 0, max: 50 }
     ];
     var ICE_SLIDER_STEP = 10;
-    var SLIDER_HOLD_MS = 150;
+    var DRAG_START_PX = 10; // ต้องขยับนิ้วลากเกิน 10px ถึงจะเริ่มเปลี่ยนค่า (กันเผลอแตะโดน)
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
-    var extraQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
-    var extraOpen = { "หลอดใหญ่": false, "หลอดเล็ก": false, "บดละเอียด": false, "บดหยาบ": false };
 
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
     var iceSoundEnabled = true;
@@ -729,10 +600,6 @@
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
 
-    function getCombinedQty(name) {
-      return (iceQty[name] || 0) + (extraQty[name] || 0);
-    }
-
     function showToast(msg) {
       var el = document.getElementById("toast");
       el.textContent = msg;
@@ -741,12 +608,11 @@
       showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
     }
 
-    function updateSliderTrack(slider, val, minVal, maxVal, color) {
+    function updateSliderTrack(slider, val, minVal, maxVal) {
       var clamped = Math.min(maxVal, Math.max(minVal, val));
       var pct = ((clamped - minVal) / (maxVal - minVal)) * 100;
       if (val === 0 && minVal > 0) pct = 0;
-      var activeColor = color || "#0284c7";
-      slider.style.background = "linear-gradient(to right, " + activeColor + " 0%, " + activeColor + " " + pct + "%, #e2e8f0 " + pct + "%, #e2e8f0 100%)";
+      slider.style.background = "linear-gradient(to right, #0284c7 0%, #0284c7 " + pct + "%, #e2e8f0 " + pct + "%, #e2e8f0 100%)";
     }
 
     function calcSliderValue(slider, clientX, minVal, maxVal) {
@@ -757,52 +623,6 @@
       return Math.min(maxVal, Math.max(minVal, stepped));
     }
 
-    function attachHoldToSlide(slider, minVal, maxVal, onVal) {
-      var holdTimer = null;
-      var isUnlocked = false;
-      var startX = 0, startY = 0;
-
-      slider.addEventListener("touchstart", function(e) {
-        if (!e.touches || e.touches.length !== 1) return;
-        e.preventDefault();
-        unlockIceAudioNow();
-        isUnlocked = false;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        clearTimeout(holdTimer);
-        holdTimer = setTimeout(function() {
-          isUnlocked = true;
-          slider.classList.add("is-unlocked");
-          if (navigator.vibrate) navigator.vibrate(15);
-          playIceSound("unlock");
-          onVal(calcSliderValue(slider, startX, minVal, maxVal), true);
-        }, SLIDER_HOLD_MS);
-      }, { passive: false });
-
-      slider.addEventListener("touchmove", function(e) {
-        if (!e.touches || e.touches.length !== 1) return;
-        var cx = e.touches[0].clientX;
-        var cy = e.touches[0].clientY;
-        if (!isUnlocked) {
-          if (Math.abs(cx - startX) > 10 || Math.abs(cy - startY) > 10) {
-            clearTimeout(holdTimer);
-          }
-          return;
-        }
-        e.preventDefault();
-        onVal(calcSliderValue(slider, cx, minVal, maxVal), false);
-      }, { passive: false });
-
-      function endTouch() {
-        clearTimeout(holdTimer);
-        isUnlocked = false;
-        slider.classList.remove("is-unlocked");
-      }
-
-      slider.addEventListener("touchend", endTouch);
-      slider.addEventListener("touchcancel", endTouch);
-    }
-
     function renderIceControls() {
       var listEl = document.getElementById("ice-controls-list");
       listEl.innerHTML = "";
@@ -811,41 +631,17 @@
         var name = item.name;
         var minVal = item.min;
         var maxVal = item.max;
-        var extraMax = item.extraMax;
         var qty = iceQty[name] || 0;
-        var exQty = extraQty[name] || 0;
-        var isExOpen = !!extraOpen[name];
-        var combined = qty + exQty;
-
         var card = document.createElement("div");
-        card.className = "ice-item-card" + (combined > 0 ? " has-qty" : "");
+        card.className = "ice-item-card" + (qty > 0 ? " has-qty" : "");
 
         var top = document.createElement("div");
         top.className = "ice-item-top";
 
-        var titleGroup = document.createElement("div");
-        titleGroup.className = "ice-title-group";
-
         var label = document.createElement("div");
         label.className = "ice-item-name";
         label.textContent = name;
-        titleGroup.appendChild(label);
-
-        if (!isExOpen) {
-          var addExtraBtn = document.createElement("button");
-          addExtraBtn.type = "button";
-          addExtraBtn.className = "btn-item-extra";
-          addExtraBtn.textContent = "+ ฝาก";
-          addExtraBtn.addEventListener("click", function() {
-            unlockIceAudioNow();
-            extraOpen[name] = true;
-            playIceSound("unlock");
-            renderIceAll();
-          });
-          titleGroup.appendChild(addExtraBtn);
-        }
-
-        top.appendChild(titleGroup);
+        top.appendChild(label);
 
         var stepper = document.createElement("div");
         stepper.className = "ice-stepper";
@@ -885,31 +681,102 @@
         slider.step = String(ICE_SLIDER_STEP);
         slider.value = String(Math.min(maxVal, Math.max(minVal, qty)));
         slider.className = "ice-range-slider";
-        updateSliderTrack(slider, qty, minVal, maxVal, "#0284c7");
+        updateSliderTrack(slider, qty, minVal, maxVal);
 
         var maxLbl = document.createElement("span");
         maxLbl.className = "ice-range-edge";
         maxLbl.textContent = String(maxVal);
 
-        var sumBadgeRef = null;
-
-        function applyMainVal(v, silent) {
+        function applyVal(v, silent) {
           var changed = (iceQty[name] !== v);
           iceQty[name] = v;
           input.value = String(v);
           slider.value = String(Math.min(maxVal, Math.max(minVal, v)));
-          var sumNow = v + (extraQty[name] || 0);
-          card.classList.toggle("has-qty", sumNow > 0);
-          if (sumBadgeRef) sumBadgeRef.textContent = "รวม " + sumNow + " ถุง";
-          updateSliderTrack(slider, v, minVal, maxVal, "#0284c7");
+          card.classList.toggle("has-qty", v > 0);
+          updateSliderTrack(slider, v, minVal, maxVal);
           renderIceCard();
           if (changed && !silent) playIceSound("tick");
         }
 
-        slider.addEventListener("input", function() {
-          applyMainVal(parseInt(slider.value, 10) || minVal, false);
+        // รองรับการลากบนคอมด้วยเมาส์ (แตะเฉย ๆ ไม่กระโดด)
+        var isMouseDragging = false;
+        var mouseStartX = 0;
+
+        slider.addEventListener("mousedown", function(e) {
+          isMouseDragging = false;
+          mouseStartX = e.clientX;
         });
-        attachHoldToSlide(slider, minVal, maxVal, applyMainVal);
+
+        slider.addEventListener("input", function() {
+          if (isMouseDragging) {
+            applyVal(parseInt(slider.value, 10) || minVal, false);
+          } else {
+            // คืนค่าเดิมหากเป็นการคลิกเฉย ๆ
+            slider.value = String(Math.min(maxVal, Math.max(minVal, iceQty[name] || 0)));
+          }
+        });
+
+        slider.addEventListener("mousemove", function(e) {
+          if (e.buttons !== 1) return;
+          if (!isMouseDragging && Math.abs(e.clientX - mouseStartX) >= DRAG_START_PX) {
+            isMouseDragging = true;
+            slider.classList.add("is-dragging");
+          }
+        });
+
+        slider.addEventListener("mouseup", function() {
+          isMouseDragging = false;
+          slider.classList.remove("is-dragging");
+        });
+
+        // รองรับมือถือ: ต้องขยับนิ้วลากแนวนอนจริงเท่านั้น แตะโดนเฉย ๆ ค่าไม่เปลี่ยน
+        var isTouchDragging = false;
+        var touchCancelled = false;
+        var startX = 0, startY = 0;
+
+        slider.addEventListener("touchstart", function(e) {
+          if (!e.touches || e.touches.length !== 1) return;
+          unlockIceAudioNow();
+          isTouchDragging = false;
+          touchCancelled = false;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        slider.addEventListener("touchmove", function(e) {
+          if (!e.touches || e.touches.length !== 1 || touchCancelled) return;
+          var cx = e.touches[0].clientX;
+          var cy = e.touches[0].clientY;
+          var dx = Math.abs(cx - startX);
+          var dy = Math.abs(cy - startY);
+
+          if (!isTouchDragging) {
+            if (dy > 12 && dy > dx) {
+              // ผู้ใช้ตั้งใจไถเลื่อนหน้าจอขึ้นลง
+              touchCancelled = true;
+              return;
+            }
+            if (dx >= DRAG_START_PX && dx > dy) {
+              isTouchDragging = true;
+              slider.classList.add("is-dragging");
+              if (navigator.vibrate) navigator.vibrate(12);
+            } else {
+              return;
+            }
+          }
+
+          e.preventDefault();
+          applyVal(calcSliderValue(slider, cx, minVal, maxVal), false);
+        }, { passive: false });
+
+        function endTouch() {
+          isTouchDragging = false;
+          touchCancelled = false;
+          slider.classList.remove("is-dragging");
+        }
+
+        slider.addEventListener("touchend", endTouch);
+        slider.addEventListener("touchcancel", endTouch);
 
         minusBtn.addEventListener("click", function() {
           unlockIceAudioNow();
@@ -944,134 +811,6 @@
         sliderWrap.appendChild(maxLbl);
         card.appendChild(sliderWrap);
 
-        // ===== แถบหลอดฝากสั่ง (แสดงเมื่อกด + ฝาก ของรายการนี้) =====
-        if (isExOpen) {
-          var exBox = document.createElement("div");
-          exBox.className = "ice-extra-box";
-
-          var exTop = document.createElement("div");
-          exTop.className = "ice-extra-top";
-
-          var exLabel = document.createElement("div");
-          exLabel.className = "ice-extra-label";
-          exLabel.textContent = "ฝากสั่ง";
-
-          var sumBadge = document.createElement("span");
-          sumBadge.className = "ice-extra-sum-badge";
-          sumBadge.textContent = "รวม " + combined + " ถุง";
-          sumBadgeRef = sumBadge;
-          exLabel.appendChild(sumBadge);
-
-          var exStepper = document.createElement("div");
-          exStepper.className = "ice-stepper";
-
-          var exMinus = document.createElement("button");
-          exMinus.type = "button";
-          exMinus.className = "ice-step-btn";
-          exMinus.textContent = "−";
-
-          var exInput = document.createElement("input");
-          exInput.type = "number";
-          exInput.inputMode = "numeric";
-          exInput.min = "0";
-          exInput.className = "ice-qty-input";
-          exInput.value = String(exQty);
-
-          var exPlus = document.createElement("button");
-          exPlus.type = "button";
-          exPlus.className = "ice-step-btn";
-          exPlus.textContent = "+";
-
-          var exClose = document.createElement("button");
-          exClose.type = "button";
-          exClose.className = "btn-close-extra";
-          exClose.textContent = "×";
-          exClose.setAttribute("aria-label", "ลบแถบฝากสั่ง");
-
-          var exSliderWrap = document.createElement("div");
-          exSliderWrap.className = "ice-slider-wrap";
-
-          var exMinLbl = document.createElement("span");
-          exMinLbl.className = "ice-range-edge";
-          exMinLbl.textContent = "0";
-
-          var exSlider = document.createElement("input");
-          exSlider.type = "range";
-          exSlider.min = "0";
-          exSlider.max = String(extraMax);
-          exSlider.step = String(ICE_SLIDER_STEP);
-          exSlider.value = String(Math.min(extraMax, Math.max(0, exQty)));
-          exSlider.className = "ice-range-slider is-extra";
-          updateSliderTrack(exSlider, exQty, 0, extraMax, "#d97706");
-
-          var exMaxLbl = document.createElement("span");
-          exMaxLbl.className = "ice-range-edge";
-          exMaxLbl.textContent = String(extraMax);
-
-          function applyExtraVal(v, silent) {
-            var changed = (extraQty[name] !== v);
-            extraQty[name] = v;
-            exInput.value = String(v);
-            exSlider.value = String(Math.min(extraMax, Math.max(0, v)));
-            var sumNow = (iceQty[name] || 0) + v;
-            card.classList.toggle("has-qty", sumNow > 0);
-            sumBadge.textContent = "รวม " + sumNow + " ถุง";
-            updateSliderTrack(exSlider, v, 0, extraMax, "#d97706");
-            renderIceCard();
-            if (changed && !silent) playIceSound("tick");
-          }
-
-          exSlider.addEventListener("input", function() {
-            applyExtraVal(parseInt(exSlider.value, 10) || 0, false);
-          });
-          attachHoldToSlide(exSlider, 0, extraMax, applyExtraVal);
-
-          exMinus.addEventListener("click", function() {
-            unlockIceAudioNow();
-            extraQty[name] = Math.max(0, (extraQty[name] || 0) - 1);
-            playIceSound("minus");
-            renderIceAll();
-          });
-
-          exPlus.addEventListener("click", function() {
-            unlockIceAudioNow();
-            extraQty[name] = (extraQty[name] || 0) + 1;
-            playIceSound("plus");
-            renderIceAll();
-          });
-
-          exInput.addEventListener("change", function() {
-            var v = parseInt(exInput.value, 10);
-            extraQty[name] = (!isNaN(v) && v >= 0) ? v : 0;
-            playIceSound("tick");
-            renderIceAll();
-          });
-
-          exClose.addEventListener("click", function() {
-            unlockIceAudioNow();
-            extraQty[name] = 0;
-            extraOpen[name] = false;
-            playIceSound("clear");
-            renderIceAll();
-          });
-
-          exStepper.appendChild(exMinus);
-          exStepper.appendChild(exInput);
-          exStepper.appendChild(exPlus);
-          exStepper.appendChild(exClose);
-
-          exTop.appendChild(exLabel);
-          exTop.appendChild(exStepper);
-          exBox.appendChild(exTop);
-
-          exSliderWrap.appendChild(exMinLbl);
-          exSliderWrap.appendChild(exSlider);
-          exSliderWrap.appendChild(exMaxLbl);
-          exBox.appendChild(exSliderWrap);
-
-          card.appendChild(exBox);
-        }
-
         listEl.appendChild(card);
       });
     }
@@ -1081,11 +820,11 @@
       body.innerHTML = "";
 
       var activeItems = ICE_ITEMS.filter(function(item) {
-        return getCombinedQty(item.name) > 0;
+        return (iceQty[item.name] || 0) > 0;
       });
 
       if (activeItems.length === 0) {
-        body.innerHTML = '<div class="empty-msg">แตะค้างที่แถบเลื่อน หรือกดปุ่ม + ด้านบนได้เลย</div>';
+        body.innerHTML = '<div class="empty-msg">ลากปุ่มกลมที่แถบเลื่อน หรือกดปุ่ม + ด้านบนได้เลย</div>';
         return;
       }
 
@@ -1099,7 +838,7 @@
 
       activeItems.forEach(function(item, idx) {
         var name = item.name;
-        var q = getCombinedQty(name);
+        var q = iceQty[name];
         totalBags += q;
 
         var li = document.createElement("li");
@@ -1142,20 +881,16 @@
 
     document.getElementById("btn-ice-clear").addEventListener("click", function() {
       unlockIceAudioNow();
-      ICE_ITEMS.forEach(function(item) {
-        iceQty[item.name] = 0;
-        extraQty[item.name] = 0;
-        extraOpen[item.name] = false;
-      });
+      ICE_ITEMS.forEach(function(item) { iceQty[item.name] = 0; });
       playIceSound("clear");
       renderIceAll();
-      showToast("ล้างจำนวนน้ำแข็งและยอดฝากแล้ว");
+      showToast("ล้างจำนวนน้ำแข็งแล้ว");
     });
 
     document.getElementById("btn-ice-save").addEventListener("click", async function() {
       unlockIceAudioNow();
       var total = 0;
-      ICE_ITEMS.forEach(function(item) { total += getCombinedQty(item.name); });
+      ICE_ITEMS.forEach(function(item) { total += (iceQty[item.name] || 0); });
       if (total === 0) {
         showToast("กรุณาเลือกจำนวนน้ำแข็งก่อนบันทึกภาพ");
         return;
