@@ -41,21 +41,10 @@
     }
 
     .home-title {
-      margin: 0 0 6px 0;
-      font-size: clamp(24px, 6vw, 30px);
+      margin: 0 0 42px 0;
+      font-size: clamp(26px, 6.2vw, 32px);
       font-weight: 800;
       letter-spacing: -0.02em;
-    }
-
-    .home-date {
-      font-size: 14px;
-      font-weight: 600;
-      color: #5c626d;
-      background: #ffffff;
-      border: 1px solid #d5d9e0;
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 32px;
     }
 
     .home-circles {
@@ -63,7 +52,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 22px;
+      gap: 48px;
       width: 100%;
     }
 
@@ -84,7 +73,10 @@
       transition: transform 0.14s ease, box-shadow 0.18s ease;
     }
 
-    .home-circle-btn:active { transform: scale(0.94); }
+    .home-circle-btn:active,
+    .home-circle-btn.is-pressed {
+      transform: scale(0.94);
+    }
 
     .home-circle-btn.curry {
       background: linear-gradient(145deg, #1b6b3a, #14532d);
@@ -112,10 +104,9 @@
 </head>
 <body>
   <h1 class="home-title">ร้านยายแต้ม</h1>
-  <div class="home-date" id="home-date"></div>
 
   <div class="home-circles">
-    <a href="curry.html" class="home-circle-btn curry">
+    <a href="curry.html" class="home-circle-btn curry" data-sound="curry">
       <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3z"></path>
         <path d="M2 11h2"></path>
@@ -127,8 +118,7 @@
       <span class="home-circle-sub">รายการอาหารวันนี้</span>
     </a>
 
-    <a href="ice.html" class="home-circle-btn ice">
-      <!-- ไอคอนแบบที่ 1: ก้อนน้ำแข็ง 3D -->
+    <a href="ice.html" class="home-circle-btn ice" data-sound="ice">
       <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
         <path d="M12 12l8-4.5"></path>
@@ -141,11 +131,99 @@
   </div>
 
   <script>
-    document.getElementById("home-date").textContent = new Date().toLocaleDateString("th-TH", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
+    var homeAudioCtx = null;
+    var isNavigating = false;
+
+    function getAudioCtx() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!homeAudioCtx || homeAudioCtx.state === "closed") {
+        homeAudioCtx = new AudioCtx();
+      }
+      if (homeAudioCtx.state === "suspended" && typeof homeAudioCtx.resume === "function") {
+        homeAudioCtx.resume().catch(function() {});
+      }
+      return homeAudioCtx;
+    }
+
+    function playThreeBeat(mode) {
+      try {
+        var ctx = getAudioCtx();
+        if (!ctx) return;
+        var now = ctx.currentTime + 0.005;
+
+        if (mode === "ice") {
+          // โทนใสกริ๊งสไตล์น้ำแข็ง 3 จังหวะ
+          var iceNotes = [1046.5, 1318.5, 1567.98];
+          iceNotes.forEach(function(freq, i) {
+            var t = now + i * 0.085;
+            var osc = ctx.createOscillator();
+            var over = ctx.createOscillator();
+            var g = ctx.createGain();
+            var gOver = ctx.createGain();
+            osc.type = "sine";
+            over.type = "triangle";
+            osc.frequency.setValueAtTime(freq, t);
+            over.frequency.setValueAtTime(freq * 2.71, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.12, t + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+            gOver.gain.setValueAtTime(0.03, t);
+            gOver.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+            osc.connect(g);
+            over.connect(gOver);
+            gOver.connect(ctx.destination);
+            g.connect(ctx.destination);
+            osc.start(t);
+            over.start(t);
+            osc.stop(t + 0.24);
+            over.stop(t + 0.24);
+          });
+        } else {
+          // โทนอุ่นนุ่มสำหรับจดแกง 3 จังหวะ
+          var curryNotes = [523.25, 659.25, 783.99];
+          curryNotes.forEach(function(freq, i) {
+            var t = now + i * 0.09;
+            var osc = ctx.createOscillator();
+            var g = ctx.createGain();
+            osc.type = i === 2 ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.13, t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.24);
+          });
+        }
+      } catch (e) {}
+    }
+
+    document.querySelectorAll(".home-circle-btn").forEach(function(btn) {
+      btn.addEventListener("click", function(e) {
+        if (isNavigating) {
+          e.preventDefault();
+          return;
+        }
+        e.preventDefault();
+        isNavigating = true;
+        var targetUrl = btn.getAttribute("href");
+        var mode = btn.getAttribute("data-sound");
+        btn.classList.add("is-pressed");
+        playThreeBeat(mode);
+        setTimeout(function() {
+          window.location.href = targetUrl;
+        }, 350);
+      });
+    });
+
+    // รีเซ็ตสถานะปุ่มเผื่อผู้ใช้กดย้อนกลับจาก Safari
+    window.addEventListener("pageshow", function() {
+      isNavigating = false;
+      document.querySelectorAll(".home-circle-btn").forEach(function(btn) {
+        btn.classList.remove("is-pressed");
+      });
     });
   </script>
 </body>
