@@ -73,10 +73,12 @@
     }
 
     .shop-header {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      padding: 0 42px;
       margin-bottom: 14px;
     }
 
@@ -97,6 +99,35 @@
       padding: 3px 12px;
       border-radius: 999px;
     }
+
+    .btn-sound-toggle {
+      position: absolute;
+      top: 2px;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--ice-border);
+      background: var(--ice-bg);
+      color: var(--ice-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    .btn-sound-toggle.is-muted {
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .btn-sound-toggle .icon-on { display: block; }
+    .btn-sound-toggle .icon-off { display: none; }
+    .btn-sound-toggle.is-muted .icon-on { display: none; }
+    .btn-sound-toggle.is-muted .icon-off { display: block; }
 
     .ice-item-card {
       background: #f8fbfe;
@@ -417,6 +448,17 @@
     <div class="shop-header">
       <h1>สั่งน้ำแข็ง</h1>
       <div class="date-sub" id="ice-header-date"></div>
+      <button type="button" class="btn-sound-toggle" id="sound-toggle-btn" title="เปิด/ปิดเสียงน้ำแข็ง">
+        <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
     </div>
     <div id="ice-controls-list"></div>
   </div>
@@ -455,6 +497,98 @@
     var ICE_SLIDER_STEP = 10; // เปลี่ยนเป็น 5 ได้ถ้าอยากให้ขยับทีละ 5
     var SLIDER_HOLD_MS = 240; // เวลาแตะค้างก่อนเริ่มลากได้ (มิลลิวินาที)
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
+
+    // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
+    var iceSoundEnabled = true;
+    var iceAudioCtx = null;
+
+    function getIceAudioCtx() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!iceAudioCtx || iceAudioCtx.state === "closed") iceAudioCtx = new AudioCtx();
+      if (iceAudioCtx.state === "suspended" && typeof iceAudioCtx.resume === "function") {
+        iceAudioCtx.resume().catch(function() {});
+      }
+      return iceAudioCtx;
+    }
+
+    function playIceSound(type) {
+      if (!iceSoundEnabled) return;
+      try {
+        var ctx = getIceAudioCtx();
+        if (!ctx) return;
+        var now = ctx.currentTime + 0.005;
+
+        function clink(freq, startOffset, dur, vol) {
+          var osc = ctx.createOscillator();
+          var over = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = "sine";
+          over.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          over.frequency.setValueAtTime(freq * 2.71, now + startOffset);
+          g.gain.setValueAtTime(0.0001, now + startOffset);
+          g.gain.exponentialRampToValueAtTime(vol, now + startOffset + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+          var gOver = ctx.createGain();
+          gOver.gain.setValueAtTime(vol * 0.25, now + startOffset);
+          gOver.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur * 0.55);
+          osc.connect(g);
+          over.connect(gOver);
+          gOver.connect(ctx.destination);
+          g.connect(ctx.destination);
+          osc.start(now + startOffset);
+          over.start(now + startOffset);
+          osc.stop(now + startOffset + dur + 0.02);
+          over.stop(now + startOffset + dur + 0.02);
+        }
+
+        function playCrunch() {
+          var bufSize = Math.floor(ctx.sampleRate * 0.16);
+          var buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          var data = buf.getChannelData(0);
+          for (var i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+          }
+          var src = ctx.createBufferSource();
+          src.buffer = buf;
+          var filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(2800, now);
+          filter.Q.setValueAtTime(2.2, now);
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(0.16, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+          src.connect(filter);
+          filter.connect(g);
+          g.connect(ctx.destination);
+          src.start(now);
+        }
+
+        if (type === "plus") {
+          clink(1480 + Math.random() * 160, 0, 0.11, 0.12);
+        } else if (type === "tick") {
+          clink(1760 + Math.random() * 180, 0, 0.075, 0.085);
+        } else if (type === "minus") {
+          clink(980, 0, 0.095, 0.10);
+        } else if (type === "unlock") {
+          clink(1318.5, 0, 0.14, 0.11);
+          clink(1975.5, 0.045, 0.18, 0.10);
+        } else if (type === "clear") {
+          playCrunch();
+        } else if (type === "save") {
+          clink(1046.5, 0, 0.18, 0.11);
+          clink(1318.5, 0.08, 0.22, 0.12);
+          clink(1567.98, 0.16, 0.32, 0.13);
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById("sound-toggle-btn").addEventListener("click", function() {
+      iceSoundEnabled = !iceSoundEnabled;
+      this.classList.toggle("is-muted", !iceSoundEnabled);
+      if (iceSoundEnabled) playIceSound("unlock");
+    });
 
     function getOrderDate() {
       var d = new Date();
@@ -556,17 +690,19 @@
         maxLbl.className = "ice-range-edge";
         maxLbl.textContent = String(maxVal);
 
-        function applyVal(v) {
+        function applyVal(v, silent) {
+          var changed = (iceQty[name] !== v);
           iceQty[name] = v;
           input.value = String(v);
           slider.value = String(Math.min(maxVal, Math.max(minVal, v)));
           card.classList.toggle("has-qty", v > 0);
           updateSliderTrack(slider, v, minVal, maxVal);
           renderIceCard();
+          if (changed && !silent) playIceSound("tick");
         }
 
         slider.addEventListener("input", function() {
-          applyVal(parseInt(slider.value, 10) || minVal);
+          applyVal(parseInt(slider.value, 10) || minVal, false);
         });
 
         var holdTimer = null;
@@ -584,7 +720,8 @@
             isUnlocked = true;
             slider.classList.add("is-unlocked");
             if (navigator.vibrate) navigator.vibrate(15);
-            applyVal(calcSliderValue(slider, startX, minVal, maxVal));
+            playIceSound("unlock");
+            applyVal(calcSliderValue(slider, startX, minVal, maxVal), true);
           }, SLIDER_HOLD_MS);
         }, { passive: false });
 
@@ -599,7 +736,7 @@
             return;
           }
           e.preventDefault();
-          applyVal(calcSliderValue(slider, cx, minVal, maxVal));
+          applyVal(calcSliderValue(slider, cx, minVal, maxVal), false);
         }, { passive: false });
 
         function endTouch() {
@@ -613,17 +750,20 @@
 
         minusBtn.addEventListener("click", function() {
           iceQty[name] = Math.max(0, (iceQty[name] || 0) - 1);
+          playIceSound("minus");
           renderIceAll();
         });
 
         plusBtn.addEventListener("click", function() {
           iceQty[name] = (iceQty[name] || 0) + 1;
+          playIceSound("plus");
           renderIceAll();
         });
 
         input.addEventListener("change", function() {
           var v = parseInt(input.value, 10);
           iceQty[name] = (!isNaN(v) && v >= 0) ? v : 0;
+          playIceSound("tick");
           renderIceAll();
         });
 
@@ -709,6 +849,7 @@
 
     document.getElementById("btn-ice-clear").addEventListener("click", function() {
       ICE_ITEMS.forEach(function(item) { iceQty[item.name] = 0; });
+      playIceSound("clear");
       renderIceAll();
       showToast("ล้างจำนวนน้ำแข็งแล้ว");
     });
@@ -729,6 +870,7 @@
         var filename = "ice-" + getLocalDateKey() + ".png";
         canvas.toBlob(async function(blob) {
           if (!blob) { showToast("บันทึกภาพไม่สำเร็จ"); return; }
+          playIceSound("save");
           var file = new File([blob], filename, { type: "image/png" });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             try { await navigator.share({ files: [file], title: "รายการสั่งน้ำแข็ง" }); return; }
