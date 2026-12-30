@@ -1,6 +1,6 @@
 {
-  "name": "รายการอาหารวันนี้",
-  "short_name": "สั่งแกง",
+  "name": "จดแกง",
+  "short_name": "จดแกง",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f3f7f4",
