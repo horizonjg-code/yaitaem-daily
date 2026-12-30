@@ -475,8 +475,9 @@
       { name: "บดละเอียด", min: 0, max: 50 },
       { name: "บดหยาบ", min: 0, max: 50 }
     ];
-    var ICE_SLIDER_STEP = 10;
-    var DRAG_START_PX = 10; // ต้องขยับนิ้วลากเกิน 10px ถึงจะเริ่มเปลี่ยนค่า (กันเผลอแตะโดน)
+    var ICE_SLIDER_STEP = 10; // ตอนเอานิ้วลากจะกระโดดทีละ 10
+    var DRAG_START_PX = 10;   // ต้องขยับนิ้วลากเกิน 10px ถึงจะเริ่มเปลี่ยนค่า
+    var THUMB_SIZE_PX = 28;   // ขนาดวงกลมของแถบเลื่อน (ใช้คำนวณปลายเส้นสีน้ำเงิน)
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
 
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
@@ -608,16 +609,19 @@
       showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
     }
 
+    // วาดเส้นสีน้ำเงินให้หยุดตรงกลางปุ่มกลมพอดีทุกตำแหน่ง
     function updateSliderTrack(slider, val, minVal, maxVal) {
       var clamped = Math.min(maxVal, Math.max(minVal, val));
       var pct = ((clamped - minVal) / (maxVal - minVal)) * 100;
-      if (val === 0 && minVal > 0) pct = 0;
-      slider.style.background = "linear-gradient(to right, #0284c7 0%, #0284c7 " + pct + "%, #e2e8f0 " + pct + "%, #e2e8f0 100%)";
+      var offsetPx = (0.5 - pct / 100) * THUMB_SIZE_PX;
+      var stop = "calc(" + pct.toFixed(2) + "% + " + offsetPx.toFixed(2) + "px)";
+      slider.style.background = "linear-gradient(to right, #0284c7 0%, #0284c7 " + stop + ", #e2e8f0 " + stop + ", #e2e8f0 100%)";
     }
 
     function calcSliderValue(slider, clientX, minVal, maxVal) {
       var rect = slider.getBoundingClientRect();
-      var ratio = Math.min(1, Math.max(0, (clientX - rect.left) / (rect.width || 1)));
+      var usable = Math.max(1, rect.width - THUMB_SIZE_PX);
+      var ratio = Math.min(1, Math.max(0, (clientX - rect.left - THUMB_SIZE_PX / 2) / usable));
       var raw = minVal + ratio * (maxVal - minVal);
       var stepped = Math.round(raw / ICE_SLIDER_STEP) * ICE_SLIDER_STEP;
       return Math.min(maxVal, Math.max(minVal, stepped));
@@ -678,7 +682,7 @@
         slider.type = "range";
         slider.min = String(minVal);
         slider.max = String(maxVal);
-        slider.step = String(ICE_SLIDER_STEP);
+        slider.step = "1"; // ให้ปุ่มกลมไปจอดตรงเลขจริงอย่าง 24, 25 ได้พอดี
         slider.value = String(Math.min(maxVal, Math.max(minVal, qty)));
         slider.className = "ice-range-slider";
         updateSliderTrack(slider, qty, minVal, maxVal);
@@ -698,7 +702,7 @@
           if (changed && !silent) playIceSound("tick");
         }
 
-        // รองรับการลากบนคอมด้วยเมาส์ (แตะเฉย ๆ ไม่กระโดด)
+        // รองรับการลากบนคอมด้วยเมาส์ (แตะเฉย ๆ ไม่กระโดด ลากแล้วขยับทีละ 10)
         var isMouseDragging = false;
         var mouseStartX = 0;
 
@@ -709,9 +713,10 @@
 
         slider.addEventListener("input", function() {
           if (isMouseDragging) {
-            applyVal(parseInt(slider.value, 10) || minVal, false);
+            var raw = parseInt(slider.value, 10) || minVal;
+            var stepped = Math.min(maxVal, Math.max(minVal, Math.round(raw / ICE_SLIDER_STEP) * ICE_SLIDER_STEP));
+            applyVal(stepped, false);
           } else {
-            // คืนค่าเดิมหากเป็นการคลิกเฉย ๆ
             slider.value = String(Math.min(maxVal, Math.max(minVal, iceQty[name] || 0)));
           }
         });
@@ -752,7 +757,6 @@
 
           if (!isTouchDragging) {
             if (dy > 12 && dy > dx) {
-              // ผู้ใช้ตั้งใจไถเลื่อนหน้าจอขึ้นลง
               touchCancelled = true;
               return;
             }
