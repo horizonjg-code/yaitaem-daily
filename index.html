@@ -309,14 +309,14 @@
       border-radius: 999px;
     }
 
-    /* ===== ปุ่มไมค์ใหญ่กลางหน้าจอ (ไม่ต้องเปิดคีย์บอร์ด ไม่บังรูป) ===== */
+    /* ===== ปุ่มไมค์ใหญ่กลางหน้าจอ ===== */
     .voice-center-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 6px 0 12px;
+      padding: 4px 0 12px;
     }
 
     .btn-voice-big {
@@ -336,9 +336,7 @@
       transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .btn-voice-big:active {
-      transform: scale(0.94);
-    }
+    .btn-voice-big:active { transform: scale(0.94); }
 
     .btn-voice-big.is-listening {
       background: #dc2626;
@@ -359,22 +357,31 @@
       text-align: center;
     }
 
-    .voice-status-text.is-listening {
-      color: #dc2626;
-    }
+    .voice-status-text.is-listening { color: #dc2626; }
 
-    .add-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    /* ช่องข้อความแบบขยายบรรทัดอัตโนมัติ */
+    .add-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
 
     .add-input {
       flex: 1;
       min-width: 0;
+      min-height: 54px;
+      max-height: 180px;
       padding: 10px 11px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 16px;
+      line-height: 1.38;
       background: var(--surface);
       color: var(--text-primary);
       font-family: inherit;
+      resize: none;
+      overflow-y: auto;
       user-select: text !important;
       -webkit-user-select: text !important;
       -webkit-touch-callout: default !important;
@@ -382,8 +389,10 @@
     }
 
     .add-input:focus { outline: none; border-color: var(--accent-dark); }
+    .add-input.is-listening { border-color: #dc2626; background: #fff9f9; }
 
     .btn-add-custom {
+      height: 54px;
       background: var(--accent-dark);
       color: #ffffff;
       border: none;
@@ -395,6 +404,7 @@
       cursor: pointer;
       white-space: nowrap;
       touch-action: manipulation;
+      flex-shrink: 0;
     }
 
     /* ===== แถบพรีวิวจับคู่คำจากไมค์/ช่องพิมพ์ ===== */
@@ -465,9 +475,7 @@
       touch-action: manipulation;
     }
 
-    .match-chip.is-guess {
-      border-style: dashed;
-    }
+    .match-chip.is-guess { border-style: dashed; }
 
     .match-chip.is-sweet {
       border-color: #fdba74;
@@ -489,6 +497,20 @@
       color: #ffffff;
     }
 
+    .match-price-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(20, 83, 45, 0.14);
+      color: #0f4725;
+    }
+
+    .match-chip.is-selected .match-price-tag {
+      background: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
     .smart-leftover-note {
       margin-top: 6px;
       padding-top: 6px;
@@ -500,9 +522,7 @@
     }
 
     /* ซ่อนเมนูที่ใช้บ่อยไว้ก่อน */
-    .freq-box {
-      display: none !important;
-    }
+    .freq-box { display: none !important; }
 
     /* กล่องรายการทั้งหมด */
     .all-menus-box {
@@ -753,9 +773,7 @@
       border-left-color: #c2410c;
     }
 
-    .capture-group-title.sweet .cap-group-count {
-      color: #9a3412;
-    }
+    .capture-group-title.sweet .cap-group-count { color: #9a3412; }
 
     .capture-list {
       list-style: none;
@@ -800,9 +818,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .capture-group.sweet-group .cap-num {
-      color: #c2410c;
-    }
+    .capture-group.sweet-group .cap-num { color: #c2410c; }
 
     .cap-name {
       font-size: clamp(13.5px, 3.4vw, 15px);
@@ -831,13 +847,13 @@
     }
 
     .btn-del-card-item {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       border: 1px solid #fecaca;
       background: #fee2e2;
       color: #dc2626;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       line-height: 1;
       display: inline-flex;
@@ -983,26 +999,15 @@
     }
 
     @media (min-width: 640px) {
-      .menu-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .menu-chip {
-        padding: 11px 10px;
-        font-size: 14.5px;
-      }
-      .preview-wrap {
-        max-width: 640px;
-      }
+      .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .menu-chip { padding: 11px 10px; font-size: 14.5px; }
+      .preview-wrap { max-width: 640px; }
       .capture-inner-frame { padding: 22px 22px 24px; }
       .capture-list { gap: 0 20px; }
     }
 
     @media (min-width: 960px) {
-      .menu-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
-      }
+      .menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     }
   </style>
 </head>
@@ -1059,7 +1064,7 @@
     <div class="add-box">
       <div class="add-box-title">
         <span>เพิ่มเมนู</span>
-        <span class="auto-cat-badge">แยกหมวดอัตโนมัติ</span>
+        <span class="auto-cat-badge">แยกหมวด + ราคาอัตโนมัติ</span>
       </div>
 
       <!-- ปุ่มพูดไมค์ใหญ่กลางหน้าจอ -->
@@ -1076,7 +1081,7 @@
       </div>
 
       <div class="add-row">
-        <input type="text" id="custom-input" class="add-input" placeholder="หรือพิมพ์ชื่อเมนูที่นี่..." autocomplete="off" />
+        <textarea id="custom-input" class="add-input" rows="2" placeholder="พูดไมค์หรือพิมพ์ เช่น แกงบอน พริกเผาหมูสับ 20..." autocomplete="off"></textarea>
         <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
       </div>
 
@@ -1091,7 +1096,6 @@
       </div>
     </div>
 
-    <!-- ซ่อนเมนูที่ใช้บ่อยไว้ก่อน -->
     <div class="freq-box" id="freq-box" aria-hidden="true"></div>
 
     <!-- กล่องรายการทั้งหมด -->
@@ -1163,7 +1167,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ล็อกกันซูมทั้งหน้าจอ ยกเว้นภายในพื้นที่รูปใบรายการ (#ref-carousel) เพื่อให้ซูมด้วย 2 นิ้วได้เฉพาะรูป
     function isInsideRefCarousel(target) {
       return Boolean(target && target.closest && target.closest("#ref-carousel"));
     }
@@ -1400,6 +1403,11 @@
     var CUSTOM_SWEET_KEY = "yt_custom_sweet_v1";
     var HISTORY_STORAGE_KEY = "yt_daily_history";
 
+    function isInvalidPriceOnlyMenu(str) {
+      var s = String(str || "").trim();
+      return /^\d+(\s*(บาท|\.-|฿))?$/.test(s) || s === "บาท";
+    }
+
     function getLocalDateKey() {
       var d = new Date();
       var y = d.getFullYear();
@@ -1423,8 +1431,10 @@
       } catch (e) {}
     }
 
-    var customSavorySet = new Set(loadSavedList(CUSTOM_SAVORY_KEY));
-    var customSweetSet = new Set(loadSavedList(CUSTOM_SWEET_KEY));
+    // ล้างปุ่มตัวเลขอย่าง "20", "30", "20 บาท" ที่เคยหลุดค้างใน localStorage ออกให้อัตโนมัติ
+    var customSavorySet = new Set(loadSavedList(CUSTOM_SAVORY_KEY).filter(function(x) { return !isInvalidPriceOnlyMenu(x); }));
+    var customSweetSet = new Set(loadSavedList(CUSTOM_SWEET_KEY).filter(function(x) { return !isInvalidPriceOnlyMenu(x); }));
+    saveCustomLists();
 
     var savoryItems = Array.from(new Set(defaultSavoryItems.concat(Array.from(customSavorySet))));
     var sweetItems = Array.from(new Set(defaultSweetItems.concat(Array.from(customSweetSet))));
@@ -1441,7 +1451,15 @@
     var activePriceItem = null;
     var isAllMenusExpanded = false;
 
-    // ===== ระบบแยกหมวดหมู่เมนูอัตโนมัติ (แกง / ต้ม / ผัด vs ขนมหวาน) =====
+    // ===== ขยายช่องข้อความตามจำนวนบรรทัดอัตโนมัติ =====
+    function autoResizeInput(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      var nextH = Math.min(180, Math.max(54, el.scrollHeight));
+      el.style.height = nextH + "px";
+    }
+
+    // ===== ระบบแยกหมวดหมู่เมนูอัตโนมัติ =====
     var SWEET_KEYWORDS = [
       "ขนม", "กล้วยบวช", "บวชชี", "บวชเผือก", "บวชฟักทอง", "บัวลอย", "ลอดช่อง",
       "วุ้น", "เค้ก", "โดนัท", "ตะโก้", "ถั่วแปป", "ทองม้วน", "น้ำมะพร้าว",
@@ -1467,7 +1485,7 @@
       return "savory";
     }
 
-    // ===== ระบบแก้คำเพี้ยนไทย + จับคู่หลายเมนู + เดาคำใกล้เคียง =====
+    // ===== แก้คำเพี้ยนไทย + จับคู่หลายเมนู + ดึงราคาต่อท้าย + เดาคำใกล้เคียง =====
     var SPEECH_TYPO_RULES = [
       [/ประกาย/g, "ปลากราย"],
       [/ปะกาย/g, "ปลากราย"],
@@ -1503,7 +1521,7 @@
       for (var i = 0; i < SPEECH_TYPO_RULES.length; i++) {
         s = s.replace(SPEECH_TYPO_RULES[i][0], SPEECH_TYPO_RULES[i][1]);
       }
-      return s.replace(/[\s,،.·\/|\n\r\t]+/g, "");
+      return s.replace(/[\s,،.·\/|\n\r\t()]+/g, "");
     }
 
     function normalizeTextWithDisplay(rawText) {
@@ -1511,7 +1529,7 @@
       for (var i = 0; i < SPEECH_TYPO_RULES.length; i++) {
         clean = clean.replace(SPEECH_TYPO_RULES[i][0], SPEECH_TYPO_RULES[i][1]);
       }
-      return clean.replace(/[,،.·\/|\n\r\t]+/g, " ");
+      return clean.replace(/[,،.·\/|\n\r\t()]+/g, " ");
     }
 
     function levenshteinDist(a, b) {
@@ -1540,7 +1558,6 @@
       var dist = levenshteinDist(a, b);
       var charScore = 1 - (dist / maxLen);
 
-      // เช็ก Bigram overlap ช่วยเดาคำไทยที่สะกดสลับ/เกินเล็กน้อย
       var bigramsA = new Set();
       var bigramsB = new Set();
       for (var i = 0; i < a.length - 1; i++) bigramsA.add(a.slice(i, i + 2));
@@ -1579,7 +1596,6 @@
       for (var i = 0; i < catalog.length; i++) {
         var item = catalog[i];
         if (seenNames.has(item.name)) continue;
-        // ข้ามเมนูที่ความยาวต่างกันเกินไป
         var lenDiff = Math.abs(item.norm.length - normPhrase.length);
         if (lenDiff > Math.max(3, Math.floor(item.norm.length * 0.35))) continue;
 
@@ -1591,9 +1607,25 @@
       }
 
       if (best && bestScore >= 0.62) {
-        return { name: best.name, isSweet: best.isSweet, isGuess: true };
+        return { name: best.name, isSweet: best.isSweet, isGuess: true, price: "" };
       }
       return null;
+    }
+
+    function extractTrailingPriceAt(compactStr, startIdx, usedCompact) {
+      // ตรวจดูว่าหลังชื่อเมนูมีตัวเลขราคา เช่น "20" หรือ "20บาท" ติดมาไหม
+      var slice = compactStr.slice(startIdx, startIdx + 10);
+      var m = slice.match(/^(\d{2,3})(บาท|฿|\.-)?/);
+      if (!m) return { price: "", len: 0 };
+      var priceNum = parseInt(m[1], 10);
+      if (isNaN(priceNum) || priceNum < 5 || priceNum > 999) return { price: "", len: 0 };
+      for (var k = startIdx; k < startIdx + m[0].length; k++) {
+        if (usedCompact[k]) return { price: "", len: 0 };
+      }
+      for (var j = startIdx; j < startIdx + m[0].length; j++) {
+        usedCompact[j] = true;
+      }
+      return { price: String(priceNum), len: m[0].length };
     }
 
     function parseVoiceInputMatches(rawInput) {
@@ -1617,7 +1649,7 @@
       var usedCompact = new Array(compact.length).fill(false);
       var foundWithPos = [];
 
-      // รอบที่ 1: จับคู่ตรงตัวจากชื่อยาวที่สุดก่อนเสมอ
+      // รอบที่ 1: จับคู่ตรงตัวจากชื่อยาวที่สุดก่อน พร้อมดึงราคาต่อท้ายถ้ามี
       for (var c = 0; c < catalog.length; c++) {
         var item = catalog[c];
         if (!item.norm) continue;
@@ -1633,14 +1665,19 @@
             for (var m = idx; m < idx + item.norm.length; m++) {
               usedCompact[m] = true;
             }
+            var afterIdx = idx + item.norm.length;
+            var priceInfo = extractTrailingPriceAt(compact, afterIdx, usedCompact);
             foundWithPos.push({
               pos: idx,
               name: item.name,
               isSweet: item.isSweet,
-              isGuess: false
+              isGuess: false,
+              price: priceInfo.price
             });
+            searchFrom = afterIdx + priceInfo.len;
+          } else {
+            searchFrom = idx + item.norm.length;
           }
-          searchFrom = idx + item.norm.length;
         }
       }
 
@@ -1650,46 +1687,68 @@
       foundWithPos.forEach(function(entry) {
         if (!seenNames.has(entry.name)) {
           seenNames.add(entry.name);
-          matches.push({ name: entry.name, isSweet: entry.isSweet, isGuess: false });
+          matches.push({
+            name: entry.name,
+            isSweet: entry.isSweet,
+            isGuess: false,
+            price: entry.price
+          });
         }
       });
 
       // ดึงข้อความส่วนที่ยังไม่ตรง
       var usedOrig = new Array(typoFixed.length).fill(false);
       for (var u = 0; u < usedCompact.length; u++) {
-        if (usedCompact[u]) {
-          usedOrig[compactToOrigIdx[u]] = true;
-        }
+        if (usedCompact[u]) usedOrig[compactToOrigIdx[u]] = true;
       }
       var leftoverRaw = "";
       for (var j = 0; j < typoFixed.length; j++) {
         leftoverRaw += usedOrig[j] ? " " : typoFixed[j];
       }
       var cleanedLeftover = leftoverRaw
-        .replace(/(^|\s+)(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ)(\s+|$)/g, " ")
+        .replace(/(^|\s+)(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ|บาท)(\s+|$)/g, " ")
         .replace(/\s+/g, " ")
         .trim();
 
       if (cleanedLeftover && matches.length > 0) {
         cleanedLeftover = cleanedLeftover
-          .replace(/^(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ)+/, "")
-          .replace(/(และ|แล้วก็|แล้ว|กับ)+$/, "")
+          .replace(/^(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ|บาท)+/, "")
+          .replace(/(และ|แล้วก็|แล้ว|กับ|บาท)+$/, "")
           .trim();
       }
 
-      // รอบที่ 2: เดาคำใกล้เคียงให้ทีละก้อนที่เหลือ
+      // รอบที่ 2: เดาคำใกล้เคียงให้ทีละก้อนที่เหลือ (พร้อมดึงราคาต่อท้ายถ้ามี)
       var stillLeftover = [];
       if (cleanedLeftover) {
         var tokens = cleanedLeftover.split(/\s+/).filter(Boolean);
-        tokens.forEach(function(tok) {
-          var fuzzy = findBestFuzzyMatch(tok, catalog, seenNames);
+        for (var t = 0; t < tokens.length; t++) {
+          var tok = tokens[t];
+          if (isInvalidPriceOnlyMenu(tok)) continue;
+
+          // ถ้าราคาติดอยู่ใน token เช่น "แกงบอน30"
+          var tokPrice = "";
+          var tokMatch = tok.match(/^(.+?)(\d{2,3})(บาท|฿|\.-)?$/);
+          var baseTok = tok;
+          if (tokMatch && tokMatch[1]) {
+            baseTok = tokMatch[1];
+            tokPrice = tokMatch[2];
+          } else if (t + 1 < tokens.length && isInvalidPriceOnlyMenu(tokens[t + 1])) {
+            var nextDigits = tokens[t + 1].match(/\d{2,3}/);
+            if (nextDigits) {
+              tokPrice = nextDigits[0];
+              t += 1;
+            }
+          }
+
+          var fuzzy = findBestFuzzyMatch(baseTok, catalog, seenNames);
           if (fuzzy) {
+            fuzzy.price = tokPrice;
             seenNames.add(fuzzy.name);
             matches.push(fuzzy);
-          } else {
-            stillLeftover.push(tok);
+          } else if (!isInvalidPriceOnlyMenu(baseTok)) {
+            stillLeftover.push(tokPrice ? (baseTok + " " + tokPrice) : baseTok);
           }
-        });
+        }
       }
 
       return { matches: matches, leftover: stillLeftover.join(" ").trim() };
@@ -1697,6 +1756,8 @@
 
     function renderSmartMatchPreview() {
       var inputEl = document.getElementById("custom-input");
+      autoResizeInput(inputEl);
+
       var boxEl = document.getElementById("smart-match-box");
       var labelEl = document.getElementById("smart-match-label");
       var chipsEl = document.getElementById("smart-match-chips");
@@ -1713,12 +1774,13 @@
       }
 
       boxEl.classList.add("show");
-      var unselectedCount = 0;
+      var pendingCount = 0;
       chipsEl.innerHTML = "";
 
       parsed.matches.forEach(function(item) {
         var isSel = item.isSweet ? selectedSweet.has(item.name) : selectedSavory.has(item.name);
-        if (!isSel) unselectedCount += 1;
+        var needsPriceApply = Boolean(item.price && itemPrices[item.name] !== item.price);
+        if (!isSel || needsPriceApply) pendingCount += 1;
 
         var chip = document.createElement("button");
         chip.type = "button";
@@ -1726,14 +1788,36 @@
           (item.isSweet ? " is-sweet" : "") +
           (item.isGuess ? " is-guess" : "") +
           (isSel ? " is-selected" : "");
-        chip.textContent = (isSel ? "✓ " : (item.isGuess ? "~ " : "")) + item.name;
+
+        var textSpan = document.createElement("span");
+        textSpan.textContent = (isSel ? "✓ " : (item.isGuess ? "~ " : "")) + item.name;
+        chip.appendChild(textSpan);
+
+        if (item.price) {
+          var pTag = document.createElement("span");
+          pTag.className = "match-price-tag";
+          pTag.textContent = item.price + ".-";
+          chip.appendChild(pTag);
+        }
+
         chip.addEventListener("click", function() {
+          if (item.price) itemPrices[item.name] = item.price;
           if (item.isSweet) {
-            if (selectedSweet.has(item.name)) { selectedSweet.delete(item.name); playDailySound("unselect"); }
-            else { selectedSweet.add(item.name); playDailySound("select"); }
+            if (selectedSweet.has(item.name) && !needsPriceApply) {
+              selectedSweet.delete(item.name);
+              playDailySound("unselect");
+            } else {
+              selectedSweet.add(item.name);
+              playDailySound("select");
+            }
           } else {
-            if (selectedSavory.has(item.name)) { selectedSavory.delete(item.name); playDailySound("unselect"); }
-            else { selectedSavory.add(item.name); playDailySound("select"); }
+            if (selectedSavory.has(item.name) && !needsPriceApply) {
+              selectedSavory.delete(item.name);
+              playDailySound("unselect");
+            } else {
+              selectedSavory.add(item.name);
+              playDailySound("select");
+            }
           }
           renderAll();
         });
@@ -1741,7 +1825,7 @@
       });
 
       labelEl.textContent = "จับคู่เจอ " + parsed.matches.length + " อย่าง";
-      if (unselectedCount > 0) {
+      if (pendingCount > 0) {
         selectAllBtn.disabled = false;
         selectAllBtn.textContent = "เลือก " + parsed.matches.length + " อย่าง";
       } else {
@@ -1766,6 +1850,7 @@
       parsed.matches.forEach(function(item) {
         if (item.isSweet) selectedSweet.add(item.name);
         else selectedSavory.add(item.name);
+        if (item.price) itemPrices[item.name] = item.price;
       });
 
       playDailySound("confirm");
@@ -1782,7 +1867,7 @@
       return true;
     }
 
-    // ===== ระบบปุ่มพูดไมค์กลางหน้าจอ (Web Speech API - ไม่เปิดคีย์บอร์ด ไม่บังรูป) =====
+    // ===== ระบบปุ่มพูดไมค์กลางหน้าจอ =====
     var SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     var voiceRecog = null;
     var isVoiceListening = false;
@@ -1790,11 +1875,13 @@
 
     var btnVoiceBig = document.getElementById("btn-voice-big");
     var voiceStatusText = document.getElementById("voice-status-text");
+    var customInputEl = document.getElementById("custom-input");
 
     function updateVoiceUI(listening) {
       isVoiceListening = listening;
       btnVoiceBig.classList.toggle("is-listening", listening);
       voiceStatusText.classList.toggle("is-listening", listening);
+      customInputEl.classList.toggle("is-listening", listening);
       voiceStatusText.textContent = listening
         ? "กำลังฟัง... แตะอีกครั้งเพื่อหยุด"
         : "แตะไมค์เพื่อพูดเมนูต่อเนื่อง";
@@ -1818,8 +1905,7 @@
         return;
       }
 
-      var inputEl = document.getElementById("custom-input");
-      voiceBaseText = inputEl.value.trim();
+      voiceBaseText = customInputEl.value.trim();
 
       try {
         voiceRecog = new SpeechRecognitionAPI();
@@ -1841,7 +1927,8 @@
             else interimParts += res[0].transcript;
           }
           var combined = (voiceBaseText ? voiceBaseText + " " : "") + finalParts + interimParts;
-          inputEl.value = combined.replace(/\s+/g, " ").trim();
+          customInputEl.value = combined.replace(/\s+/g, " ").trim();
+          customInputEl.scrollTop = customInputEl.scrollHeight;
           renderSmartMatchPreview();
         };
 
@@ -1947,24 +2034,16 @@
       toggleAllArrow.textContent = isAllMenusExpanded ? "▲" : "▼";
     });
 
-    // ===== สไลด์รูปใบรายการแบบต่อเนื่อง (Clone Loop + Dots + Pinch-to-Zoom เท่านั้น) =====
+    // ===== สไลด์รูปใบรายการแบบต่อเนื่อง =====
     var refImages = [];
     var refSlideIdx = 0;
     var refResetTimer = null;
     var refIsDragging = false;
     var refStartX = 0;
     var refDeltaX = 0;
-
-    var refZoom = 1;
-    var refPanX = 0;
-    var refPanY = 0;
-    var refIsPinching = false;
-    var refPinchStartDist = 0;
-    var refPinchStartZoom = 1;
-    var refPanStartX = 0;
-    var refPanStartY = 0;
-    var refPanBaseX = 0;
-    var refPanBaseY = 0;
+    var refZoom = 1, refPanX = 0, refPanY = 0;
+    var refIsPinching = false, refPinchStartDist = 0, refPinchStartZoom = 1;
+    var refPanStartX = 0, refPanStartY = 0, refPanBaseX = 0, refPanBaseY = 0;
     var refLastTapTs = 0;
 
     var refFileInput = document.getElementById("ref-file-input");
@@ -1990,11 +2069,7 @@
     }
 
     function clampRefPan() {
-      if (refZoom <= 1) {
-        refPanX = 0;
-        refPanY = 0;
-        return;
-      }
+      if (refZoom <= 1) { refPanX = 0; refPanY = 0; return; }
       var maxX = (refCarousel.clientWidth * (refZoom - 1)) / 2;
       var maxY = (refCarousel.clientHeight * (refZoom - 1)) / 2;
       refPanX = Math.max(-maxX, Math.min(maxX, refPanX));
@@ -2009,9 +2084,7 @@
     }
 
     function resetRefZoom() {
-      refZoom = 1;
-      refPanX = 0;
-      refPanY = 0;
+      refZoom = 1; refPanX = 0; refPanY = 0;
       var allImgs = refTrack.querySelectorAll(".ref-slide img");
       for (var i = 0; i < allImgs.length; i++) {
         allImgs[i].style.transform = "translate3d(0, 0, 0) scale(1)";
@@ -2031,21 +2104,17 @@
     function advanceRefForward() {
       var total = refImages.length;
       if (total <= 1) return;
-      resetRefZoom();
-      clearTimeout(refResetTimer);
-
+      resetRefZoom(); clearTimeout(refResetTimer);
       if (refSlideIdx >= total) {
         refSlideIdx = 0;
         refTrack.style.transition = "none";
         refTrack.style.transform = "translate3d(0%, 0, 0)";
         void refTrack.offsetWidth;
       }
-
       refSlideIdx += 1;
       refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
       refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
       updateRefActiveDot();
-
       if (refSlideIdx === total) {
         refResetTimer = setTimeout(function() {
           refTrack.style.transition = "none";
@@ -2058,16 +2127,13 @@
     function moveRefBackward() {
       var total = refImages.length;
       if (total <= 1) return;
-      resetRefZoom();
-      clearTimeout(refResetTimer);
-
+      resetRefZoom(); clearTimeout(refResetTimer);
       if (refSlideIdx <= 0) {
-        refTrack.style.transition = "none";
         refSlideIdx = total;
+        refTrack.style.transition = "none";
         refTrack.style.transform = "translate3d(-" + (total * 100) + "%, 0, 0)";
         void refTrack.offsetWidth;
       }
-
       refSlideIdx -= 1;
       refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
       refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
@@ -2077,15 +2143,9 @@
     function jumpRefToIndex(targetIdx) {
       var total = refImages.length;
       if (total <= 1) return;
-      resetRefZoom();
-      clearTimeout(refResetTimer);
-
+      resetRefZoom(); clearTimeout(refResetTimer);
       var currentReal = refSlideIdx % total;
-      if (currentReal === total - 1 && targetIdx === 0) {
-        advanceRefForward();
-        return;
-      }
-
+      if (currentReal === total - 1 && targetIdx === 0) { advanceRefForward(); return; }
       refSlideIdx = targetIdx;
       refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
       refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
@@ -2109,14 +2169,9 @@
       refTrack.innerHTML = "";
       refDotsWrap.innerHTML = "";
       resetRefZoom();
-
       var total = refImages.length;
       if (total === 0) return;
-
-      for (var i = 0; i < total; i++) {
-        refTrack.appendChild(createRefSlide(refImages[i], i));
-      }
-
+      for (var i = 0; i < total; i++) refTrack.appendChild(createRefSlide(refImages[i], i));
       if (total > 1) {
         refTrack.appendChild(createRefSlide(refImages[0], 0));
         refDotsWrap.classList.add("show");
@@ -2126,17 +2181,13 @@
           dot.className = "ref-dot" + (d === 0 ? " active" : "");
           dot.setAttribute("aria-label", "รูปที่ " + (d + 1));
           dot.addEventListener("click", (function(target) {
-            return function(ev) {
-              ev.stopPropagation();
-              jumpRefToIndex(target);
-            };
+            return function(ev) { ev.stopPropagation(); jumpRefToIndex(target); };
           })(d));
           refDotsWrap.appendChild(dot);
         }
       } else {
         refDotsWrap.classList.remove("show");
       }
-
       refSlideIdx = (typeof jumpIdx === "number" && jumpIdx >= 0 && jumpIdx < total) ? jumpIdx : 0;
       refTrack.style.transition = "none";
       refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
@@ -2145,41 +2196,29 @@
     }
 
     function getTouchDistance(t1, t2) {
-      var dx = t2.clientX - t1.clientX;
-      var dy = t2.clientY - t1.clientY;
+      var dx = t2.clientX - t1.clientX, dy = t2.clientY - t1.clientY;
       return Math.sqrt(dx * dx + dy * dy);
     }
 
     refCarousel.addEventListener("touchstart", function(e) {
       if (refImages.length === 0) return;
-
       if (e.touches.length === 2) {
         e.preventDefault();
-        refIsPinching = true;
-        refIsDragging = false;
+        refIsPinching = true; refIsDragging = false;
         refPinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
         refPinchStartZoom = refZoom;
         return;
       }
-
       if (e.touches.length === 1) {
         var now = Date.now();
-        if (now - refLastTapTs < 260 && refZoom > 1) {
-          resetRefZoom();
-          refLastTapTs = 0;
-          return;
-        }
+        if (now - refLastTapTs < 260 && refZoom > 1) { resetRefZoom(); refLastTapTs = 0; return; }
         refLastTapTs = now;
-
         if (refZoom > 1) {
-          refPanStartX = e.touches[0].clientX;
-          refPanStartY = e.touches[0].clientY;
-          refPanBaseX = refPanX;
-          refPanBaseY = refPanY;
+          refPanStartX = e.touches[0].clientX; refPanStartY = e.touches[0].clientY;
+          refPanBaseX = refPanX; refPanBaseY = refPanY;
           refIsDragging = false;
           return;
         }
-
         if (refImages.length > 1) {
           clearTimeout(refResetTimer);
           if (refSlideIdx >= refImages.length) {
@@ -2189,8 +2228,7 @@
             void refTrack.offsetWidth;
           }
           refIsDragging = true;
-          refStartX = e.touches[0].clientX;
-          refDeltaX = 0;
+          refStartX = e.touches[0].clientX; refDeltaX = 0;
           refTrack.style.transition = "none";
         }
       }
@@ -2206,7 +2244,6 @@
         }
         return;
       }
-
       if (refZoom > 1 && e.touches.length === 1) {
         e.preventDefault();
         refPanX = refPanBaseX + (e.touches[0].clientX - refPanStartX);
@@ -2214,7 +2251,6 @@
         applyRefTransform();
         return;
       }
-
       if (refIsDragging && e.touches.length === 1) {
         e.preventDefault();
         var width = refCarousel.clientWidth || 1;
@@ -2231,16 +2267,13 @@
         if (refZoom < 1.05) resetRefZoom();
         return;
       }
-
       if (refIsDragging) {
         refIsDragging = false;
         var width = refCarousel.clientWidth || 1;
         var threshold = Math.min(45, width * 0.14);
-        if (refDeltaX < -threshold) {
-          advanceRefForward();
-        } else if (refDeltaX > threshold) {
-          moveRefBackward();
-        } else {
+        if (refDeltaX < -threshold) advanceRefForward();
+        else if (refDeltaX > threshold) moveRefBackward();
+        else {
           refTrack.style.transition = "transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1)";
           refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
         }
@@ -2249,9 +2282,7 @@
     });
 
     refCarousel.addEventListener("touchcancel", function() {
-      refIsPinching = false;
-      refIsDragging = false;
-      refDeltaX = 0;
+      refIsPinching = false; refIsDragging = false; refDeltaX = 0;
       refTrack.style.transition = "transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1)";
       refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
     });
@@ -2268,9 +2299,7 @@
       var files = e.target.files ? Array.from(e.target.files) : [];
       if (files.length === 0) return;
       var firstNewIdx = refImages.length;
-      files.forEach(function(file) {
-        refImages.push(URL.createObjectURL(file));
-      });
+      files.forEach(function(file) { refImages.push(URL.createObjectURL(file)); });
       refImgBox.classList.remove("collapsed");
       refToggleBtn.textContent = "ย่อ";
       refFixedWrap.classList.add("show");
@@ -2290,16 +2319,12 @@
       refFixedWrap.classList.remove("show");
       updateRefPanelOffset();
       refImages.forEach(function(url) { URL.revokeObjectURL(url); });
-      refImages = [];
-      refSlideIdx = 0;
-      resetRefZoom();
-      refTrack.innerHTML = "";
-      refDotsWrap.innerHTML = "";
+      refImages = []; refSlideIdx = 0; resetRefZoom();
+      refTrack.innerHTML = ""; refDotsWrap.innerHTML = "";
       refDotsWrap.classList.remove("show");
     });
 
-    var HOLD_START_DELAY_MS = 220;
-    var HOLD_FILL_MS = 720;
+    var HOLD_START_DELAY_MS = 220, HOLD_FILL_MS = 720;
     var activeHoldDelayTimer = null, activeHoldCompleteTimer = null, activeHoldBtn = null;
     var didJustCompleteHold = false, tapStartX = 0, tapStartY = 0, tapMoved = false;
 
@@ -2311,8 +2336,7 @@
 
     function startChipHold(btn, name, isSweet, ev) {
       cancelChipHold();
-      didJustCompleteHold = false;
-      tapMoved = false;
+      didJustCompleteHold = false; tapMoved = false;
       if (ev) { tapStartX = ev.clientX || 0; tapStartY = ev.clientY || 0; }
       activeHoldBtn = btn;
       activeHoldDelayTimer = setTimeout(function() {
@@ -2565,33 +2589,56 @@
       var val = input.value.trim();
       if (!val) { showToast("แตะไมค์พูด หรือพิมพ์ชื่อเมนูก่อนนะครับ"); return; }
 
-      // จับคู่ตรงตัว + เดาคำใกล้เคียงให้ก่อน
-      if (applyAllMatchedItems()) {
-        return;
+      if (applyAllMatchedItems()) return;
+
+      // แยกเมนูใหม่ + ราคาต่อท้าย (และกันตัวเลขล้วนไม่ให้กลายเป็นเมนู)
+      var rawTokens = val.split(/\s+/).filter(Boolean);
+      var addedItems = [];
+
+      for (var i = 0; i < rawTokens.length; i++) {
+        var tok = rawTokens[i];
+        if (isInvalidPriceOnlyMenu(tok)) continue;
+
+        var itemName = tok;
+        var itemPrice = "";
+        var embedded = tok.match(/^(.+?)(\d{2,3})(บาท|฿|\.-)?$/);
+        if (embedded && embedded[1] && !isInvalidPriceOnlyMenu(embedded[1])) {
+          itemName = embedded[1].trim();
+          itemPrice = embedded[2];
+        } else if (i + 1 < rawTokens.length && isInvalidPriceOnlyMenu(rawTokens[i + 1])) {
+          var nextDigits = rawTokens[i + 1].match(/\d{2,3}/);
+          if (nextDigits) {
+            itemPrice = nextDigits[0];
+            i += 1;
+          }
+        }
+
+        if (isInvalidPriceOnlyMenu(itemName)) continue;
+
+        var cat = detectMenuCategory(itemName);
+        if (cat === "sweet") {
+          if (sweetItems.indexOf(itemName) === -1) {
+            sweetItems.push(itemName);
+            customSweetSet.add(itemName);
+          }
+          selectedSweet.add(itemName);
+        } else {
+          if (savoryItems.indexOf(itemName) === -1) {
+            savoryItems.push(itemName);
+            customSavorySet.add(itemName);
+          }
+          selectedSavory.add(itemName);
+        }
+        if (itemPrice) itemPrices[itemName] = itemPrice;
+        addedItems.push(itemName + (itemPrice ? " " + itemPrice + ".-" : ""));
       }
 
-      // ถ้าเป็นเมนูใหม่จริง ๆ ให้แยกหมวดอัตโนมัติ (รองรับพิมพ์หลายอย่างคั่นด้วยช่องว่าง)
-      var newParts = val.split(/\s+/).filter(Boolean);
-      var addedSavory = 0, addedSweet = 0;
-
-      newParts.forEach(function(part) {
-        var cat = detectMenuCategory(part);
-        if (cat === "sweet") {
-          if (sweetItems.indexOf(part) === -1) {
-            sweetItems.push(part);
-            customSweetSet.add(part);
-            addedSweet += 1;
-          }
-          selectedSweet.add(part);
-        } else {
-          if (savoryItems.indexOf(part) === -1) {
-            savoryItems.push(part);
-            customSavorySet.add(part);
-            addedSavory += 1;
-          }
-          selectedSavory.add(part);
-        }
-      });
+      if (addedItems.length === 0) {
+        input.value = "";
+        renderAll();
+        showToast("ไม่พบชื่อเมนู (ตัวเลขราคาอย่างเดียวเพิ่มไม่ได้ครับ)");
+        return;
+      }
 
       saveCustomLists();
       sortThaiItems();
@@ -2599,22 +2646,24 @@
       playDailySound("confirm");
       renderAll();
 
-      if (newParts.length === 1) {
-        var catLabel = (detectMenuCategory(newParts[0]) === "sweet") ? "ขนมหวาน" : "แกง / ต้ม / ผัด";
-        showToast('เพิ่ม "' + newParts[0] + '" (' + catLabel + ')');
+      if (addedItems.length === 1) {
+        showToast('เพิ่ม "' + addedItems[0] + '" แล้ว');
       } else {
-        showToast("เพิ่มเมนูใหม่ " + newParts.length + " อย่างแล้ว");
+        showToast("เพิ่มเมนูใหม่ " + addedItems.length + " อย่างแล้ว");
       }
     }
 
-    document.getElementById("custom-input").addEventListener("input", renderSmartMatchPreview);
+    customInputEl.addEventListener("input", renderSmartMatchPreview);
     document.getElementById("btn-select-all-matched").addEventListener("click", function() {
       stopVoiceRecognition();
       applyAllMatchedItems();
     });
     document.getElementById("btn-add-custom").addEventListener("click", addCustomItem);
-    document.getElementById("custom-input").addEventListener("keydown", function(e) {
-      if (e.key === "Enter") addCustomItem();
+    customInputEl.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        addCustomItem();
+      }
     });
 
     document.getElementById("btn-clear").addEventListener("click", function() {
