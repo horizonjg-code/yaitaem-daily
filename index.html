@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f3f7f4" />
-  <title>รายการอาหารวันนี้</title>
+  <title>จดแกง</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="images/daily-icon-192.png" />
   <link rel="apple-touch-icon" href="images/daily-icon.png" />
@@ -695,7 +695,7 @@
     .menu-chip.selected .check-box { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
     .menu-chip.sweet-chip.selected .check-box { background: var(--sweet); border-color: var(--sweet); color: #ffffff; }
 
-    /* ===== ดีไซน์ใบเมนูสไตล์ Minimal Clear (สีชัด อ่านง่ายใน LINE) ===== */
+    /* ===== ดีไซน์ใบเมนูที่จะส่งเข้า LINE (แถบสี + เลขวงกลมกึ่งกลางเป๊ะ) ===== */
     .preview-wrap {
       width: 100%;
       margin: 0 auto;
@@ -812,22 +812,33 @@
     .cap-item-left {
       display: flex;
       align-items: flex-start;
-      gap: 5px;
+      gap: 7px;
       min-width: 0;
       flex: 1;
     }
 
     .cap-num {
       flex-shrink: 0;
-      font-size: clamp(13px, 3.2vw, 14px);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #14532d;
+      color: #ffffff;
+      font-size: 12px;
       font-weight: 700;
-      color: #14532d;
-      min-width: 24px;
-      text-align: right;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding-bottom: 1px;
+      margin-top: 1px;
       font-variant-numeric: tabular-nums;
     }
 
-    .capture-group.sweet-group .cap-num { color: #c2410c; }
+    .capture-group.sweet-group .cap-num {
+      background: #c2410c;
+      color: #ffffff;
+    }
 
     .cap-name {
       font-size: clamp(13.5px, 3.4vw, 15px);
@@ -835,6 +846,7 @@
       color: #111b15;
       word-break: keep-all;
       overflow-wrap: break-word;
+      padding-top: 2px;
     }
 
     .cap-price-badge {
@@ -1076,7 +1088,6 @@
         <span class="auto-cat-badge">แยกหมวด + ราคาอัตโนมัติ</span>
       </div>
 
-      <!-- ปุ่มพูดไมค์ใหญ่กลางหน้าจอ -->
       <div class="voice-center-wrap">
         <button type="button" class="btn-voice-big" id="btn-voice-big" aria-label="แตะเพื่อพูดเมนู">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1094,7 +1105,6 @@
         <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
       </div>
 
-      <!-- แถบพรีวิวเมนูที่จับคู่เจอจากช่องพิมพ์/ไมค์ -->
       <div class="smart-match-box" id="smart-match-box">
         <div class="smart-match-head">
           <span class="smart-match-label" id="smart-match-label">จับคู่เจอ 0 อย่าง</span>
@@ -1107,7 +1117,6 @@
 
     <div class="freq-box" id="freq-box" aria-hidden="true"></div>
 
-    <!-- กล่องรายการทั้งหมด (แสดงเฉพาะเมนูหลักที่มีอยู่จริง ไม่เอาเมนูพิมพ์เพิ่มมาปน) -->
     <div class="all-menus-box" id="all-menus-box">
       <button type="button" class="btn-toggle-all-menus" id="btn-toggle-all-menus">
         <span>รายการทั้งหมด</span>
@@ -1174,8 +1183,7 @@
   </div>
 
   <div class="toast" id="toast"></div>
-
-  <script>
+    <script>
     function isInsideRefCarousel(target) {
       return Boolean(target && target.closest && target.closest("#ref-carousel"));
     }
@@ -1425,14 +1433,6 @@
       return y + "-" + m + "-" + day;
     }
 
-    function loadSavedList(key) {
-      try {
-        var raw = localStorage.getItem(key);
-        var arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) { return []; }
-    }
-
     function saveCustomLists() {
       try {
         localStorage.setItem(CUSTOM_SAVORY_KEY, JSON.stringify(Array.from(customSavorySet)));
@@ -1440,7 +1440,6 @@
       } catch (e) {}
     }
 
-    // แยกเก็บเฉพาะเมนูหลักไว้โชว์ใน "รายการทั้งหมด" ส่วนเมนูพิมพ์เพิ่มเก็บแยกเพื่อโชว์พร้อมปุ่ม × ในรูปสรุปอย่างเดียว
     var baseSavoryItems = defaultSavoryItems.slice().sort(function(a, b) { return a.localeCompare(b, "th"); });
     var baseSweetItems = defaultSweetItems.slice().sort(function(a, b) { return a.localeCompare(b, "th"); });
     var baseSavorySet = new Set(baseSavoryItems);
@@ -1448,7 +1447,6 @@
 
     var customSavorySet = new Set();
     var customSweetSet = new Set();
-    // ล้างค่าขยะตัวเลขเก่าออกจาก storage ถ้ามีค้างอยู่
     saveCustomLists();
 
     var selectedSavory = new Set();
@@ -1457,7 +1455,6 @@
     var activePriceItem = null;
     var isAllMenusExpanded = false;
 
-    // ===== ขยายช่องข้อความตามจำนวนบรรทัดอัตโนมัติ =====
     function autoResizeInput(el) {
       if (!el) return;
       el.style.height = "auto";
@@ -1465,7 +1462,6 @@
       el.style.height = nextH + "px";
     }
 
-    // ===== ระบบแยกหมวดหมู่เมนูอัตโนมัติ =====
     var SWEET_KEYWORDS = [
       "ขนม", "กล้วยบวช", "บวชชี", "บวชเผือก", "บวชฟักทอง", "บัวลอย", "ลอดช่อง",
       "วุ้น", "เค้ก", "โดนัท", "ตะโก้", "ถั่วแปป", "ทองม้วน", "น้ำมะพร้าว",
@@ -1491,7 +1487,6 @@
       return "savory";
     }
 
-    // ===== แก้คำเพี้ยนไทย + จับคู่หลายเมนู + ดึงราคาต่อท้าย + เดาคำใกล้เคียง =====
     var SPEECH_TYPO_RULES = [
       [/ประกาย/g, "ปลากราย"],
       [/ปะกาย/g, "ปลากราย"],
@@ -1870,7 +1865,6 @@
       return true;
     }
 
-    // ===== ระบบปุ่มพูดไมค์กลางหน้าจอ =====
     var SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     var voiceRecog = null;
     var isVoiceListening = false;
@@ -2037,7 +2031,6 @@
       toggleAllArrow.textContent = isAllMenusExpanded ? "▲" : "▼";
     });
 
-    // ===== สไลด์รูปใบรายการแบบต่อเนื่อง =====
     var refImages = [];
     var refSlideIdx = 0;
     var refResetTimer = null;
@@ -2119,595 +2112,4 @@
       refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
       updateRefActiveDot();
       if (refSlideIdx === total) {
-        refResetTimer = setTimeout(function() {
-          refTrack.style.transition = "none";
-          refSlideIdx = 0;
-          refTrack.style.transform = "translate3d(0%, 0, 0)";
-        }, 360);
-      }
-    }
-
-    function moveRefBackward() {
-      var total = refImages.length;
-      if (total <= 1) return;
-      resetRefZoom(); clearTimeout(refResetTimer);
-      if (refSlideIdx <= 0) {
-        refSlideIdx = total;
-        refTrack.style.transition = "none";
-        refTrack.style.transform = "translate3d(-" + (total * 100) + "%, 0, 0)";
-        void refTrack.offsetWidth;
-      }
-      refSlideIdx -= 1;
-      refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
-      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-      updateRefActiveDot();
-    }
-
-    function jumpRefToIndex(targetIdx) {
-      var total = refImages.length;
-      if (total <= 1) return;
-      resetRefZoom(); clearTimeout(refResetTimer);
-      var currentReal = refSlideIdx % total;
-      if (currentReal === total - 1 && targetIdx === 0) { advanceRefForward(); return; }
-      refSlideIdx = targetIdx;
-      refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
-      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-      updateRefActiveDot();
-    }
-
-    function createRefSlide(url, idx) {
-      var slide = document.createElement("div");
-      slide.className = "ref-slide";
-      var img = document.createElement("img");
-      img.src = url;
-      img.alt = "รูปใบรายการ " + (idx + 1);
-      img.draggable = false;
-      img.addEventListener("load", updateRefPanelOffset);
-      slide.appendChild(img);
-      return slide;
-    }
-
-    function rebuildRefCarousel(jumpIdx) {
-      clearTimeout(refResetTimer);
-      refTrack.innerHTML = "";
-      refDotsWrap.innerHTML = "";
-      resetRefZoom();
-      var total = refImages.length;
-      if (total === 0) return;
-      for (var i = 0; i < total; i++) refTrack.appendChild(createRefSlide(refImages[i], i));
-      if (total > 1) {
-        refTrack.appendChild(createRefSlide(refImages[0], 0));
-        refDotsWrap.classList.add("show");
-        for (var d = 0; d < total; d++) {
-          var dot = document.createElement("button");
-          dot.type = "button";
-          dot.className = "ref-dot" + (d === 0 ? " active" : "");
-          dot.setAttribute("aria-label", "รูปที่ " + (d + 1));
-          dot.addEventListener("click", (function(target) {
-            return function(ev) { ev.stopPropagation(); jumpRefToIndex(target); };
-          })(d));
-          refDotsWrap.appendChild(dot);
-        }
-      } else {
-        refDotsWrap.classList.remove("show");
-      }
-      refSlideIdx = (typeof jumpIdx === "number" && jumpIdx >= 0 && jumpIdx < total) ? jumpIdx : 0;
-      refTrack.style.transition = "none";
-      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-      updateRefActiveDot();
-      requestAnimationFrame(updateRefPanelOffset);
-    }
-
-    function getTouchDistance(t1, t2) {
-      var dx = t2.clientX - t1.clientX, dy = t2.clientY - t1.clientY;
-      return Math.sqrt(dx * dx + dy * dy);
-    }
-
-    refCarousel.addEventListener("touchstart", function(e) {
-      if (refImages.length === 0) return;
-      if (e.touches.length === 2) {
-        e.preventDefault();
-        refIsPinching = true; refIsDragging = false;
-        refPinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
-        refPinchStartZoom = refZoom;
-        return;
-      }
-      if (e.touches.length === 1) {
-        var now = Date.now();
-        if (now - refLastTapTs < 260 && refZoom > 1) { resetRefZoom(); refLastTapTs = 0; return; }
-        refLastTapTs = now;
-        if (refZoom > 1) {
-          refPanStartX = e.touches[0].clientX; refPanStartY = e.touches[0].clientY;
-          refPanBaseX = refPanX; refPanBaseY = refPanY;
-          refIsDragging = false;
-          return;
-        }
-        if (refImages.length > 1) {
-          clearTimeout(refResetTimer);
-          if (refSlideIdx >= refImages.length) {
-            refSlideIdx = 0;
-            refTrack.style.transition = "none";
-            refTrack.style.transform = "translate3d(0%, 0, 0)";
-            void refTrack.offsetWidth;
-          }
-          refIsDragging = true;
-          refStartX = e.touches[0].clientX; refDeltaX = 0;
-          refTrack.style.transition = "none";
-        }
-      }
-    }, { passive: false });
-
-    refCarousel.addEventListener("touchmove", function(e) {
-      if (refIsPinching && e.touches.length === 2) {
-        e.preventDefault();
-        var dist = getTouchDistance(e.touches[0], e.touches[1]);
-        if (refPinchStartDist > 0) {
-          refZoom = Math.max(1, Math.min(4, refPinchStartZoom * (dist / refPinchStartDist)));
-          applyRefTransform();
-        }
-        return;
-      }
-      if (refZoom > 1 && e.touches.length === 1) {
-        e.preventDefault();
-        refPanX = refPanBaseX + (e.touches[0].clientX - refPanStartX);
-        refPanY = refPanBaseY + (e.touches[0].clientY - refPanStartY);
-        applyRefTransform();
-        return;
-      }
-      if (refIsDragging && e.touches.length === 1) {
-        e.preventDefault();
-        var width = refCarousel.clientWidth || 1;
-        refDeltaX = e.touches[0].clientX - refStartX;
-        var basePct = -(refSlideIdx * 100);
-        var dragPct = (refDeltaX / width) * 100;
-        refTrack.style.transform = "translate3d(" + (basePct + dragPct) + "%, 0, 0)";
-      }
-    }, { passive: false });
-
-    refCarousel.addEventListener("touchend", function(e) {
-      if (refIsPinching && e.touches.length < 2) {
-        refIsPinching = false;
-        if (refZoom < 1.05) resetRefZoom();
-        return;
-      }
-      if (refIsDragging) {
-        refIsDragging = false;
-        var width = refCarousel.clientWidth || 1;
-        var threshold = Math.min(45, width * 0.14);
-        if (refDeltaX < -threshold) advanceRefForward();
-        else if (refDeltaX > threshold) moveRefBackward();
-        else {
-          refTrack.style.transition = "transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1)";
-          refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-        }
-        refDeltaX = 0;
-      }
-    });
-
-    refCarousel.addEventListener("touchcancel", function() {
-      refIsPinching = false; refIsDragging = false; refDeltaX = 0;
-      refTrack.style.transition = "transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1)";
-      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-    });
-
-    window.addEventListener("resize", function() {
-      updateRefPanelOffset();
-      if (refZoom > 1) applyRefTransform();
-    });
-
-    document.getElementById("ref-upload-btn").addEventListener("click", function() { refFileInput.click(); });
-    document.getElementById("ref-add-more-btn").addEventListener("click", function() { refFileInput.click(); });
-
-    refFileInput.addEventListener("change", function(e) {
-      var files = e.target.files ? Array.from(e.target.files) : [];
-      if (files.length === 0) return;
-      var firstNewIdx = refImages.length;
-      files.forEach(function(file) { refImages.push(URL.createObjectURL(file)); });
-      refImgBox.classList.remove("collapsed");
-      refToggleBtn.textContent = "ย่อ";
-      refFixedWrap.classList.add("show");
-      rebuildRefCarousel(firstNewIdx);
-      playDailySound("confirm");
-      refFileInput.value = "";
-    });
-
-    refToggleBtn.addEventListener("click", function() {
-      var isCollapsed = refImgBox.classList.toggle("collapsed");
-      refToggleBtn.textContent = isCollapsed ? "ดูรูป" : "ย่อ";
-      updateRefPanelOffset();
-    });
-
-    document.getElementById("ref-close-btn").addEventListener("click", function() {
-      clearTimeout(refResetTimer);
-      refFixedWrap.classList.remove("show");
-      updateRefPanelOffset();
-      refImages.forEach(function(url) { URL.revokeObjectURL(url); });
-      refImages = []; refSlideIdx = 0; resetRefZoom();
-      refTrack.innerHTML = ""; refDotsWrap.innerHTML = "";
-      refDotsWrap.classList.remove("show");
-    });
-
-    var HOLD_START_DELAY_MS = 220, HOLD_FILL_MS = 720;
-    var activeHoldDelayTimer = null, activeHoldCompleteTimer = null, activeHoldBtn = null;
-    var didJustCompleteHold = false, tapStartX = 0, tapStartY = 0, tapMoved = false;
-
-    function cancelChipHold() {
-      if (activeHoldDelayTimer) { clearTimeout(activeHoldDelayTimer); activeHoldDelayTimer = null; }
-      if (activeHoldCompleteTimer) { clearTimeout(activeHoldCompleteTimer); activeHoldCompleteTimer = null; }
-      if (activeHoldBtn) { activeHoldBtn.classList.remove("is-holding"); activeHoldBtn = null; }
-    }
-
-    function startChipHold(btn, name, isSweet, ev) {
-      cancelChipHold();
-      didJustCompleteHold = false; tapMoved = false;
-      if (ev) { tapStartX = ev.clientX || 0; tapStartY = ev.clientY || 0; }
-      activeHoldBtn = btn;
-      activeHoldDelayTimer = setTimeout(function() {
-        activeHoldDelayTimer = null;
-        if (!activeHoldBtn) return;
-        void activeHoldBtn.offsetWidth;
-        activeHoldBtn.classList.add("is-holding");
-        activeHoldCompleteTimer = setTimeout(function() {
-          didJustCompleteHold = true;
-          cancelChipHold();
-          if (navigator.vibrate) navigator.vibrate(25);
-          playDailySound("priceOpen");
-          openPriceModal(name, isSweet);
-        }, HOLD_FILL_MS);
-      }, HOLD_START_DELAY_MS);
-    }
-
-    function checkChipHoldMove(btn, ev) {
-      if (ev && (Math.abs(ev.clientX - tapStartX) > 10 || Math.abs(ev.clientY - tapStartY) > 10)) tapMoved = true;
-      if ((!activeHoldDelayTimer && !activeHoldCompleteTimer) || !btn || !ev) return;
-      var rect = btn.getBoundingClientRect();
-      if (ev.clientX < rect.left - 12 || ev.clientX > rect.right + 12 || ev.clientY < rect.top - 12 || ev.clientY > rect.bottom + 12) {
-        cancelChipHold();
-      }
-    }
-    window.addEventListener("scroll", cancelChipHold, { passive: true });
-
-    function formatThaiDate() {
-      return new Date().toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-    }
-
-    function showToast(msg) {
-      var el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
-    }
-
-    function openPriceModal(name, isSweet) {
-      activePriceItem = { name: name, isSweet: isSweet };
-      document.getElementById("price-modal-title").textContent = name;
-      var currentPrice = itemPrices[name] || "";
-      document.querySelectorAll(".price-circle-btn").forEach(function(b) {
-        b.classList.toggle("active", b.getAttribute("data-price") === currentPrice);
-      });
-      document.getElementById("price-backdrop").classList.add("show");
-    }
-
-    function closePriceModal() {
-      document.getElementById("price-backdrop").classList.remove("show");
-      activePriceItem = null;
-    }
-
-    function removeFromCard(name, isSweet) {
-      if (isSweet) {
-        selectedSweet.delete(name);
-        customSweetSet.delete(name);
-      } else {
-        selectedSavory.delete(name);
-        customSavorySet.delete(name);
-      }
-      saveCustomLists();
-      delete itemPrices[name];
-      playDailySound("delete");
-      renderAll();
-      showToast('ลบ "' + name + '" ออกแล้ว');
-    }
-
-    function createMenuChip(name, selectedSet, isSweet) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "menu-chip" + (isSweet ? " sweet-chip" : "") + (selectedSet.has(name) ? " selected" : "");
-      var fillBar = document.createElement("span");
-      fillBar.className = "hold-fill-bar";
-      btn.appendChild(fillBar);
-
-      var wrap = document.createElement("span");
-      wrap.className = "chip-label-wrap";
-      var label = document.createElement("span");
-      label.className = "chip-name";
-      appendThaiChunkedText(label, name);
-      wrap.appendChild(label);
-
-      if (itemPrices[name]) {
-        var pill = document.createElement("span");
-        pill.className = "price-pill";
-        pill.textContent = itemPrices[name] + ".-";
-        wrap.appendChild(pill);
-      }
-
-      var rightWrap = document.createElement("span");
-      rightWrap.className = "chip-right-wrap";
-      var box = document.createElement("span");
-      box.className = "check-box";
-      box.textContent = "✓";
-      rightWrap.appendChild(box);
-
-      btn.appendChild(wrap);
-      btn.appendChild(rightWrap);
-
-      btn.onpointerdown = function(ev) { startChipHold(btn, name, isSweet, ev); };
-      btn.onpointermove = function(ev) { checkChipHoldMove(btn, ev); };
-      btn.onpointerup = function() { cancelChipHold(); };
-      btn.onpointercancel = function() { cancelChipHold(); };
-      btn.oncontextmenu = function(ev) { ev.preventDefault(); cancelChipHold(); playDailySound("priceOpen"); openPriceModal(name, isSweet); };
-      btn.onclick = function() {
-        if (didJustCompleteHold) { didJustCompleteHold = false; return; }
-        if (tapMoved) { tapMoved = false; return; }
-        if (selectedSet.has(name)) { selectedSet.delete(name); playDailySound("unselect"); }
-        else { selectedSet.add(name); playDailySound("select"); }
-        renderAll();
-      };
-      return btn;
-    }
-
-    function renderGrid(containerId, items, selectedSet, isSweet) {
-      var grid = document.getElementById(containerId);
-      grid.innerHTML = "";
-      items.forEach(function(name) {
-        grid.appendChild(createMenuChip(name, selectedSet, isSweet));
-      });
-    }
-
-    function getOrderedCardList(isSweet) {
-      var selSet = isSweet ? selectedSweet : selectedSavory;
-      return Array.from(selSet).sort(function(a, b) { return a.localeCompare(b, "th"); });
-    }
-
-    function buildCardList(listEl, items, isSweet) {
-      var baseSet = isSweet ? baseSweetSet : baseSavorySet;
-      items.forEach(function(item, i) {
-        var li = document.createElement("li");
-
-        var left = document.createElement("div");
-        left.className = "cap-item-left";
-
-        var num = document.createElement("span");
-        num.className = "cap-num";
-        num.textContent = (i + 1) + ".";
-        left.appendChild(num);
-
-        var nameSpan = document.createElement("span");
-        nameSpan.className = "cap-name";
-        appendThaiChunkedText(nameSpan, item);
-
-        if (itemPrices[item]) {
-          var badge = document.createElement("span");
-          badge.className = "cap-price-badge";
-          badge.textContent = itemPrices[item] + ".-";
-          nameSpan.appendChild(badge);
-        }
-
-        left.appendChild(nameSpan);
-        li.appendChild(left);
-
-        // เมนูที่ไม่มีในรายการหลัก แสดงปุ่มกากบาทสีแดง × แยกไว้ตรงใบสรุปให้ลบได้ทันที
-        if (!baseSet.has(item)) {
-          var delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-del-card-item";
-          delBtn.textContent = "×";
-          delBtn.setAttribute("aria-label", "ลบเมนูที่เพิ่มเอง");
-          delBtn.addEventListener("click", function() { removeFromCard(item, isSweet); });
-          li.appendChild(delBtn);
-        }
-
-        listEl.appendChild(li);
-      });
-    }
-
-    function renderCard() {
-      var body = document.getElementById("card-body");
-      var sList = getOrderedCardList(false);
-      var wList = getOrderedCardList(true);
-      var totalCount = sList.length + wList.length;
-
-      document.getElementById("count-savory").textContent = sList.length + " รายการ";
-      document.getElementById("count-sweet").textContent = wList.length + " รายการ";
-
-      var refPill = document.getElementById("ref-count-pill");
-      if (refPill) refPill.textContent = "เลือกแล้ว " + totalCount;
-
-      body.innerHTML = "";
-
-      if (totalCount === 0) {
-        body.innerHTML = '<div class="empty-msg">แตะไมค์พูด หรือเลือกเมนูด้านบนได้เลย</div>';
-        return;
-      }
-
-      if (sList.length > 0) {
-        var g1 = document.createElement("div"); g1.className = "capture-group";
-        var t1 = document.createElement("div"); t1.className = "capture-group-title";
-        t1.innerHTML = '<span>แกง / ต้ม / ผัด</span><span class="cap-group-count">' + sList.length + ' อย่าง</span>';
-        var ul1 = document.createElement("ul"); ul1.className = "capture-list";
-        buildCardList(ul1, sList, false);
-        g1.appendChild(t1); g1.appendChild(ul1); body.appendChild(g1);
-      }
-
-      if (wList.length > 0) {
-        var g2 = document.createElement("div"); g2.className = "capture-group sweet-group";
-        var t2 = document.createElement("div"); t2.className = "capture-group-title sweet";
-        t2.innerHTML = '<span>ขนมหวาน</span><span class="cap-group-count">' + wList.length + ' อย่าง</span>';
-        var ul2 = document.createElement("ul"); ul2.className = "capture-list";
-        buildCardList(ul2, wList, true);
-        g2.appendChild(t2); g2.appendChild(ul2); body.appendChild(g2);
-      }
-    }
-
-    function renderAll() {
-      // แสดงเฉพาะเมนูหลักในกล่อง "รายการทั้งหมด"
-      renderGrid("grid-savory", baseSavoryItems, selectedSavory, false);
-      renderGrid("grid-sweet", baseSweetItems, selectedSweet, true);
-      renderCard();
-      renderSmartMatchPreview();
-    }
-
-    document.querySelectorAll(".price-circle-btn").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        if (!activePriceItem) return;
-        var price = btn.getAttribute("data-price");
-        itemPrices[activePriceItem.name] = price;
-        if (activePriceItem.isSweet) selectedSweet.add(activePriceItem.name);
-        else selectedSavory.add(activePriceItem.name);
-        var label = activePriceItem.name;
-        closePriceModal();
-        playDailySound("confirm");
-        renderAll();
-        showToast("ใส่ราคา " + label + " (" + price + ".-) แล้ว");
-      });
-    });
-
-    document.getElementById("price-remove-btn").addEventListener("click", function() {
-      if (!activePriceItem) return;
-      delete itemPrices[activePriceItem.name];
-      closePriceModal();
-      playDailySound("unselect");
-      renderAll();
-      showToast("นำราคาออกแล้ว");
-    });
-
-    document.getElementById("price-cancel-btn").addEventListener("click", closePriceModal);
-    document.getElementById("price-backdrop").addEventListener("click", function(e) {
-      if (e.target.id === "price-backdrop") closePriceModal();
-    });
-
-    function addCustomItem() {
-      stopVoiceRecognition();
-      var input = document.getElementById("custom-input");
-      var val = input.value.trim();
-      if (!val) { showToast("แตะไมค์พูด หรือพิมพ์ชื่อเมนูก่อนนะครับ"); return; }
-
-      if (applyAllMatchedItems()) return;
-
-      var rawTokens = normalizeTextWithDisplay(val).split(/\s+/).filter(Boolean);
-      var addedItems = [];
-
-      for (var i = 0; i < rawTokens.length; i++) {
-        var tok = rawTokens[i];
-        if (isInvalidPriceOnlyMenu(tok)) continue;
-
-        var itemName = tok;
-        var itemPrice = "";
-        var embedded = tok.match(/^(.+?)(\d{2,3})(บาท|฿|\.-)?$/);
-        if (embedded && embedded[1] && !isInvalidPriceOnlyMenu(embedded[1])) {
-          itemName = embedded[1].trim();
-          itemPrice = embedded[2];
-        } else if (i + 1 < rawTokens.length && isInvalidPriceOnlyMenu(rawTokens[i + 1])) {
-          var nextDigits = rawTokens[i + 1].match(/\d{2,3}/);
-          if (nextDigits) {
-            itemPrice = nextDigits[0];
-            i += 1;
-          }
-        }
-
-        if (isInvalidPriceOnlyMenu(itemName)) continue;
-
-        var cat = detectMenuCategory(itemName);
-        if (cat === "sweet") {
-          if (!baseSweetSet.has(itemName)) customSweetSet.add(itemName);
-          selectedSweet.add(itemName);
-        } else {
-          if (!baseSavorySet.has(itemName)) customSavorySet.add(itemName);
-          selectedSavory.add(itemName);
-        }
-        if (itemPrice) itemPrices[itemName] = itemPrice;
-        addedItems.push(itemName + (itemPrice ? " " + itemPrice + ".-" : ""));
-      }
-
-      if (addedItems.length === 0) {
-        input.value = "";
-        renderAll();
-        showToast("ไม่พบชื่อเมนู (ตัวเลขราคาอย่างเดียวเพิ่มไม่ได้ครับ)");
-        return;
-      }
-
-      saveCustomLists();
-      input.value = "";
-      playDailySound("confirm");
-      renderAll();
-
-      if (addedItems.length === 1) {
-        showToast('เพิ่ม "' + addedItems[0] + '" ลงใบสรุปแล้ว');
-      } else {
-        showToast("เพิ่มเมนูใหม่ " + addedItems.length + " อย่างลงใบสรุปแล้ว");
-      }
-    }
-
-    customInputEl.addEventListener("input", renderSmartMatchPreview);
-    document.getElementById("btn-select-all-matched").addEventListener("click", function() {
-      stopVoiceRecognition();
-      applyAllMatchedItems();
-    });
-    document.getElementById("btn-add-custom").addEventListener("click", addCustomItem);
-    customInputEl.addEventListener("keydown", function(e) {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        addCustomItem();
-      }
-    });
-
-    document.getElementById("btn-clear").addEventListener("click", function() {
-      stopVoiceRecognition();
-      selectedSavory.clear();
-      selectedSweet.clear();
-      customSavorySet.clear();
-      customSweetSet.clear();
-      saveCustomLists();
-      itemPrices = {};
-      playDailySound("delete");
-      renderAll();
-      showToast("ล้างเมนูที่เลือกแล้ว");
-    });
-
-    document.getElementById("btn-save").addEventListener("click", async function() {
-      stopVoiceRecognition();
-      if (selectedSavory.size === 0 && selectedSweet.size === 0) { showToast("กรุณาเลือกเมนูก่อนบันทึกภาพ"); return; }
-      saveDailyHistory();
-      var card = document.getElementById("capture-card");
-      card.classList.add("is-capturing");
-      try {
-        var canvas = await html2canvas(card, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
-        card.classList.remove("is-capturing");
-        var filename = "menu-" + getLocalDateKey() + ".png";
-        canvas.toBlob(async function(blob) {
-          if (!blob) { showToast("บันทึกภาพไม่สำเร็จ"); return; }
-          playDailySound("saved");
-          var file = new File([blob], filename, { type: "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try { await navigator.share({ files: [file], title: "รายการอาหารวันนี้" }); return; }
-            catch (shareErr) { if (shareErr.name === "AbortError") return; }
-          }
-          var url = URL.createObjectURL(blob);
-          var link = document.createElement("a");
-          link.download = filename; link.href = url; link.click();
-          setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-          showToast("บันทึกภาพเรียบร้อยแล้ว");
-        }, "image/png");
-      } catch (err) {
-        card.classList.remove("is-capturing");
-        showToast("บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ");
-      }
-    });
-
-    var thaiDate = formatThaiDate();
-    document.getElementById("header-date").textContent = thaiDate;
-    document.getElementById("card-date").textContent = thaiDate;
-    renderAll();
-  </script>
-</body>
-</html>
+  
