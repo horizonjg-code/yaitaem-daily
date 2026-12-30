@@ -359,10 +359,10 @@
 
     .voice-status-text.is-listening { color: #dc2626; }
 
-    /* ช่องข้อความแบบขยายบรรทัดอัตโนมัติ */
+    /* ช่องข้อความ + ปุ่มเพิ่ม สูงเท่ากันตลอดเวลา */
     .add-row {
       display: flex;
-      align-items: flex-end;
+      align-items: stretch;
       gap: 6px;
       margin-bottom: 8px;
     }
@@ -372,7 +372,7 @@
       min-width: 0;
       min-height: 54px;
       max-height: 180px;
-      padding: 10px 11px;
+      padding: 12px 11px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 16px;
@@ -392,7 +392,8 @@
     .add-input.is-listening { border-color: #dc2626; background: #fff9f9; }
 
     .btn-add-custom {
-      height: 54px;
+      min-height: 54px;
+      align-self: stretch;
       background: var(--accent-dark);
       color: #ffffff;
       border: none;
@@ -405,6 +406,9 @@
       white-space: nowrap;
       touch-action: manipulation;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ===== แถบพรีวิวจับคู่คำจากไมค์/ช่องพิมพ์ ===== */
@@ -521,7 +525,6 @@
       word-break: break-word;
     }
 
-    /* ซ่อนเมนูที่ใช้บ่อยไว้ก่อน */
     .freq-box { display: none !important; }
 
     /* กล่องรายการทั้งหมด */
@@ -1081,7 +1084,7 @@
       </div>
 
       <div class="add-row">
-        <textarea id="custom-input" class="add-input" rows="2" placeholder="พูดไมค์หรือพิมพ์ เช่น แกงบอน พริกเผาหมูสับ 20..." autocomplete="off"></textarea>
+        <textarea id="custom-input" class="add-input" rows="1" placeholder="พิมพ์ชื่อเมนู เช่น แกงบอน 20..." autocomplete="off"></textarea>
         <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
       </div>
 
@@ -1098,7 +1101,7 @@
 
     <div class="freq-box" id="freq-box" aria-hidden="true"></div>
 
-    <!-- กล่องรายการทั้งหมด -->
+    <!-- กล่องรายการทั้งหมด (แสดงเฉพาะเมนูหลักที่มีอยู่จริง ไม่เอาเมนูพิมพ์เพิ่มมาปน) -->
     <div class="all-menus-box" id="all-menus-box">
       <button type="button" class="btn-toggle-all-menus" id="btn-toggle-all-menus">
         <span>รายการทั้งหมด</span>
@@ -1405,7 +1408,7 @@
 
     function isInvalidPriceOnlyMenu(str) {
       var s = String(str || "").trim();
-      return /^\d+(\s*(บาท|\.-|฿))?$/.test(s) || s === "บาท";
+      return /^\d+(\s*(บาท|\.-|฿))?$/.test(s) || /^(บาท|กล่องละ|ถุงละ|ชุดละ|ชิ้นละ)$/.test(s);
     }
 
     function getLocalDateKey() {
@@ -1431,19 +1434,16 @@
       } catch (e) {}
     }
 
-    // ล้างปุ่มตัวเลขอย่าง "20", "30", "20 บาท" ที่เคยหลุดค้างใน localStorage ออกให้อัตโนมัติ
-    var customSavorySet = new Set(loadSavedList(CUSTOM_SAVORY_KEY).filter(function(x) { return !isInvalidPriceOnlyMenu(x); }));
-    var customSweetSet = new Set(loadSavedList(CUSTOM_SWEET_KEY).filter(function(x) { return !isInvalidPriceOnlyMenu(x); }));
+    // แยกเก็บเฉพาะเมนูหลักไว้โชว์ใน "รายการทั้งหมด" ส่วนเมนูพิมพ์เพิ่มเก็บแยกเพื่อโชว์พร้อมปุ่ม × ในรูปสรุปอย่างเดียว
+    var baseSavoryItems = defaultSavoryItems.slice().sort(function(a, b) { return a.localeCompare(b, "th"); });
+    var baseSweetItems = defaultSweetItems.slice().sort(function(a, b) { return a.localeCompare(b, "th"); });
+    var baseSavorySet = new Set(baseSavoryItems);
+    var baseSweetSet = new Set(baseSweetItems);
+
+    var customSavorySet = new Set();
+    var customSweetSet = new Set();
+    // ล้างค่าขยะตัวเลขเก่าออกจาก storage ถ้ามีค้างอยู่
     saveCustomLists();
-
-    var savoryItems = Array.from(new Set(defaultSavoryItems.concat(Array.from(customSavorySet))));
-    var sweetItems = Array.from(new Set(defaultSweetItems.concat(Array.from(customSweetSet))));
-
-    function sortThaiItems() {
-      savoryItems.sort(function(a, b) { return a.localeCompare(b, "th"); });
-      sweetItems.sort(function(a, b) { return a.localeCompare(b, "th"); });
-    }
-    sortThaiItems();
 
     var selectedSavory = new Set();
     var selectedSweet = new Set();
@@ -1513,7 +1513,9 @@
       [/สลิม/g, "สลิ่ม"],
       [/ปลาดุ๊ก/g, "ปลาดุก"],
       [/มูกรอบ/g, "หมูกรอบ"],
-      [/มูสับ/g, "หมูสับ"]
+      [/มูสับ/g, "หมูสับ"],
+      [/กล้วยกล้วย/g, "กล้วย"],
+      [/(กล่องละ|ถุงละ|ชุดละ|ชิ้นละ|อันละ)/g, " "]
     ];
 
     function normalizeThaiForMatch(str) {
@@ -1573,10 +1575,10 @@
 
     function buildMatchIndex() {
       var list = [];
-      savoryItems.forEach(function(name) {
+      baseSavoryItems.forEach(function(name) {
         list.push({ name: name, norm: normalizeThaiForMatch(name), isSweet: false });
       });
-      sweetItems.forEach(function(name) {
+      baseSweetItems.forEach(function(name) {
         list.push({ name: name, norm: normalizeThaiForMatch(name), isSweet: true });
       });
       list.sort(function(a, b) {
@@ -1613,7 +1615,6 @@
     }
 
     function extractTrailingPriceAt(compactStr, startIdx, usedCompact) {
-      // ตรวจดูว่าหลังชื่อเมนูมีตัวเลขราคา เช่น "20" หรือ "20บาท" ติดมาไหม
       var slice = compactStr.slice(startIdx, startIdx + 10);
       var m = slice.match(/^(\d{2,3})(บาท|฿|\.-)?/);
       if (!m) return { price: "", len: 0 };
@@ -1649,7 +1650,6 @@
       var usedCompact = new Array(compact.length).fill(false);
       var foundWithPos = [];
 
-      // รอบที่ 1: จับคู่ตรงตัวจากชื่อยาวที่สุดก่อน พร้อมดึงราคาต่อท้ายถ้ามี
       for (var c = 0; c < catalog.length; c++) {
         var item = catalog[c];
         if (!item.norm) continue;
@@ -1696,7 +1696,6 @@
         }
       });
 
-      // ดึงข้อความส่วนที่ยังไม่ตรง
       var usedOrig = new Array(typoFixed.length).fill(false);
       for (var u = 0; u < usedCompact.length; u++) {
         if (usedCompact[u]) usedOrig[compactToOrigIdx[u]] = true;
@@ -1717,7 +1716,6 @@
           .trim();
       }
 
-      // รอบที่ 2: เดาคำใกล้เคียงให้ทีละก้อนที่เหลือ (พร้อมดึงราคาต่อท้ายถ้ามี)
       var stillLeftover = [];
       if (cleanedLeftover) {
         var tokens = cleanedLeftover.split(/\s+/).filter(Boolean);
@@ -1725,7 +1723,6 @@
           var tok = tokens[t];
           if (isInvalidPriceOnlyMenu(tok)) continue;
 
-          // ถ้าราคาติดอยู่ใน token เช่น "แกงบอน30"
           var tokPrice = "";
           var tokMatch = tok.match(/^(.+?)(\d{2,3})(บาท|฿|\.-)?$/);
           var baseTok = tok;
@@ -1956,8 +1953,8 @@
     function saveDailyHistory() {
       try {
         var todayKey = getLocalDateKey();
-        var sList = savoryItems.filter(function(item) { return selectedSavory.has(item); });
-        var wList = sweetItems.filter(function(item) { return selectedSweet.has(item); });
+        var sList = getOrderedCardList(false);
+        var wList = getOrderedCardList(true);
         if (sList.length === 0 && wList.length === 0) return;
         var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
         var history = raw ? JSON.parse(raw) : {};
@@ -2394,19 +2391,12 @@
     function removeFromCard(name, isSweet) {
       if (isSweet) {
         selectedSweet.delete(name);
-        if (customSweetSet.has(name)) {
-          customSweetSet.delete(name);
-          sweetItems = sweetItems.filter(function(x) { return x !== name; });
-          saveCustomLists();
-        }
+        customSweetSet.delete(name);
       } else {
         selectedSavory.delete(name);
-        if (customSavorySet.has(name)) {
-          customSavorySet.delete(name);
-          savoryItems = savoryItems.filter(function(x) { return x !== name; });
-          saveCustomLists();
-        }
+        customSavorySet.delete(name);
       }
+      saveCustomLists();
       delete itemPrices[name];
       playDailySound("delete");
       renderAll();
@@ -2468,8 +2458,13 @@
       });
     }
 
+    function getOrderedCardList(isSweet) {
+      var selSet = isSweet ? selectedSweet : selectedSavory;
+      return Array.from(selSet).sort(function(a, b) { return a.localeCompare(b, "th"); });
+    }
+
     function buildCardList(listEl, items, isSweet) {
-      var customSet = isSweet ? customSweetSet : customSavorySet;
+      var baseSet = isSweet ? baseSweetSet : baseSavorySet;
       items.forEach(function(item, i) {
         var li = document.createElement("li");
 
@@ -2495,12 +2490,13 @@
         left.appendChild(nameSpan);
         li.appendChild(left);
 
-        if (customSet.has(item)) {
+        // เมนูที่ไม่มีในรายการหลัก แสดงปุ่มกากบาทสีแดง × แยกไว้ตรงใบสรุปให้ลบได้ทันที
+        if (!baseSet.has(item)) {
           var delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn-del-card-item";
           delBtn.textContent = "×";
-          delBtn.setAttribute("aria-label", "ลบเมนูใหม่");
+          delBtn.setAttribute("aria-label", "ลบเมนูที่เพิ่มเอง");
           delBtn.addEventListener("click", function() { removeFromCard(item, isSweet); });
           li.appendChild(delBtn);
         }
@@ -2511,8 +2507,8 @@
 
     function renderCard() {
       var body = document.getElementById("card-body");
-      var sList = savoryItems.filter(function(item) { return selectedSavory.has(item); });
-      var wList = sweetItems.filter(function(item) { return selectedSweet.has(item); });
+      var sList = getOrderedCardList(false);
+      var wList = getOrderedCardList(true);
       var totalCount = sList.length + wList.length;
 
       document.getElementById("count-savory").textContent = sList.length + " รายการ";
@@ -2548,8 +2544,9 @@
     }
 
     function renderAll() {
-      renderGrid("grid-savory", savoryItems, selectedSavory, false);
-      renderGrid("grid-sweet", sweetItems, selectedSweet, true);
+      // แสดงเฉพาะเมนูหลักในกล่อง "รายการทั้งหมด"
+      renderGrid("grid-savory", baseSavoryItems, selectedSavory, false);
+      renderGrid("grid-sweet", baseSweetItems, selectedSweet, true);
       renderCard();
       renderSmartMatchPreview();
     }
@@ -2591,8 +2588,7 @@
 
       if (applyAllMatchedItems()) return;
 
-      // แยกเมนูใหม่ + ราคาต่อท้าย (และกันตัวเลขล้วนไม่ให้กลายเป็นเมนู)
-      var rawTokens = val.split(/\s+/).filter(Boolean);
+      var rawTokens = normalizeTextWithDisplay(val).split(/\s+/).filter(Boolean);
       var addedItems = [];
 
       for (var i = 0; i < rawTokens.length; i++) {
@@ -2617,16 +2613,10 @@
 
         var cat = detectMenuCategory(itemName);
         if (cat === "sweet") {
-          if (sweetItems.indexOf(itemName) === -1) {
-            sweetItems.push(itemName);
-            customSweetSet.add(itemName);
-          }
+          if (!baseSweetSet.has(itemName)) customSweetSet.add(itemName);
           selectedSweet.add(itemName);
         } else {
-          if (savoryItems.indexOf(itemName) === -1) {
-            savoryItems.push(itemName);
-            customSavorySet.add(itemName);
-          }
+          if (!baseSavorySet.has(itemName)) customSavorySet.add(itemName);
           selectedSavory.add(itemName);
         }
         if (itemPrice) itemPrices[itemName] = itemPrice;
@@ -2641,15 +2631,14 @@
       }
 
       saveCustomLists();
-      sortThaiItems();
       input.value = "";
       playDailySound("confirm");
       renderAll();
 
       if (addedItems.length === 1) {
-        showToast('เพิ่ม "' + addedItems[0] + '" แล้ว');
+        showToast('เพิ่ม "' + addedItems[0] + '" ลงใบสรุปแล้ว');
       } else {
-        showToast("เพิ่มเมนูใหม่ " + addedItems.length + " อย่างแล้ว");
+        showToast("เพิ่มเมนูใหม่ " + addedItems.length + " อย่างลงใบสรุปแล้ว");
       }
     }
 
@@ -2670,6 +2659,9 @@
       stopVoiceRecognition();
       selectedSavory.clear();
       selectedSweet.clear();
+      customSavorySet.clear();
+      customSweetSet.clear();
+      saveCustomLists();
       itemPrices = {};
       playDailySound("delete");
       renderAll();
