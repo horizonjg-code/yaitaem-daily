@@ -17,6 +17,7 @@
       --ice-border: #bae6fd;
       --ice-ring: rgba(2, 132, 199, 0.22);
       --extra: #d97706;
+      --extra-dark: #b45309;
       --extra-soft: #fef3c7;
       --extra-border: #fcd34d;
       --text-primary: #14261c;
@@ -118,6 +119,8 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .ice-item-card:last-child { margin-bottom: 0; }
+
     .ice-item-card.has-qty {
       background: #ffffff;
       border-color: var(--ice);
@@ -132,16 +135,44 @@
       margin-bottom: 12px;
     }
 
+    .ice-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .ice-item-name {
       font-size: 17px;
       font-weight: 800;
       color: #0c4a6e;
+      white-space: nowrap;
+    }
+
+    .btn-item-extra {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px dashed var(--extra);
+      background: #fffbeb;
+      color: var(--extra-dark);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-item-extra:active {
+      background: var(--extra-soft);
+      transform: scale(0.95);
     }
 
     .ice-stepper {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .ice-step-btn {
@@ -253,70 +284,77 @@
       box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.24), 0 3px 10px rgba(2, 132, 199, 0.4);
     }
 
-    /* ===== ปุ่มและรายการฝากสั่ง ===== */
-    .btn-add-extra {
-      width: 100%;
-      margin-top: 2px;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      border: 1.5px dashed var(--extra);
+    /* ===== แถบหลอดฝากสั่งที่กางเพิ่มในการ์ด ===== */
+    .ice-extra-box {
+      margin-top: 12px;
+      padding: 10px 10px 12px;
+      border-radius: 12px;
       background: #fffbeb;
-      color: #b45309;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      touch-action: manipulation;
+      border: 1.5px solid var(--extra-border);
     }
 
-    .btn-add-extra:active {
-      background: var(--extra-soft);
-      transform: scale(0.98);
-    }
-
-    .extra-list-wrap {
-      margin-top: 8px;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .extra-list-wrap.show {
-      display: flex;
-    }
-
-    .extra-row {
+    .ice-extra-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      background: #fffbeb;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ice-extra-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--extra-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ice-extra-sum-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #ffffff;
       border: 1px solid var(--extra-border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #92400e;
+      color: var(--extra-dark);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .extra-row-text {
-      flex: 1;
-      min-width: 0;
-      line-height: 1.3;
+    .ice-extra-box .ice-step-btn {
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      border-color: var(--extra);
+      background: var(--extra-soft);
+      color: var(--extra-dark);
     }
 
-    .btn-del-extra {
-      width: 24px;
-      height: 24px;
+    .ice-extra-box .ice-step-btn:active {
+      background: var(--extra);
+      color: #ffffff;
+    }
+
+    .ice-extra-box .ice-qty-input {
+      width: 50px;
+      height: 32px;
+      font-size: 16px;
+      border-color: var(--extra-border);
+      color: var(--extra-dark);
+    }
+
+    .ice-extra-box .ice-qty-input:focus {
+      border-color: var(--extra);
+    }
+
+    .btn-close-extra {
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 1px solid #fecaca;
       background: #fee2e2;
       color: #dc2626;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       line-height: 1;
       display: inline-flex;
@@ -324,121 +362,27 @@
       justify-content: center;
       cursor: pointer;
       padding: 0;
+      margin-left: 2px;
       flex-shrink: 0;
       touch-action: manipulation;
     }
 
-    /* ===== หน้าต่างพิมพ์ยอดฝาก ===== */
-    .extra-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(12, 74, 110, 0.42);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1500;
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-    }
-
-    .extra-backdrop.show { display: flex; }
-
-    .extra-modal {
-      width: 100%;
-      max-width: 360px;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 18px 16px 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-    }
-
-    .extra-modal-title {
-      margin: 0 0 12px;
-      font-size: 18px;
-      font-weight: 800;
-      color: #0c4a6e;
-      text-align: center;
-    }
-
-    .extra-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-
-    .extra-field-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #f8fbfe;
-      border: 1px solid var(--ice-border);
-      border-radius: 12px;
-      padding: 8px 12px;
-    }
-
-    .extra-field-label {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #0c4a6e;
-    }
-
-    .extra-field-input-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .extra-field-input {
-      width: 74px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1.5px solid var(--ice-border);
-      background: #ffffff;
-      color: var(--ice-dark);
-      font-family: inherit;
-      font-size: 18px;
-      font-weight: 800;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      user-select: text !important;
-      -webkit-user-select: text !important;
-      padding: 0 6px;
-    }
-
-    .extra-field-input:focus {
-      outline: none;
-      border-color: var(--extra);
-    }
-
-    .extra-modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 8px;
-    }
-
-    .extra-btn-cancel, .extra-btn-ok {
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 11px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .extra-btn-cancel {
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #475569;
-    }
-
-    .extra-btn-ok {
-      border: none;
+    .ice-range-slider.is-extra::-webkit-slider-thumb {
       background: var(--extra);
-      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
+    }
+
+    .ice-range-slider.is-extra::-moz-range-thumb {
+      background: var(--extra);
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
+    }
+
+    .ice-range-slider.is-extra.is-unlocked::-webkit-slider-thumb {
+      box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.24), 0 3px 10px rgba(217, 119, 6, 0.4);
+    }
+
+    .ice-range-slider.is-extra.is-unlocked::-moz-range-thumb {
+      box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.24), 0 3px 10px rgba(217, 119, 6, 0.4);
     }
 
     /* ===== ตัวอย่างใบสั่งส่ง LINE ===== */
@@ -625,8 +569,6 @@
 
   <div class="card">
     <div id="ice-controls-list"></div>
-    <button type="button" class="btn-add-extra" id="btn-open-extra">+ เพิ่มยอดฝาก</button>
-    <div class="extra-list-wrap" id="extra-list-wrap"></div>
   </div>
 
   <div class="preview-wrap">
@@ -651,30 +593,20 @@
     </div>
   </div>
 
-  <div class="extra-backdrop" id="extra-backdrop">
-    <div class="extra-modal">
-      <div class="extra-modal-title">ใส่ยอดคนฝากสั่ง</div>
-      <div class="extra-grid" id="extra-modal-grid"></div>
-      <div class="extra-modal-actions">
-        <button type="button" class="extra-btn-cancel" id="extra-btn-cancel">ยกเลิก</button>
-        <button type="button" class="extra-btn-ok" id="extra-btn-ok">บวกรวม</button>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
     var ICE_ITEMS = [
-      { name: "หลอดใหญ่", min: 50, max: 150 },
-      { name: "หลอดเล็ก", min: 0, max: 50 },
-      { name: "บดละเอียด", min: 0, max: 50 },
-      { name: "บดหยาบ", min: 0, max: 50 }
+      { name: "หลอดใหญ่", min: 50, max: 150, extraMax: 100 },
+      { name: "หลอดเล็ก", min: 0, max: 50, extraMax: 50 },
+      { name: "บดละเอียด", min: 0, max: 50, extraMax: 50 },
+      { name: "บดหยาบ", min: 0, max: 50, extraMax: 50 }
     ];
     var ICE_SLIDER_STEP = 10;
     var SLIDER_HOLD_MS = 150;
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
-    var extraOrders = []; // เก็บรายการฝากสั่งแต่ละรอบ เช่น [{ "หลอดใหญ่": 53, "หลอดเล็ก": 10 }]
+    var extraQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
+    var extraOpen = { "หลอดใหญ่": false, "หลอดเล็ก": false, "บดละเอียด": false, "บดหยาบ": false };
 
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
     var iceSoundEnabled = true;
@@ -798,11 +730,7 @@
     }
 
     function getCombinedQty(name) {
-      var total = iceQty[name] || 0;
-      extraOrders.forEach(function(order) {
-        total += (order[name] || 0);
-      });
-      return total;
+      return (iceQty[name] || 0) + (extraQty[name] || 0);
     }
 
     function showToast(msg) {
@@ -813,11 +741,12 @@
       showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
     }
 
-    function updateSliderTrack(slider, val, minVal, maxVal) {
+    function updateSliderTrack(slider, val, minVal, maxVal, color) {
       var clamped = Math.min(maxVal, Math.max(minVal, val));
       var pct = ((clamped - minVal) / (maxVal - minVal)) * 100;
       if (val === 0 && minVal > 0) pct = 0;
-      slider.style.background = "linear-gradient(to right, #0284c7 0%, #0284c7 " + pct + "%, #e2e8f0 " + pct + "%, #e2e8f0 100%)";
+      var activeColor = color || "#0284c7";
+      slider.style.background = "linear-gradient(to right, " + activeColor + " 0%, " + activeColor + " " + pct + "%, #e2e8f0 " + pct + "%, #e2e8f0 100%)";
     }
 
     function calcSliderValue(slider, clientX, minVal, maxVal) {
@@ -828,6 +757,52 @@
       return Math.min(maxVal, Math.max(minVal, stepped));
     }
 
+    function attachHoldToSlide(slider, minVal, maxVal, onVal) {
+      var holdTimer = null;
+      var isUnlocked = false;
+      var startX = 0, startY = 0;
+
+      slider.addEventListener("touchstart", function(e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        e.preventDefault();
+        unlockIceAudioNow();
+        isUnlocked = false;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(function() {
+          isUnlocked = true;
+          slider.classList.add("is-unlocked");
+          if (navigator.vibrate) navigator.vibrate(15);
+          playIceSound("unlock");
+          onVal(calcSliderValue(slider, startX, minVal, maxVal), true);
+        }, SLIDER_HOLD_MS);
+      }, { passive: false });
+
+      slider.addEventListener("touchmove", function(e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        var cx = e.touches[0].clientX;
+        var cy = e.touches[0].clientY;
+        if (!isUnlocked) {
+          if (Math.abs(cx - startX) > 10 || Math.abs(cy - startY) > 10) {
+            clearTimeout(holdTimer);
+          }
+          return;
+        }
+        e.preventDefault();
+        onVal(calcSliderValue(slider, cx, minVal, maxVal), false);
+      }, { passive: false });
+
+      function endTouch() {
+        clearTimeout(holdTimer);
+        isUnlocked = false;
+        slider.classList.remove("is-unlocked");
+      }
+
+      slider.addEventListener("touchend", endTouch);
+      slider.addEventListener("touchcancel", endTouch);
+    }
+
     function renderIceControls() {
       var listEl = document.getElementById("ice-controls-list");
       listEl.innerHTML = "";
@@ -836,17 +811,41 @@
         var name = item.name;
         var minVal = item.min;
         var maxVal = item.max;
+        var extraMax = item.extraMax;
         var qty = iceQty[name] || 0;
+        var exQty = extraQty[name] || 0;
+        var isExOpen = !!extraOpen[name];
+        var combined = qty + exQty;
+
         var card = document.createElement("div");
-        card.className = "ice-item-card" + (qty > 0 ? " has-qty" : "");
+        card.className = "ice-item-card" + (combined > 0 ? " has-qty" : "");
 
         var top = document.createElement("div");
         top.className = "ice-item-top";
 
+        var titleGroup = document.createElement("div");
+        titleGroup.className = "ice-title-group";
+
         var label = document.createElement("div");
         label.className = "ice-item-name";
         label.textContent = name;
-        top.appendChild(label);
+        titleGroup.appendChild(label);
+
+        if (!isExOpen) {
+          var addExtraBtn = document.createElement("button");
+          addExtraBtn.type = "button";
+          addExtraBtn.className = "btn-item-extra";
+          addExtraBtn.textContent = "+ ฝาก";
+          addExtraBtn.addEventListener("click", function() {
+            unlockIceAudioNow();
+            extraOpen[name] = true;
+            playIceSound("unlock");
+            renderIceAll();
+          });
+          titleGroup.appendChild(addExtraBtn);
+        }
+
+        top.appendChild(titleGroup);
 
         var stepper = document.createElement("div");
         stepper.className = "ice-stepper";
@@ -886,70 +885,31 @@
         slider.step = String(ICE_SLIDER_STEP);
         slider.value = String(Math.min(maxVal, Math.max(minVal, qty)));
         slider.className = "ice-range-slider";
-        updateSliderTrack(slider, qty, minVal, maxVal);
+        updateSliderTrack(slider, qty, minVal, maxVal, "#0284c7");
 
         var maxLbl = document.createElement("span");
         maxLbl.className = "ice-range-edge";
         maxLbl.textContent = String(maxVal);
 
-        function applyVal(v, silent) {
+        var sumBadgeRef = null;
+
+        function applyMainVal(v, silent) {
           var changed = (iceQty[name] !== v);
           iceQty[name] = v;
           input.value = String(v);
           slider.value = String(Math.min(maxVal, Math.max(minVal, v)));
-          card.classList.toggle("has-qty", v > 0);
-          updateSliderTrack(slider, v, minVal, maxVal);
+          var sumNow = v + (extraQty[name] || 0);
+          card.classList.toggle("has-qty", sumNow > 0);
+          if (sumBadgeRef) sumBadgeRef.textContent = "รวม " + sumNow + " ถุง";
+          updateSliderTrack(slider, v, minVal, maxVal, "#0284c7");
           renderIceCard();
           if (changed && !silent) playIceSound("tick");
         }
 
         slider.addEventListener("input", function() {
-          applyVal(parseInt(slider.value, 10) || minVal, false);
+          applyMainVal(parseInt(slider.value, 10) || minVal, false);
         });
-
-        var holdTimer = null;
-        var isUnlocked = false;
-        var startX = 0, startY = 0;
-
-        slider.addEventListener("touchstart", function(e) {
-          if (!e.touches || e.touches.length !== 1) return;
-          e.preventDefault();
-          unlockIceAudioNow();
-          isUnlocked = false;
-          startX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-          clearTimeout(holdTimer);
-          holdTimer = setTimeout(function() {
-            isUnlocked = true;
-            slider.classList.add("is-unlocked");
-            if (navigator.vibrate) navigator.vibrate(15);
-            playIceSound("unlock");
-            applyVal(calcSliderValue(slider, startX, minVal, maxVal), true);
-          }, SLIDER_HOLD_MS);
-        }, { passive: false });
-
-        slider.addEventListener("touchmove", function(e) {
-          if (!e.touches || e.touches.length !== 1) return;
-          var cx = e.touches[0].clientX;
-          var cy = e.touches[0].clientY;
-          if (!isUnlocked) {
-            if (Math.abs(cx - startX) > 10 || Math.abs(cy - startY) > 10) {
-              clearTimeout(holdTimer);
-            }
-            return;
-          }
-          e.preventDefault();
-          applyVal(calcSliderValue(slider, cx, minVal, maxVal), false);
-        }, { passive: false });
-
-        function endTouch() {
-          clearTimeout(holdTimer);
-          isUnlocked = false;
-          slider.classList.remove("is-unlocked");
-        }
-
-        slider.addEventListener("touchend", endTouch);
-        slider.addEventListener("touchcancel", endTouch);
+        attachHoldToSlide(slider, minVal, maxVal, applyMainVal);
 
         minusBtn.addEventListener("click", function() {
           unlockIceAudioNow();
@@ -984,49 +944,135 @@
         sliderWrap.appendChild(maxLbl);
         card.appendChild(sliderWrap);
 
+        // ===== แถบหลอดฝากสั่ง (แสดงเมื่อกด + ฝาก ของรายการนี้) =====
+        if (isExOpen) {
+          var exBox = document.createElement("div");
+          exBox.className = "ice-extra-box";
+
+          var exTop = document.createElement("div");
+          exTop.className = "ice-extra-top";
+
+          var exLabel = document.createElement("div");
+          exLabel.className = "ice-extra-label";
+          exLabel.textContent = "ฝากสั่ง";
+
+          var sumBadge = document.createElement("span");
+          sumBadge.className = "ice-extra-sum-badge";
+          sumBadge.textContent = "รวม " + combined + " ถุง";
+          sumBadgeRef = sumBadge;
+          exLabel.appendChild(sumBadge);
+
+          var exStepper = document.createElement("div");
+          exStepper.className = "ice-stepper";
+
+          var exMinus = document.createElement("button");
+          exMinus.type = "button";
+          exMinus.className = "ice-step-btn";
+          exMinus.textContent = "−";
+
+          var exInput = document.createElement("input");
+          exInput.type = "number";
+          exInput.inputMode = "numeric";
+          exInput.min = "0";
+          exInput.className = "ice-qty-input";
+          exInput.value = String(exQty);
+
+          var exPlus = document.createElement("button");
+          exPlus.type = "button";
+          exPlus.className = "ice-step-btn";
+          exPlus.textContent = "+";
+
+          var exClose = document.createElement("button");
+          exClose.type = "button";
+          exClose.className = "btn-close-extra";
+          exClose.textContent = "×";
+          exClose.setAttribute("aria-label", "ลบแถบฝากสั่ง");
+
+          var exSliderWrap = document.createElement("div");
+          exSliderWrap.className = "ice-slider-wrap";
+
+          var exMinLbl = document.createElement("span");
+          exMinLbl.className = "ice-range-edge";
+          exMinLbl.textContent = "0";
+
+          var exSlider = document.createElement("input");
+          exSlider.type = "range";
+          exSlider.min = "0";
+          exSlider.max = String(extraMax);
+          exSlider.step = String(ICE_SLIDER_STEP);
+          exSlider.value = String(Math.min(extraMax, Math.max(0, exQty)));
+          exSlider.className = "ice-range-slider is-extra";
+          updateSliderTrack(exSlider, exQty, 0, extraMax, "#d97706");
+
+          var exMaxLbl = document.createElement("span");
+          exMaxLbl.className = "ice-range-edge";
+          exMaxLbl.textContent = String(extraMax);
+
+          function applyExtraVal(v, silent) {
+            var changed = (extraQty[name] !== v);
+            extraQty[name] = v;
+            exInput.value = String(v);
+            exSlider.value = String(Math.min(extraMax, Math.max(0, v)));
+            var sumNow = (iceQty[name] || 0) + v;
+            card.classList.toggle("has-qty", sumNow > 0);
+            sumBadge.textContent = "รวม " + sumNow + " ถุง";
+            updateSliderTrack(exSlider, v, 0, extraMax, "#d97706");
+            renderIceCard();
+            if (changed && !silent) playIceSound("tick");
+          }
+
+          exSlider.addEventListener("input", function() {
+            applyExtraVal(parseInt(exSlider.value, 10) || 0, false);
+          });
+          attachHoldToSlide(exSlider, 0, extraMax, applyExtraVal);
+
+          exMinus.addEventListener("click", function() {
+            unlockIceAudioNow();
+            extraQty[name] = Math.max(0, (extraQty[name] || 0) - 1);
+            playIceSound("minus");
+            renderIceAll();
+          });
+
+          exPlus.addEventListener("click", function() {
+            unlockIceAudioNow();
+            extraQty[name] = (extraQty[name] || 0) + 1;
+            playIceSound("plus");
+            renderIceAll();
+          });
+
+          exInput.addEventListener("change", function() {
+            var v = parseInt(exInput.value, 10);
+            extraQty[name] = (!isNaN(v) && v >= 0) ? v : 0;
+            playIceSound("tick");
+            renderIceAll();
+          });
+
+          exClose.addEventListener("click", function() {
+            unlockIceAudioNow();
+            extraQty[name] = 0;
+            extraOpen[name] = false;
+            playIceSound("clear");
+            renderIceAll();
+          });
+
+          exStepper.appendChild(exMinus);
+          exStepper.appendChild(exInput);
+          exStepper.appendChild(exPlus);
+          exStepper.appendChild(exClose);
+
+          exTop.appendChild(exLabel);
+          exTop.appendChild(exStepper);
+          exBox.appendChild(exTop);
+
+          exSliderWrap.appendChild(exMinLbl);
+          exSliderWrap.appendChild(exSlider);
+          exSliderWrap.appendChild(exMaxLbl);
+          exBox.appendChild(exSliderWrap);
+
+          card.appendChild(exBox);
+        }
+
         listEl.appendChild(card);
-      });
-    }
-
-    function renderExtraList() {
-      var wrap = document.getElementById("extra-list-wrap");
-      wrap.innerHTML = "";
-      if (extraOrders.length === 0) {
-        wrap.classList.remove("show");
-        return;
-      }
-      wrap.classList.add("show");
-
-      extraOrders.forEach(function(order, idx) {
-        var parts = [];
-        ICE_ITEMS.forEach(function(item) {
-          var q = order[item.name] || 0;
-          if (q > 0) parts.push(item.name + " " + q);
-        });
-
-        var row = document.createElement("div");
-        row.className = "extra-row";
-
-        var text = document.createElement("div");
-        text.className = "extra-row-text";
-        text.textContent = "ฝาก " + (idx + 1) + ": " + parts.join(", ");
-
-        var delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "btn-del-extra";
-        delBtn.textContent = "×";
-        delBtn.setAttribute("aria-label", "ลบรายการฝาก");
-        delBtn.addEventListener("click", function() {
-          unlockIceAudioNow();
-          extraOrders.splice(idx, 1);
-          playIceSound("clear");
-          renderIceAll();
-          showToast("ลบยอดฝากแล้ว");
-        });
-
-        row.appendChild(text);
-        row.appendChild(delBtn);
-        wrap.appendChild(row);
       });
     }
 
@@ -1091,89 +1137,16 @@
 
     function renderIceAll() {
       renderIceControls();
-      renderExtraList();
       renderIceCard();
     }
 
-    // ===== จัดการหน้าต่างเพิ่มยอดฝาก =====
-    var extraBackdrop = document.getElementById("extra-backdrop");
-    var extraModalGrid = document.getElementById("extra-modal-grid");
-
-    function openExtraModal() {
-      extraModalGrid.innerHTML = "";
-      ICE_ITEMS.forEach(function(item) {
-        var row = document.createElement("div");
-        row.className = "extra-field-row";
-
-        var label = document.createElement("span");
-        label.className = "extra-field-label";
-        label.textContent = item.name;
-
-        var inputWrap = document.createElement("span");
-        inputWrap.className = "extra-field-input-wrap";
-
-        var input = document.createElement("input");
-        input.type = "number";
-        input.inputMode = "numeric";
-        input.min = "0";
-        input.placeholder = "0";
-        input.className = "extra-field-input";
-        input.setAttribute("data-ice-name", item.name);
-
-        var unit = document.createElement("span");
-        unit.className = "ice-unit-label";
-        unit.textContent = "ถุง";
-
-        inputWrap.appendChild(input);
-        inputWrap.appendChild(unit);
-        row.appendChild(label);
-        row.appendChild(inputWrap);
-        extraModalGrid.appendChild(row);
-      });
-      extraBackdrop.classList.add("show");
-    }
-
-    function closeExtraModal() {
-      extraBackdrop.classList.remove("show");
-    }
-
-    document.getElementById("btn-open-extra").addEventListener("click", function() {
-      unlockIceAudioNow();
-      playIceSound("unlock");
-      openExtraModal();
-    });
-
-    document.getElementById("extra-btn-cancel").addEventListener("click", closeExtraModal);
-    extraBackdrop.addEventListener("click", function(e) {
-      if (e.target === extraBackdrop) closeExtraModal();
-    });
-
-    document.getElementById("extra-btn-ok").addEventListener("click", function() {
-      unlockIceAudioNow();
-      var entry = {};
-      var hasAny = false;
-      extraModalGrid.querySelectorAll(".extra-field-input").forEach(function(inp) {
-        var val = parseInt(inp.value, 10);
-        if (!isNaN(val) && val > 0) {
-          entry[inp.getAttribute("data-ice-name")] = val;
-          hasAny = true;
-        }
-      });
-      if (!hasAny) {
-        showToast("กรุณาใส่จำนวนฝากอย่างน้อย 1 ชนิดครับ");
-        return;
-      }
-      extraOrders.push(entry);
-      closeExtraModal();
-      playIceSound("plus");
-      renderIceAll();
-      showToast("บวกยอดฝากรวมให้แล้วครับ");
-    });
-
     document.getElementById("btn-ice-clear").addEventListener("click", function() {
       unlockIceAudioNow();
-      ICE_ITEMS.forEach(function(item) { iceQty[item.name] = 0; });
-      extraOrders = [];
+      ICE_ITEMS.forEach(function(item) {
+        iceQty[item.name] = 0;
+        extraQty[item.name] = 0;
+        extraOpen[item.name] = false;
+      });
       playIceSound("clear");
       renderIceAll();
       showToast("ล้างจำนวนน้ำแข็งและยอดฝากแล้ว");
