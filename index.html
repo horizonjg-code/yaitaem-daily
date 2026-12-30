@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f3f7f4" />
-  <title>จดแกง</title>
+  <title>จดแกง • จดน้ำแข็ง</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="images/daily-icon-192.png" />
   <link rel="apple-touch-icon" href="images/daily-icon.png" />
@@ -27,6 +27,13 @@
       --sweet: #c2410c;
       --sweet-soft: #ffedd5;
       --sweet-border: #fdba74;
+      /* โทนสีฟ้าเดียวกับแอปจอครัว (--noodle-head) */
+      --ice: #0284c7;
+      --ice-dark: #0369a1;
+      --ice-soft: #e0f2fe;
+      --ice-bg: #f0f9ff;
+      --ice-border: #bae6fd;
+      --ice-ring: rgba(2, 132, 199, 0.22);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 11px;
@@ -58,6 +65,124 @@
 
     body {
       padding: calc(10px + env(safe-area-inset-top, 0px) + var(--ref-panel-h)) clamp(8px, 2.4vw, 20px) calc(88px + env(safe-area-inset-bottom, 0px)) clamp(8px, 2.4vw, 20px);
+      transition: background-color 0.2s ease;
+    }
+
+    body.mode-home {
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      background: #f4f6f8;
+    }
+
+    body.mode-ice {
+      background: var(--ice-bg);
+    }
+
+    .app-view { display: none; width: 100%; }
+    .app-view.active { display: block; }
+
+    /* ===== หน้าแรก: ปุ่มวงกลมคู่ จดแกง / จดน้ำแข็ง ===== */
+    .home-screen {
+      min-height: calc(100vh - 40px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      min-height: calc(100dvh - 40px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+      text-align: center;
+    }
+
+    .home-title {
+      margin: 0 0 6px 0;
+      font-size: clamp(24px, 6vw, 30px);
+      font-weight: 800;
+      color: #14171c;
+      letter-spacing: -0.02em;
+    }
+
+    .home-date {
+      font-size: 14px;
+      font-weight: 600;
+      color: #5c626d;
+      background: #ffffff;
+      border: 1px solid #d5d9e0;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 36px;
+    }
+
+    .home-circles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .home-circle-btn {
+      width: clamp(148px, 40vw, 178px);
+      height: clamp(148px, 40vw, 178px);
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+
+    .home-circle-btn:active { transform: scale(0.94); }
+
+    .home-circle-btn.curry {
+      background: linear-gradient(145deg, #1b6b3a, #14532d);
+      box-shadow: 0 12px 28px rgba(20, 83, 45, 0.28);
+    }
+
+    .home-circle-btn.ice {
+      background: linear-gradient(145deg, #0ea5e9, #0284c7);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.28);
+    }
+
+    .home-circle-label {
+      font-size: clamp(20px, 5vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .home-circle-sub {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.88;
+    }
+
+    .btn-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+      margin-bottom: 10px;
+      touch-action: manipulation;
+    }
+
+    body.mode-ice .btn-back-home {
+      border-color: var(--ice-border);
+      color: var(--ice-dark);
     }
 
     .th-chunk {
@@ -65,6 +190,7 @@
       white-space: nowrap;
     }
 
+    /* ===== โซนจดแกง ===== */
     .ref-fixed-wrap {
       position: fixed;
       top: 0;
@@ -138,11 +264,7 @@
     .ref-mini-btn.add { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
     .ref-mini-btn.close { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
 
-    .ref-img-box {
-      position: relative;
-      padding: 6px;
-      background: #f8faf9;
-    }
+    .ref-img-box { position: relative; padding: 6px; background: #f8faf9; }
     .ref-img-box.collapsed { display: none; }
 
     .ref-carousel {
@@ -212,13 +334,9 @@
       padding: 0;
       background: rgba(255, 255, 255, 0.55);
       cursor: pointer;
-      transition: transform 0.18s ease, background-color 0.18s ease;
     }
 
-    .ref-dot.active {
-      background: #ffffff;
-      transform: scale(1.22);
-    }
+    .ref-dot.active { background: #ffffff; transform: scale(1.22); }
 
     .card {
       width: 100%;
@@ -259,6 +377,12 @@
       padding: 3px 11px;
       border-radius: 999px;
       white-space: nowrap;
+    }
+
+    .ice-date-sub {
+      color: var(--ice-dark);
+      background: var(--ice-soft);
+      border-color: var(--ice-border);
     }
 
     .btn-header-left, .btn-header-right {
@@ -344,14 +468,12 @@
       cursor: pointer;
       padding: 0;
       touch-action: manipulation;
-      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn-voice-big:active { transform: scale(0.94); }
 
     .btn-voice-big.is-listening {
       background: #dc2626;
-      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45);
       animation: micPulse 1.35s infinite;
     }
 
@@ -369,10 +491,8 @@
       cursor: pointer;
       padding: 0;
       touch-action: manipulation;
-      transition: transform 0.14s ease, opacity 0.18s ease;
     }
 
-    .btn-scan-photo:active { transform: scale(0.94); }
     .btn-scan-photo.is-scanning { opacity: 0.6; pointer-events: none; }
 
     @keyframes micPulse {
@@ -390,12 +510,7 @@
 
     .voice-status-text.is-listening { color: #dc2626; }
 
-    .add-row {
-      display: flex;
-      align-items: stretch;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
+    .add-row { display: flex; align-items: stretch; gap: 6px; margin-bottom: 8px; }
 
     .add-input {
       flex: 1;
@@ -460,11 +575,7 @@
       margin-bottom: 6px;
     }
 
-    .smart-match-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--accent-dark);
-    }
+    .smart-match-label { font-size: 12.5px; font-weight: 700; color: var(--accent-dark); }
 
     .btn-select-all-matched {
       font-family: inherit;
@@ -480,17 +591,8 @@
       touch-action: manipulation;
     }
 
-    .btn-select-all-matched:disabled {
-      background: #cbd5d0;
-      color: #4b5d52;
-      cursor: default;
-    }
-
-    .smart-match-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .btn-select-all-matched:disabled { background: #cbd5d0; color: #4b5d52; cursor: default; }
+    .smart-match-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .match-chip {
       font-family: inherit;
@@ -509,26 +611,9 @@
     }
 
     .match-chip.is-guess { border-style: dashed; }
-
-    .match-chip.is-sweet {
-      border-color: #fdba74;
-      background: #fff7ed;
-      color: var(--sweet);
-    }
-
-    .match-chip.is-selected {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-      border-style: solid;
-      color: #ffffff;
-    }
-
-    .match-chip.is-sweet.is-selected {
-      background: var(--sweet);
-      border-color: var(--sweet);
-      border-style: solid;
-      color: #ffffff;
-    }
+    .match-chip.is-sweet { border-color: #fdba74; background: #fff7ed; color: var(--sweet); }
+    .match-chip.is-selected { background: var(--accent-dark); border-color: var(--accent-dark); border-style: solid; color: #ffffff; }
+    .match-chip.is-sweet.is-selected { background: var(--sweet); border-color: var(--sweet); border-style: solid; color: #ffffff; }
 
     .match-price-tag {
       font-size: 11px;
@@ -539,10 +624,7 @@
       color: #0f4725;
     }
 
-    .match-chip.is-selected .match-price-tag {
-      background: rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-    }
+    .match-chip.is-selected .match-price-tag { background: rgba(255, 255, 255, 0.28); color: #ffffff; }
 
     .smart-leftover-note {
       margin-top: 6px;
@@ -553,8 +635,6 @@
       font-weight: 600;
       word-break: break-word;
     }
-
-    .freq-box { display: none !important; }
 
     .all-menus-box {
       border: 1.5px solid var(--border);
@@ -579,37 +659,17 @@
       touch-action: manipulation;
     }
 
-    .all-menus-wrap {
-      display: none;
-      padding: 10px 9px 11px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-    }
-
+    .all-menus-wrap { display: none; padding: 10px 9px 11px; border-top: 1px solid var(--border); background: #ffffff; }
     .all-menus-wrap.show { display: block; }
 
-    .section {
-      padding: 0 0 12px 0;
-      margin-bottom: 12px;
-      border-bottom: 1px solid #e6ece8;
-    }
-
-    .section:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border-bottom: none;
-    }
-
+    .section { padding: 0 0 12px 0; margin-bottom: 12px; border-bottom: 1px solid #e6ece8; }
+    .section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
     .section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 7px 2px; }
     .section-title { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--accent-dark); }
     .section-title.sweet { color: var(--sweet); }
     .section-count { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 
     .menu-chip {
       position: relative;
@@ -636,66 +696,18 @@
     }
 
     .menu-chip.sweet-chip { border-color: #fdba74; background: #fffaf5; }
-
-    .menu-chip .hold-fill-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 0%;
-      background: rgba(5, 150, 66, 0.28);
-      z-index: 1;
-      pointer-events: none;
-    }
-
+    .menu-chip .hold-fill-bar { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: rgba(5, 150, 66, 0.28); z-index: 1; pointer-events: none; }
     .menu-chip.sweet-chip .hold-fill-bar { background: rgba(194, 65, 12, 0.28); }
     .menu-chip.is-holding .hold-fill-bar { width: 100%; transition: width 0.72s linear; }
     .menu-chip .chip-label-wrap, .menu-chip .chip-right-wrap { position: relative; z-index: 2; }
+    .menu-chip.selected { background: var(--accent-soft); border: 2px solid var(--accent-dark); color: var(--accent-dark); font-weight: 700; box-shadow: 0 0 0 2px var(--accent-ring); }
+    .menu-chip.sweet-chip.selected { background: var(--sweet-soft); border: 2px solid var(--sweet); color: var(--sweet); font-weight: 700; box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.18); }
 
-    .menu-chip.selected {
-      background: var(--accent-soft);
-      border: 2px solid var(--accent-dark);
-      color: var(--accent-dark);
-      font-weight: 700;
-      box-shadow: 0 0 0 2px var(--accent-ring);
-    }
-
-    .menu-chip.sweet-chip.selected {
-      background: var(--sweet-soft);
-      border: 2px solid var(--sweet);
-      color: var(--sweet);
-      font-weight: 700;
-      box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.18);
-    }
-
-    .chip-label-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .chip-name {
-      word-break: keep-all;
-      overflow-wrap: break-word;
-    }
-
+    .chip-label-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; flex: 1; }
+    .chip-name { word-break: keep-all; overflow-wrap: break-word; }
     .chip-right-wrap { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
-    .price-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--accent-dark);
-      color: #ffffff;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-
+    .price-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--accent-dark); color: #ffffff; line-height: 1.25; white-space: nowrap; }
     .sweet-chip .price-pill { background: var(--sweet); }
 
     .check-box {
@@ -717,20 +729,131 @@
     .menu-chip.selected .check-box { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
     .menu-chip.sweet-chip.selected .check-box { background: var(--sweet); border-color: var(--sweet); color: #ffffff; }
 
-    /* ===== ดีไซน์ใบเมนูที่จะส่งเข้า LINE (แถบสี + เลขวงกลมกึ่งกลางเป๊ะ) ===== */
-    .preview-wrap {
-      width: 100%;
-      margin: 0 auto;
+    /* ===== โซนจดน้ำแข็ง (โทนสีฟ้าจอครัว #0284c7) ===== */
+    .ice-item-card {
+      background: #f8fbfe;
+      border: 1.5px solid var(--ice-border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px 11px;
+      margin-bottom: 10px;
     }
 
-    .preview-label {
-      font-size: 12.5px;
+    .ice-item-card:last-child { margin-bottom: 0; }
+
+    .ice-item-card.has-qty {
+      background: #ffffff;
+      border-color: var(--ice);
+      box-shadow: 0 0 0 2px var(--ice-ring);
+    }
+
+    .ice-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ice-item-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .ice-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ice-step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ice);
+      background: var(--ice-soft);
+      color: var(--ice-dark);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    .ice-step-btn:active { background: var(--ice); color: #ffffff; transform: scale(0.93); }
+
+    .ice-qty-input {
+      width: 56px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ice-border);
+      background: #ffffff;
+      color: var(--ice-dark);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      padding: 0 4px;
+    }
+
+    .ice-qty-input:focus { outline: none; border-color: var(--ice); }
+
+    .ice-unit-label {
+      font-size: 13px;
       font-weight: 700;
-      color: var(--text-secondary);
-      margin: 4px 4px 6px 4px;
+      color: #475569;
     }
 
-    #capture-card {
+    .ice-circles-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      justify-items: center;
+    }
+
+    .ice-circle-btn {
+      width: 100%;
+      max-width: 52px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1.5px solid var(--ice-border);
+      background: #ffffff;
+      color: var(--ice-dark);
+      font-family: inherit;
+      font-size: clamp(13px, 3.4vw, 15px);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      font-variant-numeric: tabular-nums;
+      touch-action: manipulation;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .ice-circle-btn:active { transform: scale(0.92); }
+
+    .ice-circle-btn.active {
+      background: var(--ice);
+      border-color: var(--ice);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+    }
+
+    /* ===== ดีไซน์ใบสรุปส่ง LINE (ใช้โครงเดียวกันทั้งจดแกงและจดน้ำแข็ง) ===== */
+    .preview-wrap { width: 100%; margin: 0 auto; }
+    .preview-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 4px 4px 6px 4px; }
+
+    #capture-card, #ice-capture-card {
       width: 100%;
       background: #ffffff;
       border: 1px solid #cddad1;
@@ -740,16 +863,16 @@
       box-shadow: 0 4px 16px rgba(20, 38, 28, 0.08);
     }
 
-    #capture-card.is-capturing {
-      box-shadow: none !important;
-      border-color: #d6e2d9;
-      border-top: 5px solid #14532d;
+    #ice-capture-card {
+      border-color: var(--ice-border);
+      border-top: 5px solid var(--ice);
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.1);
     }
 
-    .capture-inner-frame {
-      background: #ffffff;
-      padding: 18px 16px 20px;
-    }
+    #capture-card.is-capturing { box-shadow: none !important; border-color: #d6e2d9; border-top: 5px solid #14532d; }
+    #ice-capture-card.is-capturing { box-shadow: none !important; border-color: var(--ice-border); border-top: 5px solid var(--ice); }
+
+    .capture-inner-frame { background: #ffffff; padding: 18px 16px 20px; }
 
     .capture-header {
       text-align: center;
@@ -757,6 +880,8 @@
       margin-bottom: 14px;
       border-bottom: 1.5px solid #d5e2d9;
     }
+
+    #ice-capture-card .capture-header { border-bottom-color: var(--ice-border); }
 
     .capture-title {
       font-size: clamp(23px, 5.6vw, 27px);
@@ -767,13 +892,9 @@
       line-height: 1.2;
     }
 
-    .capture-date {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #425549;
-      margin: 0;
-    }
+    #ice-capture-card .capture-title { color: var(--ice-dark); }
 
+    .capture-date { font-size: 13.5px; font-weight: 600; color: #425549; margin: 0; }
     .capture-body-wrap { padding: 0; }
     .capture-group { margin-bottom: 16px; }
     .capture-group:last-child { margin-bottom: 0; }
@@ -792,19 +913,13 @@
       border-radius: 0 6px 6px 0;
     }
 
-    .capture-group-title .cap-group-count {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #14532d;
-    }
+    .capture-group-title .cap-group-count { font-size: 12.5px; font-weight: 700; color: #14532d; }
 
-    .capture-group-title.sweet {
-      color: #9a3412;
-      background: #ffe8d1;
-      border-left-color: #c2410c;
-    }
-
+    .capture-group-title.sweet { color: #9a3412; background: #ffe8d1; border-left-color: #c2410c; }
     .capture-group-title.sweet .cap-group-count { color: #9a3412; }
+
+    .capture-group-title.ice { color: var(--ice-dark); background: var(--ice-soft); border-left-color: var(--ice); }
+    .capture-group-title.ice .cap-group-count { color: var(--ice-dark); }
 
     .capture-list {
       list-style: none;
@@ -813,6 +928,11 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0 16px;
+    }
+
+    .capture-list.ice-capture-list {
+      grid-template-columns: 1fr;
+      gap: 0;
     }
 
     .capture-list li {
@@ -827,17 +947,11 @@
       overflow-wrap: break-word;
     }
 
-    .capture-group.sweet-group .capture-list li {
-      border-bottom-color: #f6e2d0;
-    }
+    .capture-group.sweet-group .capture-list li { border-bottom-color: #f6e2d0; }
+    .capture-group.ice-group .capture-list li { border-bottom-color: #e0f2fe; padding: 9px 2px; align-items: center; }
 
-    .cap-item-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      min-width: 0;
-      flex: 1;
-    }
+    .cap-item-left { display: flex; align-items: flex-start; gap: 7px; min-width: 0; flex: 1; }
+    .capture-group.ice-group .cap-item-left { align-items: center; }
 
     .cap-num {
       flex-shrink: 0;
@@ -857,18 +971,35 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .capture-group.sweet-group .cap-num {
-      background: #c2410c;
-      color: #ffffff;
+    .capture-group.sweet-group .cap-num { background: #c2410c; color: #ffffff; }
+    .capture-group.ice-group .cap-num { background: var(--ice); color: #ffffff; margin-top: 0; }
+
+    .cap-name { font-size: clamp(13.5px, 3.4vw, 15px); font-weight: 600; color: #111b15; word-break: keep-all; overflow-wrap: break-word; padding-top: 2px; }
+    .capture-group.ice-group .cap-name { font-size: 16.5px; font-weight: 700; padding-top: 0; }
+
+    .cap-ice-qty {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ice-dark);
+      background: var(--ice-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    .cap-name {
-      font-size: clamp(13.5px, 3.4vw, 15px);
-      font-weight: 600;
-      color: #111b15;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-      padding-top: 2px;
+    .ice-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--ice-bg);
+      border: 1.5px solid var(--ice-border);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ice-dark);
     }
 
     .cap-price-badge {
@@ -884,10 +1015,7 @@
       vertical-align: middle;
     }
 
-    .capture-group.sweet-group .cap-price-badge {
-      color: #9a3412;
-      background: #fed7aa;
-    }
+    .capture-group.sweet-group .cap-price-badge { color: #9a3412; background: #fed7aa; }
 
     .btn-del-card-item {
       width: 22px;
@@ -911,6 +1039,7 @@
     #capture-card.is-capturing .btn-del-card-item { display: none !important; }
     .empty-msg { text-align: center; color: var(--text-secondary); font-size: 14px; padding: 18px 0; }
 
+    /* ===== แถบปุ่มล่าง ===== */
     .bottom-bar {
       position: fixed;
       left: 0;
@@ -924,13 +1053,12 @@
       padding: 9px clamp(8px, 2.4vw, 20px) calc(9px + env(safe-area-inset-bottom, 0px)) clamp(8px, 2.4vw, 20px);
     }
 
-    .bottom-inner {
-      width: 100%;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 8px;
+    .bottom-bar.ice-bar {
+      background: rgba(240, 249, 255, 0.95);
+      border-top-color: var(--ice-border);
     }
+
+    .bottom-inner { width: 100%; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 8px; }
 
     .action-btn {
       font-family: inherit;
@@ -948,6 +1076,7 @@
 
     .action-btn.clear { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
     .action-btn.save { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; font-size: 15.5px; }
+    .action-btn.save-ice { background: var(--ice); border-color: var(--ice); color: #ffffff; font-size: 15.5px; }
 
     .price-backdrop {
       position: fixed;
@@ -1053,145 +1182,215 @@
     }
   </style>
 </head>
-<body>
-  <div class="ref-fixed-wrap" id="ref-fixed-wrap">
-    <div class="ref-fixed-card">
-      <div class="ref-fixed-bar">
-        <span class="ref-fixed-label">
-          <span>รูปใบรายการ</span>
-          <span class="ref-count-pill" id="ref-count-pill">เลือกแล้ว 0</span>
-        </span>
-        <div class="ref-bar-actions">
-          <button type="button" class="ref-mini-btn add" id="ref-add-more-btn">+ รูป</button>
-          <button type="button" class="ref-mini-btn" id="ref-toggle-btn">ย่อ</button>
-          <button type="button" class="ref-mini-btn close" id="ref-close-btn">ปิด</button>
-        </div>
-      </div>
-      <div class="ref-img-box" id="ref-img-box">
-        <div class="ref-carousel" id="ref-carousel">
-          <div class="ref-track" id="ref-track"></div>
-          <div class="ref-dots" id="ref-dots"></div>
-        </div>
+<body class="mode-home">
+  <!-- ===== หน้า 1: หน้าแรกเลือกโหมด ===== -->
+  <div id="view-home" class="app-view active">
+    <div class="home-screen">
+      <h1 class="home-title">ร้านยายแต้ม</h1>
+      <div class="home-date" id="home-date"></div>
+      <div class="home-circles">
+        <button type="button" class="home-circle-btn curry" id="go-curry-btn">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3z"></path>
+            <path d="M2 11h2"></path>
+            <path d="M20 11h2"></path>
+            <path d="M9 5c0 1.5 1 2 1 3"></path>
+            <path d="M14 4c0 1.5 1 2 1 3.5"></path>
+          </svg>
+          <span class="home-circle-label">จดแกง</span>
+          <span class="home-circle-sub">รายการอาหารวันนี้</span>
+        </button>
+
+        <button type="button" class="home-circle-btn ice" id="go-ice-btn">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20"></path>
+            <path d="M2 12h20"></path>
+            <path d="m4.93 4.93 14.14 14.14"></path>
+            <path d="m19.07 4.93-14.14 14.14"></path>
+          </svg>
+          <span class="home-circle-label">จดน้ำแข็ง</span>
+          <span class="home-circle-sub">สั่งน้ำแข็ง 4 อย่าง</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="shop-header">
-      <input type="file" id="ref-file-input" accept="image/*" multiple style="display:none" />
-      <button type="button" class="btn-header-left" id="ref-upload-btn" title="แนบรูปใบรายการเพื่อดูเทียบ">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
-          <circle cx="8.5" cy="8.5" r="1.5"></circle>
-          <polyline points="21 15 16 10 5 21"></polyline>
-        </svg>
-      </button>
-
-      <h1>รายการอาหารวันนี้</h1>
-      <div class="date-sub" id="header-date"></div>
-
-      <button type="button" class="btn-header-right" id="sound-toggle-btn" title="เปิด/ปิดเสียง">
-        <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-        <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div class="add-box">
-      <div class="add-box-title">
-        <span>เพิ่มเมนู</span>
-        <span class="auto-cat-badge">แยกหมวด + ราคาอัตโนมัติ</span>
-      </div>
-
-      <div class="voice-center-wrap">
-        <div class="voice-action-row">
-          <button type="button" class="btn-voice-big" id="btn-voice-big" aria-label="แตะเพื่อพูดเมนู">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-              <path d="M5 10a7 7 0 0 0 14 0"></path>
-              <line x1="12" y1="17" x2="12" y2="22"></line>
-              <line x1="8" y1="22" x2="16" y2="22"></line>
-            </svg>
-          </button>
-          <input type="file" id="scan-file-input" accept="image/*" style="display:none" />
-          <button type="button" class="btn-scan-photo" id="btn-scan-photo" aria-label="ถ่ายรูปสแกนเมนู" title="สแกนรูปใบรายการ">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-              <circle cx="12" cy="13" r="4"></circle>
-            </svg>
-          </button>
-        </div>
-        <div class="voice-status-text" id="voice-status-text">แตะไมค์พูด หรือแตะกล้องสแกนรูป</div>
-      </div>
-
-      <div class="add-row">
-        <textarea id="custom-input" class="add-input" rows="1" placeholder="พิมพ์ชื่อเมนู เช่น แกงบอน 20..." autocomplete="off"></textarea>
-        <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
-      </div>
-
-      <div class="smart-match-box" id="smart-match-box">
-        <div class="smart-match-head">
-          <span class="smart-match-label" id="smart-match-label">จับคู่เจอ 0 อย่าง</span>
-          <button type="button" class="btn-select-all-matched" id="btn-select-all-matched">เลือกทั้งหมด</button>
-        </div>
-        <div class="smart-match-chips" id="smart-match-chips"></div>
-        <div class="smart-leftover-note" id="smart-leftover-note" style="display:none"></div>
-      </div>
-    </div>
-
-    <div class="freq-box" id="freq-box" aria-hidden="true"></div>
-
-    <div class="all-menus-box" id="all-menus-box">
-      <button type="button" class="btn-toggle-all-menus" id="btn-toggle-all-menus">
-        <span>รายการทั้งหมด</span>
-        <span id="toggle-all-arrow">▼</span>
-      </button>
-
-      <div class="all-menus-wrap" id="all-menus-wrap">
-        <div class="section">
-          <div class="section-header">
-            <h2 class="section-title">แกง / ต้ม / ผัด</h2>
-            <span class="section-count" id="count-savory">0 รายการ</span>
+  <!-- ===== หน้า 2: จดแกง ===== -->
+  <div id="view-curry" class="app-view">
+    <div class="ref-fixed-wrap" id="ref-fixed-wrap">
+      <div class="ref-fixed-card">
+        <div class="ref-fixed-bar">
+          <span class="ref-fixed-label">
+            <span>รูปใบรายการ</span>
+            <span class="ref-count-pill" id="ref-count-pill">เลือกแล้ว 0</span>
+          </span>
+          <div class="ref-bar-actions">
+            <button type="button" class="ref-mini-btn add" id="ref-add-more-btn">+ รูป</button>
+            <button type="button" class="ref-mini-btn" id="ref-toggle-btn">ย่อ</button>
+            <button type="button" class="ref-mini-btn close" id="ref-close-btn">ปิด</button>
           </div>
-          <div class="menu-grid" id="grid-savory"></div>
         </div>
-
-        <div class="section sweet-section">
-          <div class="section-header">
-            <h2 class="section-title sweet">ขนมหวาน</h2>
-            <span class="section-count" id="count-sweet">0 รายการ</span>
+        <div class="ref-img-box" id="ref-img-box">
+          <div class="ref-carousel" id="ref-carousel">
+            <div class="ref-track" id="ref-track"></div>
+            <div class="ref-dots" id="ref-dots"></div>
           </div>
-          <div class="menu-grid" id="grid-sweet"></div>
         </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-back-home" data-go-home>← กลับหน้าแรก</button>
+
+    <div class="card">
+      <div class="shop-header">
+        <input type="file" id="ref-file-input" accept="image/*" multiple style="display:none" />
+        <button type="button" class="btn-header-left" id="ref-upload-btn" title="แนบรูปใบรายการเพื่อดูเทียบ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </button>
+
+        <h1>รายการอาหารวันนี้</h1>
+        <div class="date-sub" id="header-date"></div>
+
+        <button type="button" class="btn-header-right" id="sound-toggle-btn" title="เปิด/ปิดเสียง">
+          <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="add-box">
+        <div class="add-box-title">
+          <span>เพิ่มเมนู</span>
+          <span class="auto-cat-badge">แยกหมวด + ราคาอัตโนมัติ</span>
+        </div>
+
+        <div class="voice-center-wrap">
+          <div class="voice-action-row">
+            <button type="button" class="btn-voice-big" id="btn-voice-big" aria-label="แตะเพื่อพูดเมนู">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                <path d="M5 10a7 7 0 0 0 14 0"></path>
+                <line x1="12" y1="17" x2="12" y2="22"></line>
+                <line x1="8" y1="22" x2="16" y2="22"></line>
+              </svg>
+            </button>
+            <input type="file" id="scan-file-input" accept="image/*" style="display:none" />
+            <button type="button" class="btn-scan-photo" id="btn-scan-photo" aria-label="ถ่ายรูปสแกนเมนู" title="สแกนรูปใบรายการ">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </button>
+          </div>
+          <div class="voice-status-text" id="voice-status-text">แตะไมค์พูด หรือแตะกล้องสแกนรูป</div>
+        </div>
+
+        <div class="add-row">
+          <textarea id="custom-input" class="add-input" rows="1" placeholder="พิมพ์ชื่อเมนู เช่น แกงบอน 20..." autocomplete="off"></textarea>
+          <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
+        </div>
+
+        <div class="smart-match-box" id="smart-match-box">
+          <div class="smart-match-head">
+            <span class="smart-match-label" id="smart-match-label">จับคู่เจอ 0 อย่าง</span>
+            <button type="button" class="btn-select-all-matched" id="btn-select-all-matched">เลือกทั้งหมด</button>
+          </div>
+          <div class="smart-match-chips" id="smart-match-chips"></div>
+          <div class="smart-leftover-note" id="smart-leftover-note" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="all-menus-box" id="all-menus-box">
+        <button type="button" class="btn-toggle-all-menus" id="btn-toggle-all-menus">
+          <span>รายการทั้งหมด</span>
+          <span id="toggle-all-arrow">▼</span>
+        </button>
+
+        <div class="all-menus-wrap" id="all-menus-wrap">
+          <div class="section">
+            <div class="section-header">
+              <h2 class="section-title">แกง / ต้ม / ผัด</h2>
+              <span class="section-count" id="count-savory">0 รายการ</span>
+            </div>
+            <div class="menu-grid" id="grid-savory"></div>
+          </div>
+
+          <div class="section sweet-section">
+            <div class="section-header">
+              <h2 class="section-title sweet">ขนมหวาน</h2>
+              <span class="section-count" id="count-sweet">0 รายการ</span>
+            </div>
+            <div class="menu-grid" id="grid-sweet"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="preview-label">ตัวอย่างภาพที่จะส่งเข้า LINE</div>
+      <div id="capture-card">
+        <div class="capture-inner-frame">
+          <div class="capture-header">
+            <div class="capture-title">รายการอาหารวันนี้</div>
+            <div class="capture-date" id="card-date"></div>
+          </div>
+          <div class="capture-body-wrap" id="card-body">
+            <div class="empty-msg">แตะไมค์พูด หรือเลือกเมนูด้านบนได้เลย</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="bottom-inner">
+        <button type="button" class="action-btn clear" id="btn-clear">ล้างเมนู</button>
+        <button type="button" class="action-btn save" id="btn-save">บันทึกภาพ</button>
       </div>
     </div>
   </div>
 
-  <div class="preview-wrap">
-    <div class="preview-label">ตัวอย่างภาพที่จะส่งเข้า LINE</div>
-    <div id="capture-card">
-      <div class="capture-inner-frame">
-        <div class="capture-header">
-          <div class="capture-title">รายการอาหารวันนี้</div>
-          <div class="capture-date" id="card-date"></div>
-        </div>
-        <div class="capture-body-wrap" id="card-body">
-          <div class="empty-msg">แตะไมค์พูด หรือเลือกเมนูด้านบนได้เลย</div>
+  <!-- ===== หน้า 3: จดน้ำแข็ง (โทนสีฟ้าจอครัว) ===== -->
+  <div id="view-ice" class="app-view">
+    <button type="button" class="btn-back-home" data-go-home>← กลับหน้าแรก</button>
+
+    <div class="card">
+      <div class="shop-header" style="padding: 0 8px;">
+        <h1>สั่งน้ำแข็ง</h1>
+        <div class="date-sub ice-date-sub" id="ice-header-date"></div>
+      </div>
+      <div id="ice-controls-list"></div>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="preview-label">ตัวอย่างภาพที่จะส่งเข้า LINE</div>
+      <div id="ice-capture-card">
+        <div class="capture-inner-frame">
+          <div class="capture-header">
+            <div class="capture-title">รายการสั่งน้ำแข็ง</div>
+            <div class="capture-date" id="ice-card-date"></div>
+          </div>
+          <div class="capture-body-wrap" id="ice-card-body">
+            <div class="empty-msg">กดเลือกจำนวนน้ำแข็งด้านบนได้เลย</div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="bottom-bar">
-    <div class="bottom-inner">
-      <button type="button" class="action-btn clear" id="btn-clear">ล้างเมนู</button>
-      <button type="button" class="action-btn save" id="btn-save">บันทึกภาพ</button>
+    <div class="bottom-bar ice-bar">
+      <div class="bottom-inner">
+        <button type="button" class="action-btn clear" id="btn-ice-clear">ล้างจำนวน</button>
+        <button type="button" class="action-btn save-ice" id="btn-ice-save">บันทึกภาพ</button>
+      </div>
     </div>
   </div>
 
@@ -1235,6 +1434,52 @@
       }
     }, { passive: false });
 
+    // ===== ระบบสลับหน้า (หน้าแรก / จดแกง / จดน้ำแข็ง) =====
+    var viewHome = document.getElementById("view-home");
+    var viewCurry = document.getElementById("view-curry");
+    var viewIce = document.getElementById("view-ice");
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    function switchView(mode) {
+      if (typeof stopVoiceRecognition === "function") stopVoiceRecognition();
+      viewHome.classList.toggle("active", mode === "home");
+      viewCurry.classList.toggle("active", mode === "curry");
+      viewIce.classList.toggle("active", mode === "ice");
+      document.body.classList.toggle("mode-home", mode === "home");
+      document.body.classList.toggle("mode-ice", mode === "ice");
+
+      if (metaTheme) {
+        if (mode === "ice") metaTheme.setAttribute("content", "#f0f9ff");
+        else if (mode === "curry") metaTheme.setAttribute("content", "#f3f7f4");
+        else metaTheme.setAttribute("content", "#f4f6f8");
+      }
+
+      if (mode !== "curry") {
+        document.documentElement.style.setProperty("--ref-panel-h", "0px");
+      } else if (typeof updateRefPanelOffset === "function") {
+        updateRefPanelOffset();
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.getElementById("go-curry-btn").addEventListener("click", function() {
+      playDailySound("select");
+      switchView("curry");
+    });
+
+    document.getElementById("go-ice-btn").addEventListener("click", function() {
+      playDailySound("select");
+      switchView("ice");
+    });
+
+    document.querySelectorAll("[data-go-home]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        playDailySound("unselect");
+        switchView("home");
+      });
+    });
+
+    // ===== ข้อมูลเมนูจดแกง =====
     var defaultSavoryItems = [
       "กะเพราไก่", "กะเพราหมูกรอบ", "กะเพราหมูกับตับ", "กะเพราหมูสับหมูกรอบ", "กระเพาะปลา",
       "แกงไก่หน่อไม้สด", "แกงขี้เหล็กหมูย่าง", "แกงเขียวหวานไก่", "แกงเขียวหวานปลากราย", "แกงคั่วแฟงปลาโอ", "แกงคั่วมะระกอ",
@@ -1910,6 +2155,7 @@
       return true;
     }
 
+    // ===== ระบบไมค์ =====
     var SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
     var voiceRecog = null;
     var isVoiceListening = false;
@@ -1995,7 +2241,7 @@
       }
     });
 
-    // ===== ระบบสแกนรูปใบรายการด้วย Google Apps Script + Gemini =====
+    // ===== ระบบสแกนรูปใบรายการ =====
     var btnScanPhoto = document.getElementById("btn-scan-photo");
     var scanFileInput = document.getElementById("scan-file-input");
 
@@ -2166,7 +2412,7 @@
     var refToggleBtn = document.getElementById("ref-toggle-btn");
 
     function updateRefPanelOffset() {
-      if (refFixedWrap.classList.contains("show")) {
+      if (viewCurry.classList.contains("active") && refFixedWrap.classList.contains("show")) {
         document.documentElement.style.setProperty("--ref-panel-h", Math.ceil(refFixedWrap.getBoundingClientRect().height) + "px");
       } else {
         document.documentElement.style.setProperty("--ref-panel-h", "0px");
@@ -2780,22 +3026,18 @@
       showToast("ล้างเมนูที่เลือกแล้ว");
     });
 
-    document.getElementById("btn-save").addEventListener("click", async function() {
-      stopVoiceRecognition();
-      if (selectedSavory.size === 0 && selectedSweet.size === 0) { showToast("กรุณาเลือกเมนูก่อนบันทึกภาพ"); return; }
-      saveDailyHistory();
-      var card = document.getElementById("capture-card");
-      card.classList.add("is-capturing");
+    async function exportCardImage(cardEl, filenamePrefix, shareTitle) {
+      cardEl.classList.add("is-capturing");
       try {
-        var canvas = await html2canvas(card, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
-        card.classList.remove("is-capturing");
-        var filename = "menu-" + getLocalDateKey() + ".png";
+        var canvas = await html2canvas(cardEl, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
+        cardEl.classList.remove("is-capturing");
+        var filename = filenamePrefix + "-" + getLocalDateKey() + ".png";
         canvas.toBlob(async function(blob) {
           if (!blob) { showToast("บันทึกภาพไม่สำเร็จ"); return; }
           playDailySound("saved");
           var file = new File([blob], filename, { type: "image/png" });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try { await navigator.share({ files: [file], title: "รายการอาหารวันนี้" }); return; }
+            try { await navigator.share({ files: [file], title: shareTitle }); return; }
             catch (shareErr) { if (shareErr.name === "AbortError") return; }
           }
           var url = URL.createObjectURL(blob);
@@ -2805,15 +3047,209 @@
           showToast("บันทึกภาพเรียบร้อยแล้ว");
         }, "image/png");
       } catch (err) {
-        card.classList.remove("is-capturing");
+        cardEl.classList.remove("is-capturing");
         showToast("บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ");
       }
+    }
+
+    document.getElementById("btn-save").addEventListener("click", function() {
+      stopVoiceRecognition();
+      if (selectedSavory.size === 0 && selectedSweet.size === 0) {
+        showToast("กรุณาเลือกเมนูก่อนบันทึกภาพ");
+        return;
+      }
+      saveDailyHistory();
+      exportCardImage(document.getElementById("capture-card"), "menu", "รายการอาหารวันนี้");
     });
 
+    // ===== ระบบจดน้ำแข็ง (4 อย่าง: ปุ่ม 10–100 + ปรับทีละ 1 ถุง) =====
+    var ICE_ITEMS = ["หลอดเล็ก", "หลอดใหญ่", "บดหยาบ", "บดละเอียด"];
+    var ICE_PRESETS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+    var iceQty = { "หลอดเล็ก": 0, "หลอดใหญ่": 0, "บดหยาบ": 0, "บดละเอียด": 0 };
+
+    function renderIceControls() {
+      var listEl = document.getElementById("ice-controls-list");
+      listEl.innerHTML = "";
+
+      ICE_ITEMS.forEach(function(name) {
+        var qty = iceQty[name] || 0;
+        var card = document.createElement("div");
+        card.className = "ice-item-card" + (qty > 0 ? " has-qty" : "");
+
+        var top = document.createElement("div");
+        top.className = "ice-item-top";
+
+        var label = document.createElement("div");
+        label.className = "ice-item-name";
+        label.textContent = name;
+        top.appendChild(label);
+
+        var stepper = document.createElement("div");
+        stepper.className = "ice-stepper";
+
+        var minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "ice-step-btn";
+        minusBtn.textContent = "−";
+        minusBtn.addEventListener("click", function() {
+          iceQty[name] = Math.max(0, (iceQty[name] || 0) - 1);
+          playDailySound("unselect");
+          renderIceAll();
+        });
+
+        var input = document.createElement("input");
+        input.type = "number";
+        input.inputMode = "numeric";
+        input.min = "0";
+        input.className = "ice-qty-input";
+        input.value = String(qty);
+        input.addEventListener("change", function() {
+          var v = parseInt(input.value, 10);
+          iceQty[name] = (!isNaN(v) && v >= 0) ? v : 0;
+          renderIceAll();
+        });
+
+        var plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "ice-step-btn";
+        plusBtn.textContent = "+";
+        plusBtn.addEventListener("click", function() {
+          iceQty[name] = (iceQty[name] || 0) + 1;
+          playDailySound("select");
+          renderIceAll();
+        });
+
+        var unit = document.createElement("span");
+        unit.className = "ice-unit-label";
+        unit.textContent = "ถุง";
+
+        stepper.appendChild(minusBtn);
+        stepper.appendChild(input);
+        stepper.appendChild(plusBtn);
+        stepper.appendChild(unit);
+        top.appendChild(stepper);
+        card.appendChild(top);
+
+        var grid = document.createElement("div");
+        grid.className = "ice-circles-grid";
+
+        ICE_PRESETS.forEach(function(num) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ice-circle-btn" + (qty === num ? " active" : "");
+          btn.textContent = String(num);
+          btn.addEventListener("click", function() {
+            if (iceQty[name] === num) {
+              iceQty[name] = 0;
+              playDailySound("unselect");
+            } else {
+              iceQty[name] = num;
+              playDailySound("select");
+            }
+            renderIceAll();
+          });
+          grid.appendChild(btn);
+        });
+
+        card.appendChild(grid);
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderIceCard() {
+      var body = document.getElementById("ice-card-body");
+      body.innerHTML = "";
+
+      var activeItems = ICE_ITEMS.filter(function(name) {
+        return (iceQty[name] || 0) > 0;
+      });
+
+      if (activeItems.length === 0) {
+        body.innerHTML = '<div class="empty-msg">กดเลือกจำนวนน้ำแข็งด้านบนได้เลย</div>';
+        return;
+      }
+
+      var totalBags = 0;
+      var group = document.createElement("div");
+      group.className = "capture-group ice-group";
+
+      var title = document.createElement("div");
+      title.className = "capture-group-title ice";
+      title.innerHTML = '<span>รายการน้ำแข็ง</span><span class="cap-group-count">' + activeItems.length + ' อย่าง</span>';
+
+      var ul = document.createElement("ul");
+      ul.className = "capture-list ice-capture-list";
+
+      activeItems.forEach(function(name, idx) {
+        var q = iceQty[name];
+        totalBags += q;
+
+        var li = document.createElement("li");
+        var left = document.createElement("div");
+        left.className = "cap-item-left";
+
+        var num = document.createElement("span");
+        num.className = "cap-num";
+        num.textContent = String(idx + 1);
+
+        var nameSpan = document.createElement("span");
+        nameSpan.className = "cap-name";
+        nameSpan.textContent = name;
+
+        left.appendChild(num);
+        left.appendChild(nameSpan);
+
+        var qtyBadge = document.createElement("span");
+        qtyBadge.className = "cap-ice-qty";
+        qtyBadge.textContent = q + " ถุง";
+
+        li.appendChild(left);
+        li.appendChild(qtyBadge);
+        ul.appendChild(li);
+      });
+
+      group.appendChild(title);
+      group.appendChild(ul);
+      body.appendChild(group);
+
+      var totalBar = document.createElement("div");
+      totalBar.className = "ice-total-bar";
+      totalBar.innerHTML = '<span>รวมทั้งหมด</span><span>' + totalBags + ' ถุง</span>';
+      body.appendChild(totalBar);
+    }
+
+    function renderIceAll() {
+      renderIceControls();
+      renderIceCard();
+    }
+
+    document.getElementById("btn-ice-clear").addEventListener("click", function() {
+      ICE_ITEMS.forEach(function(name) { iceQty[name] = 0; });
+      playDailySound("delete");
+      renderIceAll();
+      showToast("ล้างจำนวนน้ำแข็งแล้ว");
+    });
+
+    document.getElementById("btn-ice-save").addEventListener("click", function() {
+      var total = 0;
+      ICE_ITEMS.forEach(function(name) { total += (iceQty[name] || 0); });
+      if (total === 0) {
+        showToast("กรุณาเลือกจำนวนน้ำแข็งก่อนบันทึกภาพ");
+        return;
+      }
+      exportCardImage(document.getElementById("ice-capture-card"), "ice", "รายการสั่งน้ำแข็ง");
+    });
+
+    // ===== เริ่มต้นทำงาน =====
     var thaiDate = formatThaiDate();
+    document.getElementById("home-date").textContent = thaiDate;
     document.getElementById("header-date").textContent = thaiDate;
     document.getElementById("card-date").textContent = thaiDate;
+    document.getElementById("ice-header-date").textContent = thaiDate;
+    document.getElementById("ice-card-date").textContent = thaiDate;
+
     renderAll();
+    renderIceAll();
   </script>
 </body>
 </html>
