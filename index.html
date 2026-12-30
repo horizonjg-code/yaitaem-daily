@@ -1,135 +1,3 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#f4f6f8" />
-  <title>จดแกง • จดน้ำแข็ง</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="images/daily-icon-192.png" />
-  <link rel="apple-touch-icon" href="images/daily-icon.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="จดแกง" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background: #f4f6f8;
-      color: #14171c;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      min-height: 100dvh;
-      text-align: center;
-    }
-
-    .home-title {
-      margin: 0 0 42px 0;
-      font-size: clamp(26px, 6.2vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .home-circles {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 48px;
-      width: 100%;
-    }
-
-    .home-circle-btn {
-      width: clamp(164px, 44vw, 186px);
-      height: clamp(164px, 44vw, 186px);
-      border-radius: 50%;
-      border: 4px solid #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: #ffffff;
-      text-decoration: none;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.14s ease, box-shadow 0.18s ease;
-    }
-
-    .home-circle-btn:active,
-    .home-circle-btn.is-pressed {
-      transform: scale(0.94);
-    }
-
-    .home-circle-btn.curry {
-      background: linear-gradient(145deg, #1b6b3a, #14532d);
-      box-shadow: 0 12px 28px rgba(20, 83, 45, 0.28);
-    }
-
-    .home-circle-btn.ice {
-      background: linear-gradient(145deg, #0ea5e9, #0284c7);
-      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.28);
-    }
-
-    .home-circle-label {
-      font-size: clamp(21px, 5vw, 24px);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-    }
-
-    .home-circle-sub {
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0.9;
-    }
-  </style>
-</head>
-<body>
-  <h1 class="home-title">ร้านยายแต้ม</h1>
-
-  <div class="home-circles">
-    <a href="curry.html" class="home-circle-btn curry" data-sound="curry">
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3z"></path>
-        <path d="M2 11h2"></path>
-        <path d="M20 11h2"></path>
-        <path d="M9 5c0 1.5 1 2 1 3"></path>
-        <path d="M14 4c0 1.5 1 2 1 3.5"></path>
-      </svg>
-      <span class="home-circle-label">จดแกง</span>
-      <span class="home-circle-sub">รายการอาหารวันนี้</span>
-    </a>
-
-    <a href="ice.html" class="home-circle-btn ice" data-sound="ice">
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
-        <path d="M12 12l8-4.5"></path>
-        <path d="M12 12v9"></path>
-        <path d="M12 12L4 7.5"></path>
-      </svg>
-      <span class="home-circle-label">จดน้ำแข็ง</span>
-      <span class="home-circle-sub">สั่งน้ำแข็ง 4 อย่าง</span>
-    </a>
-  </div>
-
   <script>
     var homeAudioCtx = null;
     var isNavigating = false;
@@ -140,64 +8,93 @@
       if (!homeAudioCtx || homeAudioCtx.state === "closed") {
         homeAudioCtx = new AudioCtx();
       }
-      if (homeAudioCtx.state === "suspended" && typeof homeAudioCtx.resume === "function") {
-        homeAudioCtx.resume().catch(function() {});
-      }
       return homeAudioCtx;
     }
 
-    function playThreeBeat(mode) {
-      try {
-        var ctx = getAudioCtx();
-        if (!ctx) return;
-        var now = ctx.currentTime + 0.005;
+    function playThreeBeatAndWait(mode, onDone) {
+      var finished = false;
+      function done() {
+        if (finished) return;
+        finished = true;
+        onDone();
+      }
 
-        if (mode === "ice") {
-          // โทนใสกริ๊งสไตล์น้ำแข็ง 3 จังหวะ
-          var iceNotes = [1046.5, 1318.5, 1567.98];
-          iceNotes.forEach(function(freq, i) {
-            var t = now + i * 0.085;
-            var osc = ctx.createOscillator();
-            var over = ctx.createOscillator();
-            var g = ctx.createGain();
-            var gOver = ctx.createGain();
-            osc.type = "sine";
-            over.type = "triangle";
-            osc.frequency.setValueAtTime(freq, t);
-            over.frequency.setValueAtTime(freq * 2.71, t);
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(0.12, t + 0.006);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-            gOver.gain.setValueAtTime(0.03, t);
-            gOver.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
-            osc.connect(g);
-            over.connect(gOver);
-            gOver.connect(ctx.destination);
-            g.connect(ctx.destination);
-            osc.start(t);
-            over.start(t);
-            osc.stop(t + 0.24);
-            over.stop(t + 0.24);
-          });
-        } else {
-          // โทนอุ่นนุ่มสำหรับจดแกง 3 จังหวะ
-          var curryNotes = [523.25, 659.25, 783.99];
-          curryNotes.forEach(function(freq, i) {
-            var t = now + i * 0.09;
-            var osc = ctx.createOscillator();
-            var g = ctx.createGain();
-            osc.type = i === 2 ? "sine" : "triangle";
-            osc.frequency.setValueAtTime(freq, t);
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(0.13, t + 0.012);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-            osc.connect(g);
-            g.connect(ctx.destination);
-            osc.start(t);
-            osc.stop(t + 0.24);
-          });
+      var ctx = getAudioCtx();
+      if (!ctx) {
+        done();
+        return;
+      }
+
+      function scheduleNotes() {
+        try {
+          var now = ctx.currentTime + 0.01;
+          var totalDurationMs = 550;
+
+          if (mode === "ice") {
+            var iceNotes = [1046.5, 1318.5, 1567.98];
+            iceNotes.forEach(function(freq, i) {
+              var t = now + i * 0.085;
+              var osc = ctx.createOscillator();
+              var over = ctx.createOscillator();
+              var g = ctx.createGain();
+              var gOver = ctx.createGain();
+              osc.type = "sine";
+              over.type = "triangle";
+              osc.frequency.setValueAtTime(freq, t);
+              over.frequency.setValueAtTime(freq * 2.71, t);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.exponentialRampToValueAtTime(0.12, t + 0.006);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+              gOver.gain.setValueAtTime(0.03, t);
+              gOver.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+              osc.connect(g);
+              over.connect(gOver);
+              gOver.connect(ctx.destination);
+              g.connect(ctx.destination);
+              osc.start(t);
+              over.start(t);
+              osc.stop(t + 0.24);
+              over.stop(t + 0.24);
+            });
+            totalDurationMs = 520;
+          } else {
+            var curryNotes = [523.25, 659.25, 783.99];
+            curryNotes.forEach(function(freq, i) {
+              var t = now + i * 0.09;
+              var osc = ctx.createOscillator();
+              var g = ctx.createGain();
+              osc.type = i === 2 ? "sine" : "triangle";
+              osc.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.exponentialRampToValueAtTime(0.13, t + 0.012);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.24);
+            });
+            totalDurationMs = 540;
+          }
+
+          setTimeout(done, totalDurationMs);
+        } catch (e) {
+          done();
         }
-      } catch (e) {}
+      }
+
+      if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+        // กันค้างเผื่อเบราว์เซอร์ไม่ปลดล็อกเสียง
+        var fallback = setTimeout(done, 650);
+        ctx.resume().then(function() {
+          clearTimeout(fallback);
+          scheduleNotes();
+        }).catch(function() {
+          clearTimeout(fallback);
+          done();
+        });
+      } else {
+        scheduleNotes();
+      }
     }
 
     document.querySelectorAll(".home-circle-btn").forEach(function(btn) {
@@ -211,14 +108,12 @@
         var targetUrl = btn.getAttribute("href");
         var mode = btn.getAttribute("data-sound");
         btn.classList.add("is-pressed");
-        playThreeBeat(mode);
-        setTimeout(function() {
+        playThreeBeatAndWait(mode, function() {
           window.location.href = targetUrl;
-        }, 350);
+        });
       });
     });
 
-    // รีเซ็ตสถานะปุ่มเผื่อผู้ใช้กดย้อนกลับจาก Safari
     window.addEventListener("pageshow", function() {
       isNavigating = false;
       document.querySelectorAll(".home-circle-btn").forEach(function(btn) {
@@ -226,5 +121,3 @@
       });
     });
   </script>
-</body>
-</html>
