@@ -21,8 +21,6 @@
       --sweet: #c2410c;
       --sweet-soft: #ffedd5;
       --sweet-border: #fdba74;
-      --gold: #c89d54;
-      --cream: #faf7f2;
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 11px;
@@ -61,6 +59,7 @@
       white-space: nowrap;
     }
 
+    /* ===== แถบรูปใบรายการด้านบน (สไลด์ต่อเนื่อง + จุดกลางภาพ + ซูมนิ้วอย่างเดียว) ===== */
     .ref-fixed-wrap {
       position: fixed;
       top: 0;
@@ -121,7 +120,7 @@
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #ffffff;
@@ -133,49 +132,88 @@
 
     .ref-mini-btn.add { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
     .ref-mini-btn.close { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
-    .ref-img-box { position: relative; padding: 6px; background: #f8faf9; text-align: center; overflow: hidden; }
+
+    .ref-img-box {
+      position: relative;
+      padding: 6px;
+      background: #f8faf9;
+    }
     .ref-img-box.collapsed { display: none; }
 
-    .ref-img-viewport {
-      max-height: 44vh;
-      max-height: 44dvh;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
+    .ref-carousel {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
       border-radius: 8px;
       background: #eef2ef;
-      touch-action: pan-x pan-y;
+      touch-action: none;
     }
 
-    .ref-img-viewport img {
+    .ref-track {
+      display: flex;
+      width: 100%;
+      will-change: transform;
+      transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .ref-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      max-height: 44vh;
+      max-height: 44dvh;
+    }
+
+    .ref-slide img {
       display: block;
-      margin: 0 auto;
       width: 100%;
       height: auto;
-      max-height: 43vh;
-      max-height: 43dvh;
+      max-height: 44vh;
+      max-height: 44dvh;
       object-fit: contain;
-      border-radius: 8px;
-      transition: width 0.16s ease, max-height 0.16s ease;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      transform-origin: center center;
+      will-change: transform;
     }
 
-    .ref-img-viewport.is-zoomed img { max-height: none; }
-    .ref-nav-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
-    .ref-nav-group { display: inline-flex; align-items: center; gap: 4px; }
-
-    .ref-nav-btn {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
+    .ref-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-primary);
-      cursor: pointer;
-      touch-action: manipulation;
+      background: rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 3;
     }
 
-    .ref-page-ind { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); min-width: 34px; text-align: center; }
+    .ref-dots.show { display: flex; }
+
+    .ref-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .ref-dot.active {
+      background: #ffffff;
+      transform: scale(1.22);
+    }
 
     .card {
       width: 100%;
@@ -304,7 +342,7 @@
     .cat-toggle-btn.active-savory { background: var(--accent-soft); border-color: var(--accent-dark); color: var(--accent-dark); }
     .cat-toggle-btn.active-sweet { background: var(--sweet-soft); border-color: var(--sweet); color: var(--sweet); }
 
-    /* กล่องเมนูที่ใช้บ่อย & กล่องรายการทั้งหมด (ดีไซน์กรอบเดียวกัน) */
+    /* กล่องเมนูที่ใช้บ่อย & กล่องรายการทั้งหมด (ลดกรอบซ้อน เหลือแค่เส้นคั่นบาง ๆ ด้านใน) */
     .freq-box,
     .all-menus-box {
       border: 1.5px solid var(--border);
@@ -352,26 +390,29 @@
 
     .all-menus-wrap {
       display: none;
-      padding: 9px;
+      padding: 10px 9px 11px;
       border-top: 1px solid var(--border);
+      background: #ffffff;
     }
 
     .all-menus-wrap.show { display: block; }
 
     .section {
+      padding: 0 0 12px 0;
       margin-bottom: 12px;
-      padding: 9px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border);
-      background: #f2f8f4;
+      border-bottom: 1px solid #e6ece8;
     }
 
-    .section.sweet-section { background: #fff7ed; border-color: var(--sweet-border); }
-    .section:last-child { margin-bottom: 0; }
+    .section:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
     .section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 7px 2px; }
-    .section-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--accent-dark); }
+    .section-title { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--accent-dark); }
     .section-title.sweet { color: var(--sweet); }
-    .section-count { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .section-count { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
 
     .menu-grid {
       display: grid;
@@ -485,7 +526,7 @@
     .menu-chip.selected .check-box { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
     .menu-chip.sweet-chip.selected .check-box { background: var(--sweet); border-color: var(--sweet); color: #ffffff; }
 
-    /* ===== ดีไซน์ใบเมนูสไตล์ Editorial Thai Bistro (มุมตรงเต็มขอบ ไม่มีติ่งมุม) ===== */
+    /* ===== ดีไซน์ใบเมนูสไตล์ Minimal Clean (ส่งเข้า LINE อ่านง่าย ไม่หรูเกินไป) ===== */
     .preview-wrap {
       width: 100%;
       margin: 0 auto;
@@ -500,91 +541,80 @@
 
     #capture-card {
       width: 100%;
-      background: #fffdfa;
-      border: none;
+      background: #ffffff;
+      border: 1px solid #dfe6e1;
       border-radius: 0;
       padding: 0;
-      box-shadow: 0 8px 24px rgba(20, 83, 45, 0.12);
+      box-shadow: 0 4px 16px rgba(20, 38, 28, 0.06);
     }
 
     #capture-card.is-capturing {
       box-shadow: none !important;
+      border-color: #e4ebe6;
     }
 
     .capture-inner-frame {
-      border: 2px solid var(--gold);
-      border-radius: 0;
-      overflow: hidden;
-      background: #fffdfa;
+      background: #ffffff;
+      padding: 20px 16px 22px;
     }
 
     .capture-header {
-      background: linear-gradient(135deg, #14532d 0%, #1b6b3a 100%);
-      color: #fffdfa;
       text-align: center;
-      padding: 14px 12px 12px;
-      border-bottom: 3px solid var(--gold);
-    }
-
-    .capture-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #f3dfb6;
-      margin: 0 0 2px 0;
+      padding: 0 0 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e3eae5;
     }
 
     .capture-title {
-      font-size: clamp(23px, 5.8vw, 28px);
+      font-size: clamp(22px, 5.4vw, 26px);
       font-weight: 800;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-      margin: 0 0 5px 0;
-      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #14532d;
+      margin: 0 0 4px 0;
+      line-height: 1.2;
     }
 
     .capture-date {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #14532d;
-      background: #f5ebd4;
-      padding: 2px 12px;
-      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5f6f65;
       margin: 0;
     }
 
-    .capture-body-wrap { padding: 12px 10px 14px; }
-    .capture-group { margin-bottom: 13px; }
+    .capture-body-wrap { padding: 0; }
+    .capture-group { margin-bottom: 16px; }
     .capture-group:last-child { margin-bottom: 0; }
 
     .capture-group-title {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       font-size: 14.5px;
       font-weight: 800;
       color: #14532d;
-      background: #e7f2eb;
-      border-left: 4px solid #14532d;
-      padding: 5px 10px;
-      border-radius: 0 8px 8px 0;
+      padding: 0 0 5px 0;
       margin: 0 0 8px 0;
+      border-bottom: 1.5px solid #d7e4dc;
+    }
+
+    .capture-group-title .cap-group-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64756a;
     }
 
     .capture-group-title.sweet {
-      color: #9a3412;
-      background: #ffedd5;
-      border-left-color: #c2410c;
+      color: #c2410c;
+      border-bottom-color: #f6d5bc;
     }
 
     .capture-list {
       list-style: none;
       margin: 0;
-      padding: 0 2px;
+      padding: 0;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px 10px;
+      gap: 7px 14px;
     }
 
     .capture-list li {
@@ -592,9 +622,8 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 4px;
-      padding: 3px 0;
-      border-bottom: 1px dashed #e5e0d5;
-      line-height: 1.28;
+      padding: 2px 0;
+      line-height: 1.32;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
@@ -602,47 +631,46 @@
     .cap-item-left {
       display: flex;
       align-items: flex-start;
-      gap: 5px;
+      gap: 4px;
       min-width: 0;
       flex: 1;
     }
 
     .cap-num {
       flex-shrink: 0;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: #14532d;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
+      font-size: clamp(13px, 3.2vw, 14px);
+      font-weight: 600;
+      color: #64756a;
+      min-width: 18px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .capture-group.sweet-group .cap-num { background: #c2410c; }
+    .capture-group.sweet-group .cap-num { color: #b45309; }
 
     .cap-name {
       font-size: clamp(13.5px, 3.4vw, 15px);
-      font-weight: 700;
-      color: #1f2933;
+      font-weight: 600;
+      color: #1c2821;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
 
     .cap-price-badge {
       display: inline-block;
-      margin-left: 3px;
+      margin-left: 4px;
       font-size: 11px;
-      font-weight: 800;
-      color: #7c2d12;
-      background: #fde68a;
+      font-weight: 700;
+      color: #14532d;
+      background: #e9f3ed;
       padding: 0 5px;
       border-radius: 999px;
       white-space: nowrap;
       vertical-align: middle;
+    }
+
+    .capture-group.sweet-group .cap-price-badge {
+      color: #9a3412;
+      background: #ffedd5;
     }
 
     .btn-del-card-item {
@@ -667,7 +695,7 @@
     #capture-card.is-capturing .btn-del-card-item { display: none !important; }
     .empty-msg { text-align: center; color: var(--text-secondary); font-size: 14px; padding: 18px 0; }
 
-    /* แถบล่างสุด: เหลือ 2 ปุ่ม (ล้างเมนู + บันทึกภาพ) */
+    /* แถบล่างสุด: 2 ปุ่ม (ล้างเมนู + บันทึกภาพ) */
     .bottom-bar {
       position: fixed;
       left: 0;
@@ -791,10 +819,9 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ===== Responsive Layout สำหรับมือถือจอเล็ก / แท็บเล็ต / iPad ===== */
     @media (max-width: 359px) {
       .menu-chip { padding: 8px 6px; font-size: 12.5px; }
-      .capture-list { gap: 6px 6px; }
+      .capture-list { gap: 6px 8px; }
       .cap-name { font-size: 13px; }
     }
 
@@ -810,8 +837,8 @@
       .preview-wrap {
         max-width: 640px;
       }
-      .capture-body-wrap { padding: 14px 14px 16px; }
-      .capture-list { gap: 8px 14px; }
+      .capture-inner-frame { padding: 24px 22px 26px; }
+      .capture-list { gap: 8px 18px; }
     }
 
     @media (min-width: 960px) {
@@ -832,25 +859,14 @@
         </span>
         <div class="ref-bar-actions">
           <button type="button" class="ref-mini-btn add" id="ref-add-more-btn">+ รูป</button>
-          <button type="button" class="ref-mini-btn" id="ref-toggle-btn">พับเก็บ</button>
+          <button type="button" class="ref-mini-btn" id="ref-toggle-btn">ย่อ</button>
           <button type="button" class="ref-mini-btn close" id="ref-close-btn">ปิด</button>
         </div>
       </div>
       <div class="ref-img-box" id="ref-img-box">
-        <div class="ref-img-viewport" id="ref-img-viewport">
-          <img id="ref-img-el" alt="รูปใบรายการอาหาร" />
-        </div>
-        <div class="ref-nav-controls">
-          <div class="ref-nav-group">
-            <button type="button" class="ref-nav-btn" id="ref-prev-btn">‹</button>
-            <span class="ref-page-ind" id="ref-page-ind">1 / 1</span>
-            <button type="button" class="ref-nav-btn" id="ref-next-btn">›</button>
-          </div>
-          <div class="ref-nav-group">
-            <button type="button" class="ref-nav-btn" id="ref-zoom-out-btn">−</button>
-            <button type="button" class="ref-nav-btn" id="ref-zoom-reset-btn">100%</button>
-            <button type="button" class="ref-nav-btn" id="ref-zoom-in-btn">+</button>
-          </div>
+        <div class="ref-carousel" id="ref-carousel">
+          <div class="ref-track" id="ref-track"></div>
+          <div class="ref-dots" id="ref-dots"></div>
         </div>
       </div>
     </div>
@@ -913,7 +929,7 @@
       </div>
     </div>
 
-    <!-- กล่องรายการทั้งหมด (กรอบเดียวกันกับเมนูที่ใช้บ่อย) -->
+    <!-- กล่องรายการทั้งหมด -->
     <div class="all-menus-box" id="all-menus-box">
       <button type="button" class="btn-toggle-all-menus" id="btn-toggle-all-menus">
         <span>รายการทั้งหมด</span>
@@ -945,7 +961,6 @@
     <div id="capture-card">
       <div class="capture-inner-frame">
         <div class="capture-header">
-          <div class="capture-kicker">TODAY'S MENU</div>
           <div class="capture-title">รายการอาหารวันนี้</div>
           <div class="capture-date" id="card-date"></div>
         </div>
@@ -956,7 +971,6 @@
     </div>
   </div>
 
-  <!-- แถบล่างสุด: 2 ปุ่ม (ล้างเมนู + บันทึกภาพ) -->
   <div class="bottom-bar">
     <div class="bottom-inner">
       <button type="button" class="action-btn clear" id="btn-clear">ล้างเมนู</button>
@@ -984,12 +998,23 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ป้องกันการซูมหน้าเว็บด้วย 2 นิ้ว (Pinch-to-Zoom) บน iOS Safari และ Android
-    document.addEventListener("gesturestart", function(e) { e.preventDefault(); }, { passive: false });
-    document.addEventListener("gesturechange", function(e) { e.preventDefault(); }, { passive: false });
-    document.addEventListener("gestureend", function(e) { e.preventDefault(); }, { passive: false });
+    // ล็อกกันซูมทั้งหน้าจอ ยกเว้นภายในพื้นที่รูปใบรายการ (#ref-carousel) เพื่อให้ซูมด้วย 2 นิ้วได้เฉพาะรูป
+    function isInsideRefCarousel(target) {
+      return Boolean(target && target.closest && target.closest("#ref-carousel"));
+    }
+    document.addEventListener("gesturestart", function(e) {
+      if (!isInsideRefCarousel(e.target)) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener("gesturechange", function(e) {
+      if (!isInsideRefCarousel(e.target)) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener("gestureend", function(e) {
+      if (!isInsideRefCarousel(e.target)) e.preventDefault();
+    }, { passive: false });
     document.addEventListener("touchmove", function(e) {
-      if (e.touches && e.touches.length > 1) e.preventDefault();
+      if (e.touches && e.touches.length > 1 && !isInsideRefCarousel(e.target)) {
+        e.preventDefault();
+      }
     }, { passive: false });
 
     var defaultSavoryItems = [
@@ -1025,7 +1050,6 @@
       "สาคูไส้หมู"
     ];
 
-    // ตารางแบ่งกลุ่มคำตามความหมายจริง เพื่อไม่ให้ตัดคำไทยกลางคำ
     var THAI_MENU_CHUNKS = {
       "กะเพราไก่": ["กะเพรา", "ไก่"],
       "กะเพราหมูกรอบ": ["กะเพรา", "หมูกรอบ"],
@@ -1172,13 +1196,11 @@
 
       var raw = [];
       var iter = thaiSegmenter.segment(name);
-      var step;
       for (var seg of iter) {
         if (seg.segment) raw.push(seg.segment);
       }
       if (raw.length <= 1) return [name];
 
-      // รวมกลุ่มคำสั้นมาก (เช่น 1-2 ตัวอักษร) เข้ากับคำข้างเคียง เพื่อกันเศษคำหลุดบรรทัด
       var merged = [];
       for (var i = 0; i < raw.length; i++) {
         var part = raw[i];
@@ -1374,20 +1396,34 @@
       toggleAllArrow.textContent = isAllMenusExpanded ? "▲" : "▼";
     });
 
+    // ===== สไลด์รูปใบรายการแบบต่อเนื่อง (Clone Loop + Dots + Pinch-to-Zoom เท่านั้น) =====
     var refImages = [];
-    var refCurrentIdx = 0;
-    var refZoomLevel = 1;
-    var swipeStartX = 0;
-    var swipeStartY = 0;
+    var refSlideIdx = 0;
+    var refResetTimer = null;
+    var refIsDragging = false;
+    var refStartX = 0;
+    var refDeltaX = 0;
+
+    // สถานะซูมด้วย 2 นิ้วและการแพนตอนซูม
+    var refZoom = 1;
+    var refPanX = 0;
+    var refPanY = 0;
+    var refIsPinching = false;
+    var refPinchStartDist = 0;
+    var refPinchStartZoom = 1;
+    var refPanStartX = 0;
+    var refPanStartY = 0;
+    var refPanBaseX = 0;
+    var refPanBaseY = 0;
+    var refLastTapTs = 0;
 
     var refFileInput = document.getElementById("ref-file-input");
     var refFixedWrap = document.getElementById("ref-fixed-wrap");
     var refImgBox = document.getElementById("ref-img-box");
-    var refImgViewport = document.getElementById("ref-img-viewport");
-    var refImgEl = document.getElementById("ref-img-el");
+    var refCarousel = document.getElementById("ref-carousel");
+    var refTrack = document.getElementById("ref-track");
+    var refDotsWrap = document.getElementById("ref-dots");
     var refToggleBtn = document.getElementById("ref-toggle-btn");
-    var refPageInd = document.getElementById("ref-page-ind");
-    var refZoomResetBtn = document.getElementById("ref-zoom-reset-btn");
 
     function updateRefPanelOffset() {
       if (refFixedWrap.classList.contains("show")) {
@@ -1397,89 +1433,320 @@
       }
     }
 
-    function applyRefZoom() {
-      refImgEl.style.width = (refZoomLevel * 100) + "%";
-      refImgViewport.classList.toggle("is-zoomed", refZoomLevel > 1);
-      refZoomResetBtn.textContent = Math.round(refZoomLevel * 100) + "%";
-      updateRefPanelOffset();
+    function getActiveRefImg() {
+      var slides = refTrack.querySelectorAll(".ref-slide");
+      var slide = slides[refSlideIdx];
+      return slide ? slide.querySelector("img") : null;
     }
 
-    function showRefImage(idx) {
+    function clampRefPan() {
+      if (refZoom <= 1) {
+        refPanX = 0;
+        refPanY = 0;
+        return;
+      }
+      var maxX = (refCarousel.clientWidth * (refZoom - 1)) / 2;
+      var maxY = (refCarousel.clientHeight * (refZoom - 1)) / 2;
+      refPanX = Math.max(-maxX, Math.min(maxX, refPanX));
+      refPanY = Math.max(-maxY, Math.min(maxY, refPanY));
+    }
+
+    function applyRefTransform() {
+      var img = getActiveRefImg();
+      if (!img) return;
+      clampRefPan();
+      img.style.transform = "translate3d(" + refPanX.toFixed(1) + "px, " + refPanY.toFixed(1) + "px, 0) scale(" + refZoom.toFixed(3) + ")";
+    }
+
+    function resetRefZoom() {
+      refZoom = 1;
+      refPanX = 0;
+      refPanY = 0;
+      var allImgs = refTrack.querySelectorAll(".ref-slide img");
+      for (var i = 0; i < allImgs.length; i++) {
+        allImgs[i].style.transform = "translate3d(0, 0, 0) scale(1)";
+      }
+    }
+
+    function updateRefActiveDot() {
+      var total = refImages.length;
+      if (total === 0) return;
+      var activeDotIdx = ((refSlideIdx % total) + total) % total;
+      var dots = refDotsWrap.querySelectorAll(".ref-dot");
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle("active", i === activeDotIdx);
+      }
+    }
+
+    function advanceRefForward() {
+      var total = refImages.length;
+      if (total <= 1) return;
+      resetRefZoom();
+      clearTimeout(refResetTimer);
+
+      if (refSlideIdx >= total) {
+        refSlideIdx = 0;
+        refTrack.style.transition = "none";
+        refTrack.style.transform = "translate3d(0%, 0, 0)";
+        void refTrack.offsetWidth;
+      }
+
+      refSlideIdx += 1;
+      refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
+      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
+      updateRefActiveDot();
+
+      if (refSlideIdx === total) {
+        refResetTimer = setTimeout(function() {
+          refTrack.style.transition = "none";
+          refSlideIdx = 0;
+          refTrack.style.transform = "translate3d(0%, 0, 0)";
+        }, 360);
+      }
+    }
+
+    function moveRefBackward() {
+      var total = refImages.length;
+      if (total <= 1) return;
+      resetRefZoom();
+      clearTimeout(refResetTimer);
+
+      if (refSlideIdx <= 0) {
+        refTrack.style.transition = "none";
+        refSlideIdx = total;
+        refTrack.style.transform = "translate3d(-" + (total * 100) + "%, 0, 0)";
+        void refTrack.offsetWidth;
+      }
+
+      refSlideIdx -= 1;
+      refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
+      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
+      updateRefActiveDot();
+    }
+
+    function jumpRefToIndex(targetIdx) {
+      var total = refImages.length;
+      if (total <= 1) return;
+      resetRefZoom();
+      clearTimeout(refResetTimer);
+
+      var currentReal = refSlideIdx % total;
+      if (currentReal === total - 1 && targetIdx === 0) {
+        advanceRefForward();
+        return;
+      }
+
+      refSlideIdx = targetIdx;
+      refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
+      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
+      updateRefActiveDot();
+    }
+
+    function createRefSlide(url, idx) {
+      var slide = document.createElement("div");
+      slide.className = "ref-slide";
+      var img = document.createElement("img");
+      img.src = url;
+      img.alt = "รูปใบรายการ " + (idx + 1);
+      img.draggable = false;
+      img.addEventListener("load", updateRefPanelOffset);
+      slide.appendChild(img);
+      return slide;
+    }
+
+    function rebuildRefCarousel(jumpIdx) {
+      clearTimeout(refResetTimer);
+      refTrack.innerHTML = "";
+      refDotsWrap.innerHTML = "";
+      resetRefZoom();
+
+      var total = refImages.length;
+      if (total === 0) return;
+
+      for (var i = 0; i < total; i++) {
+        refTrack.appendChild(createRefSlide(refImages[i], i));
+      }
+
+      if (total > 1) {
+        // Clone รูปแรกต่อท้ายเพื่อให้ปัดซ้าย–ขวาต่อเนื่องไม่สะดุด
+        refTrack.appendChild(createRefSlide(refImages[0], 0));
+        refDotsWrap.classList.add("show");
+        for (var d = 0; d < total; d++) {
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "ref-dot" + (d === 0 ? " active" : "");
+          dot.setAttribute("aria-label", "รูปที่ " + (d + 1));
+          dot.addEventListener("click", (function(target) {
+            return function(ev) {
+              ev.stopPropagation();
+              jumpRefToIndex(target);
+            };
+          })(d));
+          refDotsWrap.appendChild(dot);
+        }
+      } else {
+        refDotsWrap.classList.remove("show");
+      }
+
+      refSlideIdx = (typeof jumpIdx === "number" && jumpIdx >= 0 && jumpIdx < total) ? jumpIdx : 0;
+      refTrack.style.transition = "none";
+      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
+      updateRefActiveDot();
+      requestAnimationFrame(updateRefPanelOffset);
+    }
+
+    function getTouchDistance(t1, t2) {
+      var dx = t2.clientX - t1.clientX;
+      var dy = t2.clientY - t1.clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    refCarousel.addEventListener("touchstart", function(e) {
       if (refImages.length === 0) return;
-      refCurrentIdx = (idx + refImages.length) % refImages.length;
-      refImgEl.src = refImages[refCurrentIdx];
-      refPageInd.textContent = (refCurrentIdx + 1) + " / " + refImages.length;
-      refZoomLevel = 1;
-      applyRefZoom();
-    }
 
-    refImgEl.addEventListener("load", updateRefPanelOffset);
-    window.addEventListener("resize", updateRefPanelOffset);
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        refIsPinching = true;
+        refIsDragging = false;
+        refPinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
+        refPinchStartZoom = refZoom;
+        return;
+      }
+
+      if (e.touches.length === 1) {
+        var now = Date.now();
+        if (now - refLastTapTs < 260 && refZoom > 1) {
+          resetRefZoom();
+          refLastTapTs = 0;
+          return;
+        }
+        refLastTapTs = now;
+
+        if (refZoom > 1) {
+          refPanStartX = e.touches[0].clientX;
+          refPanStartY = e.touches[0].clientY;
+          refPanBaseX = refPanX;
+          refPanBaseY = refPanY;
+          refIsDragging = false;
+          return;
+        }
+
+        if (refImages.length > 1) {
+          clearTimeout(refResetTimer);
+          if (refSlideIdx >= refImages.length) {
+            refSlideIdx = 0;
+            refTrack.style.transition = "none";
+            refTrack.style.transform = "translate3d(0%, 0, 0)";
+            void refTrack.offsetWidth;
+          }
+          refIsDragging = true;
+          refStartX = e.touches[0].clientX;
+          refDeltaX = 0;
+          refTrack.style.transition = "none";
+        }
+      }
+    }, { passive: false });
+
+    refCarousel.addEventListener("touchmove", function(e) {
+      if (refIsPinching && e.touches.length === 2) {
+        e.preventDefault();
+        var dist = getTouchDistance(e.touches[0], e.touches[1]);
+        if (refPinchStartDist > 0) {
+          refZoom = Math.max(1, Math.min(4, refPinchStartZoom * (dist / refPinchStartDist)));
+          applyRefTransform();
+        }
+        return;
+      }
+
+      if (refZoom > 1 && e.touches.length === 1) {
+        e.preventDefault();
+        refPanX = refPanBaseX + (e.touches[0].clientX - refPanStartX);
+        refPanY = refPanBaseY + (e.touches[0].clientY - refPanStartY);
+        applyRefTransform();
+        return;
+      }
+
+      if (refIsDragging && e.touches.length === 1) {
+        e.preventDefault();
+        var width = refCarousel.clientWidth || 1;
+        refDeltaX = e.touches[0].clientX - refStartX;
+        var basePct = -(refSlideIdx * 100);
+        var dragPct = (refDeltaX / width) * 100;
+        refTrack.style.transform = "translate3d(" + (basePct + dragPct) + "%, 0, 0)";
+      }
+    }, { passive: false });
+
+    refCarousel.addEventListener("touchend", function(e) {
+      if (refIsPinching && e.touches.length < 2) {
+        refIsPinching = false;
+        if (refZoom < 1.05) resetRefZoom();
+        return;
+      }
+
+      if (refIsDragging) {
+        refIsDragging = false;
+        var width = refCarousel.clientWidth || 1;
+        var threshold = Math.min(45, width * 0.14);
+        if (refDeltaX < -threshold) {
+          advanceRefForward();
+        } else if (refDeltaX > threshold) {
+          moveRefBackward();
+        } else {
+          refTrack.style.transition = "transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1)";
+          refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
+        }
+        refDeltaX = 0;
+      }
+    });
+
+    refCarousel.addEventListener("touchcancel", function() {
+      refIsPinching = false;
+      refIsDragging = false;
+      refDeltaX = 0;
+      refTrack.style.transition = "transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1)";
+      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
+    });
+
+    window.addEventListener("resize", function() {
+      updateRefPanelOffset();
+      if (refZoom > 1) applyRefTransform();
+    });
+
     document.getElementById("ref-upload-btn").addEventListener("click", function() { refFileInput.click(); });
     document.getElementById("ref-add-more-btn").addEventListener("click", function() { refFileInput.click(); });
 
     refFileInput.addEventListener("change", function(e) {
       var files = e.target.files ? Array.from(e.target.files) : [];
       if (files.length === 0) return;
+      var firstNewIdx = refImages.length;
       files.forEach(function(file) {
         refImages.push(URL.createObjectURL(file));
       });
       refImgBox.classList.remove("collapsed");
-      refToggleBtn.textContent = "พับเก็บ";
+      refToggleBtn.textContent = "ย่อ";
       refFixedWrap.classList.add("show");
-      showRefImage(refImages.length - files.length);
+      rebuildRefCarousel(firstNewIdx);
       playDailySound("confirm");
       refFileInput.value = "";
     });
 
-    document.getElementById("ref-prev-btn").addEventListener("click", function() { showRefImage(refCurrentIdx - 1); });
-    document.getElementById("ref-next-btn").addEventListener("click", function() { showRefImage(refCurrentIdx + 1); });
-
-    document.getElementById("ref-zoom-in-btn").addEventListener("click", function() {
-      refZoomLevel = Math.min(3, +(refZoomLevel + 0.5).toFixed(2));
-      applyRefZoom();
-    });
-    document.getElementById("ref-zoom-out-btn").addEventListener("click", function() {
-      refZoomLevel = Math.max(1, +(refZoomLevel - 0.5).toFixed(2));
-      applyRefZoom();
-    });
-    refZoomResetBtn.addEventListener("click", function() {
-      refZoomLevel = 1;
-      applyRefZoom();
-    });
-
-    refImgViewport.addEventListener("touchstart", function(e) {
-      if (e.touches.length === 1) {
-        swipeStartX = e.touches[0].clientX;
-        swipeStartY = e.touches[0].clientY;
-      }
-    }, { passive: true });
-
-    refImgViewport.addEventListener("touchend", function(e) {
-      if (refZoomLevel > 1 || refImages.length <= 1) return;
-      if (e.changedTouches.length !== 1) return;
-      var dx = e.changedTouches[0].clientX - swipeStartX;
-      var dy = e.changedTouches[0].clientY - swipeStartY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0) showRefImage(refCurrentIdx + 1);
-        else showRefImage(refCurrentIdx - 1);
-      }
-    }, { passive: true });
-
     refToggleBtn.addEventListener("click", function() {
       var isCollapsed = refImgBox.classList.toggle("collapsed");
-      refToggleBtn.textContent = isCollapsed ? "เปิดดูรูป" : "พับเก็บ";
+      refToggleBtn.textContent = isCollapsed ? "ดูรูป" : "ย่อ";
       updateRefPanelOffset();
     });
 
     document.getElementById("ref-close-btn").addEventListener("click", function() {
+      clearTimeout(refResetTimer);
       refFixedWrap.classList.remove("show");
       updateRefPanelOffset();
       refImages.forEach(function(url) { URL.revokeObjectURL(url); });
       refImages = [];
-      refCurrentIdx = 0;
-      refZoomLevel = 1;
-      refImgEl.removeAttribute("src");
+      refSlideIdx = 0;
+      resetRefZoom();
+      refTrack.innerHTML = "";
+      refDotsWrap.innerHTML = "";
+      refDotsWrap.classList.remove("show");
     });
 
     var HOLD_START_DELAY_MS = 220;
@@ -1660,7 +1927,6 @@
       });
     }
 
-    // หน้าสรุปรวม: แสดงปุ่มกากบาทเฉพาะเมนูที่พิมพ์เพิ่มใหม่เท่านั้น
     function buildCardList(listEl, items, isSweet) {
       var customSet = isSweet ? customSweetSet : customSavorySet;
       items.forEach(function(item, i) {
@@ -1671,7 +1937,7 @@
 
         var num = document.createElement("span");
         num.className = "cap-num";
-        num.textContent = String(i + 1);
+        num.textContent = (i + 1) + ".";
         left.appendChild(num);
 
         var nameSpan = document.createElement("span");
@@ -1724,7 +1990,7 @@
       if (sList.length > 0) {
         var g1 = document.createElement("div"); g1.className = "capture-group";
         var t1 = document.createElement("div"); t1.className = "capture-group-title";
-        t1.innerHTML = '<span>แกง / ต้ม / ผัด</span><span>' + sList.length + ' อย่าง</span>';
+        t1.innerHTML = '<span>แกง / ต้ม / ผัด</span><span class="cap-group-count">' + sList.length + ' อย่าง</span>';
         var ul1 = document.createElement("ul"); ul1.className = "capture-list";
         buildCardList(ul1, sList, false);
         g1.appendChild(t1); g1.appendChild(ul1); body.appendChild(g1);
@@ -1733,7 +1999,7 @@
       if (wList.length > 0) {
         var g2 = document.createElement("div"); g2.className = "capture-group sweet-group";
         var t2 = document.createElement("div"); t2.className = "capture-group-title sweet";
-        t2.innerHTML = '<span>ขนมหวาน</span><span>' + wList.length + ' อย่าง</span>';
+        t2.innerHTML = '<span>ขนมหวาน</span><span class="cap-group-count">' + wList.length + ' อย่าง</span>';
         var ul2 = document.createElement("ul"); ul2.className = "capture-list";
         buildCardList(ul2, wList, true);
         g2.appendChild(t2); g2.appendChild(ul2); body.appendChild(g2);
@@ -1837,7 +2103,7 @@
       var card = document.getElementById("capture-card");
       card.classList.add("is-capturing");
       try {
-        var canvas = await html2canvas(card, { scale: 3, backgroundColor: "#fffdfa", useCORS: true });
+        var canvas = await html2canvas(card, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
         card.classList.remove("is-capturing");
         var filename = "menu-" + getLocalDateKey() + ".png";
         canvas.toBlob(async function(blob) {
