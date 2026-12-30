@@ -196,17 +196,7 @@
     .ice-slider-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
       padding: 4px 2px 0;
-    }
-
-    .ice-range-edge {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #64748b;
-      min-width: 24px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
     }
 
     /* ปิดการแตะโดนรางแล้วกระโดด ให้จับลากได้เฉพาะที่ปุ่มกลม */
@@ -674,10 +664,6 @@
         var sliderWrap = document.createElement("div");
         sliderWrap.className = "ice-slider-wrap";
 
-        var minLbl = document.createElement("span");
-        minLbl.className = "ice-range-edge";
-        minLbl.textContent = String(minVal);
-
         var slider = document.createElement("input");
         slider.type = "range";
         slider.min = String(minVal);
@@ -686,10 +672,6 @@
         slider.value = String(Math.min(maxVal, Math.max(minVal, qty)));
         slider.className = "ice-range-slider";
         updateSliderTrack(slider, qty, minVal, maxVal);
-
-        var maxLbl = document.createElement("span");
-        maxLbl.className = "ice-range-edge";
-        maxLbl.textContent = String(maxVal);
 
         function applyVal(v, silent) {
           var changed = (iceQty[name] !== v);
@@ -810,9 +792,7 @@
         top.appendChild(stepper);
         card.appendChild(top);
 
-        sliderWrap.appendChild(minLbl);
         sliderWrap.appendChild(slider);
-        sliderWrap.appendChild(maxLbl);
         card.appendChild(sliderWrap);
 
         listEl.appendChild(card);
