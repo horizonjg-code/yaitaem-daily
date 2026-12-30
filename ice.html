@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f0f9ff" />
+  <title>จดน้ำแข็ง</title>
+  <link rel="icon" type="image/png" href="images/daily-icon-192.png" />
+  <link rel="apple-touch-icon" href="images/daily-icon.png" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --ice: #0284c7;
+      --ice-dark: #0369a1;
+      --ice-soft: #e0f2fe;
+      --ice-bg: #f0f9ff;
+      --ice-border: #bae6fd;
+      --ice-ring: rgba(2, 132, 199, 0.22);
+      --text-primary: #14261c;
+      --text-secondary: #52665a;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--ice-bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(14px, 1.8vw, 16px);
+      line-height: 1.35;
+    }
+
+    body {
+      padding: calc(10px + env(safe-area-inset-top, 0px)) clamp(8px, 2.4vw, 20px) calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .btn-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--ice-border);
+      background: #ffffff;
+      color: var(--ice-dark);
+      text-decoration: none;
+      margin-bottom: 10px;
+      touch-action: manipulation;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      padding: clamp(12px, 2.8vw, 18px) clamp(10px, 2.5vw, 16px);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .shop-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .shop-header h1 {
+      margin: 0;
+      font-size: clamp(22px, 5.2vw, 28px);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .date-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ice-dark);
+      background: var(--ice-soft);
+      border: 1px solid var(--ice-border);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .ice-item-card {
+      background: #f8fbfe;
+      border: 1.5px solid var(--ice-border);
+      border-radius: var(--radius-md);
+      padding: 13px 12px 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ice-item-card:last-child { margin-bottom: 0; }
+
+    .ice-item-card.has-qty {
+      background: #ffffff;
+      border-color: var(--ice);
+      box-shadow: 0 0 0 2px var(--ice-ring);
+    }
+
+    .ice-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ice-item-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .ice-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ice-step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ice);
+      background: var(--ice-soft);
+      color: var(--ice-dark);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    .ice-step-btn:active {
+      background: var(--ice);
+      color: #ffffff;
+      transform: scale(0.93);
+    }
+
+    .ice-qty-input {
+      width: 56px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ice-border);
+      background: #ffffff;
+      color: var(--ice-dark);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      padding: 0 4px;
+    }
+
+    .ice-qty-input:focus { outline: none; border-color: var(--ice); }
+
+    .ice-unit-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .ice-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 2px 0;
+    }
+
+    .ice-range-edge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
+      min-width: 24px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ice-range-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      touch-action: pan-y;
+    }
+
+    .ice-range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ice);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+      cursor: pointer;
+    }
+
+    .ice-range-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ice);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+      cursor: pointer;
+    }
+
+    /* ===== ตัวอย่างใบสั่งส่ง LINE ===== */
+    .preview-wrap { width: 100%; max-width: 640px; margin: 0 auto; }
+    .preview-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 4px 4px 6px; }
+
+    #ice-capture-card {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--ice-border);
+      border-top: 5px solid var(--ice);
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.1);
+    }
+
+    #ice-capture-card.is-capturing {
+      box-shadow: none !important;
+      border-color: var(--ice-border);
+      border-top: 5px solid var(--ice);
+    }
+
+    .capture-inner-frame { padding: 18px 16px 20px; background: #ffffff; }
+
+    .capture-header {
+      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--ice-border);
+    }
+
+    .capture-title {
+      font-size: clamp(23px, 5.6vw, 27px);
+      font-weight: 800;
+      color: var(--ice-dark);
+      margin: 0 0 4px;
+    }
+
+    .capture-date { font-size: 13.5px; font-weight: 600; color: #475569; margin: 0; }
+
+    .capture-group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ice-dark);
+      background: var(--ice-soft);
+      border-left: 4px solid var(--ice);
+      padding: 6px 10px;
+      margin: 0 0 8px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .cap-group-count { font-size: 12.5px; font-weight: 700; }
+
+    .capture-list { list-style: none; margin: 0; padding: 0 2px; }
+
+    .capture-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 2px;
+      border-bottom: 1px solid #e0f2fe;
+    }
+
+    .cap-item-left { display: flex; align-items: center; gap: 8px; }
+
+    .cap-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ice);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding-bottom: 1px;
+    }
+
+    .cap-name { font-size: 16.5px; font-weight: 700; color: #111b15; }
+
+    .cap-ice-qty {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ice-dark);
+      background: var(--ice-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ice-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--ice-bg);
+      border: 1.5px solid var(--ice-border);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ice-dark);
+    }
+
+    .empty-msg { text-align: center; color: var(--text-secondary); font-size: 14px; padding: 18px 0; }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: rgba(240, 249, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--ice-border);
+      padding: 9px clamp(8px, 2.4vw, 20px) calc(9px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-inner {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--ice-border);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .action-btn.clear { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
+    .action-btn.save { background: var(--ice); border-color: var(--ice); color: #ffffff; font-size: 15.5px; }
+
+    .toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(12, 74, 110, 0.94);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 2000;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="btn-back-home">← กลับหน้าแรก</a>
+
+  <div class="card">
+    <div class="shop-header">
+      <h1>สั่งน้ำแข็ง</h1>
+      <div class="date-sub" id="ice-header-date"></div>
+    </div>
+    <div id="ice-controls-list"></div>
+  </div>
+
+  <div class="preview-wrap">
+    <div class="preview-label">ตัวอย่างภาพที่จะส่งเข้า LINE</div>
+    <div id="ice-capture-card">
+      <div class="capture-inner-frame">
+        <div class="capture-header">
+          <div class="capture-title">รายการสั่งน้ำแข็ง</div>
+          <div class="capture-date" id="ice-card-date"></div>
+        </div>
+        <div id="ice-card-body">
+          <div class="empty-msg">เลื่อนแถบหรือกดปุ่ม + ด้านบนได้เลย</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="action-btn clear" id="btn-ice-clear">ล้างจำนวน</button>
+      <button type="button" class="action-btn save" id="btn-ice-save">บันทึกภาพ</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var ICE_ITEMS = ["หลอดเล็ก", "หลอดใหญ่", "บดหยาบ", "บดละเอียด"];
+    var ICE_SLIDER_MAX = 150;
+    var ICE_SLIDER_STEP = 10; // เปลี่ยนเป็น 5 ได้ถ้าอยากให้ขยับทีละ 5
+    var iceQty = { "หลอดเล็ก": 0, "หลอดใหญ่": 0, "บดหยาบ": 0, "บดละเอียด": 0 };
+
+    function getLocalDateKey() {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
+    }
+
+    function updateSliderTrack(slider, val) {
+      var pct = Math.min(100, Math.max(0, (val / ICE_SLIDER_MAX) * 100));
+      slider.style.background = "linear-gradient(to right, #0284c7 0%, #0284c7 " + pct + "%, #e2e8f0 " + pct + "%, #e2e8f0 100%)";
+    }
+
+    function renderIceControls() {
+      var listEl = document.getElementById("ice-controls-list");
+      listEl.innerHTML = "";
+
+      ICE_ITEMS.forEach(function(name) {
+        var qty = iceQty[name] || 0;
+        var card = document.createElement("div");
+        card.className = "ice-item-card" + (qty > 0 ? " has-qty" : "");
+
+        var top = document.createElement("div");
+        top.className = "ice-item-top";
+
+        var label = document.createElement("div");
+        label.className = "ice-item-name";
+        label.textContent = name;
+        top.appendChild(label);
+
+        var stepper = document.createElement("div");
+        stepper.className = "ice-stepper";
+
+        var minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "ice-step-btn";
+        minusBtn.textContent = "−";
+
+        var input = document.createElement("input");
+        input.type = "number";
+        input.inputMode = "numeric";
+        input.min = "0";
+        input.className = "ice-qty-input";
+        input.value = String(qty);
+
+        var plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "ice-step-btn";
+        plusBtn.textContent = "+";
+
+        var unit = document.createElement("span");
+        unit.className = "ice-unit-label";
+        unit.textContent = "ถุง";
+
+        var sliderWrap = document.createElement("div");
+        sliderWrap.className = "ice-slider-wrap";
+
+        var minLbl = document.createElement("span");
+        minLbl.className = "ice-range-edge";
+        minLbl.textContent = "0";
+
+        var slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = "0";
+        slider.max = String(ICE_SLIDER_MAX);
+        slider.step = String(ICE_SLIDER_STEP);
+        slider.value = String(Math.min(ICE_SLIDER_MAX, qty));
+        slider.className = "ice-range-slider";
+        updateSliderTrack(slider, qty);
+
+        var maxLbl = document.createElement("span");
+        maxLbl.className = "ice-range-edge";
+        maxLbl.textContent = String(ICE_SLIDER_MAX);
+
+        slider.addEventListener("input", function() {
+          var v = parseInt(slider.value, 10) || 0;
+          iceQty[name] = v;
+          input.value = String(v);
+          card.classList.toggle("has-qty", v > 0);
+          updateSliderTrack(slider, v);
+          renderIceCard();
+        });
+
+        minusBtn.addEventListener("click", function() {
+          iceQty[name] = Math.max(0, (iceQty[name] || 0) - 1);
+          renderIceAll();
+        });
+
+        plusBtn.addEventListener("click", function() {
+          iceQty[name] = (iceQty[name] || 0) + 1;
+          renderIceAll();
+        });
+
+        input.addEventListener("change", function() {
+          var v = parseInt(input.value, 10);
+          iceQty[name] = (!isNaN(v) && v >= 0) ? v : 0;
+          renderIceAll();
+        });
+
+        stepper.appendChild(minusBtn);
+        stepper.appendChild(input);
+        stepper.appendChild(plusBtn);
+        stepper.appendChild(unit);
+        top.appendChild(stepper);
+        card.appendChild(top);
+
+        sliderWrap.appendChild(minLbl);
+        sliderWrap.appendChild(slider);
+        sliderWrap.appendChild(maxLbl);
+        card.appendChild(sliderWrap);
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderIceCard() {
+      var body = document.getElementById("ice-card-body");
+      body.innerHTML = "";
+
+      var activeItems = ICE_ITEMS.filter(function(name) {
+        return (iceQty[name] || 0) > 0;
+      });
+
+      if (activeItems.length === 0) {
+        body.innerHTML = '<div class="empty-msg">เลื่อนแถบหรือกดปุ่ม + ด้านบนได้เลย</div>';
+        return;
+      }
+
+      var totalBags = 0;
+      var title = document.createElement("div");
+      title.className = "capture-group-title";
+      title.innerHTML = '<span>รายการน้ำแข็ง</span><span class="cap-group-count">' + activeItems.length + ' อย่าง</span>';
+
+      var ul = document.createElement("ul");
+      ul.className = "capture-list";
+
+      activeItems.forEach(function(name, idx) {
+        var q = iceQty[name];
+        totalBags += q;
+
+        var li = document.createElement("li");
+        var left = document.createElement("div");
+        left.className = "cap-item-left";
+
+        var num = document.createElement("span");
+        num.className = "cap-num";
+        num.textContent = String(idx + 1);
+
+        var nameSpan = document.createElement("span");
+        nameSpan.className = "cap-name";
+        nameSpan.textContent = name;
+
+        left.appendChild(num);
+        left.appendChild(nameSpan);
+
+        var qtyBadge = document.createElement("span");
+        qtyBadge.className = "cap-ice-qty";
+        qtyBadge.textContent = q + " ถุง";
+
+        li.appendChild(left);
+        li.appendChild(qtyBadge);
+        ul.appendChild(li);
+      });
+
+      body.appendChild(title);
+      body.appendChild(ul);
+
+      var totalBar = document.createElement("div");
+      totalBar.className = "ice-total-bar";
+      totalBar.innerHTML = '<span>รวมทั้งหมด</span><span>' + totalBags + ' ถุง</span>';
+      body.appendChild(totalBar);
+    }
+
+    function renderIceAll() {
+      renderIceControls();
+      renderIceCard();
+    }
+
+    document.getElementById("btn-ice-clear").addEventListener("click", function() {
+      ICE_ITEMS.forEach(function(name) { iceQty[name] = 0; });
+      renderIceAll();
+      showToast("ล้างจำนวนน้ำแข็งแล้ว");
+    });
+
+    document.getElementById("btn-ice-save").addEventListener("click", async function() {
+      var total = 0;
+      ICE_ITEMS.forEach(function(name) { total += (iceQty[name] || 0); });
+      if (total === 0) {
+        showToast("กรุณาเลือกจำนวนน้ำแข็งก่อนบันทึกภาพ");
+        return;
+      }
+
+      var cardEl = document.getElementById("ice-capture-card");
+      cardEl.classList.add("is-capturing");
+      try {
+        var canvas = await html2canvas(cardEl, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
+        cardEl.classList.remove("is-capturing");
+        var filename = "ice-" + getLocalDateKey() + ".png";
+        canvas.toBlob(async function(blob) {
+          if (!blob) { showToast("บันทึกภาพไม่สำเร็จ"); return; }
+          var file = new File([blob], filename, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], title: "รายการสั่งน้ำแข็ง" }); return; }
+            catch (err) { if (err.name === "AbortError") return; }
+          }
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.download = filename;
+          link.href = url;
+          link.click();
+          setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+          showToast("บันทึกภาพเรียบร้อยแล้ว");
+        }, "image/png");
+      } catch (err) {
+        cardEl.classList.remove("is-capturing");
+        showToast("บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ");
+      }
+    });
+
+    var thaiDate = new Date().toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("ice-header-date").textContent = thaiDate;
+    document.getElementById("ice-card-date").textContent = thaiDate;
+    renderIceAll();
+  </script>
+</body>
+</html>
