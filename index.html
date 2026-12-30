@@ -285,11 +285,84 @@
       background: var(--surface-alt);
       border: 1.5px solid var(--accent-dark);
       border-radius: var(--radius-md);
-      padding: 10px;
+      padding: 12px 10px 10px;
       margin-bottom: 10px;
     }
 
-    .add-box-title { font-size: 14px; font-weight: 700; color: var(--accent-dark); margin: 0 0 6px 2px; }
+    .add-box-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin: 0 0 8px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .auto-cat-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* ===== ปุ่มไมค์ใหญ่กลางหน้าจอ (ไม่ต้องเปิดคีย์บอร์ด ไม่บังรูป) ===== */
+    .voice-center-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px 0 12px;
+    }
+
+    .btn-voice-big {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      background: var(--accent-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(20, 83, 45, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-voice-big:active {
+      transform: scale(0.94);
+    }
+
+    .btn-voice-big.is-listening {
+      background: #dc2626;
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45);
+      animation: micPulse 1.35s infinite;
+    }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      70% { box-shadow: 0 0 0 16px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .voice-status-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-align: center;
+    }
+
+    .voice-status-text.is-listening {
+      color: #dc2626;
+    }
+
     .add-row { display: flex; gap: 6px; margin-bottom: 8px; }
 
     .add-input {
@@ -331,7 +404,7 @@
       border: 1px solid #cbd9cf;
       border-radius: var(--radius-sm);
       padding: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .smart-match-box.show { display: block; }
@@ -392,6 +465,10 @@
       touch-action: manipulation;
     }
 
+    .match-chip.is-guess {
+      border-style: dashed;
+    }
+
     .match-chip.is-sweet {
       border-color: #fdba74;
       background: #fff7ed;
@@ -401,12 +478,14 @@
     .match-chip.is-selected {
       background: var(--accent-dark);
       border-color: var(--accent-dark);
+      border-style: solid;
       color: #ffffff;
     }
 
     .match-chip.is-sweet.is-selected {
       background: var(--sweet);
       border-color: var(--sweet);
+      border-style: solid;
       color: #ffffff;
     }
 
@@ -420,26 +499,12 @@
       word-break: break-word;
     }
 
-    .cat-toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-
-    .cat-toggle-btn {
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 8px 8px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      cursor: pointer;
-      touch-action: manipulation;
+    /* ซ่อนเมนูที่ใช้บ่อยไว้ก่อน */
+    .freq-box {
+      display: none !important;
     }
 
-    .cat-toggle-btn.active-savory { background: var(--accent-soft); border-color: var(--accent-dark); color: var(--accent-dark); }
-    .cat-toggle-btn.active-sweet { background: var(--sweet-soft); border-color: var(--sweet); color: var(--sweet); }
-
-    /* กล่องเมนูที่ใช้บ่อย & กล่องรายการทั้งหมด */
-    .freq-box,
+    /* กล่องรายการทั้งหมด */
     .all-menus-box {
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
@@ -447,14 +512,6 @@
       overflow: hidden;
     }
 
-    .freq-box {
-      display: none;
-      margin-bottom: 10px;
-    }
-
-    .freq-box.show { display: block; }
-
-    .btn-toggle-freq,
     .btn-toggle-all-menus {
       width: 100%;
       font-family: inherit;
@@ -470,19 +527,6 @@
       justify-content: space-between;
       touch-action: manipulation;
     }
-
-    .freq-body {
-      padding: 9px;
-      display: block;
-      border-top: 1px solid var(--border);
-    }
-
-    .freq-body.collapsed { display: none; }
-
-    .freq-sub-group { margin-bottom: 10px; }
-    .freq-sub-group:last-child { margin-bottom: 0; }
-    .freq-sub-title { font-size: 12.5px; font-weight: 800; color: var(--accent-dark); margin: 0 0 5px 2px; }
-    .freq-sub-title.sweet { color: var(--sweet); }
 
     .all-menus-wrap {
       display: none;
@@ -1013,9 +1057,26 @@
     </div>
 
     <div class="add-box">
-      <div class="add-box-title">เพิ่มเมนู</div>
+      <div class="add-box-title">
+        <span>เพิ่มเมนู</span>
+        <span class="auto-cat-badge">แยกหมวดอัตโนมัติ</span>
+      </div>
+
+      <!-- ปุ่มพูดไมค์ใหญ่กลางหน้าจอ -->
+      <div class="voice-center-wrap">
+        <button type="button" class="btn-voice-big" id="btn-voice-big" aria-label="แตะเพื่อพูดเมนู">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+        </button>
+        <div class="voice-status-text" id="voice-status-text">แตะไมค์เพื่อพูดเมนูต่อเนื่อง</div>
+      </div>
+
       <div class="add-row">
-        <input type="text" id="custom-input" class="add-input" placeholder="พูดไมค์ต่อเนื่องหลายอย่าง หรือพิมพ์ชื่อเมนู..." autocomplete="off" />
+        <input type="text" id="custom-input" class="add-input" placeholder="หรือพิมพ์ชื่อเมนูที่นี่..." autocomplete="off" />
         <button type="button" class="btn-add-custom" id="btn-add-custom">+ เพิ่ม</button>
       </div>
 
@@ -1028,30 +1089,10 @@
         <div class="smart-match-chips" id="smart-match-chips"></div>
         <div class="smart-leftover-note" id="smart-leftover-note" style="display:none"></div>
       </div>
-
-      <div class="cat-toggle-row">
-        <button type="button" class="cat-toggle-btn active-savory" id="pick-savory">แกง / ต้ม / ผัด</button>
-        <button type="button" class="cat-toggle-btn" id="pick-sweet">ขนมหวาน</button>
-      </div>
     </div>
 
-    <!-- กล่องเมนูที่ใช้บ่อย -->
-    <div class="freq-box" id="freq-box">
-      <button type="button" class="btn-toggle-freq" id="btn-toggle-freq">
-        <span>เมนูที่ใช้บ่อย</span>
-        <span id="freq-arrow">▲</span>
-      </button>
-      <div class="freq-body" id="freq-body">
-        <div class="freq-sub-group" id="freq-savory-group" style="display:none">
-          <div class="freq-sub-title">แกง / ต้ม / ผัด</div>
-          <div class="menu-grid" id="grid-freq-savory"></div>
-        </div>
-        <div class="freq-sub-group" id="freq-sweet-group" style="display:none">
-          <div class="freq-sub-title sweet">ขนมหวาน</div>
-          <div class="menu-grid" id="grid-freq-sweet"></div>
-        </div>
-      </div>
-    </div>
+    <!-- ซ่อนเมนูที่ใช้บ่อยไว้ก่อน -->
+    <div class="freq-box" id="freq-box" aria-hidden="true"></div>
 
     <!-- กล่องรายการทั้งหมด -->
     <div class="all-menus-box" id="all-menus-box">
@@ -1089,7 +1130,7 @@
           <div class="capture-date" id="card-date"></div>
         </div>
         <div class="capture-body-wrap" id="card-body">
-          <div class="empty-msg">แตะเลือกหรือเพิ่มเมนูด้านบนได้เลย</div>
+          <div class="empty-msg">แตะไมค์พูด หรือเลือกเมนูด้านบนได้เลย</div>
         </div>
       </div>
     </div>
@@ -1397,21 +1438,64 @@
     var selectedSavory = new Set();
     var selectedSweet = new Set();
     var itemPrices = {};
-    var customCategory = "savory";
     var activePriceItem = null;
     var isAllMenusExpanded = false;
-    var isFreqExpanded = true;
 
-    // ===== ระบบจับคู่คำจากไมค์ / พิมพ์ต่อเนื่องหลายเมนู =====
+    // ===== ระบบแยกหมวดหมู่เมนูอัตโนมัติ (แกง / ต้ม / ผัด vs ขนมหวาน) =====
+    var SWEET_KEYWORDS = [
+      "ขนม", "กล้วยบวช", "บวชชี", "บวชเผือก", "บวชฟักทอง", "บัวลอย", "ลอดช่อง",
+      "วุ้น", "เค้ก", "โดนัท", "ตะโก้", "ถั่วแปป", "ทองม้วน", "น้ำมะพร้าว",
+      "เปียกปูน", "มันต้มน้ำขิง", "มันเชื่อม", "สำปะหลังเชื่อม", "โรตี", "สาคู",
+      "ครองแครง", "ไข่หงส์", "ข้าวต้มมัด", "ข้าวเหนียว", "สลิ่ม", "เชื่อม", "สังขยา",
+      "ฝอยทอง", "ทองหยิบ", "ทองหยอด", "ปลากริม", "เต้าส่วน", "เฉาก๊วย", "พุดดิ้ง"
+    ];
+
+    var SAVORY_KEYWORDS = [
+      "แกง", "ต้ม", "ผัด", "ยำ", "ทอด", "น้ำพริก", "หลน", "พะแนง", "มัสมั่น",
+      "กะเพรา", "คั่วกลิ้ง", "ตุ๋น", "พะโล้", "ปลาสลิด", "ปลาเค็ม", "ปลาดุกฟู",
+      "กระเพาะปลา", "หมูกระเทียม", "หมูแดดเดียว", "ข้าวสวย"
+    ];
+
+    function detectMenuCategory(name) {
+      var text = String(name || "").replace(/\s+/g, "");
+      for (var i = 0; i < SAVORY_KEYWORDS.length; i++) {
+        if (text.indexOf(SAVORY_KEYWORDS[i]) !== -1) return "savory";
+      }
+      for (var j = 0; j < SWEET_KEYWORDS.length; j++) {
+        if (text.indexOf(SWEET_KEYWORDS[j]) !== -1) return "sweet";
+      }
+      return "savory";
+    }
+
+    // ===== ระบบแก้คำเพี้ยนไทย + จับคู่หลายเมนู + เดาคำใกล้เคียง =====
     var SPEECH_TYPO_RULES = [
+      [/ประกาย/g, "ปลากราย"],
+      [/ปะกาย/g, "ปลากราย"],
+      [/ปลากาย/g, "ปลากราย"],
       [/กระเพรา/g, "กะเพรา"],
+      [/กะเพา/g, "กะเพรา"],
+      [/กระเพา/g, "กะเพรา"],
       [/ปลากะพง/g, "ปลากระพง"],
       [/กะหล่ำปลี/g, "กระหล่ำปลี"],
       [/ถั่วแปบ/g, "ถั่วแปป"],
       [/ขี้เหลก/g, "ขี้เหล็ก"],
       [/กระทิ/g, "กะทิ"],
       [/พะโล(?!้)/g, "พะโล้"],
-      [/มะพร้าวอ่อน/g, "มะพร้าวอ่อน"]
+      [/บวดชี/g, "บวชชี"],
+      [/บวชชี่/g, "บวชชี"],
+      [/พระแนง/g, "พะแนง"],
+      [/พะแน่ง/g, "พะแนง"],
+      [/มัดสะหมั่น/g, "มัสมั่น"],
+      [/มัสมัน(?!่)/g, "มัสมั่น"],
+      [/พริกเผ่า/g, "พริกเผา"],
+      [/คั่วกลิง/g, "คั่วกลิ้ง"],
+      [/เตาหู้/g, "เต้าหู้"],
+      [/หนอไม้/g, "หน่อไม้"],
+      [/น่อไม้/g, "หน่อไม้"],
+      [/สลิม/g, "สลิ่ม"],
+      [/ปลาดุ๊ก/g, "ปลาดุก"],
+      [/มูกรอบ/g, "หมูกรอบ"],
+      [/มูสับ/g, "หมูสับ"]
     ];
 
     function normalizeThaiForMatch(str) {
@@ -1423,14 +1507,51 @@
     }
 
     function normalizeTextWithDisplay(rawText) {
-      // แปลงคำเพี้ยนบนข้อความที่แยกคำด้วยช่องว่างไว้ เพื่อให้ดึงคำที่เหลืออ่านง่าย
       var clean = String(rawText || "");
       for (var i = 0; i < SPEECH_TYPO_RULES.length; i++) {
         clean = clean.replace(SPEECH_TYPO_RULES[i][0], SPEECH_TYPO_RULES[i][1]);
       }
-      // ตัดเครื่องหมายคั่นทั่วไปให้เป็นช่องว่าง
-      clean = clean.replace(/[,،.·\/|\n\r\t]+/g, " ");
-      return clean;
+      return clean.replace(/[,،.·\/|\n\r\t]+/g, " ");
+    }
+
+    function levenshteinDist(a, b) {
+      var m = a.length, n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      var dp = new Array(n + 1);
+      for (var j = 0; j <= n; j++) dp[j] = j;
+      for (var i = 1; i <= m; i++) {
+        var prev = dp[0];
+        dp[0] = i;
+        for (var k = 1; k <= n; k++) {
+          var temp = dp[k];
+          var cost = (a[i - 1] === b[k - 1]) ? 0 : 1;
+          dp[k] = Math.min(dp[k] + 1, dp[k - 1] + 1, prev + cost);
+          prev = temp;
+        }
+      }
+      return dp[n];
+    }
+
+    function similarityScore(a, b) {
+      if (!a || !b) return 0;
+      if (a === b) return 1;
+      var maxLen = Math.max(a.length, b.length);
+      var dist = levenshteinDist(a, b);
+      var charScore = 1 - (dist / maxLen);
+
+      // เช็ก Bigram overlap ช่วยเดาคำไทยที่สะกดสลับ/เกินเล็กน้อย
+      var bigramsA = new Set();
+      var bigramsB = new Set();
+      for (var i = 0; i < a.length - 1; i++) bigramsA.add(a.slice(i, i + 2));
+      for (var j = 0; j < b.length - 1; j++) bigramsB.add(b.slice(j, j + 2));
+      var overlap = 0;
+      bigramsA.forEach(function(bg) { if (bigramsB.has(bg)) overlap++; });
+      var bgScore = (bigramsA.size + bigramsB.size) > 0
+        ? (2 * overlap) / (bigramsA.size + bigramsB.size)
+        : 0;
+
+      return (charScore * 0.6) + (bgScore * 0.4);
     }
 
     function buildMatchIndex() {
@@ -1441,12 +1562,38 @@
       sweetItems.forEach(function(name) {
         list.push({ name: name, norm: normalizeThaiForMatch(name), isSweet: true });
       });
-      // เรียงจากชื่อยาวไปสั้นเสมอ เพื่อกันการจับคำสั้นตัดหน้าคำเต็ม
       list.sort(function(a, b) {
         if (b.norm.length !== a.norm.length) return b.norm.length - a.norm.length;
         return a.name.localeCompare(b.name, "th");
       });
       return list;
+    }
+
+    function findBestFuzzyMatch(phrase, catalog, seenNames) {
+      var normPhrase = normalizeThaiForMatch(phrase);
+      if (normPhrase.length < 4) return null;
+
+      var best = null;
+      var bestScore = 0;
+
+      for (var i = 0; i < catalog.length; i++) {
+        var item = catalog[i];
+        if (seenNames.has(item.name)) continue;
+        // ข้ามเมนูที่ความยาวต่างกันเกินไป
+        var lenDiff = Math.abs(item.norm.length - normPhrase.length);
+        if (lenDiff > Math.max(3, Math.floor(item.norm.length * 0.35))) continue;
+
+        var score = similarityScore(normPhrase, item.norm);
+        if (score > bestScore) {
+          bestScore = score;
+          best = item;
+        }
+      }
+
+      if (best && bestScore >= 0.62) {
+        return { name: best.name, isSweet: best.isSweet, isGuess: true };
+      }
+      return null;
     }
 
     function parseVoiceInputMatches(rawInput) {
@@ -1470,6 +1617,7 @@
       var usedCompact = new Array(compact.length).fill(false);
       var foundWithPos = [];
 
+      // รอบที่ 1: จับคู่ตรงตัวจากชื่อยาวที่สุดก่อนเสมอ
       for (var c = 0; c < catalog.length; c++) {
         var item = catalog[c];
         if (!item.norm) continue;
@@ -1488,25 +1636,25 @@
             foundWithPos.push({
               pos: idx,
               name: item.name,
-              isSweet: item.isSweet
+              isSweet: item.isSweet,
+              isGuess: false
             });
           }
           searchFrom = idx + item.norm.length;
         }
       }
 
-      // เรียงผลลัพธ์ตามลำดับที่พูดจริง และตัดชื่อซ้ำในรอบเดียวกัน
       foundWithPos.sort(function(a, b) { return a.pos - b.pos; });
       var seenNames = new Set();
       var matches = [];
       foundWithPos.forEach(function(entry) {
         if (!seenNames.has(entry.name)) {
           seenNames.add(entry.name);
-          matches.push({ name: entry.name, isSweet: entry.isSweet });
+          matches.push({ name: entry.name, isSweet: entry.isSweet, isGuess: false });
         }
       });
 
-      // สร้างข้อความส่วนที่ยังจับคู่ไม่เจอ
+      // ดึงข้อความส่วนที่ยังไม่ตรง
       var usedOrig = new Array(typoFixed.length).fill(false);
       for (var u = 0; u < usedCompact.length; u++) {
         if (usedCompact[u]) {
@@ -1517,21 +1665,35 @@
       for (var j = 0; j < typoFixed.length; j++) {
         leftoverRaw += usedOrig[j] ? " " : typoFixed[j];
       }
-      // ตัดคำเชื่อมที่คนมักพูดแทรกออก
-      var leftover = leftoverRaw
+      var cleanedLeftover = leftoverRaw
         .replace(/(^|\s+)(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ)(\s+|$)/g, " ")
         .replace(/\s+/g, " ")
         .trim();
 
-      // กรณีไม่มีช่องว่างเลยและมีคำเชื่อมติดอยู่ด้านหน้า/ท้าย
-      if (leftover && matches.length > 0) {
-        leftover = leftover.replace(/^(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ)+/, "").replace(/(และ|แล้วก็|แล้ว|กับ)+$/, "").trim();
+      if (cleanedLeftover && matches.length > 0) {
+        cleanedLeftover = cleanedLeftover
+          .replace(/^(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ)+/, "")
+          .replace(/(และ|แล้วก็|แล้ว|กับ)+$/, "")
+          .trim();
       }
 
-      return { matches: matches, leftover: leftover };
-    }
+      // รอบที่ 2: เดาคำใกล้เคียงให้ทีละก้อนที่เหลือ
+      var stillLeftover = [];
+      if (cleanedLeftover) {
+        var tokens = cleanedLeftover.split(/\s+/).filter(Boolean);
+        tokens.forEach(function(tok) {
+          var fuzzy = findBestFuzzyMatch(tok, catalog, seenNames);
+          if (fuzzy) {
+            seenNames.add(fuzzy.name);
+            matches.push(fuzzy);
+          } else {
+            stillLeftover.push(tok);
+          }
+        });
+      }
 
-    var latestParsedMatches = { matches: [], leftover: "" };
+      return { matches: matches, leftover: stillLeftover.join(" ").trim() };
+    }
 
     function renderSmartMatchPreview() {
       var inputEl = document.getElementById("custom-input");
@@ -1542,7 +1704,6 @@
       var leftoverEl = document.getElementById("smart-leftover-note");
 
       var parsed = parseVoiceInputMatches(inputEl.value);
-      latestParsedMatches = parsed;
 
       if (parsed.matches.length === 0) {
         boxEl.classList.remove("show");
@@ -1561,8 +1722,11 @@
 
         var chip = document.createElement("button");
         chip.type = "button";
-        chip.className = "match-chip" + (item.isSweet ? " is-sweet" : "") + (isSel ? " is-selected" : "");
-        chip.textContent = (isSel ? "✓ " : "") + item.name;
+        chip.className = "match-chip" +
+          (item.isSweet ? " is-sweet" : "") +
+          (item.isGuess ? " is-guess" : "") +
+          (isSel ? " is-selected" : "");
+        chip.textContent = (isSel ? "✓ " : (item.isGuess ? "~ " : "")) + item.name;
         chip.addEventListener("click", function() {
           if (item.isSweet) {
             if (selectedSweet.has(item.name)) { selectedSweet.delete(item.name); playDailySound("unselect"); }
@@ -1618,12 +1782,89 @@
       return true;
     }
 
-    function getHistoryObject() {
-      try {
-        var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) { return {}; }
+    // ===== ระบบปุ่มพูดไมค์กลางหน้าจอ (Web Speech API - ไม่เปิดคีย์บอร์ด ไม่บังรูป) =====
+    var SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    var voiceRecog = null;
+    var isVoiceListening = false;
+    var voiceBaseText = "";
+
+    var btnVoiceBig = document.getElementById("btn-voice-big");
+    var voiceStatusText = document.getElementById("voice-status-text");
+
+    function updateVoiceUI(listening) {
+      isVoiceListening = listening;
+      btnVoiceBig.classList.toggle("is-listening", listening);
+      voiceStatusText.classList.toggle("is-listening", listening);
+      voiceStatusText.textContent = listening
+        ? "กำลังฟัง... แตะอีกครั้งเพื่อหยุด"
+        : "แตะไมค์เพื่อพูดเมนูต่อเนื่อง";
     }
+
+    function stopVoiceRecognition() {
+      if (voiceRecog) {
+        try { voiceRecog.stop(); } catch (e) {}
+      }
+      updateVoiceUI(false);
+    }
+
+    btnVoiceBig.addEventListener("click", function() {
+      if (isVoiceListening) {
+        stopVoiceRecognition();
+        return;
+      }
+
+      if (!SpeechRecognitionAPI) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับไมค์โดยตรง ให้แตะช่องพิมพ์แทนครับ");
+        return;
+      }
+
+      var inputEl = document.getElementById("custom-input");
+      voiceBaseText = inputEl.value.trim();
+
+      try {
+        voiceRecog = new SpeechRecognitionAPI();
+        voiceRecog.lang = "th-TH";
+        voiceRecog.continuous = true;
+        voiceRecog.interimResults = true;
+
+        voiceRecog.onstart = function() {
+          playDailySound("select");
+          updateVoiceUI(true);
+        };
+
+        voiceRecog.onresult = function(event) {
+          var finalParts = "";
+          var interimParts = "";
+          for (var i = 0; i < event.results.length; i++) {
+            var res = event.results[i];
+            if (res.isFinal) finalParts += res[0].transcript + " ";
+            else interimParts += res[0].transcript;
+          }
+          var combined = (voiceBaseText ? voiceBaseText + " " : "") + finalParts + interimParts;
+          inputEl.value = combined.replace(/\s+/g, " ").trim();
+          renderSmartMatchPreview();
+        };
+
+        voiceRecog.onerror = function(event) {
+          if (event && event.error === "not-allowed") {
+            showToast("กรุณาอนุญาตการใช้ไมโครโฟนในตั้งค่าเบราว์เซอร์ครับ");
+          } else if (event && event.error !== "no-speech" && event.error !== "aborted") {
+            showToast("ไมค์ขัดข้อง ลองกดพูดใหม่อีกครั้งครับ");
+          }
+          updateVoiceUI(false);
+        };
+
+        voiceRecog.onend = function() {
+          updateVoiceUI(false);
+          renderSmartMatchPreview();
+        };
+
+        voiceRecog.start();
+      } catch (err) {
+        updateVoiceUI(false);
+        showToast("เปิดไมค์ไม่สำเร็จ ลองกดใหม่อีกครั้งครับ");
+      }
+    });
 
     function saveDailyHistory() {
       try {
@@ -1631,7 +1872,8 @@
         var sList = savoryItems.filter(function(item) { return selectedSavory.has(item); });
         var wList = sweetItems.filter(function(item) { return selectedSweet.has(item); });
         if (sList.length === 0 && wList.length === 0) return;
-        var history = getHistoryObject();
+        var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+        var history = raw ? JSON.parse(raw) : {};
         var pricesToday = {};
         sList.concat(wList).forEach(function(name) {
           if (itemPrices[name]) pricesToday[name] = itemPrices[name];
@@ -1645,31 +1887,6 @@
         };
         localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
       } catch (e) {}
-    }
-
-    function getFrequentSplit() {
-      var history = getHistoryObject();
-      var validSavory = new Set(savoryItems);
-      var validSweet = new Set(sweetItems);
-      var sCount = {};
-      var wCount = {};
-      Object.keys(history).forEach(function(dayKey) {
-        var rec = history[dayKey];
-        if (!rec) return;
-        (rec.savory || []).forEach(function(name) {
-          if (validSavory.has(name)) sCount[name] = (sCount[name] || 0) + 1;
-        });
-        (rec.sweet || []).forEach(function(name) {
-          if (validSweet.has(name)) wCount[name] = (wCount[name] || 0) + 1;
-        });
-      });
-      var savoryTop = Object.keys(sCount).sort(function(a, b) {
-        return (sCount[b] !== sCount[a]) ? (sCount[b] - sCount[a]) : a.localeCompare(b, "th");
-      }).slice(0, 18);
-      var sweetTop = Object.keys(wCount).sort(function(a, b) {
-        return (wCount[b] !== wCount[a]) ? (wCount[b] - wCount[a]) : a.localeCompare(b, "th");
-      }).slice(0, 12);
-      return { savory: savoryTop, sweet: sweetTop };
     }
 
     var dailySoundEnabled = true;
@@ -1718,12 +1935,6 @@
       dailySoundEnabled = !dailySoundEnabled;
       this.classList.toggle("is-muted", !dailySoundEnabled);
       if (dailySoundEnabled) playDailySound("select");
-    });
-
-    document.getElementById("btn-toggle-freq").addEventListener("click", function() {
-      isFreqExpanded = !isFreqExpanded;
-      document.getElementById("freq-body").classList.toggle("collapsed", !isFreqExpanded);
-      document.getElementById("freq-arrow").textContent = isFreqExpanded ? "▲" : "▼";
     });
 
     var btnToggleAll = document.getElementById("btn-toggle-all-menus");
@@ -2138,7 +2349,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2000);
+      showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
     }
 
     function openPriceModal(name, isSweet) {
@@ -2225,38 +2436,6 @@
       return btn;
     }
 
-    function renderFrequentBox() {
-      var freqBox = document.getElementById("freq-box");
-      var sGroup = document.getElementById("freq-savory-group");
-      var wGroup = document.getElementById("freq-sweet-group");
-      var gS = document.getElementById("grid-freq-savory");
-      var gW = document.getElementById("grid-freq-sweet");
-      var split = getFrequentSplit();
-
-      gS.innerHTML = "";
-      gW.innerHTML = "";
-
-      if (split.savory.length === 0 && split.sweet.length === 0) {
-        freqBox.classList.remove("show");
-        return;
-      }
-      freqBox.classList.add("show");
-
-      if (split.savory.length > 0) {
-        sGroup.style.display = "block";
-        split.savory.forEach(function(name) { gS.appendChild(createMenuChip(name, selectedSavory, false)); });
-      } else {
-        sGroup.style.display = "none";
-      }
-
-      if (split.sweet.length > 0) {
-        wGroup.style.display = "block";
-        split.sweet.forEach(function(name) { gW.appendChild(createMenuChip(name, selectedSweet, true)); });
-      } else {
-        wGroup.style.display = "none";
-      }
-    }
-
     function renderGrid(containerId, items, selectedSet, isSweet) {
       var grid = document.getElementById(containerId);
       grid.innerHTML = "";
@@ -2321,7 +2500,7 @@
       body.innerHTML = "";
 
       if (totalCount === 0) {
-        body.innerHTML = '<div class="empty-msg">แตะเลือกหรือเพิ่มเมนูด้านบนได้เลย</div>';
+        body.innerHTML = '<div class="empty-msg">แตะไมค์พูด หรือเลือกเมนูด้านบนได้เลย</div>';
         return;
       }
 
@@ -2345,7 +2524,6 @@
     }
 
     function renderAll() {
-      renderFrequentBox();
       renderGrid("grid-savory", savoryItems, selectedSavory, false);
       renderGrid("grid-sweet", sweetItems, selectedSweet, true);
       renderCard();
@@ -2381,54 +2559,57 @@
       if (e.target.id === "price-backdrop") closePriceModal();
     });
 
-    var pickSavory = document.getElementById("pick-savory");
-    var pickSweet = document.getElementById("pick-sweet");
-    pickSavory.addEventListener("click", function() {
-      customCategory = "savory";
-      pickSavory.classList.add("active-savory");
-      pickSweet.classList.remove("active-sweet");
-    });
-    pickSweet.addEventListener("click", function() {
-      customCategory = "sweet";
-      pickSweet.classList.add("active-sweet");
-      pickSavory.classList.remove("active-savory");
-    });
-
     function addCustomItem() {
+      stopVoiceRecognition();
       var input = document.getElementById("custom-input");
       var val = input.value.trim();
-      if (!val) { showToast("พิมพ์หรือพูดชื่อเมนูก่อนนะครับ"); return; }
+      if (!val) { showToast("แตะไมค์พูด หรือพิมพ์ชื่อเมนูก่อนนะครับ"); return; }
 
-      // ถ้าจับคู่เมนูเดิมได้ ให้ติ๊กเลือกของเดิมก่อน (ไม่สร้างซ้ำ) และเหลือคำที่ไม่เจอค้างไว้ในช่อง
+      // จับคู่ตรงตัว + เดาคำใกล้เคียงให้ก่อน
       if (applyAllMatchedItems()) {
         return;
       }
 
-      if (customCategory === "savory") {
-        if (savoryItems.indexOf(val) === -1) {
-          savoryItems.push(val);
-          customSavorySet.add(val);
-          saveCustomLists();
+      // ถ้าเป็นเมนูใหม่จริง ๆ ให้แยกหมวดอัตโนมัติ (รองรับพิมพ์หลายอย่างคั่นด้วยช่องว่าง)
+      var newParts = val.split(/\s+/).filter(Boolean);
+      var addedSavory = 0, addedSweet = 0;
+
+      newParts.forEach(function(part) {
+        var cat = detectMenuCategory(part);
+        if (cat === "sweet") {
+          if (sweetItems.indexOf(part) === -1) {
+            sweetItems.push(part);
+            customSweetSet.add(part);
+            addedSweet += 1;
+          }
+          selectedSweet.add(part);
+        } else {
+          if (savoryItems.indexOf(part) === -1) {
+            savoryItems.push(part);
+            customSavorySet.add(part);
+            addedSavory += 1;
+          }
+          selectedSavory.add(part);
         }
-        selectedSavory.add(val);
-      } else {
-        if (sweetItems.indexOf(val) === -1) {
-          sweetItems.push(val);
-          customSweetSet.add(val);
-          saveCustomLists();
-        }
-        selectedSweet.add(val);
-      }
+      });
+
+      saveCustomLists();
       sortThaiItems();
       input.value = "";
       playDailySound("confirm");
       renderAll();
-      showToast('เพิ่ม "' + val + '" แล้ว');
-      input.focus();
+
+      if (newParts.length === 1) {
+        var catLabel = (detectMenuCategory(newParts[0]) === "sweet") ? "ขนมหวาน" : "แกง / ต้ม / ผัด";
+        showToast('เพิ่ม "' + newParts[0] + '" (' + catLabel + ')');
+      } else {
+        showToast("เพิ่มเมนูใหม่ " + newParts.length + " อย่างแล้ว");
+      }
     }
 
     document.getElementById("custom-input").addEventListener("input", renderSmartMatchPreview);
     document.getElementById("btn-select-all-matched").addEventListener("click", function() {
+      stopVoiceRecognition();
       applyAllMatchedItems();
     });
     document.getElementById("btn-add-custom").addEventListener("click", addCustomItem);
@@ -2437,6 +2618,7 @@
     });
 
     document.getElementById("btn-clear").addEventListener("click", function() {
+      stopVoiceRecognition();
       selectedSavory.clear();
       selectedSweet.clear();
       itemPrices = {};
@@ -2446,9 +2628,9 @@
     });
 
     document.getElementById("btn-save").addEventListener("click", async function() {
+      stopVoiceRecognition();
       if (selectedSavory.size === 0 && selectedSweet.size === 0) { showToast("กรุณาเลือกเมนูก่อนบันทึกภาพ"); return; }
       saveDailyHistory();
-      renderFrequentBox();
       var card = document.getElementById("capture-card");
       card.classList.add("is-capturing");
       try {
@@ -2467,7 +2649,7 @@
           var link = document.createElement("a");
           link.download = filename; link.href = url; link.click();
           setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-          showToast("บันทึกภาพและเก็บประวัติแล้ว");
+          showToast("บันทึกภาพเรียบร้อยแล้ว");
         }, "image/png");
       } catch (err) {
         card.classList.remove("is-capturing");
