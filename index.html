@@ -55,22 +55,21 @@
       border: 1px solid #d5d9e0;
       padding: 4px 14px;
       border-radius: 999px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .home-circles {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 22px;
       width: 100%;
-      max-width: 460px;
     }
 
     .home-circle-btn {
-      width: clamp(148px, 40vw, 178px);
-      height: clamp(148px, 40vw, 178px);
+      width: clamp(164px, 44vw, 186px);
+      height: clamp(164px, 44vw, 186px);
       border-radius: 50%;
       border: 4px solid #ffffff;
       display: flex;
@@ -98,7 +97,7 @@
     }
 
     .home-circle-label {
-      font-size: clamp(20px, 5vw, 24px);
+      font-size: clamp(21px, 5vw, 24px);
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.1;
@@ -129,11 +128,12 @@
     </a>
 
     <a href="ice.html" class="home-circle-btn ice">
+      <!-- ไอคอนแบบที่ 1: ก้อนน้ำแข็ง 3D -->
       <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2v20"></path>
-        <path d="M2 12h20"></path>
-        <path d="m4.93 4.93 14.14 14.14"></path>
-        <path d="m19.07 4.93-14.14 14.14"></path>
+        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+        <path d="M12 12l8-4.5"></path>
+        <path d="M12 12v9"></path>
+        <path d="M12 12L4 7.5"></path>
       </svg>
       <span class="home-circle-label">จดน้ำแข็ง</span>
       <span class="home-circle-sub">สั่งน้ำแข็ง 4 อย่าง</span>
