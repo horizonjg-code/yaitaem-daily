@@ -45,6 +45,11 @@
       padding: calc(10px + env(safe-area-inset-top, 0px)) clamp(8px, 2.4vw, 20px) calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
+    }
+
     .top-nav {
       width: 100%;
       max-width: 640px;
@@ -140,16 +145,52 @@
       margin-bottom: 14px;
     }
 
+    .ice-item-name-wrap {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
     .ice-item-name {
       font-size: 17px;
       font-weight: 800;
       color: #0c4a6e;
+      white-space: nowrap;
+    }
+
+    /* ปุ่ม + ฝาก ข้างชื่อรายการ (เฉพาะหลอดใหญ่และหลอดเล็ก) */
+    .btn-deposit-trigger {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--ice-border);
+      background: #ffffff;
+      color: var(--ice-dark);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-deposit-trigger:active {
+      transform: scale(0.94);
+    }
+
+    .btn-deposit-trigger.has-deposit {
+      background: var(--ice);
+      border-color: var(--ice);
+      color: #ffffff;
     }
 
     .ice-stepper {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .ice-step-btn {
@@ -257,6 +298,105 @@
       cursor: grabbing;
     }
 
+    /* ===== ป๊อปอัป + ฝาก (เบลอตาม .settings-modal-backdrop และปุ่มปิดตาม .btn-mini-pill) ===== */
+    .deposit-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .deposit-modal-backdrop.is-visible {
+      display: flex;
+      animation: fadeDepositBackdrop 0.18s ease;
+    }
+
+    @keyframes fadeDepositBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .deposit-modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+      border: 1.5px solid var(--ice-border);
+      animation: popDepositCard 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes popDepositCard {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .deposit-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .deposit-modal-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    /* ปุ่มปิดตาม .btn-mini-pill ต้นฉบับ (ธีมเขียว) */
+    .btn-mini-pill {
+      background: #d8e4dc;
+      color: #14261c;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-mini-pill:active {
+      transform: scale(0.94);
+    }
+
+    .deposit-modal-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-deposit-clear {
+      background: #fff1f0;
+      color: #cf1322;
+      border: 1px solid #ffccc7;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
     /* ===== ตัวอย่างใบสั่งส่ง LINE ===== */
     .preview-wrap { width: 100%; max-width: 640px; margin: 0 auto; }
     .preview-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 4px 4px 6px; }
@@ -315,11 +455,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 9px 2px;
       border-bottom: 1px solid #e0f2fe;
     }
 
-    .cap-item-left { display: flex; align-items: center; gap: 8px; }
+    .cap-item-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .cap-num {
       flex-shrink: 0;
@@ -337,9 +478,23 @@
       padding-bottom: 1px;
     }
 
+    .cap-name-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
     .cap-name { font-size: 16.5px; font-weight: 700; color: #111b15; }
 
+    .cap-deposit-note {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ice-dark);
+    }
+
     .cap-ice-qty {
+      flex-shrink: 0;
       font-size: 17px;
       font-weight: 800;
       color: var(--ice-dark);
@@ -347,6 +502,7 @@
       padding: 2px 10px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .ice-total-bar {
@@ -406,14 +562,14 @@
     .history-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(12, 74, 110, 0.42);
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 1500;
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
     }
 
     .history-backdrop.show { display: flex; }
@@ -444,23 +600,6 @@
       font-weight: 800;
       color: var(--ice-dark);
       margin: 0;
-    }
-
-    .history-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      color: #475569;
-      font-size: 18px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      line-height: 1;
     }
 
     .history-status {
@@ -594,11 +733,38 @@
     </div>
   </div>
 
+  <!-- ป๊อปอัป + ฝาก -->
+  <div class="deposit-modal-backdrop" id="deposit-modal-backdrop">
+    <div class="deposit-modal-card">
+      <div class="deposit-modal-header">
+        <h3 class="deposit-modal-title" id="deposit-modal-title">+ ฝากหลอดใหญ่</h3>
+        <button type="button" class="btn-mini-pill" id="btn-close-deposit">ปิด</button>
+      </div>
+      <div class="ice-item-top" style="margin-bottom: 16px;">
+        <div class="ice-item-name">ยอดฝากเพิ่ม</div>
+        <div class="ice-stepper">
+          <button type="button" class="ice-step-btn" id="deposit-minus-btn">−</button>
+          <input type="number" inputmode="numeric" min="0" class="ice-qty-input" id="deposit-qty-input" value="0" />
+          <button type="button" class="ice-step-btn" id="deposit-plus-btn">+</button>
+          <span class="ice-unit-label">ถุง</span>
+        </div>
+      </div>
+      <div class="ice-slider-wrap">
+        <input type="range" min="0" max="50" step="1" value="0" class="ice-range-slider" id="deposit-range-slider" />
+      </div>
+      <div class="deposit-modal-sub">
+        <span id="deposit-summary-text">รวมกับยอดสั่ง: 0 ถุง</span>
+        <button type="button" class="btn-deposit-clear" id="btn-deposit-clear">ล้างฝาก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ป๊อปอัปประวัติย้อนหลัง 7 วัน -->
   <div class="history-backdrop" id="history-backdrop">
     <div class="history-modal">
       <div class="history-head">
         <div class="history-title">ประวัติย้อนหลัง 7 วัน</div>
-        <button type="button" class="history-close" id="btn-close-history" aria-label="ปิด">×</button>
+        <button type="button" class="btn-mini-pill" id="btn-close-history">ปิด</button>
       </div>
       <div class="history-status" id="history-status">กำลังโหลดข้อมูล...</div>
       <div class="history-list" id="history-list"></div>
@@ -612,15 +778,21 @@
     var HISTORY_STORAGE_KEY = "ice_history_7d_v1";
 
     var ICE_ITEMS = [
-      { name: "หลอดใหญ่", min: 50, max: 150 },
-      { name: "หลอดเล็ก", min: 0, max: 50 },
-      { name: "บดละเอียด", min: 0, max: 50 },
-      { name: "บดหยาบ", min: 0, max: 50 }
+      { name: "หลอดใหญ่", min: 50, max: 150, allowDeposit: true },
+      { name: "หลอดเล็ก", min: 0, max: 50, allowDeposit: true },
+      { name: "บดละเอียด", min: 0, max: 50, allowDeposit: false },
+      { name: "บดหยาบ", min: 0, max: 50, allowDeposit: false }
     ];
-    var ICE_SLIDER_STEP = 10; // ตอนเอานิ้วลากจะกระโดดทีละ 10
-    var DRAG_START_PX = 10;   // ต้องขยับนิ้วลากเกิน 10px ถึงจะเริ่มเปลี่ยนค่า
-    var THUMB_SIZE_PX = 28;   // ขนาดวงกลมของแถบเลื่อน (ใช้คำนวณปลายเส้นสีน้ำเงิน)
+    var ICE_SLIDER_STEP = 10;
+    var DEPOSIT_MIN = 0;
+    var DEPOSIT_MAX = 50;
+    var DEPOSIT_STEP = 5;
+    var DRAG_START_PX = 10;
+    var THUMB_SIZE_PX = 28;
+
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
+    var iceDeposit = { "หลอดใหญ่": 0, "หลอดเล็ก": 0 };
+    var activeDepositItem = null;
 
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
     var iceSoundEnabled = true;
@@ -730,6 +902,7 @@
       if (iceSoundEnabled) playIceSound("unlock");
     });
 
+    // หลังเที่ยง (12:00 น.) ปัดเป็นวันพรุ่งนี้
     function getOrderDate() {
       var d = new Date();
       if (d.getHours() >= 12) {
@@ -801,9 +974,7 @@
         if (json && json.ok) {
           showToast("บันทึกภาพและลง Google Sheet แล้ว");
         }
-      }).catch(function() {
-        // เงียบไว้หากเน็ตหลุด ข้อมูลยังอยู่ในเครื่องแล้ว
-      });
+      }).catch(function() {});
     }
 
     function renderHistoryItems(items) {
@@ -861,6 +1032,7 @@
 
     function openHistoryModal() {
       historyBackdrop.classList.add("show");
+      document.body.classList.add("modal-open");
       var localData = readLocalHistory();
       if (localData.length > 0) {
         renderHistoryItems(localData);
@@ -894,6 +1066,7 @@
 
     function closeHistoryModal() {
       historyBackdrop.classList.remove("show");
+      document.body.classList.remove("modal-open");
     }
 
     document.getElementById("btn-open-history").addEventListener("click", function() {
@@ -906,7 +1079,7 @@
       if (e.target === historyBackdrop) closeHistoryModal();
     });
 
-    // วาดเส้นสีน้ำเงินให้หยุดตรงกลางปุ่มกลมพอดีทุกตำแหน่ง
+    // ===== Helper แถบสไลด์ =====
     function updateSliderTrack(slider, val, minVal, maxVal) {
       var clamped = Math.min(maxVal, Math.max(minVal, val));
       var pct = ((clamped - minVal) / (maxVal - minVal)) * 100;
@@ -915,15 +1088,154 @@
       slider.style.background = "linear-gradient(to right, #0284c7 0%, #0284c7 " + stop + ", #e2e8f0 " + stop + ", #e2e8f0 100%)";
     }
 
-    function calcSliderValue(slider, clientX, minVal, maxVal) {
+    function calcSliderValue(slider, clientX, minVal, maxVal, stepSize) {
       var rect = slider.getBoundingClientRect();
       var usable = Math.max(1, rect.width - THUMB_SIZE_PX);
       var ratio = Math.min(1, Math.max(0, (clientX - rect.left - THUMB_SIZE_PX / 2) / usable));
       var raw = minVal + ratio * (maxVal - minVal);
-      var stepped = Math.round(raw / ICE_SLIDER_STEP) * ICE_SLIDER_STEP;
+      var stepped = Math.round(raw / stepSize) * stepSize;
       return Math.min(maxVal, Math.max(minVal, stepped));
     }
 
+    // ===== ป๊อปอัป + ฝาก =====
+    var depositBackdrop = document.getElementById("deposit-modal-backdrop");
+    var depositTitleEl = document.getElementById("deposit-modal-title");
+    var depositInputEl = document.getElementById("deposit-qty-input");
+    var depositSliderEl = document.getElementById("deposit-range-slider");
+    var depositSummaryEl = document.getElementById("deposit-summary-text");
+
+    function updateDepositModalUI(silent) {
+      if (!activeDepositItem) return;
+      var dep = iceDeposit[activeDepositItem] || 0;
+      var base = iceQty[activeDepositItem] || 0;
+      depositInputEl.value = String(dep);
+      depositSliderEl.value = String(Math.min(DEPOSIT_MAX, Math.max(DEPOSIT_MIN, dep)));
+      updateSliderTrack(depositSliderEl, dep, DEPOSIT_MIN, DEPOSIT_MAX);
+      depositSummaryEl.textContent = "สั่ง " + base + " + ฝาก " + dep + " = รวม " + (base + dep) + " ถุง";
+      renderIceAll();
+      if (!silent) playIceSound("tick");
+    }
+
+    function openDepositModal(itemName) {
+      activeDepositItem = itemName;
+      depositTitleEl.textContent = "+ ฝาก" + itemName;
+      depositBackdrop.classList.add("is-visible");
+      document.body.classList.add("modal-open");
+      updateDepositModalUI(true);
+    }
+
+    function closeDepositModal() {
+      depositBackdrop.classList.remove("is-visible");
+      document.body.classList.remove("modal-open");
+      activeDepositItem = null;
+    }
+
+    document.getElementById("btn-close-deposit").addEventListener("click", closeDepositModal);
+    depositBackdrop.addEventListener("click", function(e) {
+      if (e.target === depositBackdrop) closeDepositModal();
+    });
+
+    document.getElementById("deposit-minus-btn").addEventListener("click", function() {
+      if (!activeDepositItem) return;
+      unlockIceAudioNow();
+      iceDeposit[activeDepositItem] = Math.max(0, (iceDeposit[activeDepositItem] || 0) - 1);
+      playIceSound("minus");
+      updateDepositModalUI(true);
+    });
+
+    document.getElementById("deposit-plus-btn").addEventListener("click", function() {
+      if (!activeDepositItem) return;
+      unlockIceAudioNow();
+      iceDeposit[activeDepositItem] = (iceDeposit[activeDepositItem] || 0) + 1;
+      playIceSound("plus");
+      updateDepositModalUI(true);
+    });
+
+    document.getElementById("btn-deposit-clear").addEventListener("click", function() {
+      if (!activeDepositItem) return;
+      unlockIceAudioNow();
+      iceDeposit[activeDepositItem] = 0;
+      playIceSound("clear");
+      updateDepositModalUI(true);
+    });
+
+    depositInputEl.addEventListener("change", function() {
+      if (!activeDepositItem) return;
+      var v = parseInt(depositInputEl.value, 10);
+      iceDeposit[activeDepositItem] = (!isNaN(v) && v >= 0) ? v : 0;
+      updateDepositModalUI(false);
+    });
+
+    // รองรับลากเมาส์และลากนิ้วในป๊อปอัป + ฝาก
+    (function setupDepositSliderDrag() {
+      var isMouseDragging = false;
+      var mouseStartX = 0;
+
+      depositSliderEl.addEventListener("mousedown", function(e) {
+        isMouseDragging = false;
+        mouseStartX = e.clientX;
+      });
+      depositSliderEl.addEventListener("input", function() {
+        if (!activeDepositItem) return;
+        if (isMouseDragging) {
+          var raw = parseInt(depositSliderEl.value, 10) || DEPOSIT_MIN;
+          var stepped = Math.min(DEPOSIT_MAX, Math.max(DEPOSIT_MIN, Math.round(raw / DEPOSIT_STEP) * DEPOSIT_STEP));
+          if (iceDeposit[activeDepositItem] !== stepped) {
+            iceDeposit[activeDepositItem] = stepped;
+            updateDepositModalUI(false);
+          }
+        } else {
+          depositSliderEl.value = String(Math.min(DEPOSIT_MAX, Math.max(DEPOSIT_MIN, iceDeposit[activeDepositItem] || 0)));
+        }
+      });
+      depositSliderEl.addEventListener("mousemove", function(e) {
+        if (e.buttons !== 1) return;
+        if (!isMouseDragging && Math.abs(e.clientX - mouseStartX) >= DRAG_START_PX) {
+          isMouseDragging = true;
+          depositSliderEl.classList.add("is-dragging");
+        }
+      });
+      depositSliderEl.addEventListener("mouseup", function() {
+        isMouseDragging = false;
+        depositSliderEl.classList.remove("is-dragging");
+      });
+
+      var isTouchDragging = false;
+      var startX = 0;
+      depositSliderEl.addEventListener("touchstart", function(e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        unlockIceAudioNow();
+        isTouchDragging = false;
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+      depositSliderEl.addEventListener("touchmove", function(e) {
+        if (!activeDepositItem || !e.touches || e.touches.length !== 1) return;
+        var cx = e.touches[0].clientX;
+        if (!isTouchDragging) {
+          if (Math.abs(cx - startX) >= DRAG_START_PX) {
+            isTouchDragging = true;
+            depositSliderEl.classList.add("is-dragging");
+            if (navigator.vibrate) navigator.vibrate(12);
+          } else {
+            return;
+          }
+        }
+        e.preventDefault();
+        var nextVal = calcSliderValue(depositSliderEl, cx, DEPOSIT_MIN, DEPOSIT_MAX, DEPOSIT_STEP);
+        if (iceDeposit[activeDepositItem] !== nextVal) {
+          iceDeposit[activeDepositItem] = nextVal;
+          updateDepositModalUI(false);
+        }
+      }, { passive: false });
+      function endDepTouch() {
+        isTouchDragging = false;
+        depositSliderEl.classList.remove("is-dragging");
+      }
+      depositSliderEl.addEventListener("touchend", endDepTouch);
+      depositSliderEl.addEventListener("touchcancel", endDepTouch);
+    })();
+
+    // ===== วาดรายการหลัก =====
     function renderIceControls() {
       var listEl = document.getElementById("ice-controls-list");
       listEl.innerHTML = "";
@@ -933,16 +1245,35 @@
         var minVal = item.min;
         var maxVal = item.max;
         var qty = iceQty[name] || 0;
+        var dep = item.allowDeposit ? (iceDeposit[name] || 0) : 0;
         var card = document.createElement("div");
-        card.className = "ice-item-card" + (qty > 0 ? " has-qty" : "");
+        card.className = "ice-item-card" + ((qty > 0 || dep > 0) ? " has-qty" : "");
 
         var top = document.createElement("div");
         top.className = "ice-item-top";
 
+        var nameWrap = document.createElement("div");
+        nameWrap.className = "ice-item-name-wrap";
+
         var label = document.createElement("div");
         label.className = "ice-item-name";
         label.textContent = name;
-        top.appendChild(label);
+        nameWrap.appendChild(label);
+
+        if (item.allowDeposit) {
+          var depBtn = document.createElement("button");
+          depBtn.type = "button";
+          depBtn.className = "btn-deposit-trigger" + (dep > 0 ? " has-deposit" : "");
+          depBtn.textContent = dep > 0 ? ("ฝาก +" + dep) : "+ ฝาก";
+          depBtn.addEventListener("click", function() {
+            unlockIceAudioNow();
+            playIceSound("unlock");
+            openDepositModal(name);
+          });
+          nameWrap.appendChild(depBtn);
+        }
+
+        top.appendChild(nameWrap);
 
         var stepper = document.createElement("div");
         stepper.className = "ice-stepper";
@@ -975,7 +1306,7 @@
         slider.type = "range";
         slider.min = String(minVal);
         slider.max = String(maxVal);
-        slider.step = "1"; // ให้ปุ่มกลมไปจอดตรงเลขจริงอย่าง 24, 25 ได้พอดี
+        slider.step = "1";
         slider.value = String(Math.min(maxVal, Math.max(minVal, qty)));
         slider.className = "ice-range-slider";
         updateSliderTrack(slider, qty, minVal, maxVal);
@@ -985,13 +1316,12 @@
           iceQty[name] = v;
           input.value = String(v);
           slider.value = String(Math.min(maxVal, Math.max(minVal, v)));
-          card.classList.toggle("has-qty", v > 0);
+          card.classList.toggle("has-qty", v > 0 || dep > 0);
           updateSliderTrack(slider, v, minVal, maxVal);
           renderIceCard();
           if (changed && !silent) playIceSound("tick");
         }
 
-        // รองรับการลากบนคอมด้วยเมาส์ (แตะเฉย ๆ ไม่กระโดด ลากแล้วขยับทีละ 10)
         var isMouseDragging = false;
         var mouseStartX = 0;
 
@@ -1023,7 +1353,6 @@
           slider.classList.remove("is-dragging");
         });
 
-        // รองรับมือถือ: ต้องขยับนิ้วลากแนวนอนจริงเท่านั้น แตะโดนเฉย ๆ ค่าไม่เปลี่ยน
         var isTouchDragging = false;
         var touchCancelled = false;
         var startX = 0, startY = 0;
@@ -1059,7 +1388,7 @@
           }
 
           e.preventDefault();
-          applyVal(calcSliderValue(slider, cx, minVal, maxVal), false);
+          applyVal(calcSliderValue(slider, cx, minVal, maxVal, ICE_SLIDER_STEP), false);
         }, { passive: false });
 
         function endTouch() {
@@ -1111,7 +1440,9 @@
       body.innerHTML = "";
 
       var activeItems = ICE_ITEMS.filter(function(item) {
-        return (iceQty[item.name] || 0) > 0;
+        var q = iceQty[item.name] || 0;
+        var dep = item.allowDeposit ? (iceDeposit[item.name] || 0) : 0;
+        return (q + dep) > 0;
       });
 
       if (activeItems.length === 0) {
@@ -1129,8 +1460,10 @@
 
       activeItems.forEach(function(item, idx) {
         var name = item.name;
-        var q = iceQty[name];
-        totalBags += q;
+        var base = iceQty[name] || 0;
+        var dep = item.allowDeposit ? (iceDeposit[name] || 0) : 0;
+        var sum = base + dep;
+        totalBags += sum;
 
         var li = document.createElement("li");
         var left = document.createElement("div");
@@ -1140,16 +1473,27 @@
         num.className = "cap-num";
         num.textContent = String(idx + 1);
 
+        var nameCol = document.createElement("div");
+        nameCol.className = "cap-name-col";
+
         var nameSpan = document.createElement("span");
         nameSpan.className = "cap-name";
         nameSpan.textContent = name;
+        nameCol.appendChild(nameSpan);
+
+        if (dep > 0) {
+          var depNote = document.createElement("span");
+          depNote.className = "cap-deposit-note";
+          depNote.textContent = "(สั่ง " + base + " + ฝาก " + dep + ")";
+          nameCol.appendChild(depNote);
+        }
 
         left.appendChild(num);
-        left.appendChild(nameSpan);
+        left.appendChild(nameCol);
 
         var qtyBadge = document.createElement("span");
         qtyBadge.className = "cap-ice-qty";
-        qtyBadge.textContent = q + " ถุง";
+        qtyBadge.textContent = sum + " ถุง";
 
         li.appendChild(left);
         li.appendChild(qtyBadge);
@@ -1173,6 +1517,8 @@
     document.getElementById("btn-ice-clear").addEventListener("click", function() {
       unlockIceAudioNow();
       ICE_ITEMS.forEach(function(item) { iceQty[item.name] = 0; });
+      iceDeposit["หลอดใหญ่"] = 0;
+      iceDeposit["หลอดเล็ก"] = 0;
       playIceSound("clear");
       renderIceAll();
       showToast("ล้างจำนวนน้ำแข็งแล้ว");
@@ -1180,8 +1526,8 @@
 
     document.getElementById("btn-ice-save").addEventListener("click", async function() {
       unlockIceAudioNow();
-      var big = iceQty["หลอดใหญ่"] || 0;
-      var small = iceQty["หลอดเล็ก"] || 0;
+      var big = (iceQty["หลอดใหญ่"] || 0) + (iceDeposit["หลอดใหญ่"] || 0);
+      var small = (iceQty["หลอดเล็ก"] || 0) + (iceDeposit["หลอดเล็ก"] || 0);
       var fine = iceQty["บดละเอียด"] || 0;
       var coarse = iceQty["บดหยาบ"] || 0;
       var total = big + small + fine + coarse;
