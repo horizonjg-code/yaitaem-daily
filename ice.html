@@ -328,7 +328,7 @@
       max-width: 420px;
       background: #ffffff;
       border-radius: 18px;
-      padding: 18px 16px 20px;
+      padding: 18px 16px 22px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
       border: 1.5px solid var(--ice-border);
       animation: popDepositCard 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -375,28 +375,6 @@
       transform: scale(0.94);
     }
 
-    .deposit-modal-sub {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .btn-deposit-clear {
-      background: #fff1f0;
-      color: #cf1322;
-      border: 1px solid #ffccc7;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
     /* ===== ตัวอย่างใบสั่งส่ง LINE ===== */
     .preview-wrap { width: 100%; max-width: 640px; margin: 0 auto; }
     .preview-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 4px 4px 6px; }
@@ -413,6 +391,11 @@
       box-shadow: none !important;
       border-color: var(--ice-border);
       border-top: 5px solid var(--ice);
+    }
+
+    /* ซ่อนบรรทัด (สั่ง + ฝาก) เฉพาะตอนแคปภาพส่งเข้า LINE */
+    #ice-capture-card.is-capturing .cap-deposit-note {
+      display: none !important;
     }
 
     .capture-inner-frame { padding: 18px 16px 20px; background: #ffffff; }
@@ -750,11 +733,7 @@
         </div>
       </div>
       <div class="ice-slider-wrap">
-        <input type="range" min="0" max="50" step="1" value="0" class="ice-range-slider" id="deposit-range-slider" />
-      </div>
-      <div class="deposit-modal-sub">
-        <span id="deposit-summary-text">รวมกับยอดสั่ง: 0 ถุง</span>
-        <button type="button" class="btn-deposit-clear" id="btn-deposit-clear">ล้างฝาก</button>
+        <input type="range" min="0" max="80" step="1" value="0" class="ice-range-slider" id="deposit-range-slider" />
       </div>
     </div>
   </div>
@@ -778,14 +757,13 @@
     var HISTORY_STORAGE_KEY = "ice_history_7d_v1";
 
     var ICE_ITEMS = [
-      { name: "หลอดใหญ่", min: 50, max: 150, allowDeposit: true },
-      { name: "หลอดเล็ก", min: 0, max: 50, allowDeposit: true },
+      { name: "หลอดใหญ่", min: 50, max: 150, allowDeposit: true, depositMax: 80 },
+      { name: "หลอดเล็ก", min: 0, max: 50, allowDeposit: true, depositMax: 50 },
       { name: "บดละเอียด", min: 0, max: 50, allowDeposit: false },
       { name: "บดหยาบ", min: 0, max: 50, allowDeposit: false }
     ];
     var ICE_SLIDER_STEP = 10;
     var DEPOSIT_MIN = 0;
-    var DEPOSIT_MAX = 50;
     var DEPOSIT_STEP = 5;
     var DRAG_START_PX = 10;
     var THUMB_SIZE_PX = 28;
@@ -793,6 +771,11 @@
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
     var iceDeposit = { "หลอดใหญ่": 0, "หลอดเล็ก": 0 };
     var activeDepositItem = null;
+
+    function getActiveDepositMax() {
+      var found = ICE_ITEMS.find(function(it) { return it.name === activeDepositItem; });
+      return (found && found.depositMax) ? found.depositMax : 50;
+    }
 
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
     var iceSoundEnabled = true;
@@ -1102,16 +1085,15 @@
     var depositTitleEl = document.getElementById("deposit-modal-title");
     var depositInputEl = document.getElementById("deposit-qty-input");
     var depositSliderEl = document.getElementById("deposit-range-slider");
-    var depositSummaryEl = document.getElementById("deposit-summary-text");
 
     function updateDepositModalUI(silent) {
       if (!activeDepositItem) return;
+      var depMax = getActiveDepositMax();
       var dep = iceDeposit[activeDepositItem] || 0;
-      var base = iceQty[activeDepositItem] || 0;
       depositInputEl.value = String(dep);
-      depositSliderEl.value = String(Math.min(DEPOSIT_MAX, Math.max(DEPOSIT_MIN, dep)));
-      updateSliderTrack(depositSliderEl, dep, DEPOSIT_MIN, DEPOSIT_MAX);
-      depositSummaryEl.textContent = "สั่ง " + base + " + ฝาก " + dep + " = รวม " + (base + dep) + " ถุง";
+      depositSliderEl.max = String(depMax);
+      depositSliderEl.value = String(Math.min(depMax, Math.max(DEPOSIT_MIN, dep)));
+      updateSliderTrack(depositSliderEl, dep, DEPOSIT_MIN, depMax);
       renderIceAll();
       if (!silent) playIceSound("tick");
     }
@@ -1151,14 +1133,6 @@
       updateDepositModalUI(true);
     });
 
-    document.getElementById("btn-deposit-clear").addEventListener("click", function() {
-      if (!activeDepositItem) return;
-      unlockIceAudioNow();
-      iceDeposit[activeDepositItem] = 0;
-      playIceSound("clear");
-      updateDepositModalUI(true);
-    });
-
     depositInputEl.addEventListener("change", function() {
       if (!activeDepositItem) return;
       var v = parseInt(depositInputEl.value, 10);
@@ -1177,15 +1151,16 @@
       });
       depositSliderEl.addEventListener("input", function() {
         if (!activeDepositItem) return;
+        var depMax = getActiveDepositMax();
         if (isMouseDragging) {
           var raw = parseInt(depositSliderEl.value, 10) || DEPOSIT_MIN;
-          var stepped = Math.min(DEPOSIT_MAX, Math.max(DEPOSIT_MIN, Math.round(raw / DEPOSIT_STEP) * DEPOSIT_STEP));
+          var stepped = Math.min(depMax, Math.max(DEPOSIT_MIN, Math.round(raw / DEPOSIT_STEP) * DEPOSIT_STEP));
           if (iceDeposit[activeDepositItem] !== stepped) {
             iceDeposit[activeDepositItem] = stepped;
             updateDepositModalUI(false);
           }
         } else {
-          depositSliderEl.value = String(Math.min(DEPOSIT_MAX, Math.max(DEPOSIT_MIN, iceDeposit[activeDepositItem] || 0)));
+          depositSliderEl.value = String(Math.min(depMax, Math.max(DEPOSIT_MIN, iceDeposit[activeDepositItem] || 0)));
         }
       });
       depositSliderEl.addEventListener("mousemove", function(e) {
@@ -1221,7 +1196,8 @@
           }
         }
         e.preventDefault();
-        var nextVal = calcSliderValue(depositSliderEl, cx, DEPOSIT_MIN, DEPOSIT_MAX, DEPOSIT_STEP);
+        var depMax = getActiveDepositMax();
+        var nextVal = calcSliderValue(depositSliderEl, cx, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
         if (iceDeposit[activeDepositItem] !== nextVal) {
           iceDeposit[activeDepositItem] = nextVal;
           updateDepositModalUI(false);
