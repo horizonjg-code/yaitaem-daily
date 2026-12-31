@@ -52,12 +52,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
-    .btn-back-home {
+    .top-nav-right {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 8px;
+    }
+
+    .btn-back-home,
+    .btn-history {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
@@ -67,6 +75,7 @@
       background: #ffffff;
       color: var(--ice-dark);
       text-decoration: none;
+      cursor: pointer;
       touch-action: manipulation;
     }
 
@@ -393,6 +402,132 @@
     .action-btn.clear { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
     .action-btn.save { background: var(--ice); border-color: var(--ice); color: #ffffff; font-size: 15.5px; }
 
+    /* ===== หน้าต่างประวัติย้อนหลัง 7 วัน ===== */
+    .history-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 74, 110, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1500;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .history-backdrop.show { display: flex; }
+
+    .history-modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 82vh;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px 14px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--ice-border);
+      margin-bottom: 10px;
+    }
+
+    .history-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ice-dark);
+      margin: 0;
+    }
+
+    .history-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .history-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .history-list {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+    }
+
+    .history-item {
+      background: #f8fbfe;
+      border: 1px solid var(--ice-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .history-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .history-date {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .history-total {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ice-dark);
+      background: var(--ice-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .history-chip {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .toast {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top, 0px));
@@ -417,17 +552,20 @@
 <body>
   <div class="top-nav">
     <a href="index.html" class="btn-back-home">← กลับหน้าแรก</a>
-    <button type="button" class="btn-sound-toggle" id="sound-toggle-btn" title="เปิด/ปิดเสียงน้ำแข็ง">
-      <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-      </svg>
-      <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-    </button>
+    <div class="top-nav-right">
+      <button type="button" class="btn-history" id="btn-open-history">ประวัติ 7 วัน</button>
+      <button type="button" class="btn-sound-toggle" id="sound-toggle-btn" title="เปิด/ปิดเสียงน้ำแข็ง">
+        <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <div class="card">
@@ -456,9 +594,23 @@
     </div>
   </div>
 
+  <div class="history-backdrop" id="history-backdrop">
+    <div class="history-modal">
+      <div class="history-head">
+        <div class="history-title">ประวัติย้อนหลัง 7 วัน</div>
+        <button type="button" class="history-close" id="btn-close-history" aria-label="ปิด">×</button>
+      </div>
+      <div class="history-status" id="history-status">กำลังโหลดข้อมูล...</div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
+    var ICE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6GZ2X__y9YY-jifbPGfVFNvh_W-ZIvH0PgbcCQYZNiUTV5VPOOSneHcmarMtADfgl/exec";
+    var HISTORY_STORAGE_KEY = "ice_history_7d_v1";
+
     var ICE_ITEMS = [
       { name: "หลอดใหญ่", min: 50, max: 150 },
       { name: "หลอดเล็ก", min: 0, max: 50 },
@@ -591,6 +743,15 @@
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
 
+    function formatDateKeyThai(dateKey) {
+      if (!dateKey || dateKey.indexOf("-") === -1) return String(dateKey || "");
+      var parts = dateKey.split("-");
+      if (parts.length !== 3) return dateKey;
+      var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(d.getTime())) return dateKey;
+      return d.toLocaleDateString("th-TH", { weekday: "short", day: "numeric", month: "short", year: "2-digit" });
+    }
+
     function showToast(msg) {
       var el = document.getElementById("toast");
       el.textContent = msg;
@@ -598,6 +759,152 @@
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
     }
+
+    // ===== บันทึกและโหลดประวัติย้อนหลัง 7 วัน (localStorage + Google Sheets) =====
+    function readLocalHistory() {
+      try {
+        var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalHistory(arr) {
+      try {
+        var sorted = arr.slice().sort(function(a, b) {
+          return String(b.dateKey || "").localeCompare(String(a.dateKey || ""));
+        }).slice(0, 7);
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(sorted));
+      } catch (e) {}
+    }
+
+    function upsertLocalHistory(entry) {
+      var arr = readLocalHistory().filter(function(item) {
+        return item && item.dateKey !== entry.dateKey;
+      });
+      arr.unshift(entry);
+      saveLocalHistory(arr);
+    }
+
+    function syncIceToSheet(payload) {
+      upsertLocalHistory(payload);
+      if (!ICE_SCRIPT_URL) return;
+      fetch(ICE_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).then(function(res) {
+        return res.json();
+      }).then(function(json) {
+        if (json && json.ok) {
+          showToast("บันทึกภาพและลง Google Sheet แล้ว");
+        }
+      }).catch(function() {
+        // เงียบไว้หากเน็ตหลุด ข้อมูลยังอยู่ในเครื่องแล้ว
+      });
+    }
+
+    function renderHistoryItems(items) {
+      var listEl = document.getElementById("history-list");
+      listEl.innerHTML = "";
+      if (!items || items.length === 0) {
+        listEl.innerHTML = '<div class="empty-msg">ยังไม่มีประวัติการบันทึก</div>';
+        return;
+      }
+
+      items.forEach(function(item) {
+        var box = document.createElement("div");
+        box.className = "history-item";
+
+        var top = document.createElement("div");
+        top.className = "history-item-top";
+
+        var dt = document.createElement("span");
+        dt.className = "history-date";
+        dt.textContent = formatDateKeyThai(item.dateKey);
+
+        var tot = document.createElement("span");
+        tot.className = "history-total";
+        tot.textContent = "รวม " + (Number(item.total) || 0) + " ถุง";
+
+        top.appendChild(dt);
+        top.appendChild(tot);
+
+        var chips = document.createElement("div");
+        chips.className = "history-chips";
+        var labels = [
+          { key: "big", name: "หลอดใหญ่" },
+          { key: "small", name: "หลอดเล็ก" },
+          { key: "fine", name: "บดละเอียด" },
+          { key: "coarse", name: "บดหยาบ" }
+        ];
+        labels.forEach(function(lb) {
+          var q = Number(item[lb.key] || 0);
+          if (q > 0) {
+            var sp = document.createElement("span");
+            sp.className = "history-chip";
+            sp.textContent = lb.name + " " + q;
+            chips.appendChild(sp);
+          }
+        });
+
+        box.appendChild(top);
+        box.appendChild(chips);
+        listEl.appendChild(box);
+      });
+    }
+
+    var historyBackdrop = document.getElementById("history-backdrop");
+    var historyStatus = document.getElementById("history-status");
+
+    function openHistoryModal() {
+      historyBackdrop.classList.add("show");
+      var localData = readLocalHistory();
+      if (localData.length > 0) {
+        renderHistoryItems(localData);
+        historyStatus.textContent = "กำลังอัปเดตข้อมูลล่าสุดจาก Google Sheet...";
+      } else {
+        document.getElementById("history-list").innerHTML = "";
+        historyStatus.textContent = "กำลังโหลดข้อมูลจาก Google Sheet...";
+      }
+
+      fetch(ICE_SCRIPT_URL, { cache: "no-cache" })
+        .then(function(res) { return res.json(); })
+        .then(function(json) {
+          if (json && json.ok && Array.isArray(json.history)) {
+            saveLocalHistory(json.history);
+            renderHistoryItems(json.history);
+            historyStatus.textContent = json.history.length > 0
+              ? "แสดงล่าสุด " + json.history.length + " วันจาก Google Sheet"
+              : "ยังไม่มีข้อมูลใน Google Sheet";
+          } else {
+            historyStatus.textContent = localData.length > 0
+              ? "แสดงข้อมูลที่เก็บไว้ในเครื่อง"
+              : "โหลดข้อมูลไม่สำเร็จ";
+          }
+        })
+        .catch(function() {
+          historyStatus.textContent = localData.length > 0
+            ? "ออฟไลน์ • แสดงข้อมูลที่เก็บไว้ในเครื่อง"
+            : "เชื่อมต่อ Google Sheet ไม่ได้ ลองเช็กอินเทอร์เน็ตครับ";
+        });
+    }
+
+    function closeHistoryModal() {
+      historyBackdrop.classList.remove("show");
+    }
+
+    document.getElementById("btn-open-history").addEventListener("click", function() {
+      unlockIceAudioNow();
+      playIceSound("unlock");
+      openHistoryModal();
+    });
+    document.getElementById("btn-close-history").addEventListener("click", closeHistoryModal);
+    historyBackdrop.addEventListener("click", function(e) {
+      if (e.target === historyBackdrop) closeHistoryModal();
+    });
 
     // วาดเส้นสีน้ำเงินให้หยุดตรงกลางปุ่มกลมพอดีทุกตำแหน่ง
     function updateSliderTrack(slider, val, minVal, maxVal) {
@@ -873,19 +1180,33 @@
 
     document.getElementById("btn-ice-save").addEventListener("click", async function() {
       unlockIceAudioNow();
-      var total = 0;
-      ICE_ITEMS.forEach(function(item) { total += (iceQty[item.name] || 0); });
+      var big = iceQty["หลอดใหญ่"] || 0;
+      var small = iceQty["หลอดเล็ก"] || 0;
+      var fine = iceQty["บดละเอียด"] || 0;
+      var coarse = iceQty["บดหยาบ"] || 0;
+      var total = big + small + fine + coarse;
+
       if (total === 0) {
         showToast("กรุณาเลือกจำนวนน้ำแข็งก่อนบันทึกภาพ");
         return;
       }
+
+      var dateKey = getLocalDateKey();
+      syncIceToSheet({
+        dateKey: dateKey,
+        big: big,
+        small: small,
+        fine: fine,
+        coarse: coarse,
+        total: total
+      });
 
       var cardEl = document.getElementById("ice-capture-card");
       cardEl.classList.add("is-capturing");
       try {
         var canvas = await html2canvas(cardEl, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
         cardEl.classList.remove("is-capturing");
-        var filename = "ice-" + getLocalDateKey() + ".png";
+        var filename = "ice-" + dateKey + ".png";
         canvas.toBlob(async function(blob) {
           if (!blob) { showToast("บันทึกภาพไม่สำเร็จ"); return; }
           playIceSound("save");
