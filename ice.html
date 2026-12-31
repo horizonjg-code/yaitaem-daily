@@ -286,7 +286,7 @@
       color: #475569;
     }
 
-    /* ยอมให้ปัดแนวตั้งเพื่อเลื่อนจอได้ และดักแนวนอนใน JS */
+    /* ยอมให้ปัดแนวตั้งเพื่อเลื่อนจอได้ และดักแนวนอนใน JS เฉพาะตอนแตะที่ปุ่มวงกลม */
     .ice-slider-wrap {
       display: flex;
       align-items: center;
@@ -823,6 +823,7 @@
     var DEPOSIT_MIN = 0;
     var DEPOSIT_STEP = 5;
     var THUMB_SIZE_PX = 28;
+    var THUMB_HIT_RADIUS = 26;
 
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
     var iceDeposit = { "หลอดใหญ่": 0, "หลอดเล็ก": 0 };
@@ -1186,6 +1187,15 @@
       return Math.min(maxVal, Math.max(minVal, stepped));
     }
 
+    function isTouchOnThumb(slider, clientX, currentVal, minVal, maxVal) {
+      var rect = slider.getBoundingClientRect();
+      var clamped = Math.min(maxVal, Math.max(minVal, currentVal));
+      var pct = (clamped - minVal) / (maxVal - minVal);
+      var usable = Math.max(1, rect.width - THUMB_SIZE_PX);
+      var thumbCenterX = rect.left + (THUMB_SIZE_PX / 2) + (pct * usable);
+      return Math.abs(clientX - thumbCenterX) <= THUMB_HIT_RADIUS;
+    }
+
     // ===== ป๊อปอัป + ฝาก =====
     var depositBackdrop = document.getElementById("deposit-modal-backdrop");
     var depositTitleEl = document.getElementById("deposit-modal-title");
@@ -1261,7 +1271,7 @@
       updateDepositModalUI(false);
     });
 
-    // รองรับทั้งลากสไลด์แนวนอน / แตะจุดเดียว / ปัดแนวตั้ง
+    // บังคับแตะที่ปุ่มวงกลมก่อนถึงจะลากได้ + แยกปัดแนวตั้งเพื่อเลื่อนจอ
     (function setupDepositSliderDrag() {
       var depTouching = false;
       var startX = 0, startY = 0;
@@ -1269,6 +1279,12 @@
 
       depositSliderWrap.addEventListener("touchstart", function(e) {
         if (!activeDepositItem || e.touches.length !== 1) return;
+        var depMax = getActiveDepositMax();
+        var curDep = iceDeposit[activeDepositItem] || 0;
+        if (!isTouchOnThumb(depositSliderEl, e.touches[0].clientX, curDep, DEPOSIT_MIN, depMax)) {
+          depTouching = false;
+          return;
+        }
         unlockIceAudioNow();
         depTouching = true;
         dragMode = null;
@@ -1299,21 +1315,22 @@
         }
       }, { passive: false });
 
-      function endDepTouch(e) {
-        if (depTouching && activeDepositItem && dragMode === null && e.changedTouches && e.changedTouches.length === 1) {
-          var depMax = getActiveDepositMax();
-          var nextVal = calcSliderValue(depositSliderEl, e.changedTouches[0].clientX, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
-          if (iceDeposit[activeDepositItem] !== nextVal) {
-            iceDeposit[activeDepositItem] = nextVal;
-            updateDepositModalUI(false);
-          }
-        }
+      function endDepTouch() {
         depTouching = false;
         dragMode = null;
         depositSliderEl.classList.remove("is-dragging");
       }
       depositSliderWrap.addEventListener("touchend", endDepTouch);
       depositSliderWrap.addEventListener("touchcancel", endDepTouch);
+
+      depositSliderEl.addEventListener("mousedown", function(e) {
+        if (!activeDepositItem) return;
+        var depMax = getActiveDepositMax();
+        var curDep = iceDeposit[activeDepositItem] || 0;
+        if (!isTouchOnThumb(depositSliderEl, e.clientX, curDep, DEPOSIT_MIN, depMax)) {
+          e.preventDefault();
+        }
+      });
 
       depositSliderEl.addEventListener("input", function() {
         if (!activeDepositItem || depTouching) return;
@@ -1414,13 +1431,17 @@
           if (changed && !silent) playIceSound("tick");
         }
 
-        // แยกทิศทางลากแนวนอน (สไลด์) กับแนวตั้ง (เลื่อนหน้าจอ)
+        // บังคับแตะที่ปุ่มวงกลมก่อนถึงจะลากได้ + แยกปัดแนวตั้งเพื่อเลื่อนจอ
         var isTouching = false;
         var startX = 0, startY = 0;
         var dragMode = null;
 
         sliderWrap.addEventListener("touchstart", function(e) {
           if (e.touches.length !== 1) return;
+          if (!isTouchOnThumb(slider, e.touches[0].clientX, iceQty[name] || 0, minVal, maxVal)) {
+            isTouching = false;
+            return;
+          }
           unlockIceAudioNow();
           isTouching = true;
           dragMode = null;
@@ -1447,16 +1468,19 @@
           }
         }, { passive: false });
 
-        function endTouch(e) {
-          if (isTouching && dragMode === null && e.changedTouches && e.changedTouches.length === 1) {
-            applyVal(calcSliderValue(slider, e.changedTouches[0].clientX, minVal, maxVal, ICE_SLIDER_STEP), false);
-          }
+        function endTouch() {
           isTouching = false;
           dragMode = null;
           slider.classList.remove("is-dragging");
         }
         sliderWrap.addEventListener("touchend", endTouch);
         sliderWrap.addEventListener("touchcancel", endTouch);
+
+        slider.addEventListener("mousedown", function(e) {
+          if (!isTouchOnThumb(slider, e.clientX, iceQty[name] || 0, minVal, maxVal)) {
+            e.preventDefault();
+          }
+        });
 
         slider.addEventListener("input", function() {
           if (isTouching) return;
