@@ -288,16 +288,17 @@
       padding: 4px 2px 0;
     }
 
-    /* เอา pointer-events: none ออก เพื่อให้ลากบน Android Chrome ได้ปกติ */
+    /* ใช้ touch-action: none เพื่อให้ Android Chrome ลากซ้าย-ขวาได้ไม่โดนตัดจบ */
     .ice-range-slider {
       flex: 1;
       -webkit-appearance: none;
       appearance: none;
       height: 8px;
+      margin: 10px 0;
       border-radius: 999px;
       background: #e2e8f0;
       outline: none;
-      touch-action: pan-y;
+      touch-action: none;
     }
 
     .ice-range-slider::-webkit-slider-thumb {
@@ -818,7 +819,6 @@
     var ICE_SLIDER_STEP = 10;
     var DEPOSIT_MIN = 0;
     var DEPOSIT_STEP = 5;
-    var DRAG_START_PX = 10;
     var THUMB_SIZE_PX = 28;
 
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
@@ -830,14 +830,14 @@
       return (found && found.depositMax) ? found.depositMax : 50;
     }
 
-    // เช็กว่านิ้วแตะใกล้ปุ่มกลมหรือไม่ (ใช้กันแตะรางแล้วกระโดดบน Android / iOS)
+    // เช็กว่านิ้วแตะใกล้ปุ่มกลมหรือไม่ (กันแตะโดนรางแล้วค่ากระโดด)
     function isNearThumb(sliderEl, clientX, val, minVal, maxVal) {
       var rect = sliderEl.getBoundingClientRect();
       var usable = Math.max(1, rect.width - THUMB_SIZE_PX);
       var clamped = Math.min(maxVal, Math.max(minVal, val));
       var ratio = (clamped - minVal) / (maxVal - minVal);
       var thumbCenterX = rect.left + (THUMB_SIZE_PX / 2) + (ratio * usable);
-      return Math.abs(clientX - thumbCenterX) <= 32;
+      return Math.abs(clientX - thumbCenterX) <= 44;
     }
 
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
@@ -1001,7 +1001,6 @@
 
     function checkOrderDateHoliday() {
       var dateKey = getLocalDateKey();
-      // แสดงแคชของวันเดียวกันก่อน (ถ้ามี)
       try {
         var cachedRaw = localStorage.getItem(HOLIDAY_CACHE_KEY);
         if (cachedRaw) {
@@ -1268,80 +1267,48 @@
       updateDepositModalUI(false);
     });
 
-    // รองรับลากเมาส์และลากนิ้วในป๊อปอัป + ฝาก (รองรับ Android Chrome)
+    // รองรับลากด้วย Pointer Events ในป๊อปอัป + ฝาก (Android / iOS / เมาส์)
     (function setupDepositSliderDrag() {
-      var isMouseDragging = false;
-      var mouseStartX = 0;
+      var activePointerId = null;
+      var dragging = false;
 
-      depositSliderEl.addEventListener("mousedown", function(e) {
-        isMouseDragging = false;
-        mouseStartX = e.clientX;
-      });
-      depositSliderEl.addEventListener("input", function() {
+      depositSliderEl.addEventListener("pointerdown", function(e) {
         if (!activeDepositItem) return;
-        var depMax = getActiveDepositMax();
-        if (isMouseDragging) {
-          var raw = parseInt(depositSliderEl.value, 10) || DEPOSIT_MIN;
-          var stepped = Math.min(depMax, Math.max(DEPOSIT_MIN, Math.round(raw / DEPOSIT_STEP) * DEPOSIT_STEP));
-          if (iceDeposit[activeDepositItem] !== stepped) {
-            iceDeposit[activeDepositItem] = stepped;
-            updateDepositModalUI(false);
-          }
-        } else {
-          depositSliderEl.value = String(Math.min(depMax, Math.max(DEPOSIT_MIN, iceDeposit[activeDepositItem] || 0)));
-        }
-      });
-      depositSliderEl.addEventListener("mousemove", function(e) {
-        if (e.buttons !== 1) return;
-        if (!isMouseDragging && Math.abs(e.clientX - mouseStartX) >= DRAG_START_PX) {
-          isMouseDragging = true;
-          depositSliderEl.classList.add("is-dragging");
-        }
-      });
-      depositSliderEl.addEventListener("mouseup", function() {
-        isMouseDragging = false;
-        depositSliderEl.classList.remove("is-dragging");
-      });
-
-      var isTouchDragging = false;
-      var depTouchCancelled = false;
-      var startX = 0;
-      depositSliderEl.addEventListener("touchstart", function(e) {
-        if (!e.touches || e.touches.length !== 1) return;
         unlockIceAudioNow();
-        var cx = e.touches[0].clientX;
         var depMax = getActiveDepositMax();
-        isTouchDragging = false;
-        depTouchCancelled = !isNearThumb(depositSliderEl, cx, iceDeposit[activeDepositItem] || 0, DEPOSIT_MIN, depMax);
-        startX = cx;
-      }, { passive: true });
-      depositSliderEl.addEventListener("touchmove", function(e) {
-        if (depTouchCancelled || !activeDepositItem || !e.touches || e.touches.length !== 1) return;
-        var cx = e.touches[0].clientX;
-        if (!isTouchDragging) {
-          if (Math.abs(cx - startX) >= DRAG_START_PX) {
-            isTouchDragging = true;
-            depositSliderEl.classList.add("is-dragging");
-            if (navigator.vibrate) navigator.vibrate(12);
-          } else {
-            return;
-          }
+        var currentVal = iceDeposit[activeDepositItem] || 0;
+        if (!isNearThumb(depositSliderEl, e.clientX, currentVal, DEPOSIT_MIN, depMax)) {
+          e.preventDefault();
+          return;
         }
         e.preventDefault();
+        activePointerId = e.pointerId;
+        dragging = true;
+        depositSliderEl.classList.add("is-dragging");
+        if (depositSliderEl.setPointerCapture) {
+          try { depositSliderEl.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      depositSliderEl.addEventListener("pointermove", function(e) {
+        if (!dragging || e.pointerId !== activePointerId || !activeDepositItem) return;
+        e.preventDefault();
         var depMax = getActiveDepositMax();
-        var nextVal = calcSliderValue(depositSliderEl, cx, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
+        var nextVal = calcSliderValue(depositSliderEl, e.clientX, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
         if (iceDeposit[activeDepositItem] !== nextVal) {
           iceDeposit[activeDepositItem] = nextVal;
           updateDepositModalUI(false);
         }
-      }, { passive: false });
-      function endDepTouch() {
-        isTouchDragging = false;
-        depTouchCancelled = false;
+      });
+
+      function endDepDrag(e) {
+        if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+        dragging = false;
+        activePointerId = null;
         depositSliderEl.classList.remove("is-dragging");
       }
-      depositSliderEl.addEventListener("touchend", endDepTouch);
-      depositSliderEl.addEventListener("touchcancel", endDepTouch);
+      depositSliderEl.addEventListener("pointerup", endDepDrag);
+      depositSliderEl.addEventListener("pointercancel", endDepDrag);
     })();
 
     // ===== วาดรายการหลัก =====
@@ -1431,84 +1398,40 @@
           if (changed && !silent) playIceSound("tick");
         }
 
-        var isMouseDragging = false;
-        var mouseStartX = 0;
+        var activePointerId = null;
+        var dragging = false;
 
-        slider.addEventListener("mousedown", function(e) {
-          isMouseDragging = false;
-          mouseStartX = e.clientX;
-        });
-
-        slider.addEventListener("input", function() {
-          if (isMouseDragging) {
-            var raw = parseInt(slider.value, 10) || minVal;
-            var stepped = Math.min(maxVal, Math.max(minVal, Math.round(raw / ICE_SLIDER_STEP) * ICE_SLIDER_STEP));
-            applyVal(stepped, false);
-          } else {
-            slider.value = String(Math.min(maxVal, Math.max(minVal, iceQty[name] || 0)));
-          }
-        });
-
-        slider.addEventListener("mousemove", function(e) {
-          if (e.buttons !== 1) return;
-          if (!isMouseDragging && Math.abs(e.clientX - mouseStartX) >= DRAG_START_PX) {
-            isMouseDragging = true;
-            slider.classList.add("is-dragging");
-          }
-        });
-
-        slider.addEventListener("mouseup", function() {
-          isMouseDragging = false;
-          slider.classList.remove("is-dragging");
-        });
-
-        var isTouchDragging = false;
-        var touchCancelled = false;
-        var startX = 0, startY = 0;
-
-        slider.addEventListener("touchstart", function(e) {
-          if (!e.touches || e.touches.length !== 1) return;
+        slider.addEventListener("pointerdown", function(e) {
           unlockIceAudioNow();
-          var cx = e.touches[0].clientX;
-          isTouchDragging = false;
-          touchCancelled = !isNearThumb(slider, cx, iceQty[name] || 0, minVal, maxVal);
-          startX = cx;
-          startY = e.touches[0].clientY;
-        }, { passive: true });
-
-        slider.addEventListener("touchmove", function(e) {
-          if (!e.touches || e.touches.length !== 1 || touchCancelled) return;
-          var cx = e.touches[0].clientX;
-          var cy = e.touches[0].clientY;
-          var dx = Math.abs(cx - startX);
-          var dy = Math.abs(cy - startY);
-
-          if (!isTouchDragging) {
-            if (dy > 12 && dy > dx) {
-              touchCancelled = true;
-              return;
-            }
-            if (dx >= DRAG_START_PX && dx > dy) {
-              isTouchDragging = true;
-              slider.classList.add("is-dragging");
-              if (navigator.vibrate) navigator.vibrate(12);
-            } else {
-              return;
-            }
+          var currentVal = iceQty[name] || 0;
+          if (!isNearThumb(slider, e.clientX, currentVal, minVal, maxVal)) {
+            e.preventDefault();
+            return;
           }
-
           e.preventDefault();
-          applyVal(calcSliderValue(slider, cx, minVal, maxVal, ICE_SLIDER_STEP), false);
-        }, { passive: false });
+          activePointerId = e.pointerId;
+          dragging = true;
+          slider.classList.add("is-dragging");
+          if (navigator.vibrate) navigator.vibrate(12);
+          if (slider.setPointerCapture) {
+            try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+        });
 
-        function endTouch() {
-          isTouchDragging = false;
-          touchCancelled = false;
+        slider.addEventListener("pointermove", function(e) {
+          if (!dragging || e.pointerId !== activePointerId) return;
+          e.preventDefault();
+          applyVal(calcSliderValue(slider, e.clientX, minVal, maxVal, ICE_SLIDER_STEP), false);
+        });
+
+        function endDrag(e) {
+          if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+          dragging = false;
+          activePointerId = null;
           slider.classList.remove("is-dragging");
         }
-
-        slider.addEventListener("touchend", endTouch);
-        slider.addEventListener("touchcancel", endTouch);
+        slider.addEventListener("pointerup", endDrag);
+        slider.addEventListener("pointercancel", endDrag);
 
         minusBtn.addEventListener("click", function() {
           unlockIceAudioNow();
