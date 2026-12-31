@@ -34,9 +34,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      overflow-x: hidden;
-      overscroll-behavior: none; /* ปิดทั้งดึงลง Refresh (Y) และปัดข้างย้อนกลับ (X) */
-      touch-action: pan-y;
+      overscroll-behavior: none;
       background: var(--ice-bg);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
@@ -46,6 +44,8 @@
     }
 
     body {
+      overflow-x: clip;
+      touch-action: pan-y;
       padding: calc(10px + env(safe-area-inset-top, 0px)) clamp(8px, 2.4vw, 20px) calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
@@ -286,12 +286,12 @@
       color: #475569;
     }
 
-    /* ขยับรางหนีขอบซ้าย-ขวา ไม่ให้ไปโดน Gesture ย้อนกลับของเครื่อง */
+    /* ยอมให้ปัดแนวตั้งเพื่อเลื่อนจอได้ และดักแนวนอนใน JS */
     .ice-slider-wrap {
       display: flex;
       align-items: center;
       padding: 10px 18px;
-      touch-action: none;
+      touch-action: pan-y;
     }
 
     .ice-range-slider {
@@ -302,7 +302,7 @@
       border-radius: 999px;
       background: #e2e8f0;
       outline: none;
-      touch-action: none;
+      touch-action: pan-y;
     }
 
     .ice-range-slider::-webkit-slider-thumb {
@@ -1261,37 +1261,55 @@
       updateDepositModalUI(false);
     });
 
-    // รองรับลากด้วย touchstart/touchmove/touchend แบบเดียวกับจดแกง + input บนคอม
+    // รองรับทั้งลากสไลด์แนวนอน / แตะจุดเดียว / ปัดแนวตั้ง
     (function setupDepositSliderDrag() {
       var depTouching = false;
+      var startX = 0, startY = 0;
+      var dragMode = null;
 
       depositSliderWrap.addEventListener("touchstart", function(e) {
         if (!activeDepositItem || e.touches.length !== 1) return;
-        e.preventDefault();
         unlockIceAudioNow();
         depTouching = true;
-        depositSliderEl.classList.add("is-dragging");
-        var depMax = getActiveDepositMax();
-        var nextVal = calcSliderValue(depositSliderEl, e.touches[0].clientX, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
-        if (iceDeposit[activeDepositItem] !== nextVal) {
-          iceDeposit[activeDepositItem] = nextVal;
-          updateDepositModalUI(false);
-        }
-      }, { passive: false });
+        dragMode = null;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
 
       depositSliderWrap.addEventListener("touchmove", function(e) {
         if (!depTouching || !activeDepositItem || e.touches.length !== 1) return;
-        e.preventDefault();
-        var depMax = getActiveDepositMax();
-        var nextVal = calcSliderValue(depositSliderEl, e.touches[0].clientX, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
-        if (iceDeposit[activeDepositItem] !== nextVal) {
-          iceDeposit[activeDepositItem] = nextVal;
-          updateDepositModalUI(false);
+        var dx = Math.abs(e.touches[0].clientX - startX);
+        var dy = Math.abs(e.touches[0].clientY - startY);
+
+        if (!dragMode && (dx > 6 || dy > 6)) {
+          dragMode = dx >= dy ? "h" : "v";
+          if (dragMode === "h") {
+            depositSliderEl.classList.add("is-dragging");
+          }
+        }
+
+        if (dragMode === "h") {
+          e.preventDefault();
+          var depMax = getActiveDepositMax();
+          var nextVal = calcSliderValue(depositSliderEl, e.touches[0].clientX, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
+          if (iceDeposit[activeDepositItem] !== nextVal) {
+            iceDeposit[activeDepositItem] = nextVal;
+            updateDepositModalUI(false);
+          }
         }
       }, { passive: false });
 
-      function endDepTouch() {
+      function endDepTouch(e) {
+        if (depTouching && activeDepositItem && dragMode === null && e.changedTouches && e.changedTouches.length === 1) {
+          var depMax = getActiveDepositMax();
+          var nextVal = calcSliderValue(depositSliderEl, e.changedTouches[0].clientX, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
+          if (iceDeposit[activeDepositItem] !== nextVal) {
+            iceDeposit[activeDepositItem] = nextVal;
+            updateDepositModalUI(false);
+          }
+        }
         depTouching = false;
+        dragMode = null;
         depositSliderEl.classList.remove("is-dragging");
       }
       depositSliderWrap.addEventListener("touchend", endDepTouch);
@@ -1396,27 +1414,45 @@
           if (changed && !silent) playIceSound("tick");
         }
 
-        // ใช้ touchstart/touchmove/touchend แบบเดียวกับ .ref-carousel ของจดแกง
+        // แยกทิศทางลากแนวนอน (สไลด์) กับแนวตั้ง (เลื่อนหน้าจอ)
         var isTouching = false;
+        var startX = 0, startY = 0;
+        var dragMode = null;
 
         sliderWrap.addEventListener("touchstart", function(e) {
           if (e.touches.length !== 1) return;
-          e.preventDefault();
           unlockIceAudioNow();
           isTouching = true;
-          slider.classList.add("is-dragging");
-          if (navigator.vibrate) navigator.vibrate(12);
-          applyVal(calcSliderValue(slider, e.touches[0].clientX, minVal, maxVal, ICE_SLIDER_STEP), false);
-        }, { passive: false });
+          dragMode = null;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
 
         sliderWrap.addEventListener("touchmove", function(e) {
           if (!isTouching || e.touches.length !== 1) return;
-          e.preventDefault();
-          applyVal(calcSliderValue(slider, e.touches[0].clientX, minVal, maxVal, ICE_SLIDER_STEP), false);
+          var dx = Math.abs(e.touches[0].clientX - startX);
+          var dy = Math.abs(e.touches[0].clientY - startY);
+
+          if (!dragMode && (dx > 6 || dy > 6)) {
+            dragMode = dx >= dy ? "h" : "v";
+            if (dragMode === "h") {
+              slider.classList.add("is-dragging");
+              if (navigator.vibrate) navigator.vibrate(12);
+            }
+          }
+
+          if (dragMode === "h") {
+            e.preventDefault();
+            applyVal(calcSliderValue(slider, e.touches[0].clientX, minVal, maxVal, ICE_SLIDER_STEP), false);
+          }
         }, { passive: false });
 
-        function endTouch() {
+        function endTouch(e) {
+          if (isTouching && dragMode === null && e.changedTouches && e.changedTouches.length === 1) {
+            applyVal(calcSliderValue(slider, e.changedTouches[0].clientX, minVal, maxVal, ICE_SLIDER_STEP), false);
+          }
           isTouching = false;
+          dragMode = null;
           slider.classList.remove("is-dragging");
         }
         sliderWrap.addEventListener("touchend", endTouch);
@@ -1603,17 +1639,6 @@
         showToast("บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ");
       }
     });
-
-    // ช่วยกัน gesture ปัดขอบซ้าย-ขวาของเบราว์เซอร์
-    document.addEventListener("touchstart", function(e) {
-      if (!e.touches || e.touches.length !== 1) return;
-      var x = e.touches[0].clientX;
-      var target = e.target;
-      if (target && target.closest && target.closest("button, a, input, select, textarea")) return;
-      if (x <= 24 || x >= window.innerWidth - 24) {
-        e.preventDefault();
-      }
-    }, { passive: false });
 
     var thaiDate = getOrderDate().toLocaleDateString("th-TH", {
       weekday: "long",
