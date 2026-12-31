@@ -288,7 +288,7 @@
       padding: 4px 2px 0;
     }
 
-    /* ปิดการแตะโดนรางแล้วกระโดด ให้จับลากได้เฉพาะที่ปุ่มกลม */
+    /* เอา pointer-events: none ออก เพื่อให้ลากบน Android Chrome ได้ปกติ */
     .ice-range-slider {
       flex: 1;
       -webkit-appearance: none;
@@ -298,7 +298,6 @@
       background: #e2e8f0;
       outline: none;
       touch-action: pan-y;
-      pointer-events: none;
     }
 
     .ice-range-slider::-webkit-slider-thumb {
@@ -311,7 +310,6 @@
       border: 3px solid #ffffff;
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
       cursor: grab;
-      pointer-events: auto;
     }
 
     .ice-range-slider::-moz-range-thumb {
@@ -322,7 +320,6 @@
       border: 3px solid #ffffff;
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
       cursor: grab;
-      pointer-events: auto;
     }
 
     .ice-range-slider.is-dragging::-webkit-slider-thumb {
@@ -833,6 +830,16 @@
       return (found && found.depositMax) ? found.depositMax : 50;
     }
 
+    // เช็กว่านิ้วแตะใกล้ปุ่มกลมหรือไม่ (ใช้กันแตะรางแล้วกระโดดบน Android / iOS)
+    function isNearThumb(sliderEl, clientX, val, minVal, maxVal) {
+      var rect = sliderEl.getBoundingClientRect();
+      var usable = Math.max(1, rect.width - THUMB_SIZE_PX);
+      var clamped = Math.min(maxVal, Math.max(minVal, val));
+      var ratio = (clamped - minVal) / (maxVal - minVal);
+      var thumbCenterX = rect.left + (THUMB_SIZE_PX / 2) + (ratio * usable);
+      return Math.abs(clientX - thumbCenterX) <= 32;
+    }
+
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
     var iceSoundEnabled = true;
     var iceAudioCtx = null;
@@ -994,6 +1001,7 @@
 
     function checkOrderDateHoliday() {
       var dateKey = getLocalDateKey();
+      // แสดงแคชของวันเดียวกันก่อน (ถ้ามี)
       try {
         var cachedRaw = localStorage.getItem(HOLIDAY_CACHE_KEY);
         if (cachedRaw) {
@@ -1260,7 +1268,7 @@
       updateDepositModalUI(false);
     });
 
-    // รองรับลากเมาส์และลากนิ้วในป๊อปอัป + ฝาก
+    // รองรับลากเมาส์และลากนิ้วในป๊อปอัป + ฝาก (รองรับ Android Chrome)
     (function setupDepositSliderDrag() {
       var isMouseDragging = false;
       var mouseStartX = 0;
@@ -1296,15 +1304,19 @@
       });
 
       var isTouchDragging = false;
+      var depTouchCancelled = false;
       var startX = 0;
       depositSliderEl.addEventListener("touchstart", function(e) {
         if (!e.touches || e.touches.length !== 1) return;
         unlockIceAudioNow();
+        var cx = e.touches[0].clientX;
+        var depMax = getActiveDepositMax();
         isTouchDragging = false;
-        startX = e.touches[0].clientX;
+        depTouchCancelled = !isNearThumb(depositSliderEl, cx, iceDeposit[activeDepositItem] || 0, DEPOSIT_MIN, depMax);
+        startX = cx;
       }, { passive: true });
       depositSliderEl.addEventListener("touchmove", function(e) {
-        if (!activeDepositItem || !e.touches || e.touches.length !== 1) return;
+        if (depTouchCancelled || !activeDepositItem || !e.touches || e.touches.length !== 1) return;
         var cx = e.touches[0].clientX;
         if (!isTouchDragging) {
           if (Math.abs(cx - startX) >= DRAG_START_PX) {
@@ -1325,6 +1337,7 @@
       }, { passive: false });
       function endDepTouch() {
         isTouchDragging = false;
+        depTouchCancelled = false;
         depositSliderEl.classList.remove("is-dragging");
       }
       depositSliderEl.addEventListener("touchend", endDepTouch);
@@ -1456,9 +1469,10 @@
         slider.addEventListener("touchstart", function(e) {
           if (!e.touches || e.touches.length !== 1) return;
           unlockIceAudioNow();
+          var cx = e.touches[0].clientX;
           isTouchDragging = false;
-          touchCancelled = false;
-          startX = e.touches[0].clientX;
+          touchCancelled = !isNearThumb(slider, cx, iceQty[name] || 0, minVal, maxVal);
+          startX = cx;
           startY = e.touches[0].clientY;
         }, { passive: true });
 
