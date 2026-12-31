@@ -1692,7 +1692,7 @@
     // ===== รีเซ็ตกลับหน้า index.html เมื่อพับแอปหรือเปิดค้างไว้เกิน 30 นาที =====
     var hiddenSinceAt = 0;
     var lastUserInteractionAt = Date.now();
-    var IDLE_REDIRECT_MS = 30 * 60 * 1000;
+    var IDLE_REDIRECT_MS = 5 * 60 * 1000;
 
     function goBackToIndexFresh() {
       window.location.replace("index.html?v=" + Date.now());
