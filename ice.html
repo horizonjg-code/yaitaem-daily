@@ -27,6 +27,7 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     html, body {
@@ -34,12 +35,14 @@
       padding: 0;
       width: 100%;
       overflow-x: hidden;
-      overscroll-behavior-y: none; /* ปิดการดึงลงเพื่อ Refresh บน Android Chrome */
+      overscroll-behavior-x: none;
+      touch-action: pan-x pan-y;
       background: var(--ice-bg);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       font-size: clamp(14px, 1.8vw, 16px);
       line-height: 1.35;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -271,6 +274,7 @@
       font-variant-numeric: tabular-nums;
       user-select: text !important;
       -webkit-user-select: text !important;
+      -webkit-touch-callout: default !important;
       padding: 0 4px;
     }
 
@@ -282,19 +286,19 @@
       color: #475569;
     }
 
+    /* ใช้ touch-action: none แบบเดียวกับ .ref-carousel ของจดแกง */
     .ice-slider-wrap {
       display: flex;
       align-items: center;
-      padding: 4px 2px 0;
+      padding: 10px 2px;
+      touch-action: none;
     }
 
-    /* ใช้ touch-action: none เพื่อให้ Android Chrome ลากซ้าย-ขวาได้ไม่โดนตัดจบ */
     .ice-range-slider {
       flex: 1;
       -webkit-appearance: none;
       appearance: none;
       height: 8px;
-      margin: 10px 0;
       border-radius: 999px;
       background: #e2e8f0;
       outline: none;
@@ -436,7 +440,6 @@
       border-top: 5px solid var(--ice);
     }
 
-    /* ซ่อนบรรทัด (สั่ง + ฝาก) เฉพาะตอนแคปภาพส่งเข้า LINE */
     #ice-capture-card.is-capturing .cap-deposit-note {
       display: none !important;
     }
@@ -781,7 +784,7 @@
           <span class="ice-unit-label">ถุง</span>
         </div>
       </div>
-      <div class="ice-slider-wrap">
+      <div class="ice-slider-wrap" id="deposit-slider-wrap">
         <input type="range" min="0" max="80" step="1" value="0" class="ice-range-slider" id="deposit-range-slider" />
       </div>
       <div class="deposit-modal-actions">
@@ -828,16 +831,6 @@
     function getActiveDepositMax() {
       var found = ICE_ITEMS.find(function(it) { return it.name === activeDepositItem; });
       return (found && found.depositMax) ? found.depositMax : 50;
-    }
-
-    // เช็กว่านิ้วแตะใกล้ปุ่มกลมหรือไม่ (กันแตะโดนรางแล้วค่ากระโดด)
-    function isNearThumb(sliderEl, clientX, val, minVal, maxVal) {
-      var rect = sliderEl.getBoundingClientRect();
-      var usable = Math.max(1, rect.width - THUMB_SIZE_PX);
-      var clamped = Math.min(maxVal, Math.max(minVal, val));
-      var ratio = (clamped - minVal) / (maxVal - minVal);
-      var thumbCenterX = rect.left + (THUMB_SIZE_PX / 2) + (ratio * usable);
-      return Math.abs(clientX - thumbCenterX) <= 44;
     }
 
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
@@ -1197,6 +1190,7 @@
     var depositBackdrop = document.getElementById("deposit-modal-backdrop");
     var depositTitleEl = document.getElementById("deposit-modal-title");
     var depositInputEl = document.getElementById("deposit-qty-input");
+    var depositSliderWrap = document.getElementById("deposit-slider-wrap");
     var depositSliderEl = document.getElementById("deposit-range-slider");
 
     function updateDepositModalUI(silent) {
@@ -1267,48 +1261,52 @@
       updateDepositModalUI(false);
     });
 
-    // รองรับลากด้วย Pointer Events ในป๊อปอัป + ฝาก (Android / iOS / เมาส์)
+    // รองรับลากด้วย touchstart/touchmove/touchend แบบเดียวกับจดแกง + input บนคอม
     (function setupDepositSliderDrag() {
-      var activePointerId = null;
-      var dragging = false;
+      var depTouching = false;
 
-      depositSliderEl.addEventListener("pointerdown", function(e) {
-        if (!activeDepositItem) return;
+      depositSliderWrap.addEventListener("touchstart", function(e) {
+        if (!activeDepositItem || e.touches.length !== 1) return;
+        e.preventDefault();
         unlockIceAudioNow();
-        var depMax = getActiveDepositMax();
-        var currentVal = iceDeposit[activeDepositItem] || 0;
-        if (!isNearThumb(depositSliderEl, e.clientX, currentVal, DEPOSIT_MIN, depMax)) {
-          e.preventDefault();
-          return;
-        }
-        e.preventDefault();
-        activePointerId = e.pointerId;
-        dragging = true;
+        depTouching = true;
         depositSliderEl.classList.add("is-dragging");
-        if (depositSliderEl.setPointerCapture) {
-          try { depositSliderEl.setPointerCapture(e.pointerId); } catch (err) {}
-        }
-      });
-
-      depositSliderEl.addEventListener("pointermove", function(e) {
-        if (!dragging || e.pointerId !== activePointerId || !activeDepositItem) return;
-        e.preventDefault();
         var depMax = getActiveDepositMax();
-        var nextVal = calcSliderValue(depositSliderEl, e.clientX, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
+        var nextVal = calcSliderValue(depositSliderEl, e.touches[0].clientX, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
         if (iceDeposit[activeDepositItem] !== nextVal) {
           iceDeposit[activeDepositItem] = nextVal;
           updateDepositModalUI(false);
         }
-      });
+      }, { passive: false });
 
-      function endDepDrag(e) {
-        if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
-        dragging = false;
-        activePointerId = null;
+      depositSliderWrap.addEventListener("touchmove", function(e) {
+        if (!depTouching || !activeDepositItem || e.touches.length !== 1) return;
+        e.preventDefault();
+        var depMax = getActiveDepositMax();
+        var nextVal = calcSliderValue(depositSliderEl, e.touches[0].clientX, DEPOSIT_MIN, depMax, DEPOSIT_STEP);
+        if (iceDeposit[activeDepositItem] !== nextVal) {
+          iceDeposit[activeDepositItem] = nextVal;
+          updateDepositModalUI(false);
+        }
+      }, { passive: false });
+
+      function endDepTouch() {
+        depTouching = false;
         depositSliderEl.classList.remove("is-dragging");
       }
-      depositSliderEl.addEventListener("pointerup", endDepDrag);
-      depositSliderEl.addEventListener("pointercancel", endDepDrag);
+      depositSliderWrap.addEventListener("touchend", endDepTouch);
+      depositSliderWrap.addEventListener("touchcancel", endDepTouch);
+
+      depositSliderEl.addEventListener("input", function() {
+        if (!activeDepositItem || depTouching) return;
+        var depMax = getActiveDepositMax();
+        var raw = parseInt(depositSliderEl.value, 10) || DEPOSIT_MIN;
+        var stepped = Math.min(depMax, Math.max(DEPOSIT_MIN, Math.round(raw / DEPOSIT_STEP) * DEPOSIT_STEP));
+        if (iceDeposit[activeDepositItem] !== stepped) {
+          iceDeposit[activeDepositItem] = stepped;
+          updateDepositModalUI(false);
+        }
+      });
     })();
 
     // ===== วาดรายการหลัก =====
@@ -1398,40 +1396,38 @@
           if (changed && !silent) playIceSound("tick");
         }
 
-        var activePointerId = null;
-        var dragging = false;
+        // ใช้ touchstart/touchmove/touchend แบบเดียวกับ .ref-carousel ของจดแกง
+        var isTouching = false;
 
-        slider.addEventListener("pointerdown", function(e) {
-          unlockIceAudioNow();
-          var currentVal = iceQty[name] || 0;
-          if (!isNearThumb(slider, e.clientX, currentVal, minVal, maxVal)) {
-            e.preventDefault();
-            return;
-          }
+        sliderWrap.addEventListener("touchstart", function(e) {
+          if (e.touches.length !== 1) return;
           e.preventDefault();
-          activePointerId = e.pointerId;
-          dragging = true;
+          unlockIceAudioNow();
+          isTouching = true;
           slider.classList.add("is-dragging");
           if (navigator.vibrate) navigator.vibrate(12);
-          if (slider.setPointerCapture) {
-            try { slider.setPointerCapture(e.pointerId); } catch (err) {}
-          }
-        });
+          applyVal(calcSliderValue(slider, e.touches[0].clientX, minVal, maxVal, ICE_SLIDER_STEP), false);
+        }, { passive: false });
 
-        slider.addEventListener("pointermove", function(e) {
-          if (!dragging || e.pointerId !== activePointerId) return;
+        sliderWrap.addEventListener("touchmove", function(e) {
+          if (!isTouching || e.touches.length !== 1) return;
           e.preventDefault();
-          applyVal(calcSliderValue(slider, e.clientX, minVal, maxVal, ICE_SLIDER_STEP), false);
-        });
+          applyVal(calcSliderValue(slider, e.touches[0].clientX, minVal, maxVal, ICE_SLIDER_STEP), false);
+        }, { passive: false });
 
-        function endDrag(e) {
-          if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
-          dragging = false;
-          activePointerId = null;
+        function endTouch() {
+          isTouching = false;
           slider.classList.remove("is-dragging");
         }
-        slider.addEventListener("pointerup", endDrag);
-        slider.addEventListener("pointercancel", endDrag);
+        sliderWrap.addEventListener("touchend", endTouch);
+        sliderWrap.addEventListener("touchcancel", endTouch);
+
+        slider.addEventListener("input", function() {
+          if (isTouching) return;
+          var raw = parseInt(slider.value, 10) || minVal;
+          var stepped = Math.min(maxVal, Math.max(minVal, Math.round(raw / ICE_SLIDER_STEP) * ICE_SLIDER_STEP));
+          applyVal(stepped, false);
+        });
 
         minusBtn.addEventListener("click", function() {
           unlockIceAudioNow();
