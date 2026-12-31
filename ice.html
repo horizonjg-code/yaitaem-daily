@@ -1689,6 +1689,40 @@
       }
     });
 
+    // ===== รีเซ็ตกลับหน้า index.html เมื่อพับแอปหรือเปิดค้างไว้เกิน 30 นาที =====
+    var hiddenSinceAt = 0;
+    var lastUserInteractionAt = Date.now();
+    var IDLE_REDIRECT_MS = 30 * 60 * 1000;
+
+    function goBackToIndexFresh() {
+      window.location.replace("index.html?v=" + Date.now());
+    }
+
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden) {
+        hiddenSinceAt = Date.now();
+      } else {
+        var sleptMs = hiddenSinceAt > 0 ? (Date.now() - hiddenSinceAt) : 0;
+        hiddenSinceAt = 0;
+        if (sleptMs >= IDLE_REDIRECT_MS) {
+          goBackToIndexFresh();
+        }
+      }
+    });
+
+    function resetIceIdleTimer() {
+      lastUserInteractionAt = Date.now();
+    }
+    document.addEventListener("touchstart", resetIceIdleTimer, { passive: true });
+    document.addEventListener("touchmove", resetIceIdleTimer, { passive: true });
+    document.addEventListener("click", resetIceIdleTimer, { passive: true });
+
+    setInterval(function() {
+      if (!document.hidden && (Date.now() - lastUserInteractionAt) >= IDLE_REDIRECT_MS) {
+        goBackToIndexFresh();
+      }
+    }, 60000);
+
     var thaiDate = getOrderDate().toLocaleDateString("th-TH", {
       weekday: "long",
       day: "numeric",
