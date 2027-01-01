@@ -430,7 +430,7 @@
     .pattern-pad-area.is-error .pattern-node-btn.is-active { background: #ef4444; border-color: #b91c1c; box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.2); }
     .pattern-error-msg { display: none; margin-top: 8px; font-size: 13px; font-weight: 700; color: #dc2626; text-align: center; }
 
-    /* ตั้งค่ารายชื่อเมนู (กดค้างสไตล์ iOS) */
+    /* ตั้งค่ารายชื่อเมนู (โหมดแก้ไขสไตล์ iOS) */
     .settings-modal-card { max-width: 500px; }
     .settings-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
     .settings-tab-btn {
@@ -452,28 +452,109 @@
       font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 0 14px;
       border-radius: 10px; border: none; background: var(--accent-dark); color: #fff; cursor: pointer; white-space: nowrap;
     }
+    .settings-edit-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      flex-shrink: 0;
+    }
+    .settings-edit-bar.show { display: flex; }
+    .btn-done-edit {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-dark);
+      color: #fff;
+      cursor: pointer;
+    }
     .settings-list-wrap {
-      overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; min-height: 180px;
-      max-height: 46vh; display: flex; flex-direction: column; gap: 6px; padding-right: 2px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      min-height: 180px;
+      max-height: 46vh;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 8px;
+      padding: 10px 8px 6px 4px;
+      align-content: start;
     }
     .settings-menu-row {
-      display: flex; align-items: center; gap: 6px; background: #f8faf9;
-      border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px;
-      transition: transform 0.12s ease, background 0.12s ease;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 50px;
+      background: #f8faf9;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
     }
     .settings-menu-row.is-holding {
       background: var(--accent-soft);
       border-color: var(--accent-dark);
-      transform: scale(0.985);
+      transform: scale(0.96);
+    }
+    .settings-list-wrap.is-edit-mode .settings-menu-row {
+      background: #ffffff;
+      border-color: #9cc2aa;
+      animation: iosJiggle 0.34s ease-in-out infinite alternate;
+    }
+    .settings-list-wrap.is-edit-mode .settings-menu-row:nth-child(2n) {
+      animation-delay: -0.17s;
+    }
+    @keyframes iosJiggle {
+      from { transform: rotate(-1.1deg); }
+      to { transform: rotate(1.1deg); }
     }
     .settings-row-label {
-      flex: 1; min-width: 0; font-size: 15px; font-weight: 600;
-      color: var(--text-primary); padding: 7px 2px;
-      word-break: keep-all; overflow-wrap: break-word;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-height: 1.25;
     }
-    .settings-row-hint {
-      font-size: 11px; font-weight: 600; color: #8fa196;
-      white-space: nowrap; flex-shrink: 0;
+    .ios-minus-badge {
+      display: none;
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid #e2e8e4;
+      background: rgba(241, 245, 243, 0.96);
+      color: #dc2626;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0 0 2px 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      z-index: 3;
+    }
+    .settings-list-wrap.is-edit-mode .ios-minus-badge {
+      display: inline-flex;
+    }
+    .ios-minus-badge:active {
+      background: #fecaca;
+      transform: scale(0.9);
     }
     .ios-action-btn {
       width: 100%; font-family: inherit; font-size: 15.5px; font-weight: 700;
@@ -481,10 +562,8 @@
       background: #f8faf9; color: var(--text-primary); cursor: pointer;
       margin-bottom: 8px; touch-action: manipulation;
     }
+    .ios-action-btn:last-child { margin-bottom: 0; }
     .ios-action-btn:active { transform: scale(0.98); }
-    .ios-action-btn.danger {
-      background: #fef2f2; border-color: #fecaca; color: #dc2626; margin-bottom: 0;
-    }
     .btn-save-settings {
       width: 100%; margin-top: 10px; font-family: inherit; font-size: 15.5px; font-weight: 800;
       padding: 13px 16px; border-radius: var(--radius-md); border: none;
@@ -710,7 +789,7 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัปตั้งค่า (ปิดได้เฉพาะปุ่มปิด) -->
+  <!-- ป๊อปอัปตั้งค่า (ปิดเฉพาะปุ่มปิด + โหมดแก้ไขกดค้างสไตล์ iOS) -->
   <div class="modal-backdrop" id="currySettingsModal">
     <div class="modal-card settings-modal-card">
       <div class="modal-header">
@@ -732,13 +811,18 @@
         <input type="text" class="settings-input" id="settings-search-input" placeholder="ค้นหาชื่อเมนู..." autocomplete="off" />
       </div>
 
+      <div class="settings-edit-bar" id="settings-edit-bar">
+        <span>แตะชื่อเพื่อแก้/ย้าย • กด − เพื่อลบ</span>
+        <button type="button" class="btn-done-edit" id="btn-done-edit">เสร็จสิ้น</button>
+      </div>
+
       <div class="settings-list-wrap" id="settings-list-wrap"></div>
 
       <button type="button" class="btn-save-settings" id="btn-save-settings" disabled>บันทึกแล้ว</button>
     </div>
   </div>
 
-  <!-- เมนูลอยสไตล์ iOS เมื่อกดค้างชื่อเมนูในตั้งค่า -->
+  <!-- เมนูลอยเปลี่ยนชื่อ / ย้ายหมวด เมื่อแตะการ์ดในโหมดแก้ไข -->
   <div class="modal-backdrop" id="itemActionModal" style="z-index: 10000;">
     <div class="modal-card" style="max-width: 320px;">
       <div class="modal-header">
@@ -748,7 +832,6 @@
       <div id="itemActionMenu">
         <button type="button" class="ios-action-btn" id="btn-action-rename">เปลี่ยนชื่อ</button>
         <button type="button" class="ios-action-btn" id="btn-action-move">ย้ายหมวด</button>
-        <button type="button" class="ios-action-btn danger" id="btn-action-delete">ลบรายการนี้</button>
       </div>
       <div id="itemActionRenameBox" style="display:none;">
         <input type="text" class="settings-input" id="itemActionRenameInput" style="width:100%; margin-bottom:10px;" autocomplete="off" />
@@ -1130,12 +1213,13 @@
     document.getElementById("btn-close-pattern").addEventListener("click", closePatternModal);
     patternModal.addEventListener("click", function(e) { if (e.target === patternModal) closePatternModal(); });
 
-    // ===== หน้าต่างตั้งค่าแก้ไขชื่อแกง / ขนมหวาน (ปิดเฉพาะปุ่มปิด + กดค้างสไตล์ iOS) =====
+    // ===== หน้าต่างตั้งค่าแก้ไขชื่อแกง / ขนมหวาน (ปิดเฉพาะปุ่มปิด + โหมดแก้ไขกดค้างสไตล์ iOS) =====
     var settingsModal = document.getElementById("currySettingsModal");
     var settingsTab = "savory";
     var draftSavory = [];
     var draftSweet = [];
     var settingsDirty = false;
+    var isSettingsEditMode = false;
     var saveSettingsBtn = document.getElementById("btn-save-settings");
     var settingsSearchInput = document.getElementById("settings-search-input");
     var settingsNewInput = document.getElementById("settings-new-input");
@@ -1146,17 +1230,29 @@
       saveSettingsBtn.textContent = flag ? "บันทึกและซิงก์" : "บันทึกแล้ว";
     }
 
+    function setSettingsEditMode(on) {
+      isSettingsEditMode = Boolean(on);
+      document.getElementById("settings-edit-bar").classList.toggle("show", isSettingsEditMode);
+      document.getElementById("settings-list-wrap").classList.toggle("is-edit-mode", isSettingsEditMode);
+    }
+
+    document.getElementById("btn-done-edit").addEventListener("click", function() {
+      setSettingsEditMode(false);
+    });
+
     function openSettingsModal() {
       draftSavory = baseSavoryItems.slice();
       draftSweet = baseSweetItems.slice();
       settingsSearchInput.value = "";
       settingsNewInput.value = "";
       setSettingsDirty(false);
+      setSettingsEditMode(false);
       renderSettingsList();
       settingsModal.classList.add("is-visible");
       document.body.classList.add("modal-open");
     }
     function closeSettingsModal() {
+      setSettingsEditMode(false);
       settingsModal.classList.remove("is-visible");
       document.body.classList.remove("modal-open");
     }
@@ -1166,12 +1262,14 @@
       settingsTab = "savory";
       this.classList.add("is-active");
       document.getElementById("tab-sweet").classList.remove("is-active");
+      setSettingsEditMode(false);
       renderSettingsList();
     });
     document.getElementById("tab-sweet").addEventListener("click", function() {
       settingsTab = "sweet";
       this.classList.add("is-active");
       document.getElementById("tab-savory").classList.remove("is-active");
+      setSettingsEditMode(false);
       renderSettingsList();
     });
     settingsSearchInput.addEventListener("input", renderSettingsList);
@@ -1191,7 +1289,7 @@
       renderSettingsList();
     });
 
-    // ===== เมนูลอยสไตล์ iOS เมื่อกดค้างที่ชื่อเมนู =====
+    // ===== เมนูลอยเปลี่ยนชื่อ / ย้ายหมวด เมื่อแตะการ์ดในโหมดแก้ไข =====
     var itemActionModal = document.getElementById("itemActionModal");
     var itemActionMenu = document.getElementById("itemActionMenu");
     var itemActionRenameBox = document.getElementById("itemActionRenameBox");
@@ -1252,18 +1350,11 @@
       closeItemActionModal();
       renderSettingsList();
     });
-    document.getElementById("btn-action-delete").addEventListener("click", function() {
-      if (!activeEditTarget) return;
-      activeEditTarget.list.splice(activeEditTarget.idx, 1);
-      setSettingsDirty(true);
-      playDailySound("delete");
-      closeItemActionModal();
-      renderSettingsList();
-    });
 
     function renderSettingsList() {
       var wrap = document.getElementById("settings-list-wrap");
       wrap.innerHTML = "";
+      wrap.classList.toggle("is-edit-mode", isSettingsEditMode);
       var q = settingsSearchInput.value.trim().toLowerCase();
       var list = settingsTab === "sweet" ? draftSweet : draftSavory;
       var filteredCount = 0;
@@ -1276,34 +1367,48 @@
         row.className = "settings-menu-row";
         row.style.touchAction = "pan-y";
 
+        var minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "ios-minus-badge";
+        minusBtn.textContent = "−";
+        minusBtn.setAttribute("aria-label", "ลบ " + name);
+        minusBtn.addEventListener("click", function(e) {
+          e.stopPropagation();
+          list.splice(idx, 1);
+          setSettingsDirty(true);
+          playDailySound("delete");
+          renderSettingsList();
+        });
+
         var label = document.createElement("div");
         label.className = "settings-row-label";
         label.textContent = name;
 
-        var hint = document.createElement("span");
-        hint.className = "settings-row-hint";
-        hint.textContent = "กดค้างเพื่อแก้";
-
+        row.appendChild(minusBtn);
         row.appendChild(label);
-        row.appendChild(hint);
 
-        var holdTimer = null, startX = 0, startY = 0;
+        var holdTimer = null, startX = 0, startY = 0, didHold = false;
         function cancelHold() {
           if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
           row.classList.remove("is-holding");
         }
+
         row.addEventListener("pointerdown", function(e) {
+          if (e.target === minusBtn) return;
+          if (isSettingsEditMode) return;
           if (e.button && e.button !== 0) return;
           cancelHold();
+          didHold = false;
           startX = e.clientX;
           startY = e.clientY;
           row.classList.add("is-holding");
           holdTimer = setTimeout(function() {
             holdTimer = null;
+            didHold = true;
             row.classList.remove("is-holding");
             if (navigator.vibrate) navigator.vibrate(25);
             playDailySound("select");
-            openItemActionModal(list, idx);
+            setSettingsEditMode(true);
           }, 420);
         });
         row.addEventListener("pointermove", function(e) {
@@ -1316,14 +1421,23 @@
         row.addEventListener("contextmenu", function(e) {
           e.preventDefault();
           cancelHold();
-          openItemActionModal(list, idx);
+          if (!isSettingsEditMode) setSettingsEditMode(true);
+        });
+
+        row.addEventListener("click", function(e) {
+          if (e.target === minusBtn) return;
+          if (didHold) { didHold = false; return; }
+          if (isSettingsEditMode) {
+            playDailySound("select");
+            openItemActionModal(list, idx);
+          }
         });
 
         wrap.appendChild(row);
       });
 
       if (filteredCount === 0) {
-        wrap.innerHTML = '<div class="empty-msg">ไม่พบรายชื่อที่ค้นหา</div>';
+        wrap.innerHTML = '<div class="empty-msg" style="grid-column:1/-1;">ไม่พบรายชื่อที่ค้นหา</div>';
       }
     }
 
@@ -1333,6 +1447,7 @@
       rebuildBaseSets();
       saveMenusCache();
       setSettingsDirty(false);
+      setSettingsEditMode(false);
       playDailySound("saved");
       renderAll();
       syncMenusToSheet(buildMenuPayloadArray(), false);
@@ -1710,7 +1825,6 @@
         col.appendChild(nameSpan);
         left.appendChild(num); left.appendChild(col); top.appendChild(left); li.appendChild(top);
 
-        // แถวปุ่ม ราคา / ลบ (ซ่อนอัตโนมัติตอนจับภาพส่ง LINE)
         var actions = document.createElement("div"); actions.className = "cap-action-row";
         var pBtn = document.createElement("button"); pBtn.type = "button";
         pBtn.className = "cap-mini-btn" + (itemPrices[item] ? " has-val" : "");
