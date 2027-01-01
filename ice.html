@@ -586,15 +586,6 @@
       border-bottom: 1px solid #e0f2fe;
     }
 
-    .capture-list li.is-empty-row .cap-num {
-      background: #cbd5e1;
-      color: #475569;
-    }
-
-    .capture-list li.is-empty-row .cap-name {
-      color: #64748b;
-    }
-
     .cap-item-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .cap-num {
@@ -638,14 +629,6 @@
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-    }
-
-    .cap-ice-qty.is-none {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #64748b;
-      background: #f1f5f9;
-      padding: 3px 10px;
     }
 
     .ice-total-bar {
@@ -1466,6 +1449,7 @@
         var showError = hasTriedSave && !hasValue;
 
         var card = document.createElement("div");
+        card.setAttribute("data-item-name", name);
         card.className = "ice-item-card" +
           (hasValue ? " has-qty" : "") +
           (showError ? " is-missing" : "");
@@ -1565,7 +1549,7 @@
       var summaryEl = document.getElementById("ice-missing-summary");
       if (summaryEl) {
         if (hasTriedSave && missingNames.length > 0) {
-          summaryEl.textContent = "ยังไม่ได้ใส่: " + missingNames.join(", ");
+          summaryEl.textContent = "กรุณาใส่ให้ครบก่อนบันทึก: " + missingNames.join(", ");
           summaryEl.classList.add("is-visible");
         } else {
           summaryEl.textContent = "";
@@ -1578,31 +1562,33 @@
       var body = document.getElementById("ice-card-body");
       body.innerHTML = "";
 
-      var activeCount = ICE_ITEMS.filter(function(item) {
+      var activeItems = ICE_ITEMS.filter(function(item) {
         var q = iceQty[item.name] || 0;
         var dep = item.allowDeposit ? (iceDeposit[item.name] || 0) : 0;
         return (q + dep) > 0;
-      }).length;
+      });
+
+      if (activeItems.length === 0) {
+        body.innerHTML = '<div class="empty-msg">กดค้างที่แถบตัวเลข หรือกดปุ่ม + ด้านบนได้เลย</div>';
+        return;
+      }
 
       var totalBags = 0;
       var title = document.createElement("div");
       title.className = "capture-group-title";
-      title.innerHTML = '<span>รายการน้ำแข็ง</span><span class="cap-group-count">สั่ง ' + activeCount + ' จาก ' + ICE_ITEMS.length + ' อย่าง</span>';
+      title.innerHTML = '<span>รายการน้ำแข็ง</span><span class="cap-group-count">' + activeItems.length + ' อย่าง</span>';
 
       var ul = document.createElement("ul");
       ul.className = "capture-list";
 
-      ICE_ITEMS.forEach(function(item, idx) {
+      activeItems.forEach(function(item, idx) {
         var name = item.name;
         var base = iceQty[name] || 0;
         var dep = item.allowDeposit ? (iceDeposit[name] || 0) : 0;
         var sum = base + dep;
-        var isEmpty = sum === 0;
         totalBags += sum;
 
         var li = document.createElement("li");
-        if (isEmpty) li.className = "is-empty-row";
-
         var left = document.createElement("div");
         left.className = "cap-item-left";
 
@@ -1629,8 +1615,8 @@
         left.appendChild(nameCol);
 
         var qtyBadge = document.createElement("span");
-        qtyBadge.className = "cap-ice-qty" + (isEmpty ? " is-none" : "");
-        qtyBadge.textContent = isEmpty ? "วันนี้ไม่มีการสั่งรายการนี้" : (sum + " ถุง");
+        qtyBadge.className = "cap-ice-qty";
+        qtyBadge.textContent = sum + " ถุง";
 
         li.appendChild(left);
         li.appendChild(qtyBadge);
@@ -1671,17 +1657,15 @@
       var total = big + small + fine + coarse;
 
       var missingNames = getMissingItemNames();
-      if (total === 0) {
-        hasTriedSave = true;
-        renderIceControls();
-        showToast("กรุณาเลือกจำนวนน้ำแข็งก่อนบันทึกภาพ");
-        return;
-      }
-
       if (missingNames.length > 0) {
         hasTriedSave = true;
         renderIceControls();
+        var firstMissingEl = document.querySelector('.ice-item-card.is-missing');
+        if (firstMissingEl && typeof firstMissingEl.scrollIntoView === "function") {
+          firstMissingEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
         showToast("ยังไม่ได้ใส่: " + missingNames.join(", "));
+        return;
       }
 
       var dateKey = getLocalDateKey();
