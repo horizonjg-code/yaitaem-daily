@@ -166,7 +166,7 @@
       background: #f8fbfe;
       border: 1.5px solid var(--ice-border);
       border-radius: var(--radius-md);
-      padding: 13px 12px 14px;
+      padding: 12px 12px 12px;
       margin-bottom: 10px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -184,7 +184,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .ice-item-name-wrap {
@@ -286,91 +286,113 @@
       color: #475569;
     }
 
-    /* ===== ปุ่มตัวเลขวงกลมเลือกจำนวน (5 ปุ่มใหญ่ กดค้าง 0.3 วิ) ===== */
-    .ice-circle-grid {
+    /* ===== แถบแคปซูลแบ่งช่อง (Segmented Bar) กดค้าง 0.3 วิ ===== */
+    .ice-seg-bar {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 2px;
+      align-items: stretch;
+      background: #eaf3fa;
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
       touch-action: pan-y;
     }
 
-    .ice-circle-grid.is-deposit-grid {
-      justify-content: center;
-      gap: 10px;
-      padding: 4px 0 2px;
+    .ice-seg-bar.is-deposit-bar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
 
-    .ice-num-circle {
+    .ice-seg-bar.is-deposit-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ice-seg-btn {
       position: relative;
       overflow: hidden;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: 1.5px solid var(--ice-border);
-      background: #ffffff;
-      color: var(--ice-dark);
+      flex: 1 1 0;
+      min-width: 0;
+      height: 40px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #0c4a6e;
       font-family: inherit;
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 15px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
+      padding: 0 4px;
       touch-action: pan-y;
-      transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .ice-num-circle .hold-fill {
+    .ice-seg-bar.is-deposit-bar .ice-seg-btn {
+      flex: 1 0 36px;
+      font-size: 14px;
+    }
+
+    .ice-seg-btn + .ice-seg-btn::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 9px;
+      bottom: 9px;
+      width: 1px;
+      background: rgba(12, 74, 110, 0.12);
+      pointer-events: none;
+    }
+
+    .ice-seg-btn.is-active::before,
+    .ice-seg-btn.is-active + .ice-seg-btn::before {
+      opacity: 0;
+    }
+
+    .ice-seg-btn .hold-fill {
       position: absolute;
       inset: 0;
-      border-radius: 50%;
-      background: rgba(2, 132, 199, 0.25);
-      transform: scale(0);
+      border-radius: 9px;
+      background: rgba(2, 132, 199, 0.22);
+      transform: scaleX(0);
+      transform-origin: center center;
       opacity: 0;
       pointer-events: none;
     }
 
-    .ice-num-circle.is-holding {
-      transform: scale(0.92);
-      border-color: var(--ice);
-    }
-
-    .ice-num-circle.is-holding .hold-fill {
+    .ice-seg-btn.is-holding .hold-fill {
       opacity: 1;
-      transform: scale(1);
+      transform: scaleX(1);
       transition: transform 0.3s linear, opacity 0.08s ease;
     }
 
-    .ice-num-circle .num-label {
+    .ice-seg-btn .seg-label {
       position: relative;
       z-index: 1;
       line-height: 1;
     }
 
-    .ice-num-circle.is-active {
+    .ice-seg-btn.is-active {
       background: var(--ice);
-      border-color: var(--ice);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
     }
 
-    .ice-num-circle.is-active .hold-fill {
+    .ice-seg-btn.is-active .hold-fill {
       background: rgba(255, 255, 255, 0.28);
     }
 
-    @keyframes circlePopPulse {
-      0% { transform: scale(0.94); box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.5); }
-      55% { transform: scale(1.09); box-shadow: 0 0 0 8px rgba(2, 132, 199, 0); }
-      100% { transform: scale(1); box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3); }
+    @keyframes segPopPulse {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.45); }
+      55% { transform: scale(1.03); box-shadow: 0 0 0 5px rgba(2, 132, 199, 0); }
+      100% { transform: scale(1); box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28); }
     }
 
-    .ice-num-circle.is-just-selected {
-      animation: circlePopPulse 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    .ice-seg-btn.is-just-selected {
+      animation: segPopPulse 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
     }
 
     .ice-hold-hint {
@@ -757,14 +779,6 @@
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 359px) {
-      .ice-num-circle {
-        width: 48px;
-        height: 48px;
-        font-size: 15px;
-      }
-    }
   </style>
 </head>
 <body>
@@ -794,7 +808,7 @@
 
   <div class="card">
     <div id="ice-controls-list"></div>
-    <div class="ice-hold-hint">กดค้างที่ปุ่มตัวเลขสั้นๆ เพื่อเลือกจำนวน</div>
+    <div class="ice-hold-hint">กดค้างที่ตัวเลขสั้นๆ เพื่อเลือกจำนวน</div>
   </div>
 
   <div class="preview-wrap">
@@ -806,7 +820,7 @@
           <div class="capture-date" id="ice-card-date"></div>
         </div>
         <div id="ice-card-body">
-          <div class="empty-msg">กดค้างปุ่มตัวเลขวงกลม หรือกดปุ่ม + ด้านบนได้เลย</div>
+          <div class="empty-msg">กดค้างที่แถบตัวเลข หรือกดปุ่ม + ด้านบนได้เลย</div>
         </div>
       </div>
     </div>
@@ -826,7 +840,7 @@
         <h3 class="deposit-modal-title" id="deposit-modal-title">+ ฝากหลอดใหญ่</h3>
         <button type="button" class="btn-mini-pill" id="btn-close-deposit">ปิด</button>
       </div>
-      <div class="ice-item-top" style="margin-bottom: 14px;">
+      <div class="ice-item-top" style="margin-bottom: 12px;">
         <div class="ice-item-name">ยอดฝากเพิ่ม</div>
         <div class="ice-stepper">
           <button type="button" class="ice-step-btn" id="deposit-minus-btn">−</button>
@@ -835,8 +849,8 @@
           <span class="ice-unit-label">ถุง</span>
         </div>
       </div>
-      <div class="ice-circle-grid is-deposit-grid" id="deposit-circle-grid"></div>
-      <div class="ice-hold-hint">กดค้างที่ปุ่มตัวเลขสั้นๆ เพื่อเลือกยอดฝาก</div>
+      <div class="ice-seg-bar is-deposit-bar" id="deposit-seg-bar"></div>
+      <div class="ice-hold-hint">กดค้างที่ตัวเลขสั้นๆ เพื่อเลือกยอดฝาก</div>
       <div class="deposit-modal-actions">
         <button type="button" class="action-btn clear" id="btn-deposit-clear">ล้างจำนวน</button>
         <button type="button" class="action-btn save" id="btn-deposit-confirm">ตกลง</button>
@@ -876,7 +890,7 @@
     var iceQty = { "หลอดใหญ่": 0, "หลอดเล็ก": 0, "บดละเอียด": 0, "บดหยาบ": 0 };
     var iceDeposit = { "หลอดใหญ่": 0, "หลอดเล็ก": 0 };
     var activeDepositItem = null;
-    var lastPopTarget = null; // จำปุ่มที่เพิ่งกดเลือกเพื่อเล่นเอฟเฟกต์เด้งหลัง re-render
+    var lastPopTarget = null;
 
     function getActiveDepositMax() {
       var found = ICE_ITEMS.find(function(it) { return it.name === activeDepositItem; });
@@ -1218,11 +1232,11 @@
       if (e.target === historyBackdrop) closeHistoryModal();
     });
 
-    // ===== สร้างปุ่มตัวเลขวงกลมแบบกดค้าง 0.3 วินาที =====
-    function createCircleNumButton(val, isActive, justSelected, onSelect) {
+    // ===== สร้างช่องตัวเลขในแถบแคปซูล (กดค้าง 0.3 วินาที) =====
+    function createSegmentButton(val, isActive, justSelected, onSelect) {
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "ice-num-circle" +
+      btn.className = "ice-seg-btn" +
         (isActive ? " is-active" : "") +
         (justSelected ? " is-just-selected" : "");
       btn.setAttribute("aria-label", String(val) + " ถุง");
@@ -1230,7 +1244,7 @@
       var fill = document.createElement("span");
       fill.className = "hold-fill";
       var label = document.createElement("span");
-      label.className = "num-label";
+      label.className = "seg-label";
       label.textContent = String(val);
 
       btn.appendChild(fill);
@@ -1301,17 +1315,17 @@
     var depositBackdrop = document.getElementById("deposit-modal-backdrop");
     var depositTitleEl = document.getElementById("deposit-modal-title");
     var depositInputEl = document.getElementById("deposit-qty-input");
-    var depositCircleGrid = document.getElementById("deposit-circle-grid");
+    var depositSegBar = document.getElementById("deposit-seg-bar");
 
-    function renderDepositCircles() {
+    function renderDepositSegments() {
       if (!activeDepositItem) return;
       var depMax = getActiveDepositMax();
       var currentDep = iceDeposit[activeDepositItem] || 0;
-      depositCircleGrid.innerHTML = "";
+      depositSegBar.innerHTML = "";
 
       for (var v = DEPOSIT_START; v <= depMax; v += DEPOSIT_STEP) {
         var isPop = Boolean(lastPopTarget && lastPopTarget.scope === "deposit" && lastPopTarget.name === activeDepositItem && lastPopTarget.val === v);
-        var btn = createCircleNumButton(v, currentDep === v, isPop, function(selectedVal) {
+        var btn = createSegmentButton(v, currentDep === v, isPop, function(selectedVal) {
           if (!activeDepositItem) return;
           iceDeposit[activeDepositItem] = selectedVal;
           lastPopTarget = { scope: "deposit", name: activeDepositItem, val: selectedVal };
@@ -1319,7 +1333,7 @@
           updateDepositModalUI(true);
           lastPopTarget = null;
         });
-        depositCircleGrid.appendChild(btn);
+        depositSegBar.appendChild(btn);
       }
     }
 
@@ -1327,7 +1341,7 @@
       if (!activeDepositItem) return;
       var dep = iceDeposit[activeDepositItem] || 0;
       depositInputEl.value = String(dep);
-      renderDepositCircles();
+      renderDepositSegments();
       renderIceAll();
       if (!silent) playIceSound("tick");
     }
@@ -1478,22 +1492,22 @@
         top.appendChild(stepper);
         card.appendChild(top);
 
-        var circleGrid = document.createElement("div");
-        circleGrid.className = "ice-circle-grid";
+        var segBar = document.createElement("div");
+        segBar.className = "ice-seg-bar";
 
         item.presets.forEach(function(presetVal) {
           var isPop = Boolean(lastPopTarget && lastPopTarget.scope === "main" && lastPopTarget.name === name && lastPopTarget.val === presetVal);
-          var btn = createCircleNumButton(presetVal, qty === presetVal, isPop, function(selectedVal) {
+          var btn = createSegmentButton(presetVal, qty === presetVal, isPop, function(selectedVal) {
             iceQty[name] = selectedVal;
             lastPopTarget = { scope: "main", name: name, val: selectedVal };
             playIceSound("tick");
             renderIceAll();
             lastPopTarget = null;
           });
-          circleGrid.appendChild(btn);
+          segBar.appendChild(btn);
         });
 
-        card.appendChild(circleGrid);
+        card.appendChild(segBar);
         listEl.appendChild(card);
       });
     }
@@ -1509,7 +1523,7 @@
       });
 
       if (activeItems.length === 0) {
-        body.innerHTML = '<div class="empty-msg">กดค้างปุ่มตัวเลขวงกลม หรือกดปุ่ม + ด้านบนได้เลย</div>';
+        body.innerHTML = '<div class="empty-msg">กดค้างที่แถบตัวเลข หรือกดปุ่ม + ด้านบนได้เลย</div>';
         return;
       }
 
