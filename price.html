@@ -21,17 +21,67 @@
     .lens-top {
       position: absolute; top: 0; left: 0; right: 0; z-index: 25;
       padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent); color: #fff;
     }
+    .lens-top-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
     .lens-icon-btn {
       width: 40px; height: 40px; border-radius: 50%; border: none;
       background: rgba(0,0,0,0.35); color: #fff;
       display: inline-flex; align-items: center; justify-content: center;
-      text-decoration: none; cursor: pointer;
+      text-decoration: none; cursor: pointer; flex: 0 0 auto;
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     }
-    .lens-title { font-size: 18px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+    .lens-icon-btn.is-on { background: rgba(245, 158, 11, 0.92); color: #fff; }
+    .lens-title {
+      font-size: 17px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+    }
+
+    /* แถบปุ่มและแจ้งเตือนใต้ Header กล้อง */
+    .lens-notice-stack {
+      position: absolute; top: calc(64px + env(safe-area-inset-top, 0px));
+      left: 0; right: 0; z-index: 28;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 0 12px; pointer-events: none;
+    }
+    .auto-toggle-pill {
+      pointer-events: auto; border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(15, 23, 42, 0.68); color: #e2e8f0;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .auto-toggle-pill .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #94a3b8;
+    }
+    .auto-toggle-pill.is-on {
+      background: rgba(21, 128, 61, 0.88); border-color: #4ade80; color: #fff;
+    }
+    .auto-toggle-pill.is-on .dot { background: #86efac; }
+    .auto-toggle-pill.is-paused {
+      background: rgba(217, 119, 6, 0.9); border-color: #fcd34d; color: #fff;
+    }
+    .auto-toggle-pill.is-paused .dot { background: #fef08a; }
+
+    .no-key-banner {
+      pointer-events: auto; display: none; border: 1px solid #fbbf24;
+      background: rgba(120, 53, 15, 0.9); color: #fef3c7;
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      max-width: 92vw; text-align: center; cursor: pointer;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .no-key-banner.show { display: block; }
+
+    .lens-status {
+      pointer-events: none;
+      background: rgba(0,0,0,0.78); color: #fff;
+      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      display: none; max-width: 90vw; text-align: center;
+    }
+    .lens-status.show { display: block; }
+    .lens-status.warn { background: rgba(217, 119, 6, 0.92); }
+
     .lens-reticle {
       position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%);
       width: min(72vw, 290px); height: min(72vw, 290px); pointer-events: none; z-index: 15;
@@ -48,7 +98,7 @@
       text-align: center; cursor: pointer;
     }
     .lens-controls {
-      position: absolute; bottom: calc(152px + env(safe-area-inset-bottom, 0px));
+      position: absolute; bottom: calc(178px + env(safe-area-inset-bottom, 0px));
       left: 0; right: 0; z-index: 25;
       display: flex; align-items: center; justify-content: center; gap: 44px;
     }
@@ -64,15 +114,6 @@
       box-shadow: 0 4px 18px rgba(0,0,0,0.35); cursor: pointer; transition: transform 0.1s ease;
     }
     .shutter-btn:active { transform: scale(0.92); }
-    .lens-status {
-      position: absolute; top: calc(68px + env(safe-area-inset-top, 0px));
-      left: 50%; transform: translateX(-50%); z-index: 28;
-      background: rgba(0,0,0,0.78); color: #fff;
-      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      display: none; max-width: 90vw; text-align: center;
-    }
-    .lens-status.show { display: block; }
-    .lens-status.warn { background: rgba(217, 119, 6, 0.92); }
 
     /* Live Banner */
     .live-banner {
@@ -86,7 +127,10 @@
     .live-banner.show { display: flex; }
     .live-banner.is-new { border: 1.5px solid #22c55e; }
     .live-banner.is-multi { border: 1.5px solid #f59e0b; background: rgba(120, 53, 15, 0.92); }
-    .live-banner-name { font-size: 15px; font-weight: 800; line-height: 1.25; }
+    .live-banner-name {
+      font-size: 15px; font-weight: 800; line-height: 1.25;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
     .live-banner-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
     .live-banner-price { font-size: 20px; font-weight: 900; color: #fbbf24; white-space: nowrap; }
 
@@ -101,7 +145,7 @@
     .result-price { font-size: 32px; font-weight: 900; color: #d97706; margin: 4px 0 8px; }
     .alt-item {
       background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
-      padding: 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+      padding: 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer;
     }
 
     /* Search Tab */
@@ -109,20 +153,24 @@
       position: sticky; top: 0; z-index: 20;
       background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
       padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       box-shadow: 0 2px 10px rgba(217, 119, 6, 0.25);
     }
-    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
     .back-btn {
       display: inline-flex; align-items: center; gap: 4px; color: #fff; text-decoration: none;
-      font-size: 14px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 10px; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 10px; border: none; cursor: pointer; white-space: nowrap;
     }
-    .app-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .app-title { margin: 0; font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .icon-btn {
       background: rgba(255,255,255,0.2); border: none; color: #fff;
       width: 36px; height: 36px; border-radius: 10px;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 auto;
     }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .icon-btn.is-spinning svg { animation: spin 0.8s linear infinite; }
+
     .tab-pane-standard { display: none; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     .tab-pane-standard.active { display: block; }
     .container { max-width: 600px; margin: 0 auto; padding: 14px; }
@@ -151,7 +199,7 @@
     .item-card {
       position: relative; background: #fff; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04); user-select: none; -webkit-user-select: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
       transition: transform 0.12s ease, background 0.12s ease;
     }
     .item-card.is-holding { background: #fffbeb; transform: scale(0.98); }
@@ -159,22 +207,33 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 10px;
+      gap: 8px;
       border: 1.5px solid #f59e0b;
       background: #fffbeb;
       padding: 12px;
+      user-select: auto;
+      -webkit-user-select: auto;
     }
     .edit-top-row { display: flex; align-items: center; gap: 10px; width: 100%; }
+    .edit-mid-row { display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 38px; }
     .edit-bottom-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 100%; }
 
     .item-info { flex: 1; min-width: 0; }
     .item-id { font-size: 11px; color: #64748b; font-weight: 700; }
-    .item-name { font-size: 15px; font-weight: 700; color: #0f172a; margin: 2px 0 0; }
+    .item-name { font-size: 15px; font-weight: 700; color: #0f172a; margin: 2px 0 0; word-break: break-word; }
+    .item-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
     .item-price { font-size: 18px; font-weight: 800; color: #d97706; white-space: nowrap; }
     .item-price.empty { font-size: 13px; color: #94a3b8; font-weight: 600; }
+    .row-edit-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e2e8f0;
+      background: #f8fafc; color: #475569;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex: 0 0 auto;
+    }
+    .row-edit-btn:active { background: #fef3c7; border-color: #f59e0b; color: #d97706; }
 
     .price-input {
-      width: 96px; padding: 8px; font-size: 16px; font-weight: 700;
+      width: 100px; padding: 8px; font-size: 16px; font-weight: 700;
       text-align: center; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; color: #d97706;
     }
     .price-input::placeholder { font-size: 12px; font-weight: 600; color: #94a3b8; }
@@ -246,14 +305,15 @@
     .toast {
       position: fixed; top: calc(70px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 14px; font-weight: 600; z-index: 80; display: none; white-space: nowrap;
+      font-size: 13.5px; font-weight: 600; z-index: 80; display: none;
+      max-width: 92vw; text-align: center; white-space: normal;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- แท็บ 1: ส่องกล้องเต็มจอ Real-Time -->
+  <!-- แท็บ 1: ส่องกล้องเต็มจอ -->
   <section id="tab-scan" class="active">
     <video id="video" playsinline autoplay muted></video>
     <img id="previewImg" alt="ภาพที่ถ่าย" style="display:none;" />
@@ -261,20 +321,34 @@
       <a href="index.html" class="lens-icon-btn" title="กลับหน้าหลัก">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </a>
-      <span class="lens-title">เช็กราคา (Real-Time)</span>
-      <button class="lens-icon-btn" id="openSettingsBtn" title="ตั้งค่า">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-      </button>
+      <span class="lens-title">เช็กราคา</span>
+      <div class="lens-top-right">
+        <button type="button" class="lens-icon-btn" id="torchBtn" title="เปิด/ปิดไฟฉาย" style="display:none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </button>
+        <button type="button" class="lens-icon-btn" id="openSettingsBtn" title="ตั้งค่า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
     </div>
+
+    <div class="lens-notice-stack">
+      <button type="button" id="autoScanToggleBtn" class="auto-toggle-pill" aria-pressed="false">
+        <span class="dot"></span>
+        <span id="autoScanLabel">Auto-Scan: ปิด</span>
+      </button>
+      <div id="noKeyBanner" class="no-key-banner">ยังไม่ได้ตั้งค่า API Key • แตะฟันเฟืองมุมขวาบน</div>
+      <div id="scanStatus" class="lens-status"></div>
+    </div>
+
     <div class="lens-reticle"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div></div>
     <div id="camPlaceholder">แตะเพื่อเปิดกล้อง</div>
-    <div id="scanStatus" class="lens-status"></div>
     <div class="lens-controls">
       <label class="gallery-circle" title="เลือกรูป">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
         <input type="file" id="fileInput" accept="image/*" style="display:none;" />
       </label>
-      <button class="shutter-btn" id="shutterBtn" title="กดส่องทันที"></button>
+      <button type="button" class="shutter-btn" id="shutterBtn" title="กดส่องทันที"></button>
     </div>
     <div id="liveBanner" class="live-banner"></div>
     <div id="scanResultSheet" class="result-sheet"></div>
@@ -284,43 +358,48 @@
   <section id="tab-search" class="tab-pane-standard">
     <header class="app-header">
       <div class="header-left"><a href="index.html" class="back-btn">← หน้าหลัก</a><h1 class="app-title">ค้นหาสินค้า</h1></div>
-      <button class="icon-btn" id="openSettingsBtn2" title="ตั้งค่า">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-      </button>
+      <div class="header-right">
+        <button type="button" class="icon-btn" id="refreshSheetBtn" title="รีเฟรชข้อมูลจาก Sheet">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        </button>
+        <button type="button" class="icon-btn" id="openSettingsBtn2" title="ตั้งค่า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
     </header>
     <div class="container">
       <div class="search-action-row">
-        <button class="btn btn-green btn-sm" id="openAddBtn" style="flex:1;">+ เพิ่มสินค้า</button>
-        <button class="btn btn-outline btn-sm" id="filterUnpricedBtn" style="flex:1;">ยังไม่ใส่ราคา</button>
+        <button type="button" class="btn btn-green btn-sm" id="openAddBtn" style="flex:1;">+ เพิ่มสินค้า</button>
+        <button type="button" class="btn btn-outline btn-sm" id="filterUnpricedBtn" style="flex:1;">ยังไม่ใส่ราคา</button>
       </div>
 
       <input type="search" id="searchInput" class="search-input" placeholder="ค้นหาชื่อสินค้า เช่น โค้ก, ซีอิ๊ว, เลย์..." />
       <div class="chips" id="catChips"></div>
 
       <div class="edit-bar-banner" id="editBarBanner">
-        <span>แตะชื่อเพื่อแก้ไข • กด − เพื่อลบ</span>
-        <button class="btn btn-green btn-sm" id="doneBannerBtn" style="padding:4px 10px; font-size:12px;">เสร็จสิ้น</button>
+        <span>แตะช่องเพื่อแก้ไข • กด − เพื่อลบ</span>
+        <button type="button" class="btn btn-green btn-sm" id="doneBannerBtn" style="padding:4px 10px; font-size:12px;">เสร็จสิ้น</button>
       </div>
 
       <div id="searchCount" style="font-size:12.5px; color:#64748b; margin-bottom:8px;"></div>
       <div id="searchList"></div>
-      <button class="btn btn-outline" id="loadMoreSearchBtn" style="display:none; margin-top:8px;">แสดงเพิ่มเติม</button>
+      <button type="button" class="btn btn-outline" id="loadMoreSearchBtn" style="display:none; margin-top:8px;">แสดงเพิ่มเติม</button>
     </div>
   </section>
 
   <!-- Pill Nav -->
   <nav class="pill-nav" id="pillNav">
-    <button class="nav-btn active" data-tab="scan">
+    <button type="button" class="nav-btn active" data-tab="scan">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
       <span>ส่องราคา</span>
     </button>
-    <button class="nav-btn" data-tab="search">
+    <button type="button" class="nav-btn" data-tab="search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <span>ค้นหา</span>
     </button>
   </nav>
 
-  <!-- Modal ลากนิ้ว Pattern Lock 3x3 (123568) -->
+  <!-- Modal ลากนิ้ว Pattern Lock 3x3 -->
   <div class="modal-backdrop" id="patternLoginModal">
     <div class="modal pattern-login-box">
       <div class="modal-header">
@@ -343,7 +422,7 @@
           <button type="button" class="pattern-node-btn" data-num="9" tabindex="-1">9</button>
         </div>
       </div>
-      <div id="passErrorMsg" class="pattern-error-msg">รหัสไม่ถูกต้อง ลองลากใหม่ (123568)</div>
+      <div id="passErrorMsg" class="pattern-error-msg">รหัสไม่ถูกต้อง ลองลากใหม่</div>
     </div>
   </div>
 
@@ -360,8 +439,8 @@
       <input type="text" id="modelInput" class="search-input" value="gemini-3.5-flash-lite" />
       <label class="field-label">Google Apps Script URL</label>
       <input type="url" id="sheetUrlInput" class="search-input" />
-      <button class="btn btn-outline btn-sm" id="pushAllToSheetBtn" style="width:100%; margin-bottom:10px;">ส่งข้อมูลทั้งหมดขึ้น Sheet</button>
-      <button class="btn btn-primary" id="saveSettingsBtn">บันทึกการตั้งค่า</button>
+      <button type="button" class="btn btn-outline btn-sm" id="pushAllToSheetBtn" style="width:100%; margin-bottom:10px;">ส่งข้อมูลทั้งหมดขึ้น Sheet</button>
+      <button type="button" class="btn btn-primary" id="saveSettingsBtn">บันทึกการตั้งค่า</button>
     </div>
   </div>
 
@@ -375,13 +454,14 @@
       <label class="field-label">ชื่อสินค้า</label>
       <input type="text" id="newName" class="search-input" placeholder="เช่น น้ำดื่มช้าง 600 มล." />
       <label class="field-label">หมวดหมู่</label>
-      <input type="text" id="newCat" class="search-input" value="ทั่วไป" />
+      <input type="text" id="newCat" class="search-input" list="categoryDatalist" value="ทั่วไป" />
       <label class="field-label">ราคา (บาท)</label>
-      <input type="number" id="newPrice" class="search-input" placeholder="เว้นว่างได้" />
-      <button class="btn btn-green" id="saveAddBtn">เพิ่มสินค้า</button>
+      <input type="number" id="newPrice" class="search-input" inputmode="decimal" min="0" step="any" placeholder="เว้นว่างได้" />
+      <button type="button" class="btn btn-green" id="saveAddBtn">เพิ่มสินค้า</button>
     </div>
   </div>
 
+  <datalist id="categoryDatalist"></datalist>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -394,22 +474,113 @@
     const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
     const PAGE_SIZE = 50;
-    let searchLimit = PAGE_SIZE;
+    const AUTO_SCAN_INTERVAL_MS = 3500;
+    const AUTO_SCAN_IDLE_PAUSE_MS = 60000;
+    const FRAME_DIFF_THRESHOLD = 10;
 
-    function getSheetUrl() { return localStorage.getItem(SHEET_URL_STORE) || DEFAULT_SHEET_URL; }
+    let searchLimit = PAGE_SIZE;
     let products = [];
     let activeCategory = "ทั้งหมด";
     let onlyUnpriced = false;
     let stream = null;
+    let camReqId = 0;
+    let torchTrack = null;
+    let torchOn = false;
+
+    let autoScanEnabled = false; // เริ่มต้นปิดไว้เพื่อประหยัด Token
+    let autoScanPaused = false;
     let autoScanTimer = null;
+    let lastUserActivityAt = Date.now();
+    let lastFrameData = null;
+
     let isAnalyzing = false;
+    let currentAbortController = null;
     let lastMatchedIds = [];
     let editingId = null;
+
+    const diffCanvas = document.createElement("canvas");
+    diffCanvas.width = 32;
+    diffCanvas.height = 32;
+    const diffCtx = diffCanvas.getContext("2d", { willReadFrequently: true });
+
+    const video = document.getElementById("video");
+    const previewImg = document.getElementById("previewImg");
+    const camPlaceholder = document.getElementById("camPlaceholder");
+    const scanResultSheet = document.getElementById("scanResultSheet");
+    const liveBanner = document.getElementById("liveBanner");
+    const noKeyBanner = document.getElementById("noKeyBanner");
+    const torchBtn = document.getElementById("torchBtn");
+    const autoScanToggleBtn = document.getElementById("autoScanToggleBtn");
+    const autoScanLabel = document.getElementById("autoScanLabel");
+    const patternModal = document.getElementById("patternLoginModal");
+    const settingsModal = document.getElementById("settingsModal");
+    const addModal = document.getElementById("addModal");
+    const refreshSheetBtn = document.getElementById("refreshSheetBtn");
+
+    function getSheetUrl() { return localStorage.getItem(SHEET_URL_STORE) || DEFAULT_SHEET_URL; }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizePrice(val) {
+      if (val === "" || val === null || val === undefined) return null;
+      if (typeof val === "string" && val.trim() === "") return null;
+      const num = Number(val);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function normalizeProduct(p) {
+      return {
+        id: String(p?.id ?? "").trim(),
+        name: String(p?.name ?? "").trim(),
+        category: String(p?.category ?? "").trim() || "ทั่วไป",
+        price: normalizePrice(p?.price)
+      };
+    }
+
+    function formatPrice(price, unit = "฿", emptyText = "ยังไม่ใส่ราคา") {
+      const p = normalizePrice(price);
+      if (p === null) return emptyText;
+      return `${p} ${unit}`;
+    }
+
+    function generateProductId() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let rand = "";
+      for (let i = 0; i < 2; i++) {
+        rand += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return "P" + Date.now().toString(36).toUpperCase() + rand;
+    }
+
+    function isAnyModalOpen() {
+      return (
+        patternModal.classList.contains("open") ||
+        settingsModal.classList.contains("open") ||
+        addModal.classList.contains("open")
+      );
+    }
+
+    function isScanTabActive() {
+      return document.getElementById("tab-scan").classList.contains("active");
+    }
 
     function loadData() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) { products = JSON.parse(saved); return; }
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            products = parsed.map(normalizeProduct).filter(p => p.id);
+            return;
+          }
+        }
       } catch (e) {}
       products = [];
       saveData();
@@ -424,7 +595,15 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2100);
+    }
+
+    function notifySave(onlineMsg) {
+      if (!navigator.onLine) {
+        showToast("บันทึกในเครื่องแล้ว แต่ยังไม่ซิงก์เพราะออฟไลน์");
+      } else {
+        showToast(onlineMsg);
+      }
     }
 
     function setScanStatus(msg, isWarn = false) {
@@ -434,50 +613,221 @@
       else { el.textContent = msg; el.classList.add("show"); }
     }
 
+    function updateNoKeyBanner() {
+      const hasKey = Boolean((localStorage.getItem(API_KEY_STORE) || "").trim());
+      noKeyBanner.classList.toggle("show", !hasKey);
+    }
+
     function debounce(fn, ms) {
       let timer;
       return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
     }
 
-    async function syncFromSheet() {
+    function getUniqueCategories() {
+      return [...new Set(products.map(p => p.category || "ทั่วไป").filter(Boolean))];
+    }
+
+    function updateCategoryDatalist() {
+      const dl = document.getElementById("categoryDatalist");
+      if (!dl) return;
+      const cats = getUniqueCategories();
+      if (!cats.includes("ทั่วไป")) cats.unshift("ทั่วไป");
+      dl.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}"></option>`).join("");
+    }
+
+    async function syncFromSheet(isManual = false) {
       const url = getSheetUrl();
-      if (!url) return;
+      if (!url) {
+        if (isManual) showToast("ยังไม่ได้ตั้งค่า Google Apps Script URL");
+        return false;
+      }
+      if (!navigator.onLine) {
+        if (isManual) showToast("ออฟไลน์อยู่ ไม่สามารถรีเฟรชข้อมูลได้");
+        return false;
+      }
+      if (isManual) {
+        refreshSheetBtn.classList.add("is-spinning");
+        refreshSheetBtn.disabled = true;
+        showToast("กำลังดึงข้อมูลจาก Sheet...");
+      }
       try {
-        const res = await fetch(url);
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}_t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (data.ok && Array.isArray(data.products) && data.products.length > 0) {
-          products = data.products;
+        if (data && data.ok && Array.isArray(data.products)) {
+          products = data.products.map(normalizeProduct).filter(p => p.id);
           saveData();
-          if (document.getElementById("tab-search").classList.contains("active")) renderSearch();
+          if (activeCategory !== "ทั้งหมด" && !products.some(p => p.category === activeCategory)) {
+            activeCategory = "ทั้งหมด";
+          }
+          renderCategoryChips();
+          updateCategoryDatalist();
+          if (document.getElementById("tab-search").classList.contains("active")) {
+            renderSearch(false);
+          }
+          if (isManual) showToast(`อัปเดตข้อมูลแล้ว (${products.length} รายการ)`);
+          return true;
         }
-      } catch (e) {}
+        if (isManual) showToast("ดึงข้อมูลจาก Sheet ไม่สำเร็จ");
+        return false;
+      } catch (e) {
+        if (isManual) showToast("รีเฟรชไม่สำเร็จ กรุณาลองใหม่");
+        return false;
+      } finally {
+        if (isManual) {
+          refreshSheetBtn.classList.remove("is-spinning");
+          refreshSheetBtn.disabled = false;
+        }
+      }
     }
 
     function postToSheet(payload) {
       const url = getSheetUrl();
-      if (!url) return;
+      if (!url || !navigator.onLine) return false;
       fetch(url, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify(payload),
-        keepalive: true
+        keepalive: payload.action !== "bulk_init"
       }).catch(() => {});
+      return true;
     }
 
-    // ===== ควบคุมกล้อง (Force Release บน Safari iOS) =====
-    const video = document.getElementById("video");
-    const previewImg = document.getElementById("previewImg");
-    const camPlaceholder = document.getElementById("camPlaceholder");
-    const scanResultSheet = document.getElementById("scanResultSheet");
-    const liveBanner = document.getElementById("liveBanner");
+    // ===== ยกเลิกคำขอ AI ที่ค้างอยู่ =====
+    function cancelOngoingAnalysis() {
+      if (currentAbortController) {
+        try { currentAbortController.abort(); } catch (e) {}
+        currentAbortController = null;
+      }
+      isAnalyzing = false;
+    }
+
+    // ===== ควบคุมไฟฉาย (Torch) =====
+    function updateTorchButton(supported) {
+      torchBtn.style.display = supported ? "inline-flex" : "none";
+      torchBtn.classList.toggle("is-on", supported && torchOn);
+      torchBtn.setAttribute("aria-pressed", String(supported && torchOn));
+    }
+
+    torchBtn.addEventListener("click", async () => {
+      if (!torchTrack) return;
+      const nextState = !torchOn;
+      try {
+        await torchTrack.applyConstraints({ advanced: [{ torch: nextState }] });
+        torchOn = nextState;
+        updateTorchButton(true);
+      } catch (e) {
+        showToast("เปิด/ปิดไฟฉายไม่สำเร็จ");
+      }
+    });
+
+    // ===== Auto-Scan Control & Auto-Pause =====
+    function updateAutoScanUI() {
+      autoScanToggleBtn.classList.toggle("is-on", autoScanEnabled && !autoScanPaused);
+      autoScanToggleBtn.classList.toggle("is-paused", autoScanEnabled && autoScanPaused);
+      autoScanToggleBtn.setAttribute("aria-pressed", String(autoScanEnabled && !autoScanPaused));
+      if (!autoScanEnabled) {
+        autoScanLabel.textContent = "Auto-Scan: ปิด";
+      } else if (autoScanPaused) {
+        autoScanLabel.textContent = "Auto-Scan: พักไว้ (แตะต่อ)";
+      } else {
+        autoScanLabel.textContent = "Auto-Scan: เปิด";
+      }
+    }
 
     function stopAutoScan() {
       if (autoScanTimer) { clearInterval(autoScanTimer); autoScanTimer = null; }
     }
 
-    function stopCamera() {
+    function startAutoScan() {
       stopAutoScan();
+      if (!autoScanEnabled || autoScanPaused) return;
+      autoScanTimer = setInterval(() => {
+        if (!autoScanEnabled || autoScanPaused) {
+          stopAutoScan();
+          return;
+        }
+        if (
+          !isScanTabActive() ||
+          scanResultSheet.classList.contains("show") ||
+          isAnyModalOpen() ||
+          previewImg.style.display === "block" ||
+          video.style.display !== "block" ||
+          !video.videoWidth ||
+          !(localStorage.getItem(API_KEY_STORE) || "").trim()
+        ) return;
+
+        if (Date.now() - lastUserActivityAt >= AUTO_SCAN_IDLE_PAUSE_MS) {
+          autoScanPaused = true;
+          stopAutoScan();
+          updateAutoScanUI();
+          setScanStatus("พัก Auto-Scan ชั่วคราวหลังไม่มีการใช้งาน 60 วิ");
+          return;
+        }
+
+        if (isAnalyzing) return;
+
+        const croppedCanvas = captureReticleCanvas(512);
+        if (!croppedCanvas) return;
+        if (!hasFrameChanged(croppedCanvas)) return;
+
+        analyzeImage(croppedCanvas.toDataURL("image/jpeg", 0.58), true);
+      }, AUTO_SCAN_INTERVAL_MS);
+    }
+
+    autoScanToggleBtn.addEventListener("click", () => {
+      if (!autoScanEnabled) {
+        if (!(localStorage.getItem(API_KEY_STORE) || "").trim()) {
+          showToast("กรุณาตั้งค่า Gemini API Key ก่อนเปิด Auto-Scan");
+          updateNoKeyBanner();
+          return;
+        }
+        autoScanEnabled = true;
+        autoScanPaused = false;
+        lastUserActivityAt = Date.now();
+        lastFrameData = null;
+        setScanStatus("");
+        updateAutoScanUI();
+        startAutoScan();
+      } else if (autoScanPaused) {
+        autoScanPaused = false;
+        lastUserActivityAt = Date.now();
+        lastFrameData = null;
+        setScanStatus("");
+        updateAutoScanUI();
+        startAutoScan();
+      } else {
+        autoScanEnabled = false;
+        autoScanPaused = false;
+        stopAutoScan();
+        cancelOngoingAnalysis();
+        liveBanner.classList.remove("show");
+        setScanStatus("");
+        updateAutoScanUI();
+      }
+    });
+
+    function markUserActivity() {
+      if (isScanTabActive() && autoScanEnabled && !autoScanPaused) {
+        lastUserActivityAt = Date.now();
+      }
+    }
+    ["pointerdown", "touchstart", "keydown"].forEach(evt => {
+      document.getElementById("tab-scan").addEventListener(evt, markUserActivity, { passive: true });
+    });
+
+    // ===== ควบคุมกล้อง (Force Release บน Safari iOS + กันเปิดซ้อน) =====
+    function stopCamera() {
+      camReqId++;
+      stopAutoScan();
+      cancelOngoingAnalysis();
+      torchOn = false;
+      torchTrack = null;
+      updateTorchButton(false);
+      lastFrameData = null;
+
       if (video.srcObject) {
         try {
           video.srcObject.getTracks().forEach(t => { t.stop(); t.enabled = false; });
@@ -498,31 +848,66 @@
     }
 
     async function startCamera() {
-      if (!document.getElementById("tab-scan").classList.contains("active")) return;
+      if (!isScanTabActive() || isAnyModalOpen()) return;
+      updateNoKeyBanner();
+      stopCamera();
+      const myReqId = camReqId;
+      let newStream = null;
       try {
-        stopCamera();
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
-        if (!document.getElementById("tab-scan").classList.contains("active")) {
-          stopCamera();
+        newStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+        if (myReqId !== camReqId || !isScanTabActive() || isAnyModalOpen() || document.hidden) {
+          try { newStream.getTracks().forEach(t => { t.stop(); t.enabled = false; }); } catch (e) {}
           return;
         }
-        video.srcObject = stream;
+        stream = newStream;
+        video.srcObject = newStream;
         await video.play().catch(() => {});
+        if (myReqId !== camReqId || !isScanTabActive() || isAnyModalOpen() || document.hidden) {
+          try { newStream.getTracks().forEach(t => { t.stop(); t.enabled = false; }); } catch (e) {}
+          if (stream === newStream) stream = null;
+          return;
+        }
+        const track = newStream.getVideoTracks()[0];
+        if (track && typeof track.getCapabilities === "function") {
+          try {
+            const caps = track.getCapabilities();
+            if (caps && caps.torch) {
+              torchTrack = track;
+              torchOn = false;
+              updateTorchButton(true);
+            }
+          } catch (e) {}
+        }
         video.style.display = "block";
         previewImg.style.display = "none";
         camPlaceholder.style.display = "none";
         setScanStatus("");
-        startAutoScan();
+        lastFrameData = null;
+        if (autoScanEnabled && !autoScanPaused) {
+          lastUserActivityAt = Date.now();
+          startAutoScan();
+        }
       } catch (err) {
+        if (newStream) {
+          try { newStream.getTracks().forEach(t => { t.stop(); t.enabled = false; }); } catch (e) {}
+        }
+        if (myReqId !== camReqId) return;
         camPlaceholder.style.display = "block";
         camPlaceholder.textContent = "แตะเพื่อเปิดกล้อง หรือกดไอคอนรูปมุมซ้าย";
       }
     }
     camPlaceholder.addEventListener("click", startCamera);
+    noKeyBanner.addEventListener("click", requestSettingsAccess);
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopCamera();
-      else if (document.getElementById("tab-scan").classList.contains("active") && !previewImg.style.display.includes("block")) {
+      if (document.hidden) {
+        stopCamera();
+      } else if (
+        isScanTabActive() &&
+        !isAnyModalOpen() &&
+        previewImg.style.display !== "block" &&
+        !scanResultSheet.classList.contains("show")
+      ) {
         startCamera();
       }
     });
@@ -530,18 +915,21 @@
 
     // ===== แท็บ (ปิดกล้องทันทีเมื่อไปหน้าค้นหา) =====
     function switchTab(tab) {
+      cancelOngoingAnalysis();
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("tab-scan").classList.toggle("active", tab === "scan");
       document.getElementById("tab-search").classList.toggle("active", tab === "search");
       scanResultSheet.classList.remove("show");
       liveBanner.classList.remove("show");
+      setScanStatus("");
       editingId = null;
 
       if (tab === "search") {
         stopCamera();
         searchLimit = PAGE_SIZE;
-        renderSearch();
+        renderSearch(false);
       } else {
+        updateNoKeyBanner();
         startCamera();
       }
     }
@@ -549,19 +937,23 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // ===== หน้าค้นหา (โหมดปกติล็อกราคา • กดค้างเพื่อแก้ชื่อ/ราคา/ลบ แบบ 2 บรรทัด) =====
+    // ===== หน้าค้นหา =====
     function renderCategoryChips() {
-      const cats = ["ทั้งหมด", ...new Set(products.map(p => p.category))];
+      const cats = ["ทั้งหมด", ...getUniqueCategories()];
       const wrap = document.getElementById("catChips");
       wrap.innerHTML = cats.map(c =>
-        `<button class="chip ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
+        `<button type="button" class="chip ${c === activeCategory ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
       ).join("");
       wrap.querySelectorAll(".chip").forEach(ch => {
         ch.addEventListener("click", () => {
+          if (editingId !== null && !saveEditingCard()) return;
           activeCategory = ch.dataset.cat;
           searchLimit = PAGE_SIZE;
           editingId = null;
-          renderSearch();
+          wrap.querySelectorAll(".chip").forEach(b => {
+            b.classList.toggle("active", b.dataset.cat === activeCategory);
+          });
+          renderSearch(false);
         });
       });
     }
@@ -573,16 +965,17 @@
         el.classList.remove("is-holding");
       };
       el.addEventListener("pointerdown", e => {
-        if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
+        if (e.target.closest("input, button")) return;
         if (editingId === itemId) return;
         startX = e.clientX; startY = e.clientY;
         el.classList.add("is-holding");
         holdTimer = setTimeout(() => {
           holdTimer = null;
           el.classList.remove("is-holding");
+          if (editingId !== null && !saveEditingCard()) return;
           if (navigator.vibrate) navigator.vibrate(25);
           editingId = itemId;
-          renderSearch();
+          renderSearch(false);
         }, 420);
       });
       el.addEventListener("pointermove", e => {
@@ -594,52 +987,125 @@
       el.addEventListener("pointerleave", cancel);
     }
 
-    document.getElementById("doneBannerBtn").addEventListener("click", () => {
-      editingId = null; renderSearch();
-    });
+    function saveEditingCard() {
+      if (editingId === null) return true;
+      const item = products.find(x => x.id === editingId);
+      if (!item) { editingId = null; renderSearch(false); return true; }
 
-    function renderSearch() {
-      renderCategoryChips();
+      const card = document.querySelector(".item-card.editing");
+      if (!card) { editingId = null; renderSearch(false); return true; }
+
+      const nameInp = card.querySelector(".name-edit-input");
+      const catInp = card.querySelector(".cat-edit-input");
+      const priceInp = card.querySelector(".price-input");
+
+      const newName = (nameInp ? nameInp.value : item.name).trim();
+      const newCat = (catInp ? catInp.value : item.category).trim() || "ทั่วไป";
+      const rawPrice = priceInp ? priceInp.value.trim() : "";
+
+      if (!newName) {
+        showToast("กรุณาใส่ชื่อสินค้า");
+        if (nameInp) nameInp.focus();
+        return false;
+      }
+
+      let newPrice = null;
+      if (rawPrice !== "") {
+        const parsed = normalizePrice(rawPrice);
+        if (parsed === null || parsed < 0) {
+          showToast("กรุณาใส่ราคาที่ถูกต้อง (0 ขึ้นไป)");
+          if (priceInp) priceInp.focus();
+          return false;
+        }
+        newPrice = parsed;
+      }
+
+      const catChanged = newCat !== item.category;
+      const changed = newName !== item.name || catChanged || newPrice !== item.price;
+
+      if (changed) {
+        item.name = newName;
+        item.category = newCat;
+        item.price = newPrice;
+        saveData();
+        if (catChanged) {
+          if (activeCategory !== "ทั้งหมด" && !products.some(p => p.category === activeCategory)) {
+            activeCategory = "ทั้งหมด";
+          }
+          renderCategoryChips();
+          updateCategoryDatalist();
+        }
+        notifySave(`บันทึก ${item.name} แล้ว`);
+        postToSheet({
+          action: "update_item",
+          id: item.id,
+          name: item.name,
+          category: item.category,
+          price: item.price
+        });
+      }
+
+      editingId = null;
+      renderSearch(false);
+      return true;
+    }
+
+    document.getElementById("doneBannerBtn").addEventListener("click", saveEditingCard);
+
+    function renderSearch(refreshChips = false) {
+      if (refreshChips) {
+        renderCategoryChips();
+        updateCategoryDatalist();
+      }
       document.getElementById("editBarBanner").classList.toggle("show", editingId !== null);
 
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const filtered = products.filter(p => {
-        if (onlyUnpriced && p.price != null && p.price !== "") return false;
+        if (onlyUnpriced && p.price !== null) return false;
         const matchCat = activeCategory === "ทั้งหมด" || p.category === activeCategory;
         const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
       const shown = filtered.slice(0, searchLimit);
-      document.getElementById("searchCount").textContent = `พบ ${filtered.length} รายการ (แสดง ${shown.length}) • กดค้างเพื่อแก้ไข/ลบ`;
+      document.getElementById("searchCount").textContent = `พบ ${filtered.length} รายการ (แสดง ${shown.length}) • กดค้างหรือแตะดินสอเพื่อแก้ไข`;
 
       const wrap = document.getElementById("searchList");
       wrap.innerHTML = shown.map(p => {
         if (p.id === editingId) {
           return `
-            <div class="item-card editing" data-id="${p.id}">
+            <div class="item-card editing" data-id="${escapeHtml(p.id)}">
               <div class="edit-top-row">
-                <button class="del-circle" data-del="${p.id}" title="ลบรายการนี้">−</button>
+                <button type="button" class="del-circle" data-del="${escapeHtml(p.id)}" title="ลบรายการนี้">−</button>
                 <div style="flex:1; min-width:0;">
-                  <div class="item-id">${p.id} • กำลังแก้ไข</div>
-                  <input type="text" class="search-input name-edit-input" data-id="${p.id}" value="${p.name.replace(/"/g, '&quot;')}" style="margin:4px 0 0; padding:8px 10px; font-size:15px; width:100%;" />
+                  <div class="item-id">${escapeHtml(p.id)} • กำลังแก้ไข</div>
+                  <input type="text" class="search-input name-edit-input" data-id="${escapeHtml(p.id)}" value="${escapeHtml(p.name)}" style="margin:4px 0 0; padding:8px 10px; font-size:15px; width:100%;" />
                 </div>
+              </div>
+              <div class="edit-mid-row">
+                <span style="font-size:13px; font-weight:700; color:#92400e; white-space:nowrap;">หมวด</span>
+                <input type="text" class="search-input cat-edit-input" list="categoryDatalist" data-id="${escapeHtml(p.id)}" value="${escapeHtml(p.category)}" style="margin:0; padding:7px 10px; font-size:14px; flex:1;" />
               </div>
               <div class="edit-bottom-row">
                 <span style="font-size:13px; font-weight:700; color:#92400e;">ราคา (฿)</span>
-                <input type="number" class="price-input" data-id="${p.id}" value="${p.price ?? ""}" placeholder="ยังไม่ใส่" />
-                <button class="btn btn-green btn-sm done-edit-btn" style="padding:8px 16px;">เสร็จ</button>
+                <input type="number" class="price-input" inputmode="decimal" min="0" step="any" data-id="${escapeHtml(p.id)}" value="${p.price === null ? "" : escapeHtml(p.price)}" placeholder="ยังไม่ใส่" />
+                <button type="button" class="btn btn-green btn-sm done-edit-btn" style="padding:8px 16px;">เสร็จ</button>
               </div>
             </div>
           `;
         }
         return `
-          <div class="item-card search-row" data-id="${p.id}">
+          <div class="item-card search-row" data-id="${escapeHtml(p.id)}">
             <div class="item-info">
-              <div class="item-id">${p.id} • ${p.category}</div>
-              <div class="item-name">${p.name}</div>
+              <div class="item-id">${escapeHtml(p.id)} • ${escapeHtml(p.category)}</div>
+              <div class="item-name">${escapeHtml(p.name)}</div>
             </div>
-            <div class="item-price ${p.price == null ? "empty" : ""}">
-              ${p.price == null ? "ยังไม่ใส่ราคา" : p.price + " ฿"}
+            <div class="item-right">
+              <div class="item-price ${p.price === null ? "empty" : ""}">
+                ${escapeHtml(formatPrice(p.price))}
+              </div>
+              <button type="button" class="row-edit-btn" data-edit="${escapeHtml(p.id)}" title="แก้ไขสินค้า">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </button>
             </div>
           </div>
         `;
@@ -651,83 +1117,175 @@
 
       wrap.querySelectorAll(".search-row").forEach(row => bindLongPress(row, row.dataset.id));
 
+      wrap.querySelectorAll(".row-edit-btn").forEach(editBtn => {
+        editBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          if (editingId !== null && editingId !== editBtn.dataset.edit && !saveEditingCard()) return;
+          editingId = editBtn.dataset.edit;
+          renderSearch(false);
+        });
+      });
+
+      const persistEditingInputs = (cardEl, changedLabel) => {
+        const id = cardEl.dataset.id;
+        const item = products.find(x => x.id === id);
+        if (!item) return;
+        const nameInp = cardEl.querySelector(".name-edit-input");
+        const catInp = cardEl.querySelector(".cat-edit-input");
+        const priceInp = cardEl.querySelector(".price-input");
+        const newName = (nameInp ? nameInp.value : item.name).trim();
+        const newCat = (catInp ? catInp.value : item.category).trim() || "ทั่วไป";
+        const rawPrice = priceInp ? priceInp.value.trim() : "";
+
+        if (!newName) { showToast("กรุณาใส่ชื่อสินค้า"); return; }
+        let newPrice = null;
+        if (rawPrice !== "") {
+          const parsed = normalizePrice(rawPrice);
+          if (parsed === null || parsed < 0) {
+            showToast("กรุณาใส่ราคาที่ถูกต้อง (0 ขึ้นไป)");
+            return;
+          }
+          newPrice = parsed;
+        }
+        const catChanged = newCat !== item.category;
+        if (newName === item.name && !catChanged && newPrice === item.price) return;
+
+        item.name = newName;
+        item.category = newCat;
+        item.price = newPrice;
+        saveData();
+        if (catChanged) {
+          if (activeCategory !== "ทั้งหมด" && !products.some(p => p.category === activeCategory)) {
+            activeCategory = "ทั้งหมด";
+          }
+          renderCategoryChips();
+          updateCategoryDatalist();
+        }
+        notifySave(`${changedLabel} ${item.id} แล้ว`);
+        postToSheet({
+          action: "update_item",
+          id: item.id,
+          name: item.name,
+          category: item.category,
+          price: item.price
+        });
+      };
+
       wrap.querySelectorAll(".price-input").forEach(inp => {
         inp.addEventListener("change", () => {
-          const item = products.find(x => x.id === inp.dataset.id);
-          if (!item) return;
-          item.price = inp.value === "" ? null : Number(inp.value);
-          saveData();
-          showToast(`บันทึกราคา ${item.id} แล้ว`);
-          postToSheet({ action: "update_item", id: item.id, name: item.name, price: item.price });
+          const cardEl = inp.closest(".item-card.editing");
+          if (cardEl) persistEditingInputs(cardEl, "บันทึกราคา");
         });
       });
 
       wrap.querySelectorAll(".name-edit-input").forEach(inp => {
         inp.addEventListener("change", () => {
-          const item = products.find(x => x.id === inp.dataset.id);
-          if (!item) return;
-          const newName = inp.value.trim();
-          if (!newName) return;
-          item.name = newName;
-          saveData();
-          showToast(`แก้ชื่อ ${item.id} แล้ว`);
-          postToSheet({ action: "update_item", id: item.id, name: item.name, price: item.price });
+          const cardEl = inp.closest(".item-card.editing");
+          if (cardEl) persistEditingInputs(cardEl, "แก้ชื่อ");
+        });
+      });
+
+      wrap.querySelectorAll(".cat-edit-input").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const cardEl = inp.closest(".item-card.editing");
+          if (cardEl) persistEditingInputs(cardEl, "แก้หมวดหมู่");
         });
       });
 
       wrap.querySelectorAll(".done-edit-btn").forEach(b => {
-        b.addEventListener("click", () => { editingId = null; renderSearch(); });
+        b.addEventListener("click", saveEditingCard);
       });
 
       wrap.querySelectorAll(".del-circle").forEach(b => {
         b.addEventListener("click", () => {
           const id = b.dataset.del;
+          const item = products.find(p => p.id === id);
+          if (!item) return;
+          if (!confirm(`ยืนยันลบสินค้า "${item.name}" (${item.id}) ?`)) return;
           products = products.filter(p => p.id !== id);
           editingId = null;
+          if (activeCategory !== "ทั้งหมด" && !products.some(p => p.category === activeCategory)) {
+            activeCategory = "ทั้งหมด";
+          }
           saveData();
-          renderSearch();
-          showToast(`ลบ ${id} แล้ว`);
+          renderCategoryChips();
+          updateCategoryDatalist();
+          renderSearch(false);
+          notifySave(`ลบ ${item.name} แล้ว`);
           postToSheet({ action: "delete_item", id });
         });
       });
     }
 
     document.getElementById("searchInput").addEventListener("input", debounce(() => {
-      searchLimit = PAGE_SIZE; editingId = null; renderSearch();
+      searchLimit = PAGE_SIZE; editingId = null; renderSearch(false);
     }, 150));
     document.getElementById("loadMoreSearchBtn").addEventListener("click", () => {
-      searchLimit += PAGE_SIZE; renderSearch();
+      searchLimit += PAGE_SIZE; renderSearch(false);
     });
     document.getElementById("filterUnpricedBtn").addEventListener("click", e => {
       onlyUnpriced = !onlyUnpriced;
       searchLimit = PAGE_SIZE;
       editingId = null;
       e.target.textContent = onlyUnpriced ? "แสดงทั้งหมด" : "ยังไม่ใส่ราคา";
-      renderSearch();
+      renderSearch(false);
+    });
+    refreshSheetBtn.addEventListener("click", () => {
+      syncFromSheet(true);
     });
 
     // ===== Modals: Pattern Lock, Settings (Key เท่านั้น), Add =====
-    const patternModal = document.getElementById("patternLoginModal");
-    const settingsModal = document.getElementById("settingsModal");
-    const addModal = document.getElementById("addModal");
+    function resumeCameraIfAppropriate() {
+      if (
+        isScanTabActive() &&
+        !isAnyModalOpen() &&
+        previewImg.style.display !== "block" &&
+        !scanResultSheet.classList.contains("show")
+      ) {
+        startCamera();
+      }
+    }
 
-    document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
-    document.getElementById("closeAddBtn").addEventListener("click", () => addModal.classList.remove("open"));
+    document.getElementById("openAddBtn").addEventListener("click", () => {
+      updateCategoryDatalist();
+      addModal.classList.add("open");
+    });
+    document.getElementById("closeAddBtn").addEventListener("click", () => {
+      addModal.classList.remove("open");
+      resumeCameraIfAppropriate();
+    });
     document.getElementById("saveAddBtn").addEventListener("click", () => {
       const name = document.getElementById("newName").value.trim();
       const cat = document.getElementById("newCat").value.trim() || "ทั่วไป";
       const priceVal = document.getElementById("newPrice").value.trim();
       if (!name) return showToast("กรุณาใส่ชื่อสินค้า");
-      const maxNum = products.reduce((m, p) => Math.max(m, parseInt(String(p.id).replace(/\D/g, ""), 10) || 0), 0);
-      const id = "P" + String(maxNum + 1).padStart(3, "0");
-      const price = priceVal === "" ? null : Number(priceVal);
+
+      let price = null;
+      if (priceVal !== "") {
+        const parsed = normalizePrice(priceVal);
+        if (parsed === null || parsed < 0) return showToast("กรุณาใส่ราคาที่ถูกต้อง (0 ขึ้นไป)");
+        price = parsed;
+      }
+
+      const id = generateProductId();
       products.unshift({ id, name, category: cat, price });
       saveData();
+      renderCategoryChips();
+      updateCategoryDatalist();
+
       addModal.classList.remove("open");
+      liveBanner.classList.remove("show");
+      scanResultSheet.classList.remove("show");
       document.getElementById("newName").value = "";
+      document.getElementById("newCat").value = "ทั่วไป";
       document.getElementById("newPrice").value = "";
-      if (document.getElementById("tab-search").classList.contains("active")) renderSearch();
-      showToast(`เพิ่ม ${name} แล้ว`);
+
+      if (document.getElementById("tab-search").classList.contains("active")) {
+        renderSearch(false);
+      } else {
+        startCamera();
+      }
+      notifySave(`เพิ่ม ${name} แล้ว`);
       postToSheet({ action: "add_product", id, name, category: cat, price });
     });
 
@@ -779,7 +1337,7 @@
     }
     function addNode(el, pt) {
       const num = el.getAttribute("data-num");
-      if (!num || patternSequence[patternSequence.length - 1] === num) return;
+      if (!num || patternSequence.includes(num)) return;
       patternSequence.push(num);
       el.classList.add("is-active");
       updatePatternBoltLine(pt);
@@ -850,51 +1408,99 @@
     document.getElementById("btn-close-pattern").addEventListener("click", () => {
       patternModal.classList.remove("open");
       resetPatternLockState();
-      if (document.getElementById("tab-scan").classList.contains("active")) startCamera();
+      resumeCameraIfAppropriate();
     });
     document.getElementById("closeSettingsBtn").addEventListener("click", () => {
       settingsModal.classList.remove("open");
-      if (document.getElementById("tab-scan").classList.contains("active")) startCamera();
+      resumeCameraIfAppropriate();
     });
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
       localStorage.setItem(API_KEY_STORE, document.getElementById("apiKeyInput").value.trim());
       localStorage.setItem(MODEL_STORE, document.getElementById("modelInput").value.trim() || DEFAULT_MODEL);
       localStorage.setItem(SHEET_URL_STORE, document.getElementById("sheetUrlInput").value.trim());
       settingsModal.classList.remove("open");
+      updateNoKeyBanner();
       showToast("บันทึกการตั้งค่าแล้ว");
-      syncFromSheet();
-      if (document.getElementById("tab-scan").classList.contains("active")) startCamera();
+      syncFromSheet(false);
+      resumeCameraIfAppropriate();
     });
     document.getElementById("pushAllToSheetBtn").addEventListener("click", () => {
+      if (products.length === 0) {
+        showToast("ไม่มีข้อมูลสินค้าให้ส่ง");
+        return;
+      }
+      if (!navigator.onLine) {
+        showToast("ออฟไลน์อยู่ ไม่สามารถส่งข้อมูลขึ้น Sheet ได้");
+        return;
+      }
+      if (!confirm(`ยืนยันส่งข้อมูลสินค้าทั้งหมด ${products.length} รายการขึ้น Google Sheet?`)) return;
       const url = document.getElementById("sheetUrlInput").value.trim() || DEFAULT_SHEET_URL;
       localStorage.setItem(SHEET_URL_STORE, url);
       showToast("กำลังส่งข้อมูลขึ้น Sheet อยู่เบื้องหลัง...");
       postToSheet({ action: "bulk_init", products });
     });
 
-    // ===== Fast Real-Time AI Scan =====
-    function startAutoScan() {
-      stopAutoScan();
-      autoScanTimer = setInterval(() => {
-        if (
-          !document.getElementById("tab-scan").classList.contains("active") ||
-          scanResultSheet.classList.contains("show") ||
-          patternModal.classList.contains("open") ||
-          settingsModal.classList.contains("open") ||
-          addModal.classList.contains("open") ||
-          isAnalyzing ||
-          video.style.display !== "block" ||
-          !video.videoWidth ||
-          !localStorage.getItem(API_KEY_STORE)
-        ) return;
+    // ===== Crop ภาพตามกรอบ .lens-reticle (รองรับ object-fit: cover) + Frame Diff =====
+    function captureReticleCanvas(maxW = 512) {
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      if (!vw || !vh) return null;
 
-        const canvas = document.createElement("canvas");
-        const scale = Math.min(1, 360 / video.videoWidth);
-        canvas.width = Math.round(video.videoWidth * scale);
-        canvas.height = Math.round(video.videoHeight * scale);
-        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-        analyzeImage(canvas.toDataURL("image/jpeg", 0.55), true);
-      }, 2200);
+      const videoRect = video.getBoundingClientRect();
+      const reticleEl = document.querySelector(".lens-reticle");
+      const rawReticleRect = reticleEl ? reticleEl.getBoundingClientRect() : videoRect;
+      const reticleRect = (rawReticleRect.width > 0 && rawReticleRect.height > 0) ? rawReticleRect : videoRect;
+
+      const scaleCover = Math.max(videoRect.width / vw, videoRect.height / vh);
+      const renderW = vw * scaleCover;
+      const renderH = vh * scaleCover;
+      const offsetX = (videoRect.width - renderW) / 2;
+      const offsetY = (videoRect.height - renderH) / 2;
+
+      const rx = reticleRect.left - videoRect.left;
+      const ry = reticleRect.top - videoRect.top;
+      const sx = (rx - offsetX) / scaleCover;
+      const sy = (ry - offsetY) / scaleCover;
+      const sw = reticleRect.width / scaleCover;
+      const sh = reticleRect.height / scaleCover;
+
+      const clampedX = Math.max(0, Math.min(vw - 1, sx));
+      const clampedY = Math.max(0, Math.min(vh - 1, sy));
+      const clampedW = Math.max(1, Math.min(vw - clampedX, sw));
+      const clampedH = Math.max(1, Math.min(vh - clampedY, sh));
+
+      const outScale = Math.min(1, maxW / clampedW);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(clampedW * outScale));
+      canvas.height = Math.max(1, Math.round(clampedH * outScale));
+      canvas.getContext("2d").drawImage(
+        video,
+        clampedX, clampedY, clampedW, clampedH,
+        0, 0, canvas.width, canvas.height
+      );
+      return canvas;
+    }
+
+    function hasFrameChanged(sourceCanvas) {
+      diffCtx.drawImage(sourceCanvas, 0, 0, 32, 32);
+      const data = diffCtx.getImageData(0, 0, 32, 32).data;
+      const curr = new Uint8Array(1024);
+      for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+        curr[p] = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+      }
+      if (!lastFrameData) {
+        lastFrameData = curr;
+        return true;
+      }
+      let sumDiff = 0;
+      for (let i = 0; i < curr.length; i++) {
+        sumDiff += Math.abs(curr[i] - lastFrameData[i]);
+      }
+      if (sumDiff / curr.length < FRAME_DIFF_THRESHOLD) {
+        return false;
+      }
+      lastFrameData = curr;
+      return true;
     }
 
     function showLiveBanner(parsed) {
@@ -914,33 +1520,35 @@
       liveBanner.classList.remove("is-multi");
 
       if (parsed.is_new && (parsed.confidence || 0) >= 80 && parsed.suggested_name) {
+        const safeSuggested = escapeHtml(parsed.suggested_name);
         liveBanner.classList.add("is-new", "show");
         liveBanner.innerHTML = `
           <div style="min-width:0; flex:1;">
-            <div class="live-banner-name">เจอสินค้าใหม่: ${parsed.suggested_name}</div>
+            <div class="live-banner-name">เจอสินค้าใหม่: ${safeSuggested}</div>
             <div class="live-banner-sub">แตะเพื่อยืนยันเพิ่มลงระบบ</div>
           </div>
           <div class="live-banner-price" style="font-size:15px; color:#4ade80;">+ เพิ่ม</div>
         `;
         liveBanner.onclick = () => {
-          document.getElementById("newName").value = parsed.suggested_name;
+          document.getElementById("newName").value = String(parsed.suggested_name).trim();
+          updateCategoryDatalist();
           addModal.classList.add("open");
         };
         return;
       }
 
       liveBanner.classList.remove("is-new");
-      const ids = parsed.matches || [];
+      const ids = Array.isArray(parsed.matches) ? parsed.matches : [];
       lastMatchedIds = ids;
       const items = ids.map(id => products.find(p => p.id === id)).filter(Boolean);
       if (!items.length) { liveBanner.classList.remove("show"); return; }
       const top = items[0];
       liveBanner.innerHTML = `
         <div style="min-width:0; flex:1;">
-          <div class="live-banner-name">${top.name}</div>
-          <div class="live-banner-sub">${top.id} • แตะเพื่อดูตัวเลือกอื่น / แก้ราคา</div>
+          <div class="live-banner-name">${escapeHtml(top.name)}</div>
+          <div class="live-banner-sub">${escapeHtml(top.id)} • แตะเพื่อดูตัวเลือกอื่น / แก้ราคา</div>
         </div>
-        <div class="live-banner-price">${top.price == null ? "ยังไม่ใส่ราคา" : top.price + " ฿"}</div>
+        <div class="live-banner-price">${escapeHtml(formatPrice(top.price))}</div>
       `;
       liveBanner.classList.add("show");
       liveBanner.onclick = () => {
@@ -949,7 +1557,36 @@
       };
     }
 
-    function resizeDataUrl(dataUrl, maxW = 480) {
+    function renderNewItemSheet(parsed) {
+      const rawName = String(parsed.suggested_name || "").trim();
+      const safeName = escapeHtml(rawName);
+      const conf = Number.isFinite(Number(parsed.confidence)) && Number(parsed.confidence) > 0
+        ? ` (ความมั่นใจ ${Math.round(Number(parsed.confidence))}%)`
+        : "";
+      scanResultSheet.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:12px; color:#15803d; font-weight:700;">เจอสินค้าใหม่ที่ยังไม่มีในระบบ${escapeHtml(conf)}</div>
+            <div style="font-size:18px; font-weight:800; color:#0f172a; margin-top:4px; word-break:break-word;">${safeName}</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="closeSheetBtn" style="padding:6px 10px;">ส่องใหม่</button>
+        </div>
+        <div style="font-size:13px; color:#475569; margin:8px 0 12px;">ต้องการเพิ่มสินค้านี้เข้าระบบเลยไหมครับ?</div>
+        <button type="button" class="btn btn-green" id="addSuggestedBtn">+ เพิ่มสินค้าใหม่</button>
+      `;
+      scanResultSheet.classList.add("show");
+      document.getElementById("closeSheetBtn").addEventListener("click", () => {
+        scanResultSheet.classList.remove("show");
+        startCamera();
+      });
+      document.getElementById("addSuggestedBtn").addEventListener("click", () => {
+        document.getElementById("newName").value = rawName;
+        updateCategoryDatalist();
+        addModal.classList.add("open");
+      });
+    }
+
+    function resizeDataUrl(dataUrl, maxW = 512) {
       return new Promise(resolve => {
         const img = new Image();
         img.onload = () => {
@@ -958,7 +1595,7 @@
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.65));
+          resolve(canvas.toDataURL("image/jpeg", 0.7));
         };
         img.src = dataUrl;
       });
@@ -967,9 +1604,11 @@
     document.getElementById("fileInput").addEventListener("change", e => {
       const file = e.target.files[0];
       if (!file) return;
+      cancelOngoingAnalysis();
+      lastUserActivityAt = Date.now();
       const reader = new FileReader();
       reader.onload = async () => {
-        const resized = await resizeDataUrl(reader.result, 480);
+        const resized = await resizeDataUrl(reader.result, 512);
         stopCamera();
         liveBanner.classList.remove("show");
         camPlaceholder.style.display = "none";
@@ -982,13 +1621,12 @@
     });
 
     document.getElementById("shutterBtn").addEventListener("click", () => {
+      lastUserActivityAt = Date.now();
       if (video.style.display === "block" && video.videoWidth) {
-        const canvas = document.createElement("canvas");
-        const scale = Math.min(1, 480 / video.videoWidth);
-        canvas.width = Math.round(video.videoWidth * scale);
-        canvas.height = Math.round(video.videoHeight * scale);
-        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+        const croppedCanvas = captureReticleCanvas(512);
+        if (!croppedCanvas) return;
+        const dataUrl = croppedCanvas.toDataURL("image/jpeg", 0.7);
+        cancelOngoingAnalysis();
         stopCamera();
         liveBanner.classList.remove("show");
         camPlaceholder.style.display = "none";
@@ -996,6 +1634,7 @@
         previewImg.style.display = "block";
         analyzeImage(dataUrl, false);
       } else if (previewImg.style.display === "block" && previewImg.src) {
+        cancelOngoingAnalysis();
         scanResultSheet.classList.remove("show");
         startCamera();
       } else {
@@ -1003,30 +1642,45 @@
       }
     });
 
-    async function callGeminiModel(model, apiKey, prompt, base64) {
+    async function callGeminiModel(model, apiKey, prompt, base64, signal) {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal,
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: base64 } }] }],
           generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
         })
       });
-      const data = await res.json();
-      if (!res.ok || data.error) throw new Error(data.error?.message || `HTTP ${res.status}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) {
+        const err = new Error(data.error?.message || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
       return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
     }
 
     async function analyzeImage(dataUrl, isAuto = false) {
-      if (isAnalyzing) return;
-      const apiKey = localStorage.getItem(API_KEY_STORE);
-      const preferredModel = localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL;
+      if (isAuto && isAnalyzing) return;
+      const apiKey = (localStorage.getItem(API_KEY_STORE) || "").trim();
+      const preferredModel = (localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL).trim() || DEFAULT_MODEL;
       if (!apiKey) {
+        updateNoKeyBanner();
         if (!isAuto) setScanStatus("กดฟันเฟืองมุมขวาบน เพื่อใส่ Gemini API Key ก่อนครับ");
         return;
       }
+
+      if (!isAuto) cancelOngoingAnalysis();
+      const controller = new AbortController();
+      currentAbortController = controller;
+      const signal = controller.signal;
       isAnalyzing = true;
-      if (!isAuto) { setScanStatus("กำลังค้นหาสินค้า..."); scanResultSheet.classList.remove("show"); }
+
+      if (!isAuto) {
+        setScanStatus("กำลังค้นหาสินค้า...");
+        scanResultSheet.classList.remove("show");
+      }
 
       const base64 = dataUrl.split(",")[1];
       const catalog = products.map(p => `${p.id}:${p.name}`).join("|");
@@ -1041,11 +1695,15 @@
 
       try {
         for (const mName of modelsToTry) {
+          if (signal.aborted) return;
           try {
-            const text = await callGeminiModel(mName, apiKey, prompt, base64);
+            const text = await callGeminiModel(mName, apiKey, prompt, base64, signal);
+            if (signal.aborted) return;
             const m = text.match(/\{[\s\S]*\}/);
             if (!m) throw new Error("AI ไม่ได้ส่ง JSON กลับมา");
             const parsed = JSON.parse(m[0]);
+            if (signal.aborted) return;
+
             setScanStatus("");
             if (isAuto) {
               showLiveBanner(parsed);
@@ -1057,7 +1715,7 @@
                     <strong style="color:#d97706;">พบสินค้าหลายรายการในภาพ</strong>
                     <div style="font-size:13px; color:#475569; margin-top:2px;">กรุณาเข้าใกล้แล้วถ่ายทีละชิ้นเพื่อความไวและประหยัด Token</div>
                   </div>
-                  <button class="btn btn-primary btn-sm" id="closeSheetBtn">ถ่ายใหม่</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="closeSheetBtn">ถ่ายใหม่</button>
                 </div>
               `;
               scanResultSheet.classList.add("show");
@@ -1065,18 +1723,33 @@
                 scanResultSheet.classList.remove("show");
                 startCamera();
               });
+            } else if (parsed.is_new && parsed.suggested_name) {
+              renderNewItemSheet(parsed);
             } else {
-              renderScanMatches(parsed.matches || []);
+              renderScanMatches(Array.isArray(parsed.matches) ? parsed.matches : []);
             }
             return;
           } catch (err) {
-            lastErr = err.message;
-            if (!/high demand|503|429|overloaded|quota/i.test(lastErr)) break;
+            if (err && (err.name === "AbortError" || signal.aborted)) return;
+            lastErr = err?.message || "Unknown error";
+            const status = err?.status;
+            const isKeyOrAuthError =
+              [401, 403].includes(status) ||
+              /api[_\s-]*key|invalid.*key|permission[_\s-]*denied|unauthorized|forbidden/i.test(lastErr);
+            const isRetryableModelErr =
+              [404, 429, 503].includes(status) ||
+              /\b(404|429|503)\b|not found|not supported|high demand|overloaded|quota/i.test(lastErr);
+            if (isKeyOrAuthError || (status === 400 && !isRetryableModelErr) || !isRetryableModelErr) {
+              break;
+            }
           }
         }
-        if (!isAuto) setScanStatus("ไม่สำเร็จ: " + lastErr);
+        if (!signal.aborted && !isAuto) setScanStatus("ไม่สำเร็จ: " + lastErr);
       } finally {
-        isAnalyzing = false;
+        if (currentAbortController === controller) {
+          currentAbortController = null;
+          isAnalyzing = false;
+        }
       }
     }
 
@@ -1086,7 +1759,7 @@
         scanResultSheet.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong>ไม่พบสินค้าที่ตรงกัน</strong>
-            <button class="btn btn-outline btn-sm" id="closeSheetBtn">ปิด</button>
+            <button type="button" class="btn btn-outline btn-sm" id="closeSheetBtn">ปิด</button>
           </div>
         `;
         scanResultSheet.classList.add("show");
@@ -1099,23 +1772,23 @@
       const top = items[0];
       const alts = items.slice(1);
       scanResultSheet.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-          <div>
-            <div style="font-size:12px; color:#92400e; font-weight:700;">${top.id} • ${top.category}</div>
-            <div style="font-size:18px; font-weight:800; margin-top:2px;">${top.name}</div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:12px; color:#92400e; font-weight:700;">${escapeHtml(top.id)} • ${escapeHtml(top.category)}</div>
+            <div style="font-size:18px; font-weight:800; margin-top:2px; word-break:break-word;">${escapeHtml(top.name)}</div>
           </div>
-          <button class="btn btn-outline btn-sm" id="closeSheetBtn" style="padding:6px 10px;">ส่องใหม่</button>
+          <button type="button" class="btn btn-outline btn-sm" id="closeSheetBtn" style="padding:6px 10px;">ส่องใหม่</button>
         </div>
-        <div class="result-price">${top.price == null ? "ยังไม่ใส่ราคา" : top.price + " บาท"}</div>
+        <div class="result-price">${escapeHtml(formatPrice(top.price, "บาท"))}</div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <input type="number" id="quickPriceInput" class="price-input" style="flex:1; text-align:left;" value="${top.price ?? ""}" placeholder="ใส่/แก้ราคาที่นี่" />
-          <button class="btn btn-green btn-sm" id="quickSaveBtn">บันทึกราคา</button>
+          <input type="number" id="quickPriceInput" class="price-input" inputmode="decimal" min="0" step="any" style="flex:1; text-align:left;" value="${top.price === null ? "" : escapeHtml(top.price)}" placeholder="ใส่/แก้ราคาที่นี่" />
+          <button type="button" class="btn btn-green btn-sm" id="quickSaveBtn">บันทึกราคา</button>
         </div>
         ${alts.length ? `<div style="margin-top:12px; font-size:12px; font-weight:700; color:#78350f;">ตัวเลือกใกล้เคียง:</div>` : ""}
         ${alts.map(a => `
-          <div class="alt-item" data-id="${a.id}">
-            <span><strong>${a.id}</strong> ${a.name}</span>
-            <strong style="color:#d97706;">${a.price == null ? "-" : a.price + " ฿"}</strong>
+          <div class="alt-item" data-id="${escapeHtml(a.id)}">
+            <span style="min-width:0; word-break:break-word;"><strong>${escapeHtml(a.id)}</strong> ${escapeHtml(a.name)}</span>
+            <strong style="color:#d97706; white-space:nowrap;">${escapeHtml(formatPrice(a.price, "฿", "-"))}</strong>
           </div>
         `).join("")}
       `;
@@ -1126,13 +1799,28 @@
       });
       document.getElementById("quickSaveBtn").addEventListener("click", () => {
         const val = document.getElementById("quickPriceInput").value.trim();
-        top.price = val === "" ? null : Number(val);
+        let newPrice = null;
+        if (val !== "") {
+          const parsed = normalizePrice(val);
+          if (parsed === null || parsed < 0) {
+            showToast("กรุณาใส่ราคาที่ถูกต้อง (0 ขึ้นไป)");
+            return;
+          }
+          newPrice = parsed;
+        }
+        top.price = newPrice;
         saveData();
         if (document.activeElement) document.activeElement.blur();
         scanResultSheet.classList.remove("show");
-        showToast(`บันทึกราคา ${top.name} แล้ว`);
+        notifySave(`บันทึกราคา ${top.name} แล้ว`);
         startCamera();
-        postToSheet({ action: "update_item", id: top.id, name: top.name, price: top.price });
+        postToSheet({
+          action: "update_item",
+          id: top.id,
+          name: top.name,
+          category: top.category,
+          price: top.price
+        });
       });
       scanResultSheet.querySelectorAll(".alt-item").forEach(el => {
         el.addEventListener("click", () => {
@@ -1143,8 +1831,12 @@
     }
 
     loadData();
-    renderSearch();
-    syncFromSheet();
+    updateAutoScanUI();
+    updateNoKeyBanner();
+    renderCategoryChips();
+    updateCategoryDatalist();
+    renderSearch(false);
+    syncFromSheet(false);
     startCamera();
   </script>
 </body>
