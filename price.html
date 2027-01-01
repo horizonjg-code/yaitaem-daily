@@ -14,19 +14,19 @@
       overflow-x: hidden;
     }
 
-    /* ===== โหมดกล้องเต็มจอสไตล์ Google Lens ===== */
-    #tab-scan { display: none; position: fixed; inset: 0; background: #000000; z-index: 10; }
+    /* ===== โหมดกล้องเต็มจอ ===== */
+    #tab-scan { display: none; position: fixed; inset: 0; background: #000; z-index: 10; }
     #tab-scan.active { display: block; }
     #video, #previewImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .lens-top {
       position: absolute; top: 0; left: 0; right: 0; z-index: 25;
       padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
       display: flex; align-items: center; justify-content: space-between;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent); color: #ffffff;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent); color: #fff;
     }
     .lens-icon-btn {
       width: 40px; height: 40px; border-radius: 50%; border: none;
-      background: rgba(0,0,0,0.35); color: #ffffff;
+      background: rgba(0,0,0,0.35); color: #fff;
       display: inline-flex; align-items: center; justify-content: center;
       text-decoration: none; cursor: pointer;
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -43,7 +43,7 @@
     .corner.br { bottom: 0; right: 0; border-left: none; border-top: none; border-bottom-right-radius: 18px; }
     #camPlaceholder {
       position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 16; color: #ffffff; background: rgba(0,0,0,0.55);
+      z-index: 16; color: #fff; background: rgba(0,0,0,0.55);
       padding: 12px 18px; border-radius: 14px; font-size: 14px; font-weight: 600;
       text-align: center; cursor: pointer;
     }
@@ -67,7 +67,7 @@
     .lens-status {
       position: absolute; top: calc(68px + env(safe-area-inset-top, 0px));
       left: 50%; transform: translateX(-50%); z-index: 28;
-      background: rgba(0,0,0,0.78); color: #ffffff;
+      background: rgba(0,0,0,0.78); color: #fff;
       padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
       display: none; max-width: 90vw; text-align: center;
     }
@@ -79,7 +79,7 @@
       position: fixed; left: 12px; right: 12px;
       bottom: calc(82px + env(safe-area-inset-bottom, 0px)); z-index: 32;
       background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      color: #ffffff; border-radius: 16px; padding: 12px 14px;
+      color: #fff; border-radius: 16px; padding: 12px 14px;
       display: none; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.35); cursor: pointer;
     }
@@ -94,7 +94,7 @@
     .result-sheet {
       position: fixed; left: 12px; right: 12px;
       bottom: calc(82px + env(safe-area-inset-bottom, 0px)); z-index: 35;
-      background: #ffffff; border-radius: 20px; padding: 16px;
+      background: #fff; border-radius: 20px; padding: 16px;
       box-shadow: 0 12px 36px rgba(0,0,0,0.35); max-height: 55vh; overflow-y: auto; display: none;
     }
     .result-sheet.show { display: block; }
@@ -104,57 +104,53 @@
       padding: 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
 
-    /* Standard Tabs */
+    /* Search Tab */
     .app-header {
       position: sticky; top: 0; z-index: 20;
-      background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
       padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
       display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 2px 10px rgba(217, 119, 6, 0.25);
     }
     .header-left { display: flex; align-items: center; gap: 10px; }
     .back-btn {
-      display: inline-flex; align-items: center; gap: 4px; color: #ffffff; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px; color: #fff; text-decoration: none;
       font-size: 14px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 10px; border: none; cursor: pointer;
     }
     .app-title { margin: 0; font-size: 18px; font-weight: 800; }
     .icon-btn {
-      background: rgba(255,255,255,0.2); border: none; color: #ffffff;
+      background: rgba(255,255,255,0.2); border: none; color: #fff;
       width: 36px; height: 36px; border-radius: 10px;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .tab-pane-standard { display: none; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     .tab-pane-standard.active { display: block; }
     .container { max-width: 600px; margin: 0 auto; padding: 14px; }
-    .card { background: #ffffff; border-radius: 16px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 12px; }
     .btn {
       width: 100%; border: none; border-radius: 12px; padding: 12px 16px;
       font-size: 15px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary { background: #f59e0b; color: #ffffff; }
-    .btn-green { background: #15803d; color: #ffffff; }
-    .btn-red { background: #dc2626; color: #ffffff; }
+    .btn-primary { background: #f59e0b; color: #fff; }
+    .btn-green { background: #15803d; color: #fff; }
     .btn-outline { background: #f1f5f9; color: #334155; }
     .btn-sm { padding: 9px 12px; font-size: 14px; width: auto; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .search-input {
       width: 100%; padding: 12px 14px; font-size: 16px;
-      border: 1.5px solid #cbd5e1; border-radius: 12px; outline: none; background: #ffffff; margin-bottom: 10px;
+      border: 1.5px solid #cbd5e1; border-radius: 12px; outline: none; background: #fff; margin-bottom: 10px;
     }
     .search-input:focus { border-color: #f59e0b; }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
     .chip {
       flex: 0 0 auto; padding: 7px 12px; border-radius: 999px;
-      border: 1px solid #e2e8f0; background: #ffffff; font-size: 13px; font-weight: 600; color: #475569; cursor: pointer;
+      border: 1px solid #e2e8f0; background: #fff; font-size: 13px; font-weight: 600; color: #475569; cursor: pointer;
     }
-    .chip.active { background: #f59e0b; color: #ffffff; border-color: #f59e0b; }
+    .chip.active { background: #f59e0b; color: #fff; border-color: #f59e0b; }
     .item-card {
-      position: relative;
-      background: #ffffff; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px;
+      position: relative; background: #fff; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.04); user-select: none; -webkit-user-select: none;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      transition: transform 0.12s ease, background 0.12s ease;
     }
     .item-card.is-holding { background: #fffbeb; transform: scale(0.98); }
     .item-card.editing { border: 1.5px solid #f59e0b; background: #fffbeb; }
@@ -174,12 +170,10 @@
     }
     .edit-bar-banner {
       display: none; align-items: center; justify-content: space-between;
-      padding: 8px 12px; border-radius: 12px; margin-bottom: 10px;
-      background: #fffbeb; border: 1.5px solid #f59e0b; font-size: 13px; font-weight: 700; color: #92400e;
+      padding: 8px 12px; border-radius: 12px; margin-bottom: 8px;
+      background: #fffbeb; border: 1.5px solid #f59e0b; font-size: 12.5px; font-weight: 700; color: #92400e;
     }
     .edit-bar-banner.show { display: flex; }
-    .progress-wrap { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
-    .progress-bar { background: #16a34a; height: 100%; width: 0%; transition: width 0.25s ease; }
 
     /* Pill Nav */
     .pill-nav {
@@ -194,30 +188,30 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 2px; padding: 7px 6px; color: #334155; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .nav-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .nav-btn.active { background: #fff; color: #0f172a; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
 
     /* Modals & Pattern Lock */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.55);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+      display: none; align-items: center; justify-content: center; padding: 14px;
       backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #ffffff; width: 100%; max-width: 420px; border-radius: 20px;
-      padding: 18px; box-shadow: 0 16px 36px rgba(0,0,0,0.25);
+      background: #fff; width: 100%; max-width: 440px; border-radius: 20px;
+      padding: 16px; box-shadow: 0 16px 36px rgba(0,0,0,0.25);
     }
     .modal-header {
       display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+      gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0;
     }
-    .modal-header h3 { margin: 0; font-size: 18px; color: #0f172a; }
+    .modal-header h3 { margin: 0; font-size: 17px; color: #0f172a; }
     .btn-mini-pill {
       background: #f1f5f9; color: #334155; border: none; border-radius: 999px;
-      padding: 5px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+      padding: 5px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
-    /* Pattern Lock 3x3 (สไตล์แอปจดแกง) */
+    /* Pattern Lock 3x3 */
     .pattern-login-box { max-width: 340px; }
     .pattern-pad-area { position: relative; width: 264px; height: 264px; margin: 6px auto 4px; touch-action: none; }
     .pattern-svg-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
@@ -236,8 +230,8 @@
     .field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #334155; }
     .toast {
       position: fixed; top: calc(70px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 999px;
-      font-size: 14px; font-weight: 600; z-index: 70; display: none; white-space: nowrap;
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; z-index: 80; display: none; white-space: nowrap;
     }
     .toast.show { display: block; }
   </style>
@@ -271,7 +265,7 @@
     <div id="scanResultSheet" class="result-sheet"></div>
   </section>
 
-  <!-- แท็บ 2: ค้นหา -->
+  <!-- แท็บ 2: ค้นหา (ปิดกล้องอัตโนมัติ) -->
   <section id="tab-search" class="tab-pane-standard">
     <header class="app-header">
       <div class="header-left"><a href="index.html" class="back-btn">← หน้าหลัก</a><h1 class="app-title">ค้นหาสินค้า</h1></div>
@@ -288,40 +282,7 @@
     </div>
   </section>
 
-  <!-- แท็บ 3: จัดการราคา/รายการ (เข้าได้ผ่าน Pattern Lock เท่านั้น) -->
-  <section id="tab-manage" class="tab-pane-standard">
-    <header class="app-header">
-      <div class="header-left"><button class="back-btn" id="exitManageBtn">← กลับ</button><h1 class="app-title">จัดการรายการ</h1></div>
-      <button class="icon-btn" id="openSettingsBtn3" title="ตั้งค่า">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-      </button>
-    </header>
-    <div class="container">
-      <div class="card" style="padding:12px 14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:14px;">ความคืบหน้าการใส่ราคา</strong>
-          <span id="progressText" style="font-size:13px; font-weight:700; color:#15803d;">0 / 0</span>
-        </div>
-        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-        <div class="btn-row" style="margin-top:8px;">
-          <button class="btn btn-outline btn-sm" id="filterUnpricedBtn" style="width:100%;">ยังไม่ใส่ราคา</button>
-          <button class="btn btn-green btn-sm" id="openAddBtn" style="width:100%;">+ เพิ่มสินค้า</button>
-        </div>
-        <div style="font-size:11px; color:#64748b; margin-top:8px; text-align:center;">กดค้างที่รายการสินค้าเพื่อแก้ชื่อหรือลบ</div>
-      </div>
-
-      <div class="edit-bar-banner" id="editBarBanner">
-        <span>แตะชื่อเพื่อแก้ไข • กด − เพื่อลบ</span>
-        <button class="btn btn-green btn-sm" id="doneBannerBtn" style="padding:5px 12px; font-size:12px;">เสร็จสิ้น</button>
-      </div>
-
-      <input type="search" id="manageSearchInput" class="search-input" placeholder="ค้นหาเพื่อแก้ชื่อ / ราคา..." />
-      <div id="manageList"></div>
-      <button class="btn btn-outline" id="loadMoreManageBtn" style="display:none; margin-top:8px;">แสดงเพิ่มเติม</button>
-    </div>
-  </section>
-
-  <!-- Pill Nav 2 ปุ่ม -->
+  <!-- Pill Nav -->
   <nav class="pill-nav" id="pillNav">
     <button class="nav-btn active" data-tab="scan">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -333,7 +294,7 @@
     </button>
   </nav>
 
-  <!-- Modal ลากนิ้ว Pattern Lock 3x3 -->
+  <!-- Modal ลากนิ้ว Pattern Lock 3x3 (123568) -->
   <div class="modal-backdrop" id="patternLoginModal">
     <div class="modal pattern-login-box">
       <div class="modal-header">
@@ -356,18 +317,46 @@
           <button type="button" class="pattern-node-btn" data-num="9" tabindex="-1">9</button>
         </div>
       </div>
-      <div id="passErrorMsg" class="pattern-error-msg">รหัสไม่ถูกต้อง ลองลากใหม่อีกครั้ง (ค่าเริ่มต้น 123568)</div>
+      <div id="passErrorMsg" class="pattern-error-msg">รหัสไม่ถูกต้อง ลองลากใหม่ (123568)</div>
     </div>
   </div>
 
-  <!-- Modal ตั้งค่า AI & Sheet & จัดการรายการ (ปิดได้เฉพาะปุ่มปิด) -->
+  <!-- Modal ตั้งค่าหลัก: เข้ามาเจอจัดการรายชื่อสินค้า & ราคาเลย (เหมือนแอปจดแกง) -->
   <div class="modal-backdrop" id="settingsModal">
+    <div class="modal" style="max-width:500px; max-height:88vh; display:flex; flex-direction:column;">
+      <div class="modal-header">
+        <h3>จัดการรายชื่อ &amp; ราคา</h3>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="btn-mini-pill" id="openSystemKeyBtn" style="background:#fffbeb; color:#b45309; border:1px solid #fcd34d;">⚙ ระบบ/Key</button>
+          <button type="button" class="btn-mini-pill" id="closeSettingsBtn">ปิด</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <button class="btn btn-green btn-sm" id="openAddBtn" style="flex:1;">+ เพิ่มสินค้า</button>
+        <button class="btn btn-outline btn-sm" id="filterUnpricedModalBtn" style="flex:1;">ยังไม่ใส่ราคา</button>
+      </div>
+
+      <div class="edit-bar-banner" id="editBarBanner">
+        <span>แตะชื่อเพื่อแก้ไข • กด − เพื่อลบ</span>
+        <button class="btn btn-green btn-sm" id="doneBannerBtn" style="padding:4px 10px; font-size:12px;">เสร็จสิ้น</button>
+      </div>
+
+      <input type="search" id="manageSearchInput" class="search-input" placeholder="ค้นหาเพื่อแก้ชื่อ / ราคา..." style="margin-bottom:6px;" />
+      <div style="font-size:11px; color:#64748b; margin-bottom:6px; text-align:center;">กดค้างที่รายการเพื่อแก้ชื่อหรือลบ</div>
+
+      <div id="manageList" style="overflow-y:auto; flex:1; min-height:200px; max-height:50vh; padding-right:2px;"></div>
+      <button class="btn btn-outline btn-sm" id="loadMoreManageBtn" style="display:none; width:100%; margin-top:8px;">แสดงเพิ่มเติม</button>
+    </div>
+  </div>
+
+  <!-- Modal ย่อย (ซ้อนอีกชั้น): เอาไว้เก็บ API Key, Model, Sheet URL -->
+  <div class="modal-backdrop" id="systemKeyModal" style="z-index:65;">
     <div class="modal">
       <div class="modal-header">
-        <h3>ตั้งค่าระบบ</h3>
-        <button type="button" class="btn-mini-pill" id="closeSettingsBtn">ปิด</button>
+        <h3>ตั้งค่าระบบ / API Key</h3>
+        <button type="button" class="btn-mini-pill" id="closeSystemKeyBtn">ปิด</button>
       </div>
-      <button class="btn btn-green btn-sm" id="goManageFromSettings" style="width:100%; margin-bottom:12px;">จัดการรายการ / แก้ชื่อ &amp; ราคา</button>
       <label class="field-label">Gemini API Key (เก็บในเครื่องนี้เท่านั้น)</label>
       <input type="password" id="apiKeyInput" class="search-input" placeholder="วางคีย์ AIza..." />
       <label class="field-label">รุ่นโมเดล</label>
@@ -380,7 +369,7 @@
   </div>
 
   <!-- Modal เพิ่มสินค้า -->
-  <div class="modal-backdrop" id="addModal">
+  <div class="modal-backdrop" id="addModal" style="z-index:70;">
     <div class="modal">
       <div class="modal-header">
         <h3>เพิ่มสินค้าใหม่</h3>
@@ -403,10 +392,9 @@
     const API_KEY_STORE = "shohuai_gemini_key";
     const MODEL_STORE = "shohuai_gemini_model";
     const SHEET_URL_STORE = "shohuai_sheet_url";
-    const PATTERN_CODE = "123568"; // รหัสลากนิ้วเหมือนแอปจดแกง
+    const PATTERN_CODE = "123568";
     const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbxhEBByK4jRmXTzA6wztnZntbW_4YsCR0RINqqxe5fwkJX--fOJQET4Wa1IFfvjgwJM5Q/exec";
     const DEFAULT_MODEL = "gemini-2.0-flash-lite";
-    const DEFAULT_PRODUCTS = [];
 
     const PAGE_SIZE = 50;
     let searchLimit = PAGE_SIZE;
@@ -427,7 +415,7 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) { products = JSON.parse(saved); return; }
       } catch (e) {}
-      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      products = [];
       saveData();
     }
 
@@ -440,7 +428,7 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => t.classList.remove("show"), 2000);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
     }
 
     function setScanStatus(msg, isWarn = false) {
@@ -464,32 +452,31 @@
         if (data.ok && Array.isArray(data.products) && data.products.length > 0) {
           products = data.products;
           saveData();
-          renderSearch();
-          if (document.getElementById("tab-manage").classList.contains("active")) renderManage();
+          if (document.getElementById("tab-search").classList.contains("active")) renderSearch();
+          if (settingsModal.classList.contains("open")) renderManage();
         }
       } catch (e) {}
     }
 
-    async function postToSheet(payload) {
+    // ส่งขึ้น Google Sheets แบบ Background (Local-First ไม่รอเน็ต ไม่ทำให้แอปค้าง)
+    function postToSheet(payload) {
       const url = getSheetUrl();
       if (!url) return;
-      try {
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {}
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => {});
     }
 
-    // ===== ควบคุมการเปิด/ปิดกล้อง =====
+    // ===== ควบคุมกล้อง =====
     const video = document.getElementById("video");
     const previewImg = document.getElementById("previewImg");
     const camPlaceholder = document.getElementById("camPlaceholder");
     const scanResultSheet = document.getElementById("scanResultSheet");
     const liveBanner = document.getElementById("liveBanner");
-    const pillNav = document.getElementById("pillNav");
 
     function stopAutoScan() {
       if (autoScanTimer) { clearInterval(autoScanTimer); autoScanTimer = null; }
@@ -523,36 +510,27 @@
     }
     camPlaceholder.addEventListener("click", startCamera);
 
-    // Tabs (ปิดกล้องทันทีเมื่อไปหน้าค้นหาหรือจัดการ)
+    // ===== แท็บ (ปิดกล้องทันทีเมื่อไปหน้าค้นหา) =====
     function switchTab(tab) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("tab-scan").classList.toggle("active", tab === "scan");
       document.getElementById("tab-search").classList.toggle("active", tab === "search");
-      document.getElementById("tab-manage").classList.toggle("active", tab === "manage");
       scanResultSheet.classList.remove("show");
       liveBanner.classList.remove("show");
-      pillNav.style.display = tab === "manage" ? "none" : "flex";
 
       if (tab === "search") {
         stopCamera();
         searchLimit = PAGE_SIZE;
         renderSearch();
-      } else if (tab === "manage") {
-        stopCamera();
-        editingId = null;
-        manageLimit = PAGE_SIZE;
-        renderManage();
-      } else if (tab === "scan") {
+      } else {
         startCamera();
       }
     }
-
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
-    document.getElementById("exitManageBtn").addEventListener("click", () => switchTab("scan"));
 
-    // Search (Debounce + Pagination)
+    // ===== หน้าค้นหา =====
     function renderCategoryChips() {
       const cats = ["ทั้งหมด", ...new Set(products.map(p => p.category))];
       const wrap = document.getElementById("catChips");
@@ -589,28 +567,25 @@
           </div>
         </div>
       `).join("");
-
-      const loadMoreBtn = document.getElementById("loadMoreSearchBtn");
-      loadMoreBtn.style.display = filtered.length > searchLimit ? "inline-flex" : "none";
-      loadMoreBtn.textContent = `แสดงเพิ่มเติม (เหลืออีก ${filtered.length - searchLimit} รายการ)`;
+      const btn = document.getElementById("loadMoreSearchBtn");
+      btn.style.display = filtered.length > searchLimit ? "inline-flex" : "none";
+      btn.textContent = `แสดงเพิ่มเติม (เหลืออีก ${filtered.length - searchLimit} รายการ)`;
     }
     document.getElementById("searchInput").addEventListener("input", debounce(() => {
-      searchLimit = PAGE_SIZE;
-      renderSearch();
+      searchLimit = PAGE_SIZE; renderSearch();
     }, 150));
     document.getElementById("loadMoreSearchBtn").addEventListener("click", () => {
-      searchLimit += PAGE_SIZE;
-      renderSearch();
+      searchLimit += PAGE_SIZE; renderSearch();
     });
 
-    // Long press helper (สไตล์แอปจดแกง)
+    // ===== หน้าต่างจัดการสินค้า (อยู่หน้าแรกของตั้งค่า) =====
     function bindLongPress(el, itemId) {
       let holdTimer = null, startX = 0, startY = 0;
       const cancel = () => {
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
         el.classList.remove("is-holding");
       };
-      el.addEventListener("pointerdown", (e) => {
+      el.addEventListener("pointerdown", e => {
         if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
         if (editingId === itemId) return;
         startX = e.clientX; startY = e.clientY;
@@ -621,9 +596,9 @@
           if (navigator.vibrate) navigator.vibrate(25);
           editingId = itemId;
           renderManage();
-        }, 450);
+        }, 420);
       });
-      el.addEventListener("pointermove", (e) => {
+      el.addEventListener("pointermove", e => {
         if (!holdTimer) return;
         if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) cancel();
       });
@@ -632,21 +607,11 @@
       el.addEventListener("pointerleave", cancel);
     }
 
-    function updateProgressUI() {
-      const pricedCount = products.filter(p => p.price != null && p.price !== "").length;
-      const pct = products.length ? Math.round((pricedCount / products.length) * 100) : 0;
-      document.getElementById("progressText").textContent = `${pricedCount} / ${products.length} (${pct}%)`;
-      document.getElementById("progressBar").style.width = pct + "%";
-    }
-
     document.getElementById("doneBannerBtn").addEventListener("click", () => {
-      editingId = null;
-      renderManage();
+      editingId = null; renderManage();
     });
 
-    // Manage
     function renderManage() {
-      updateProgressUI();
       document.getElementById("editBarBanner").classList.toggle("show", editingId !== null);
       const q = (document.getElementById("manageSearchInput").value || "").trim().toLowerCase();
       const filtered = products.filter(p => {
@@ -654,11 +619,9 @@
         return !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
       });
       const shown = filtered.slice(0, manageLimit);
-
       const wrap = document.getElementById("manageList");
       wrap.innerHTML = shown.map(p => {
-        const isEdit = p.id === editingId;
-        if (isEdit) {
+        if (p.id === editingId) {
           return `
             <div class="item-card editing" data-id="${p.id}">
               <button class="del-circle" data-del="${p.id}" title="ลบรายการนี้">−</button>
@@ -694,9 +657,8 @@
           if (!item) return;
           item.price = inp.value === "" ? null : Number(inp.value);
           saveData();
-          postToSheet({ action: "update_item", id: item.id, name: item.name, price: item.price });
           showToast(`บันทึกราคา ${item.id} แล้ว`);
-          updateProgressUI();
+          postToSheet({ action: "update_item", id: item.id, name: item.name, price: item.price });
         });
       });
 
@@ -708,16 +670,13 @@
           if (!newName) return;
           item.name = newName;
           saveData();
-          postToSheet({ action: "update_item", id: item.id, name: item.name, price: item.price });
           showToast(`แก้ชื่อ ${item.id} แล้ว`);
+          postToSheet({ action: "update_item", id: item.id, name: item.name, price: item.price });
         });
       });
 
       wrap.querySelectorAll(".done-edit-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          editingId = null;
-          renderManage();
-        });
+        btn.addEventListener("click", () => { editingId = null; renderManage(); });
       });
 
       wrap.querySelectorAll(".del-circle").forEach(btn => {
@@ -726,53 +685,52 @@
           products = products.filter(p => p.id !== id);
           editingId = null;
           saveData();
-          postToSheet({ action: "delete_item", id });
-          showToast(`ลบ ${id} แล้ว`);
           renderManage();
+          showToast(`ลบ ${id} แล้ว`);
+          postToSheet({ action: "delete_item", id });
         });
       });
     }
     document.getElementById("manageSearchInput").addEventListener("input", debounce(() => {
-      manageLimit = PAGE_SIZE;
-      renderManage();
+      manageLimit = PAGE_SIZE; renderManage();
     }, 150));
     document.getElementById("loadMoreManageBtn").addEventListener("click", () => {
-      manageLimit += PAGE_SIZE;
-      renderManage();
+      manageLimit += PAGE_SIZE; renderManage();
     });
-    document.getElementById("filterUnpricedBtn").addEventListener("click", (e) => {
+    document.getElementById("filterUnpricedModalBtn").addEventListener("click", e => {
       onlyUnpriced = !onlyUnpriced;
       manageLimit = PAGE_SIZE;
       e.target.textContent = onlyUnpriced ? "แสดงทั้งหมด" : "ยังไม่ใส่ราคา";
       renderManage();
     });
 
-    // Add modal
+    // ===== Modals: Pattern Lock, Settings (จัดการสินค้า), System/Key (ซ้อน), Add =====
+    const patternModal = document.getElementById("patternLoginModal");
+    const settingsModal = document.getElementById("settingsModal");
+    const systemKeyModal = document.getElementById("systemKeyModal");
     const addModal = document.getElementById("addModal");
+
     document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
     document.getElementById("closeAddBtn").addEventListener("click", () => addModal.classList.remove("open"));
     document.getElementById("saveAddBtn").addEventListener("click", () => {
       const name = document.getElementById("newName").value.trim();
       const cat = document.getElementById("newCat").value.trim() || "ทั่วไป";
-      const priceVal = document.getElementById("newPrice").value;
+      const priceVal = document.getElementById("newPrice").value.trim();
       if (!name) return showToast("กรุณาใส่ชื่อสินค้า");
       const maxNum = products.reduce((m, p) => Math.max(m, parseInt(String(p.id).replace(/\D/g, ""), 10) || 0), 0);
       const id = "P" + String(maxNum + 1).padStart(3, "0");
       const price = priceVal === "" ? null : Number(priceVal);
       products.unshift({ id, name, category: cat, price });
       saveData();
-      postToSheet({ action: "add_product", id, name, category: cat, price });
       addModal.classList.remove("open");
       document.getElementById("newName").value = "";
       document.getElementById("newPrice").value = "";
-      if (document.getElementById("tab-manage").classList.contains("active")) renderManage();
-      renderSearch();
+      if (settingsModal.classList.contains("open")) renderManage();
+      if (document.getElementById("tab-search").classList.contains("active")) renderSearch();
       showToast(`เพิ่ม ${name} แล้ว`);
+      postToSheet({ action: "add_product", id, name, category: cat, price });
     });
 
-    // ===== Pattern Lock 3x3 (เหมือนแอปจดแกง) =====
-    const patternModal = document.getElementById("patternLoginModal");
-    const settingsModal = document.getElementById("settingsModal");
     let patternSequence = [], isDrawingPattern = false, activePatternPointerId = null;
     let patternErrorResetTimer = null, patternSuccessTimer = null;
 
@@ -881,12 +839,12 @@
       patternModal.classList.add("open");
     }
     function openSettings() {
-      document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
-      document.getElementById("modelInput").value = localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL;
-      document.getElementById("sheetUrlInput").value = getSheetUrl();
+      editingId = null;
+      manageLimit = PAGE_SIZE;
+      renderManage();
       settingsModal.classList.add("open");
     }
-    ["openSettingsBtn", "openSettingsBtn2", "openSettingsBtn3"].forEach(id => {
+    ["openSettingsBtn", "openSettingsBtn2"].forEach(id => {
       document.getElementById(id).addEventListener("click", requestSettingsAccess);
     });
     document.getElementById("btn-close-pattern").addEventListener("click", () => {
@@ -894,32 +852,39 @@
       resetPatternLockState();
       if (document.getElementById("tab-scan").classList.contains("active")) startAutoScan();
     });
-    document.getElementById("goManageFromSettings").addEventListener("click", () => {
-      settingsModal.classList.remove("open");
-      switchTab("manage");
-    });
     document.getElementById("closeSettingsBtn").addEventListener("click", () => {
       settingsModal.classList.remove("open");
+      editingId = null;
+      if (document.getElementById("tab-search").classList.contains("active")) renderSearch();
       if (document.getElementById("tab-scan").classList.contains("active")) startAutoScan();
+    });
+
+    // ปุ่มซ้อน API Key / Sheet URL
+    document.getElementById("openSystemKeyBtn").addEventListener("click", () => {
+      document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
+      document.getElementById("modelInput").value = localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL;
+      document.getElementById("sheetUrlInput").value = getSheetUrl();
+      systemKeyModal.classList.add("open");
+    });
+    document.getElementById("closeSystemKeyBtn").addEventListener("click", () => {
+      systemKeyModal.classList.remove("open");
     });
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
       localStorage.setItem(API_KEY_STORE, document.getElementById("apiKeyInput").value.trim());
       localStorage.setItem(MODEL_STORE, document.getElementById("modelInput").value.trim() || DEFAULT_MODEL);
       localStorage.setItem(SHEET_URL_STORE, document.getElementById("sheetUrlInput").value.trim());
-      settingsModal.classList.remove("open");
+      systemKeyModal.classList.remove("open");
       showToast("บันทึกการตั้งค่าแล้ว");
       syncFromSheet();
-      if (document.getElementById("tab-scan").classList.contains("active")) startAutoScan();
     });
-    document.getElementById("pushAllToSheetBtn").addEventListener("click", async () => {
+    document.getElementById("pushAllToSheetBtn").addEventListener("click", () => {
       const url = document.getElementById("sheetUrlInput").value.trim() || DEFAULT_SHEET_URL;
       localStorage.setItem(SHEET_URL_STORE, url);
-      showToast("กำลังส่งข้อมูลขึ้น Sheet...");
-      await postToSheet({ action: "bulk_init", products });
-      showToast("ส่งข้อมูลขึ้น Sheet แล้ว!");
+      showToast("กำลังส่งข้อมูลขึ้น Sheet อยู่เบื้องหลัง...");
+      postToSheet({ action: "bulk_init", products });
     });
 
-    // ===== Fast Real-Time AI Scan + แจ้งเตือนหลายรายการ =====
+    // ===== Fast Real-Time AI Scan =====
     function startAutoScan() {
       stopAutoScan();
       autoScanTimer = setInterval(() => {
@@ -928,6 +893,7 @@
           scanResultSheet.classList.contains("show") ||
           patternModal.classList.contains("open") ||
           settingsModal.classList.contains("open") ||
+          systemKeyModal.classList.contains("open") ||
           addModal.classList.contains("open") ||
           isAnalyzing ||
           video.style.display !== "block" ||
@@ -965,7 +931,7 @@
         liveBanner.innerHTML = `
           <div style="min-width:0; flex:1;">
             <div class="live-banner-name">เจอสินค้าใหม่: ${parsed.suggested_name}</div>
-            <div class="live-banner-sub">แตะเพื่อยืนยันเพิ่มลงระบบ (ยังไม่บันทึกอัตโนมัติ)</div>
+            <div class="live-banner-sub">แตะเพื่อยืนยันเพิ่มลงระบบ</div>
           </div>
           <div class="live-banner-price" style="font-size:15px; color:#4ade80;">+ เพิ่ม</div>
         `;
@@ -997,7 +963,7 @@
     }
 
     function resizeDataUrl(dataUrl, maxW = 480) {
-      return new Promise((resolve) => {
+      return new Promise(resolve => {
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
@@ -1011,7 +977,7 @@
       });
     }
 
-    document.getElementById("fileInput").addEventListener("change", (e) => {
+    document.getElementById("fileInput").addEventListener("change", e => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1069,7 +1035,7 @@
       const apiKey = localStorage.getItem(API_KEY_STORE);
       const preferredModel = localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL;
       if (!apiKey) {
-        if (!isAuto) setScanStatus("กรุณากดรูปฟันเฟืองมุมขวาบน เพื่อใส่ Gemini API Key ก่อนครับ");
+        if (!isAuto) setScanStatus("กดฟันเฟืองมุมขวาบน → ⚙ ระบบ/Key เพื่อใส่ Gemini API Key ก่อนครับ");
         return;
       }
       isAnalyzing = true;
@@ -1096,26 +1062,24 @@
             setScanStatus("");
             if (isAuto) {
               showLiveBanner(parsed);
-            } else {
-              if (parsed.multiple_items) {
-                setScanStatus("พบหลายรายการ กรุณาเข้าใกล้แล้วถ่ายทีละชิ้นครับ", true);
-                scanResultSheet.innerHTML = `
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-                    <div>
-                      <strong style="color:#d97706;">พบสินค้าหลายรายการในภาพ</strong>
-                      <div style="font-size:13px; color:#475569; margin-top:2px;">กรุณาเข้าใกล้แล้วถ่ายทีละชิ้นเพื่อความไวและประหยัด Token</div>
-                    </div>
-                    <button class="btn btn-primary btn-sm" id="closeSheetBtn">ถ่ายใหม่</button>
+            } else if (parsed.multiple_items) {
+              setScanStatus("พบหลายรายการ กรุณาเข้าใกล้แล้วถ่ายทีละชิ้นครับ", true);
+              scanResultSheet.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                  <div>
+                    <strong style="color:#d97706;">พบสินค้าหลายรายการในภาพ</strong>
+                    <div style="font-size:13px; color:#475569; margin-top:2px;">กรุณาเข้าใกล้แล้วถ่ายทีละชิ้นเพื่อความไวและประหยัด Token</div>
                   </div>
-                `;
-                scanResultSheet.classList.add("show");
-                document.getElementById("closeSheetBtn").addEventListener("click", () => {
-                  scanResultSheet.classList.remove("show");
-                  startCamera();
-                });
-              } else {
-                renderScanMatches(parsed.matches || []);
-              }
+                  <button class="btn btn-primary btn-sm" id="closeSheetBtn">ถ่ายใหม่</button>
+                </div>
+              `;
+              scanResultSheet.classList.add("show");
+              document.getElementById("closeSheetBtn").addEventListener("click", () => {
+                scanResultSheet.classList.remove("show");
+                startCamera();
+              });
+            } else {
+              renderScanMatches(parsed.matches || []);
             }
             return;
           } catch (err) {
@@ -1174,12 +1138,14 @@
         startCamera();
       });
       document.getElementById("quickSaveBtn").addEventListener("click", () => {
-        const val = document.getElementById("quickPriceInput").value;
+        const val = document.getElementById("quickPriceInput").value.trim();
         top.price = val === "" ? null : Number(val);
         saveData();
+        if (document.activeElement) document.activeElement.blur();
+        scanResultSheet.classList.remove("show");
+        showToast(`บันทึกราคา ${top.name} แล้ว`);
+        startCamera();
         postToSheet({ action: "update_item", id: top.id, name: top.name, price: top.price });
-        showToast("บันทึกราคาเรียบร้อย");
-        renderScanMatches(ids);
       });
       scanResultSheet.querySelectorAll(".alt-item").forEach(el => {
         el.addEventListener("click", () => {
