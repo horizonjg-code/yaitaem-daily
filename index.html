@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f6f8" />
-  <title>จดแกง • จดน้ำแข็ง</title>
+  <title>จดแกง • จดน้ำแข็ง • เช็กราคา</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="images/daily-icon-192.png" />
   <link rel="apple-touch-icon" href="images/daily-icon.png" />
@@ -25,7 +25,7 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      overscroll-behavior-y: none; /* ปิดการดึงลงเพื่อ Refresh บน Android Chrome */
+      overscroll-behavior-y: none;
       background: #f4f6f8;
       color: #14171c;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
@@ -42,8 +42,54 @@
       text-align: center;
     }
 
+    #home-view {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #adminGearBtn {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      box-shadow: none;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 12px;
+      z-index: 50;
+      transition: color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+
+    #adminGearBtn:hover {
+      color: #64748b;
+      background: rgba(148, 163, 184, 0.10);
+    }
+
+    #adminGearBtn:active {
+      transform: scale(0.93);
+    }
+
+    @media (max-width: 560px) {
+      #adminGearBtn {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
     .home-title {
-      margin: 0 0 42px 0;
+      margin: 0 0 28px 0;
       font-size: clamp(26px, 6.2vw, 32px);
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -54,25 +100,29 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 48px;
+      gap: 24px;
       width: 100%;
     }
 
     .home-circle-btn {
-      width: clamp(164px, 44vw, 186px);
-      height: clamp(164px, 44vw, 186px);
+      width: clamp(144px, 38vw, 168px);
+      height: clamp(144px, 38vw, 168px);
       border-radius: 50%;
       border: 4px solid #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       color: #ffffff;
       text-decoration: none;
       cursor: pointer;
       touch-action: manipulation;
       transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+
+    .home-circle-btn.is-hidden-app {
+      display: none !important;
     }
 
     .home-circle-btn:active,
@@ -90,21 +140,347 @@
       box-shadow: 0 12px 28px rgba(2, 132, 199, 0.28);
     }
 
+    .home-circle-btn.price {
+      background: linear-gradient(145deg, #f59e0b, #d97706);
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.28);
+    }
+
     .home-circle-label {
-      font-size: clamp(21px, 5vw, 24px);
+      font-size: clamp(19px, 4.8vw, 22px);
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.1;
     }
   </style>
+
+  <!-- แยก CSS ของหน้าต่างตั้งค่าออก ไม่ให้โดนปิดตอนสลับหน้า -->
+  <style id="home-modal-style">
+    .thai-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+
+    .thai-modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 18px;
+      padding: 20px 18px 18px 18px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      touch-action: auto;
+    }
+
+    .thai-modal-box.pattern-login-box {
+      max-width: 356px;
+      padding: 18px 16px 20px 16px;
+      text-align: left;
+      touch-action: none;
+    }
+
+    .thai-modal-box.admin-panel-box {
+      max-width: 430px;
+      max-height: 86vh;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 18px 16px;
+      overflow: hidden;
+    }
+
+    .pattern-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .thai-modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0;
+    }
+
+    .btn-mini-pill {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .pattern-pad-area {
+      position: relative;
+      width: 312px;
+      height: 312px;
+      margin: 0 auto;
+      background: transparent;
+      border: none;
+      padding: 8px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .pattern-svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .pattern-bolt-line {
+      fill: none;
+      stroke: #334155;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px rgba(51, 65, 85, 0.25));
+    }
+
+    .pattern-pad-area.is-error .pattern-bolt-line {
+      stroke: #d93025;
+      filter: drop-shadow(0 0 6px rgba(217, 48, 37, 0.4));
+    }
+
+    .pattern-grid-3x3 {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .pattern-node-btn {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 21px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      pointer-events: none;
+      transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .pattern-node-btn.is-active {
+      background: #334155;
+      border-color: #334155;
+      color: #ffffff;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba(51, 65, 85, 0.20);
+    }
+
+    .pattern-pad-area.is-error .pattern-node-btn.is-active {
+      background: #d93025;
+      border-color: #b91c1c;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(217, 48, 37, 0.20);
+    }
+
+    .admin-pass-error-msg {
+      display: none;
+      color: #d93025;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .admin-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .admin-scroll-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+    }
+
+    .admin-card-sec {
+      background: #f4f6f8;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .admin-row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .admin-sec-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #14171c;
+      margin-bottom: 2px;
+    }
+
+    .sub-hint {
+      font-weight: 400;
+      color: #64748b;
+      font-size: 12.5px;
+    }
+
+    .admin-notice-msg {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #d93025;
+      text-align: center;
+      margin: 4px 0 6px;
+    }
+
+    .admin-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .admin-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .admin-switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.22s ease;
+      border-radius: 999px;
+    }
+
+    .admin-switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.22s ease;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+
+    .admin-switch input:checked + .admin-switch-slider {
+      background-color: #334155;
+    }
+
+    .admin-switch input:checked + .admin-switch-slider:before {
+      transform: translateX(22px);
+    }
+
+    .thai-modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .thai-modal-btn {
+      flex: 1;
+      padding: 11px 10px;
+      background: #1e293b;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .thai-modal-btn:disabled {
+      background: #c7c7cc;
+      color: #ffffff;
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+
+    .home-toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(20, 23, 28, 0.92);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 10001;
+      white-space: nowrap;
+    }
+
+    .home-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
   <div id="home-view">
+    <button type="button" id="adminGearBtn" title="ตั้งค่า" aria-label="ตั้งค่า">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+
     <h1 class="home-title">ร้านยายแต้ม</h1>
 
     <div class="home-circles">
       <a href="curry.html" class="home-circle-btn curry" data-sound="curry" data-page="curry">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3z"></path>
           <path d="M2 11h2"></path>
           <path d="M20 11h2"></path>
@@ -115,7 +491,7 @@
       </a>
 
       <a href="ice.html" class="home-circle-btn ice" data-sound="ice" data-page="ice">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
           <path d="M12 12l8-4.5"></path>
           <path d="M12 12v9"></path>
@@ -123,13 +499,106 @@
         </svg>
         <span class="home-circle-label">จดน้ำแข็ง</span>
       </a>
+
+      <a href="price.html" class="home-circle-btn price" data-sound="price" data-page="price">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+        <span class="home-circle-label">เช็กราคา</span>
+      </a>
     </div>
   </div>
 
+  <!-- ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า -->
+  <div id="adminLoginModal" class="thai-modal-backdrop">
+    <div class="thai-modal-box pattern-login-box">
+      <div class="pattern-header-row">
+        <h3 class="thai-modal-title">ปลดล็อกตั้งค่า</h3>
+        <button type="button" class="btn-mini-pill" id="btnClosePatternModal">ปิด</button>
+      </div>
+      <div id="patternPadArea" class="pattern-pad-area">
+        <svg class="pattern-svg-overlay" viewBox="0 0 312 312" aria-hidden="true">
+          <polyline id="patternBoltPolyline" class="pattern-bolt-line" points=""></polyline>
+        </svg>
+        <div class="pattern-grid-3x3" id="patternGrid">
+          <button type="button" class="pattern-node-btn" data-num="1" tabindex="-1">1</button>
+          <button type="button" class="pattern-node-btn" data-num="2" tabindex="-1">2</button>
+          <button type="button" class="pattern-node-btn" data-num="3" tabindex="-1">3</button>
+          <button type="button" class="pattern-node-btn" data-num="4" tabindex="-1">4</button>
+          <button type="button" class="pattern-node-btn" data-num="5" tabindex="-1">5</button>
+          <button type="button" class="pattern-node-btn" data-num="6" tabindex="-1">6</button>
+          <button type="button" class="pattern-node-btn" data-num="7" tabindex="-1">7</button>
+          <button type="button" class="pattern-node-btn" data-num="8" tabindex="-1">8</button>
+          <button type="button" class="pattern-node-btn" data-num="9" tabindex="-1">9</button>
+        </div>
+      </div>
+      <div id="adminPassErrorMsg" class="admin-pass-error-msg">รหัสไม่ถูกต้อง ลองลากใหม่อีกครั้ง</div>
+    </div>
+  </div>
+
+  <!-- ป๊อปอัปตั้งค่าซ่อน/แสดงแอป -->
+  <div id="adminPanelModal" class="thai-modal-backdrop">
+    <div class="thai-modal-box admin-panel-box">
+      <div class="admin-header-bar">
+        <h3 class="thai-modal-title">ตั้งค่าหน้าแรก</h3>
+        <button type="button" class="btn-mini-pill" id="btnCloseAdminPanel">ปิด</button>
+      </div>
+
+      <div class="admin-scroll-body">
+        <div class="admin-card-sec">
+          <div class="admin-row-between">
+            <div>
+              <div class="admin-sec-label">จดแกง</div>
+              <div class="sub-hint" id="hintCurry">แสดงปุ่มในหน้าแรก</div>
+            </div>
+            <label class="admin-switch" aria-label="แสดงปุ่มจดแกง">
+              <input type="checkbox" id="swAppCurry" checked />
+              <span class="admin-switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-card-sec">
+          <div class="admin-row-between">
+            <div>
+              <div class="admin-sec-label">จดน้ำแข็ง</div>
+              <div class="sub-hint" id="hintIce">แสดงปุ่มในหน้าแรก</div>
+            </div>
+            <label class="admin-switch" aria-label="แสดงปุ่มจดน้ำแข็ง">
+              <input type="checkbox" id="swAppIce" checked />
+              <span class="admin-switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-card-sec">
+          <div class="admin-row-between">
+            <div>
+              <div class="admin-sec-label">เช็กราคา</div>
+              <div class="sub-hint" id="hintPrice">แสดงปุ่มในหน้าแรก</div>
+            </div>
+            <label class="admin-switch" aria-label="แสดงปุ่มเช็กราคา">
+              <input type="checkbox" id="swAppPrice" checked />
+              <span class="admin-switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div id="adminPanelNotice" class="admin-notice-msg">ต้องเปิดไว้อย่างน้อย 1 เมนู</div>
+      </div>
+
+      <div class="thai-modal-actions">
+        <button type="button" class="thai-modal-btn" id="btnSaveAdminSettings" disabled>บันทึกแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="homeToast" class="home-toast"></div>
   <div id="subpage-view" style="display:none; width:100%;"></div>
 
   <script>
-    // ===== แชร์ AudioContext ตัวเดียวกันทั้ง 3 หน้า (เสียงไม่หลับตอนเปลี่ยนหน้า) =====
+    // ===== แชร์ AudioContext ตัวเดียวกันทุกหน้า =====
     var NativeAudioCtx = window.AudioContext || window.webkitAudioContext;
     var sharedAudioCtx = null;
 
@@ -149,6 +618,362 @@
       window.webkitAudioContext = SharedAudioCtor;
     }
 
+    // ===== ตั้งค่าซ่อน/แสดงแอป + ซิงก์ข้ามเครื่องผ่าน Google Sheet =====
+    var ICE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6GZ2X__y9YY-jifbPGfVFNvh_W-ZIvH0PgbcCQYZNiUTV5VPOOSneHcmarMtADfgl/exec";
+    var HOME_SETTINGS_KEY = "daily_app_home_settings_v1";
+
+    var homeSettings = {
+      visibleApps: { curry: true, ice: true, price: true },
+      patternCode: "123568"
+    };
+    var draftVisibleApps = { curry: true, ice: true, price: true };
+
+    function showHomeToast(msg) {
+      var el = document.getElementById("homeToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showHomeToast._timer);
+      showHomeToast._timer = setTimeout(function() {
+        el.classList.remove("show");
+      }, 2200);
+    }
+
+    function sanitizeVisibleApps(obj) {
+      var next = {
+        curry: obj && typeof obj.curry === "boolean" ? obj.curry : true,
+        ice: obj && typeof obj.ice === "boolean" ? obj.ice : true,
+        price: obj && typeof obj.price === "boolean" ? obj.price : true
+      };
+      if (!next.curry && !next.ice && !next.price) {
+        next.curry = true;
+      }
+      return next;
+    }
+
+    function loadHomeSettings() {
+      try {
+        var raw = localStorage.getItem(HOME_SETTINGS_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.visibleApps && typeof parsed.visibleApps === "object") {
+              homeSettings.visibleApps = sanitizeVisibleApps(parsed.visibleApps);
+            }
+            if (parsed.patternCode) {
+              homeSettings.patternCode = String(parsed.patternCode);
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveHomeSettingsLocal() {
+      try {
+        localStorage.setItem(HOME_SETTINGS_KEY, JSON.stringify(homeSettings));
+      } catch (e) {}
+    }
+
+    function applyVisibleAppsToUI() {
+      ["curry", "ice", "price"].forEach(function(key) {
+        var btn = document.querySelector('.home-circle-btn[data-page="' + key + '"]');
+        if (btn) {
+          btn.classList.toggle("is-hidden-app", !homeSettings.visibleApps[key]);
+        }
+      });
+    }
+
+    function syncHomeSettingsFromSheet() {
+      if (!ICE_SCRIPT_URL) return;
+      var url = ICE_SCRIPT_URL + "?t=" + Date.now();
+      fetch(url, { cache: "no-store" })
+        .then(function(res) { return res.json(); })
+        .then(function(json) {
+          if (json && json.ok && json.settings && typeof json.settings === "object") {
+            if (json.settings.visibleApps && typeof json.settings.visibleApps === "object") {
+              homeSettings.visibleApps = sanitizeVisibleApps(json.settings.visibleApps);
+            }
+            if (json.settings.patternCode) {
+              homeSettings.patternCode = String(json.settings.patternCode);
+            }
+            saveHomeSettingsLocal();
+            applyVisibleAppsToUI();
+          }
+        })
+        .catch(function() {});
+    }
+
+    function syncHomeSettingsToSheet(visibleAppsObj) {
+      if (!ICE_SCRIPT_URL) return;
+      fetch(ICE_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "save_settings",
+          settings: {
+            visibleApps: visibleAppsObj
+          }
+        }),
+        keepalive: true
+      })
+        .then(function(res) { return res.json(); })
+        .then(function(json) {
+          if (json && json.ok) {
+            showHomeToast("บันทึกและซิงก์ทุกเครื่องแล้ว");
+          } else {
+            showHomeToast("บันทึกในเครื่องแล้ว (ซิงก์ Sheet ไม่สำเร็จ)");
+          }
+        })
+        .catch(function() {
+          showHomeToast("บันทึกในเครื่องแล้ว (เชื่อมต่อ Sheet ไม่ได้)");
+        });
+    }
+
+    // ===== Pattern Lock (123568) =====
+    var patternSequence = [];
+    var isDrawingPattern = false;
+    var activePatternPointerId = null;
+    var patternErrorResetTimer = null;
+    var patternSuccessTimer = null;
+
+    function getPatternNodeCenterInPad(numStr) {
+      var padEl = document.getElementById("patternPadArea");
+      var btnEl = document.querySelector('#patternGrid .pattern-node-btn[data-num="' + numStr + '"]');
+      if (!padEl || !btnEl) return null;
+      var padRect = padEl.getBoundingClientRect();
+      var btnRect = btnEl.getBoundingClientRect();
+      var scaleX = 312 / Math.max(1, padRect.width);
+      var scaleY = 312 / Math.max(1, padRect.height);
+      return {
+        x: (btnRect.left - padRect.left + btnRect.width / 2) * scaleX,
+        y: (btnRect.top - padRect.top + btnRect.height / 2) * scaleY
+      };
+    }
+
+    function updatePatternBoltLine(currentPointerSvgPt) {
+      var polyEl = document.getElementById("patternBoltPolyline");
+      if (!polyEl) return;
+      var pts = [];
+      for (var i = 0; i < patternSequence.length; i++) {
+        var c = getPatternNodeCenterInPad(patternSequence[i]);
+        if (c) pts.push(c.x.toFixed(1) + "," + c.y.toFixed(1));
+      }
+      var expectedCode = String(homeSettings.patternCode || "123568").trim();
+      if (currentPointerSvgPt && patternSequence.length > 0 && patternSequence.join("") !== expectedCode) {
+        pts.push(currentPointerSvgPt.x.toFixed(1) + "," + currentPointerSvgPt.y.toFixed(1));
+      }
+      polyEl.setAttribute("points", pts.join(" "));
+    }
+
+    function resetPatternLockState() {
+      if (patternErrorResetTimer) { clearTimeout(patternErrorResetTimer); patternErrorResetTimer = null; }
+      if (patternSuccessTimer) { clearTimeout(patternSuccessTimer); patternSuccessTimer = null; }
+      isDrawingPattern = false;
+      activePatternPointerId = null;
+      patternSequence = [];
+
+      var padEl = document.getElementById("patternPadArea");
+      var errEl = document.getElementById("adminPassErrorMsg");
+      var polyEl = document.getElementById("patternBoltPolyline");
+      if (padEl) padEl.classList.remove("is-error");
+      if (errEl) errEl.style.display = "none";
+      if (polyEl) polyEl.setAttribute("points", "");
+
+      document.querySelectorAll("#patternGrid .pattern-node-btn").forEach(function(n) {
+        n.classList.remove("is-active");
+      });
+    }
+
+    function findPatternNodeAtClientPoint(clientX, clientY) {
+      var nodes = document.querySelectorAll("#patternGrid .pattern-node-btn");
+      for (var i = 0; i < nodes.length; i++) {
+        var rect = nodes[i].getBoundingClientRect();
+        if (clientX >= rect.left - 2 && clientX <= rect.right + 2 && clientY >= rect.top - 2 && clientY <= rect.bottom + 2) {
+          return nodes[i];
+        }
+      }
+      return null;
+    }
+
+    function clientToPatternSvgPoint(clientX, clientY) {
+      var padEl = document.getElementById("patternPadArea");
+      if (!padEl) return null;
+      var rect = padEl.getBoundingClientRect();
+      return {
+        x: ((clientX - rect.left) / Math.max(1, rect.width)) * 312,
+        y: ((clientY - rect.top) / Math.max(1, rect.height)) * 312
+      };
+    }
+
+    function addPatternNodeByEl(nodeEl, pointerSvgPt) {
+      if (!nodeEl) return;
+      var num = nodeEl.getAttribute("data-num");
+      if (!num) return;
+
+      if (patternSequence.length === 0 || patternSequence[patternSequence.length - 1] !== num) {
+        patternSequence.push(num);
+        nodeEl.classList.add("is-active");
+        updatePatternBoltLine(pointerSvgPt);
+
+        var expectedCode = String(homeSettings.patternCode || "123568").trim();
+        if (patternSequence.join("") === expectedCode) {
+          isDrawingPattern = false;
+          updatePatternBoltLine(null);
+          patternSuccessTimer = setTimeout(function() {
+            closeAdminLoginModal();
+            openAdminPanelModal();
+          }, 120);
+        }
+      }
+    }
+
+    (function setupPatternLockEvents() {
+      var padEl = document.getElementById("patternPadArea");
+      if (!padEl) return;
+
+      padEl.addEventListener("pointerdown", function(ev) {
+        if (patternSuccessTimer) return;
+        ev.preventDefault();
+        resetPatternLockState();
+        isDrawingPattern = true;
+        if (ev.pointerId !== undefined) {
+          activePatternPointerId = ev.pointerId;
+          try { padEl.setPointerCapture(ev.pointerId); } catch (e) {}
+        }
+        var pt = clientToPatternSvgPoint(ev.clientX, ev.clientY);
+        var hit = findPatternNodeAtClientPoint(ev.clientX, ev.clientY);
+        if (hit) addPatternNodeByEl(hit, pt);
+      });
+
+      padEl.addEventListener("pointermove", function(ev) {
+        if (!isDrawingPattern) return;
+        ev.preventDefault();
+        var pt = clientToPatternSvgPoint(ev.clientX, ev.clientY);
+        var hit = findPatternNodeAtClientPoint(ev.clientX, ev.clientY);
+        if (hit) addPatternNodeByEl(hit, pt);
+        else updatePatternBoltLine(pt);
+      });
+
+      function onUp() {
+        if (!isDrawingPattern) return;
+        isDrawingPattern = false;
+        if (activePatternPointerId !== null) {
+          try { padEl.releasePointerCapture(activePatternPointerId); } catch (e) {}
+          activePatternPointerId = null;
+        }
+        var expectedCode = String(homeSettings.patternCode || "123568").trim();
+        var currentCode = patternSequence.join("");
+        if (currentCode.length > 0 && currentCode !== expectedCode) {
+          updatePatternBoltLine(null);
+          padEl.classList.add("is-error");
+          document.getElementById("adminPassErrorMsg").style.display = "block";
+          patternErrorResetTimer = setTimeout(resetPatternLockState, 500);
+        } else {
+          resetPatternLockState();
+        }
+      }
+
+      padEl.addEventListener("pointerup", onUp);
+      padEl.addEventListener("pointercancel", onUp);
+    })();
+
+    var adminLoginModal = document.getElementById("adminLoginModal");
+    var adminPanelModal = document.getElementById("adminPanelModal");
+    var swCurry = document.getElementById("swAppCurry");
+    var swIce = document.getElementById("swAppIce");
+    var swPrice = document.getElementById("swAppPrice");
+    var btnSaveAdmin = document.getElementById("btnSaveAdminSettings");
+    var adminPanelNotice = document.getElementById("adminPanelNotice");
+
+    function openAdminLoginModal() {
+      resetPatternLockState();
+      adminLoginModal.style.display = "flex";
+    }
+
+    function closeAdminLoginModal() {
+      resetPatternLockState();
+      adminLoginModal.style.display = "none";
+    }
+
+    function isDraftDirty() {
+      return (
+        draftVisibleApps.curry !== homeSettings.visibleApps.curry ||
+        draftVisibleApps.ice !== homeSettings.visibleApps.ice ||
+        draftVisibleApps.price !== homeSettings.visibleApps.price
+      );
+    }
+
+    function updateAdminPanelUI() {
+      swCurry.checked = draftVisibleApps.curry;
+      swIce.checked = draftVisibleApps.ice;
+      swPrice.checked = draftVisibleApps.price;
+
+      document.getElementById("hintCurry").textContent = draftVisibleApps.curry ? "แสดงปุ่มในหน้าแรก" : "ซ่อนปุ่มจากหน้าแรก";
+      document.getElementById("hintIce").textContent = draftVisibleApps.ice ? "แสดงปุ่มในหน้าแรก" : "ซ่อนปุ่มจากหน้าแรก";
+      document.getElementById("hintPrice").textContent = draftVisibleApps.price ? "แสดงปุ่มในหน้าแรก" : "ซ่อนปุ่มจากหน้าแรก";
+
+      var dirty = isDraftDirty();
+      btnSaveAdmin.disabled = !dirty;
+      btnSaveAdmin.textContent = dirty ? "บันทึกการตั้งค่า" : "บันทึกแล้ว";
+    }
+
+    function handleSwitchToggle(key, inputEl) {
+      var nextVal = Boolean(inputEl.checked);
+      if (!nextVal) {
+        var remaining = ["curry", "ice", "price"].filter(function(k) {
+          return k === key ? false : draftVisibleApps[k];
+        });
+        if (remaining.length === 0) {
+          inputEl.checked = true;
+          adminPanelNotice.style.display = "block";
+          setTimeout(function() { adminPanelNotice.style.display = "none"; }, 2200);
+          return;
+        }
+      }
+      adminPanelNotice.style.display = "none";
+      draftVisibleApps[key] = nextVal;
+      updateAdminPanelUI();
+    }
+
+    function openAdminPanelModal() {
+      draftVisibleApps = {
+        curry: homeSettings.visibleApps.curry,
+        ice: homeSettings.visibleApps.ice,
+        price: homeSettings.visibleApps.price
+      };
+      adminPanelNotice.style.display = "none";
+      updateAdminPanelUI();
+      adminPanelModal.style.display = "flex";
+    }
+
+    function closeAdminPanelModal() {
+      adminPanelModal.style.display = "none";
+    }
+
+    document.getElementById("adminGearBtn").addEventListener("click", openAdminLoginModal);
+    document.getElementById("btnClosePatternModal").addEventListener("click", closeAdminLoginModal);
+    adminLoginModal.addEventListener("click", function(e) {
+      if (e.target === adminLoginModal) closeAdminLoginModal();
+    });
+
+    document.getElementById("btnCloseAdminPanel").addEventListener("click", closeAdminPanelModal);
+    adminPanelModal.addEventListener("click", function(e) {
+      if (e.target === adminPanelModal) closeAdminPanelModal();
+    });
+
+    swCurry.addEventListener("change", function() { handleSwitchToggle("curry", swCurry); });
+    swIce.addEventListener("change", function() { handleSwitchToggle("ice", swIce); });
+    swPrice.addEventListener("change", function() { handleSwitchToggle("price", swPrice); });
+
+    btnSaveAdmin.addEventListener("click", function() {
+      homeSettings.visibleApps = sanitizeVisibleApps(draftVisibleApps);
+      saveHomeSettingsLocal();
+      applyVisibleAppsToUI();
+      updateAdminPanelUI();
+      syncHomeSettingsToSheet(homeSettings.visibleApps);
+    });
+
+    // ===== ระบบเปลี่ยนหน้าและเสียงเดิม =====
     var isNavigating = false;
     var navTimer = null;
     var resumeFallbackTimer = null;
@@ -159,14 +984,8 @@
 
     function resetHomeState() {
       isNavigating = false;
-      if (navTimer) {
-        clearTimeout(navTimer);
-        navTimer = null;
-      }
-      if (resumeFallbackTimer) {
-        clearTimeout(resumeFallbackTimer);
-        resumeFallbackTimer = null;
-      }
+      if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+      if (resumeFallbackTimer) { clearTimeout(resumeFallbackTimer); resumeFallbackTimer = null; }
       document.querySelectorAll(".home-circle-btn").forEach(function(btn) {
         btn.classList.remove("is-pressed");
       });
@@ -220,6 +1039,23 @@
               over.stop(t + 0.24);
             });
             totalDurationMs = 520;
+          } else if (mode === "price") {
+            var priceNotes = [587.33, 880.0, 1174.66];
+            priceNotes.forEach(function(freq, i) {
+              var t = now + i * 0.08;
+              var osc = ctx.createOscillator();
+              var g = ctx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.exponentialRampToValueAtTime(0.14, t + 0.005);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.22);
+            });
+            totalDurationMs = 500;
           } else {
             var curryNotes = [293.66, 349.23, 440.0];
             curryNotes.forEach(function(freq, i) {
@@ -277,15 +1113,18 @@
       subpageView.innerHTML = "";
       subpageView.style.display = "none";
       homeStyle.disabled = false;
-      homeView.style.display = "";
-      document.title = "จดแกง • จดน้ำแข็ง";
+      homeView.style.display = "flex";
+      document.title = "จดแกง • จดน้ำแข็ง • เช็กราคา";
       if (themeMeta) themeMeta.setAttribute("content", "#f4f6f8");
       document.documentElement.style.removeProperty("--ref-panel-h");
       window.scrollTo(0, 0);
+      applyVisibleAppsToUI();
       resetHomeState();
     }
 
     async function loadSubpage(url, pageKey, updateHash) {
+      closeAdminLoginModal();
+      closeAdminPanelModal();
       try {
         var res = await fetch(url, { cache: "no-cache" });
         if (!res.ok) throw new Error("fetch failed");
@@ -377,21 +1216,32 @@
         loadSubpage("ice.html", "ice", false);
       } else if (h === "#curry") {
         loadSubpage("curry.html", "curry", false);
+      } else if (h === "#price") {
+        loadSubpage("price.html", "price", false);
       } else {
         clearSubpage();
       }
     });
 
-    window.addEventListener("pageshow", resetHomeState);
+    window.addEventListener("pageshow", function() {
+      resetHomeState();
+      syncHomeSettingsFromSheet();
+    });
+
     document.addEventListener("visibilitychange", function() {
       if (document.visibilityState === "visible" && homeView.style.display !== "none") {
         resetHomeState();
+        syncHomeSettingsFromSheet();
       }
     });
 
     if (window.location.hash) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
+
+    loadHomeSettings();
+    applyVisibleAppsToUI();
+    syncHomeSettingsFromSheet();
   </script>
 </body>
 </html>
