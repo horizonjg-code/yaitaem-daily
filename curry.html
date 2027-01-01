@@ -430,7 +430,7 @@
     .pattern-pad-area.is-error .pattern-node-btn.is-active { background: #ef4444; border-color: #b91c1c; box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.2); }
     .pattern-error-msg { display: none; margin-top: 8px; font-size: 13px; font-weight: 700; color: #dc2626; text-align: center; }
 
-    /* ตั้งค่ารายชื่อเมนู (ปกติล็อกอ่านอย่างเดียว • กดค้างเพื่อปลดล็อกแก้ชื่อและโชว์ปุ่ม − ไม่สั่น) */
+    /* ตั้งค่ารายชื่อเมนู (ปกติล็อก • กดค้างเพื่อโชว์ − และแก้ชื่อเฉพาะเมนูนั้น) */
     .settings-modal-card { max-width: 500px; }
     .settings-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
     .settings-tab-btn {
@@ -507,7 +507,7 @@
       border-color: var(--accent-dark);
       transform: scale(0.96);
     }
-    .settings-list-wrap.is-edit-mode .settings-menu-row {
+    .settings-menu-row.is-editing {
       background: #ffffff;
       border-color: #9cc2aa;
     }
@@ -530,7 +530,7 @@
       line-height: 1.25;
       pointer-events: none;
     }
-    .settings-list-wrap.is-edit-mode .settings-name-input {
+    .settings-menu-row.is-editing .settings-name-input {
       pointer-events: auto;
       user-select: text !important;
       -webkit-user-select: text !important;
@@ -562,7 +562,7 @@
       z-index: 3;
       touch-action: manipulation;
     }
-    .settings-list-wrap.is-edit-mode .settings-del-badge {
+    .settings-menu-row.is-editing .settings-del-badge {
       display: inline-flex;
     }
     .settings-del-badge:active {
@@ -794,7 +794,7 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัปตั้งค่า (ปิดเฉพาะปุ่มปิด • กดค้างเพื่อเข้าโหมดแก้ไข) -->
+  <!-- ป๊อปอัปตั้งค่า (ปิดเฉพาะปุ่มปิด • กดค้างเพื่อแก้ไขเฉพาะใบนั้น) -->
   <div class="modal-backdrop" id="currySettingsModal">
     <div class="modal-card settings-modal-card">
       <div class="modal-header">
@@ -1197,13 +1197,13 @@
     document.getElementById("btn-close-pattern").addEventListener("click", closePatternModal);
     patternModal.addEventListener("click", function(e) { if (e.target === patternModal) closePatternModal(); });
 
-    // ===== หน้าต่างตั้งค่าแก้ไขชื่อแกง / ขนมหวาน (ปกติล็อก • กดค้างเพื่อโชว์ − และแก้ชื่อตรงๆ ไม่สั่น) =====
+    // ===== หน้าต่างตั้งค่าแก้ไขชื่อแกง / ขนมหวาน (ปกติล็อก • กดค้างเพื่อโชว์ − และแก้ชื่อเฉพาะใบนั้น) =====
     var settingsModal = document.getElementById("currySettingsModal");
     var settingsTab = "savory";
     var draftSavory = [];
     var draftSweet = [];
     var settingsDirty = false;
-    var isSettingsEditMode = false;
+    var activeEditIdx = null;
     var saveSettingsBtn = document.getElementById("btn-save-settings");
     var settingsSearchInput = document.getElementById("settings-search-input");
     var settingsNewInput = document.getElementById("settings-new-input");
@@ -1214,19 +1214,22 @@
       saveSettingsBtn.textContent = flag ? "บันทึกและซิงก์" : "บันทึกแล้ว";
     }
 
-    function setSettingsEditMode(on) {
-      isSettingsEditMode = Boolean(on);
-      document.getElementById("settings-edit-bar").classList.toggle("show", isSettingsEditMode);
-      var wrap = document.getElementById("settings-list-wrap");
-      wrap.classList.toggle("is-edit-mode", isSettingsEditMode);
-      wrap.querySelectorAll(".settings-name-input").forEach(function(inp) {
-        inp.readOnly = !isSettingsEditMode;
+    function setEditingItem(idx) {
+      activeEditIdx = (typeof idx === "number") ? idx : null;
+      document.getElementById("settings-edit-bar").classList.toggle("show", activeEditIdx !== null);
+      var rows = document.querySelectorAll("#settings-list-wrap .settings-menu-row");
+      rows.forEach(function(row) {
+        var rowIdx = Number(row.getAttribute("data-idx"));
+        var isEditing = (activeEditIdx !== null && rowIdx === activeEditIdx);
+        row.classList.toggle("is-editing", isEditing);
+        var inp = row.querySelector(".settings-name-input");
+        if (inp) inp.readOnly = !isEditing;
       });
     }
 
     document.getElementById("btn-done-edit").addEventListener("click", function() {
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-      setSettingsEditMode(false);
+      setEditingItem(null);
     });
 
     function openSettingsModal() {
@@ -1235,13 +1238,13 @@
       settingsSearchInput.value = "";
       settingsNewInput.value = "";
       setSettingsDirty(false);
-      setSettingsEditMode(false);
+      setEditingItem(null);
       renderSettingsList();
       settingsModal.classList.add("is-visible");
       document.body.classList.add("modal-open");
     }
     function closeSettingsModal() {
-      setSettingsEditMode(false);
+      setEditingItem(null);
       settingsModal.classList.remove("is-visible");
       document.body.classList.remove("modal-open");
     }
@@ -1251,17 +1254,20 @@
       settingsTab = "savory";
       this.classList.add("is-active");
       document.getElementById("tab-sweet").classList.remove("is-active");
-      setSettingsEditMode(false);
+      setEditingItem(null);
       renderSettingsList();
     });
     document.getElementById("tab-sweet").addEventListener("click", function() {
       settingsTab = "sweet";
       this.classList.add("is-active");
       document.getElementById("tab-savory").classList.remove("is-active");
-      setSettingsEditMode(false);
+      setEditingItem(null);
       renderSettingsList();
     });
-    settingsSearchInput.addEventListener("input", renderSettingsList);
+    settingsSearchInput.addEventListener("input", function() {
+      setEditingItem(null);
+      renderSettingsList();
+    });
 
     document.getElementById("btn-settings-add").addEventListener("click", function() {
       var name = settingsNewInput.value.trim();
@@ -1275,13 +1281,13 @@
         showToast("มีชื่อนี้อยู่แล้วครับ");
       }
       settingsNewInput.value = "";
+      setEditingItem(null);
       renderSettingsList();
     });
 
     function renderSettingsList() {
       var wrap = document.getElementById("settings-list-wrap");
       wrap.innerHTML = "";
-      wrap.classList.toggle("is-edit-mode", isSettingsEditMode);
       var q = settingsSearchInput.value.trim().toLowerCase();
       var list = settingsTab === "sweet" ? draftSweet : draftSavory;
       var filteredCount = 0;
@@ -1290,8 +1296,10 @@
         if (q && name.toLowerCase().indexOf(q) === -1) return;
         filteredCount++;
 
+        var isThisEditing = (activeEditIdx === idx);
         var row = document.createElement("div");
-        row.className = "settings-menu-row";
+        row.className = "settings-menu-row" + (isThisEditing ? " is-editing" : "");
+        row.setAttribute("data-idx", String(idx));
         row.style.touchAction = "pan-y";
 
         var delBtn = document.createElement("button");
@@ -1302,6 +1310,7 @@
         delBtn.addEventListener("click", function(e) {
           e.stopPropagation();
           list.splice(idx, 1);
+          setEditingItem(null);
           setSettingsDirty(true);
           playDailySound("delete");
           renderSettingsList();
@@ -1311,7 +1320,7 @@
         input.type = "text";
         input.className = "settings-name-input";
         input.value = name;
-        input.readOnly = !isSettingsEditMode;
+        input.readOnly = !isThisEditing;
         input.setAttribute("autocomplete", "off");
         input.addEventListener("input", function() {
           list[idx] = this.value;
@@ -1334,7 +1343,7 @@
           row.classList.remove("is-holding");
         }
         row.addEventListener("pointerdown", function(e) {
-          if (e.target === delBtn || isSettingsEditMode) return;
+          if (e.target === delBtn || activeEditIdx === idx) return;
           if (e.button && e.button !== 0) return;
           cancelHold();
           startX = e.clientX;
@@ -1345,7 +1354,7 @@
             row.classList.remove("is-holding");
             if (navigator.vibrate) navigator.vibrate(25);
             playDailySound("select");
-            setSettingsEditMode(true);
+            setEditingItem(idx);
           }, 420);
         });
         row.addEventListener("pointermove", function(e) {
@@ -1356,10 +1365,10 @@
         row.addEventListener("pointercancel", cancelHold);
         row.addEventListener("pointerleave", cancelHold);
         row.addEventListener("contextmenu", function(e) {
-          if (!isSettingsEditMode) {
+          if (activeEditIdx !== idx) {
             e.preventDefault();
             cancelHold();
-            setSettingsEditMode(true);
+            setEditingItem(idx);
           }
         });
 
@@ -1379,7 +1388,7 @@
       rebuildBaseSets();
       saveMenusCache();
       setSettingsDirty(false);
-      setSettingsEditMode(false);
+      setEditingItem(null);
       playDailySound("saved");
       renderAll();
       syncMenusToSheet(buildMenuPayloadArray(), false);
