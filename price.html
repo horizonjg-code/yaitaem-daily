@@ -104,7 +104,7 @@
       padding: 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
 
-    /* Search Tab (ค้นหา + เพิ่ม/แก้/ลบ อยู่ที่นี่ทั้งหมด) */
+    /* Search Tab */
     .app-header {
       position: sticky; top: 0; z-index: 20;
       background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
@@ -147,6 +147,7 @@
       border: 1px solid #e2e8f0; background: #fff; font-size: 13px; font-weight: 600; color: #475569; cursor: pointer;
     }
     .chip.active { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+
     .item-card {
       position: relative; background: #fff; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -154,13 +155,27 @@
       transition: transform 0.12s ease, background 0.12s ease;
     }
     .item-card.is-holding { background: #fffbeb; transform: scale(0.98); }
-    .item-card.editing { border: 1.5px solid #f59e0b; background: #fffbeb; }
+    .item-card.editing {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      border: 1.5px solid #f59e0b;
+      background: #fffbeb;
+      padding: 12px;
+    }
+    .edit-top-row { display: flex; align-items: center; gap: 10px; width: 100%; }
+    .edit-bottom-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 100%; }
+
     .item-info { flex: 1; min-width: 0; }
     .item-id { font-size: 11px; color: #64748b; font-weight: 700; }
     .item-name { font-size: 15px; font-weight: 700; color: #0f172a; margin: 2px 0 0; }
+    .item-price { font-size: 18px; font-weight: 800; color: #d97706; white-space: nowrap; }
+    .item-price.empty { font-size: 13px; color: #94a3b8; font-weight: 600; }
+
     .price-input {
-      width: 78px; padding: 8px; font-size: 16px; font-weight: 700;
-      text-align: right; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; color: #d97706;
+      width: 96px; padding: 8px; font-size: 16px; font-weight: 700;
+      text-align: center; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; color: #d97706;
     }
     .price-input::placeholder { font-size: 12px; font-weight: 600; color: #94a3b8; }
     .del-circle {
@@ -332,7 +347,7 @@
     </div>
   </div>
 
-  <!-- Modal ตั้งค่า (เหลือเฉพาะระบบ/Key เท่านั้น ไม่มีเมนูจัดการรายชื่อแล้ว) -->
+  <!-- Modal ตั้งค่า (เหลือเฉพาะระบบ/Key เท่านั้น) -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="modal-header">
@@ -342,7 +357,7 @@
       <label class="field-label">Gemini API Key (เก็บในเครื่องนี้เท่านั้น)</label>
       <input type="password" id="apiKeyInput" class="search-input" placeholder="วางคีย์ AIza..." />
       <label class="field-label">รุ่นโมเดล</label>
-      <input type="text" id="modelInput" class="search-input" value="gemini-2.0-flash-lite" />
+      <input type="text" id="modelInput" class="search-input" value="gemini-3.5-flash-lite" />
       <label class="field-label">Google Apps Script URL</label>
       <input type="url" id="sheetUrlInput" class="search-input" />
       <button class="btn btn-outline btn-sm" id="pushAllToSheetBtn" style="width:100%; margin-bottom:10px;">ส่งข้อมูลทั้งหมดขึ้น Sheet</button>
@@ -376,7 +391,7 @@
     const SHEET_URL_STORE = "shohuai_sheet_url";
     const PATTERN_CODE = "123568";
     const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbxhEBByK4jRmXTzA6wztnZntbW_4YsCR0RINqqxe5fwkJX--fOJQET4Wa1IFfvjgwJM5Q/exec";
-    const DEFAULT_MODEL = "gemini-2.0-flash-lite";
+    const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
     const PAGE_SIZE = 50;
     let searchLimit = PAGE_SIZE;
@@ -450,7 +465,7 @@
       }).catch(() => {});
     }
 
-    // ===== ควบคุมกล้อง (Force Release เพื่อแก้ Safari iOS ค้างจุดเขียว/ไอคอนกล้องสีแดง) =====
+    // ===== ควบคุมกล้อง (Force Release บน Safari iOS) =====
     const video = document.getElementById("video");
     const previewImg = document.getElementById("previewImg");
     const camPlaceholder = document.getElementById("camPlaceholder");
@@ -505,7 +520,6 @@
     }
     camPlaceholder.addEventListener("click", startCamera);
 
-    // ปิดกล้องทันทีเมื่อพับแอปหรือสลับหน้า
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stopCamera();
       else if (document.getElementById("tab-scan").classList.contains("active") && !previewImg.style.display.includes("block")) {
@@ -535,7 +549,7 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // ===== หน้าค้นหา (รองรับ เพิ่ม / แก้ชื่อ / แก้ราคา / ลบ) =====
+    // ===== หน้าค้นหา (โหมดปกติล็อกราคา • กดค้างเพื่อแก้ชื่อ/ราคา/ลบ แบบ 2 บรรทัด) =====
     function renderCategoryChips() {
       const cats = ["ทั้งหมด", ...new Set(products.map(p => p.category))];
       const wrap = document.getElementById("catChips");
@@ -596,20 +610,25 @@
         return matchCat && matchQ;
       });
       const shown = filtered.slice(0, searchLimit);
-      document.getElementById("searchCount").textContent = `พบ ${filtered.length} รายการ (แสดง ${shown.length}) • กดค้างเพื่อแก้ชื่อ/ลบ`;
+      document.getElementById("searchCount").textContent = `พบ ${filtered.length} รายการ (แสดง ${shown.length}) • กดค้างเพื่อแก้ไข/ลบ`;
 
       const wrap = document.getElementById("searchList");
       wrap.innerHTML = shown.map(p => {
         if (p.id === editingId) {
           return `
             <div class="item-card editing" data-id="${p.id}">
-              <button class="del-circle" data-del="${p.id}" title="ลบรายการนี้">−</button>
-              <div class="item-info">
-                <div class="item-id">${p.id} • กำลังแก้ไข</div>
-                <input type="text" class="search-input name-edit-input" data-id="${p.id}" value="${p.name.replace(/"/g, '&quot;')}" style="margin:4px 0 0; padding:7px 10px; font-size:14px;" />
+              <div class="edit-top-row">
+                <button class="del-circle" data-del="${p.id}" title="ลบรายการนี้">−</button>
+                <div style="flex:1; min-width:0;">
+                  <div class="item-id">${p.id} • กำลังแก้ไข</div>
+                  <input type="text" class="search-input name-edit-input" data-id="${p.id}" value="${p.name.replace(/"/g, '&quot;')}" style="margin:4px 0 0; padding:8px 10px; font-size:15px; width:100%;" />
+                </div>
               </div>
-              <input type="number" class="price-input" data-id="${p.id}" value="${p.price ?? ""}" placeholder="ราคา" />
-              <button class="btn btn-green btn-sm done-edit-btn" style="padding:8px 10px;">เสร็จ</button>
+              <div class="edit-bottom-row">
+                <span style="font-size:13px; font-weight:700; color:#92400e;">ราคา (฿)</span>
+                <input type="number" class="price-input" data-id="${p.id}" value="${p.price ?? ""}" placeholder="ยังไม่ใส่" />
+                <button class="btn btn-green btn-sm done-edit-btn" style="padding:8px 16px;">เสร็จ</button>
+              </div>
             </div>
           `;
         }
@@ -619,7 +638,9 @@
               <div class="item-id">${p.id} • ${p.category}</div>
               <div class="item-name">${p.name}</div>
             </div>
-            <input type="number" class="price-input" data-id="${p.id}" value="${p.price ?? ""}" placeholder="ยังไม่ใส่" />
+            <div class="item-price ${p.price == null ? "empty" : ""}">
+              ${p.price == null ? "ยังไม่ใส่ราคา" : p.price + " ฿"}
+            </div>
           </div>
         `;
       }).join("");
@@ -1015,7 +1036,7 @@
 -ถ้าชิ้นเดียวตรงรายการ ใส่รหัสใน matches
 -ถ้าไม่มีในรายการและชัดมาก ให้ is_new:true ใส่ชื่อไทยใน suggested_name
 รายการ:${catalog}`;
-      const modelsToTry = [preferredModel, "gemini-2.0-flash-lite", "gemini-2.0-flash"].filter((v, i, a) => a.indexOf(v) === i);
+      const modelsToTry = [preferredModel, "gemini-2.5-flash-lite", "gemini-2.0-flash-lite"].filter((v, i, a) => a.indexOf(v) === i);
       let lastErr = "";
 
       try {
