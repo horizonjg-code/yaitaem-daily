@@ -179,9 +179,11 @@
       box-shadow: 0 0 0 2px var(--ice-ring);
     }
 
+    /* แสดงสีแดงเฉพาะหลังกดบันทึกภาพแล้วเท่านั้น */
     .ice-item-card.is-missing {
-      background: #fffdf7;
-      border-color: #fcd34d;
+      background: #fef2f2;
+      border-color: #ef4444;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.14);
     }
 
     .ice-item-top {
@@ -207,28 +209,20 @@
       white-space: nowrap;
     }
 
-    /* ป้ายเตือนยังไม่ได้ใส่ยอด */
-    .ice-missing-tag {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #b45309;
-      white-space: nowrap;
+    .ice-item-card.is-missing .ice-item-name {
+      color: #b91c1c;
     }
 
-    /* แถบสรุปรายการที่ยังไม่ได้ใส่ */
+    /* แถบข้อความแดงเตือนหลังกดบันทึกภาพ */
     .ice-missing-summary {
       display: none;
       margin-top: 10px;
       padding: 8px 12px;
       border-radius: 10px;
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #b45309;
-      font-size: 12.5px;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #dc2626;
+      font-size: 13px;
       font-weight: 700;
       text-align: center;
     }
@@ -313,10 +307,10 @@
       padding: 0 8px;
     }
 
-    .ice-qty-display.is-zero {
-      color: #b45309;
-      border-color: #fcd34d;
-      background: #fffbeb;
+    .ice-qty-display.is-error {
+      color: #dc2626;
+      border-color: #ef4444;
+      background: #ffffff;
     }
 
     .ice-unit-label {
@@ -592,6 +586,15 @@
       border-bottom: 1px solid #e0f2fe;
     }
 
+    .capture-list li.is-empty-row .cap-num {
+      background: #cbd5e1;
+      color: #475569;
+    }
+
+    .capture-list li.is-empty-row .cap-name {
+      color: #64748b;
+    }
+
     .cap-item-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .cap-num {
@@ -635,6 +638,14 @@
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+    }
+
+    .cap-ice-qty.is-none {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 3px 10px;
     }
 
     .ice-total-bar {
@@ -859,9 +870,7 @@
           <div class="capture-title">รายการสั่งน้ำแข็ง</div>
           <div class="capture-date" id="ice-card-date"></div>
         </div>
-        <div id="ice-card-body">
-          <div class="empty-msg">กดค้างที่แถบตัวเลข หรือกดปุ่ม + ด้านบนได้เลย</div>
-        </div>
+        <div id="ice-card-body"></div>
       </div>
     </div>
   </div>
@@ -931,6 +940,7 @@
     var iceDeposit = { "หลอดใหญ่": 0, "หลอดเล็ก": 0 };
     var activeDepositItem = null;
     var lastPopTarget = null;
+    var hasTriedSave = false; // แสดงเตือนสีแดงเฉพาะหลังกด "บันทึกภาพ"
 
     function getActiveDepositMax() {
       var found = ICE_ITEMS.find(function(it) { return it.name === activeDepositItem; });
@@ -1389,7 +1399,6 @@
       if (!activeDepositItem) return;
       var dep = iceDeposit[activeDepositItem] || 0;
       depositDisplayEl.textContent = String(dep);
-      depositDisplayEl.classList.toggle("is-zero", dep === 0);
       renderDepositSegments();
       renderIceAll();
       if (!silent) playIceSound("tick");
@@ -1454,9 +1463,12 @@
         var qty = iceQty[name] || 0;
         var dep = item.allowDeposit ? (iceDeposit[name] || 0) : 0;
         var hasValue = (qty + dep) > 0;
+        var showError = hasTriedSave && !hasValue;
 
         var card = document.createElement("div");
-        card.className = "ice-item-card" + (hasValue ? " has-qty" : " is-missing");
+        card.className = "ice-item-card" +
+          (hasValue ? " has-qty" : "") +
+          (showError ? " is-missing" : "");
 
         var top = document.createElement("div");
         top.className = "ice-item-top";
@@ -1482,13 +1494,6 @@
           nameWrap.appendChild(depBtn);
         }
 
-        if (!hasValue) {
-          var missTag = document.createElement("span");
-          missTag.className = "ice-missing-tag";
-          missTag.textContent = "ยังไม่ได้ใส่";
-          nameWrap.appendChild(missTag);
-        }
-
         top.appendChild(nameWrap);
 
         var stepper = document.createElement("div");
@@ -1500,7 +1505,7 @@
         minusBtn.textContent = "−";
 
         var qtyDisplay = document.createElement("div");
-        qtyDisplay.className = "ice-qty-display" + (qty === 0 ? " is-zero" : "");
+        qtyDisplay.className = "ice-qty-display" + (showError ? " is-error" : "");
         qtyDisplay.textContent = String(qty);
 
         var plusBtn = document.createElement("button");
@@ -1553,9 +1558,13 @@
       });
 
       var missingNames = getMissingItemNames();
+      if (hasTriedSave && missingNames.length === 0) {
+        hasTriedSave = false;
+      }
+
       var summaryEl = document.getElementById("ice-missing-summary");
       if (summaryEl) {
-        if (missingNames.length > 0) {
+        if (hasTriedSave && missingNames.length > 0) {
           summaryEl.textContent = "ยังไม่ได้ใส่: " + missingNames.join(", ");
           summaryEl.classList.add("is-visible");
         } else {
@@ -1569,33 +1578,31 @@
       var body = document.getElementById("ice-card-body");
       body.innerHTML = "";
 
-      var activeItems = ICE_ITEMS.filter(function(item) {
+      var activeCount = ICE_ITEMS.filter(function(item) {
         var q = iceQty[item.name] || 0;
         var dep = item.allowDeposit ? (iceDeposit[item.name] || 0) : 0;
         return (q + dep) > 0;
-      });
-
-      if (activeItems.length === 0) {
-        body.innerHTML = '<div class="empty-msg">กดค้างที่แถบตัวเลข หรือกดปุ่ม + ด้านบนได้เลย</div>';
-        return;
-      }
+      }).length;
 
       var totalBags = 0;
       var title = document.createElement("div");
       title.className = "capture-group-title";
-      title.innerHTML = '<span>รายการน้ำแข็ง</span><span class="cap-group-count">' + activeItems.length + ' อย่าง</span>';
+      title.innerHTML = '<span>รายการน้ำแข็ง</span><span class="cap-group-count">สั่ง ' + activeCount + ' จาก ' + ICE_ITEMS.length + ' อย่าง</span>';
 
       var ul = document.createElement("ul");
       ul.className = "capture-list";
 
-      activeItems.forEach(function(item, idx) {
+      ICE_ITEMS.forEach(function(item, idx) {
         var name = item.name;
         var base = iceQty[name] || 0;
         var dep = item.allowDeposit ? (iceDeposit[name] || 0) : 0;
         var sum = base + dep;
+        var isEmpty = sum === 0;
         totalBags += sum;
 
         var li = document.createElement("li");
+        if (isEmpty) li.className = "is-empty-row";
+
         var left = document.createElement("div");
         left.className = "cap-item-left";
 
@@ -1622,8 +1629,8 @@
         left.appendChild(nameCol);
 
         var qtyBadge = document.createElement("span");
-        qtyBadge.className = "cap-ice-qty";
-        qtyBadge.textContent = sum + " ถุง";
+        qtyBadge.className = "cap-ice-qty" + (isEmpty ? " is-none" : "");
+        qtyBadge.textContent = isEmpty ? "วันนี้ไม่มีการสั่งรายการนี้" : (sum + " ถุง");
 
         li.appendChild(left);
         li.appendChild(qtyBadge);
@@ -1649,6 +1656,7 @@
       ICE_ITEMS.forEach(function(item) { iceQty[item.name] = 0; });
       iceDeposit["หลอดใหญ่"] = 0;
       iceDeposit["หลอดเล็ก"] = 0;
+      hasTriedSave = false;
       playIceSound("clear");
       renderIceAll();
       showToast("ล้างจำนวนน้ำแข็งแล้ว");
@@ -1662,15 +1670,18 @@
       var coarse = iceQty["บดหยาบ"] || 0;
       var total = big + small + fine + coarse;
 
+      var missingNames = getMissingItemNames();
       if (total === 0) {
+        hasTriedSave = true;
+        renderIceControls();
         showToast("กรุณาเลือกจำนวนน้ำแข็งก่อนบันทึกภาพ");
         return;
       }
 
-      var missingNames = getMissingItemNames();
       if (missingNames.length > 0) {
-        var proceed = confirm("ยังไม่ได้ใส่ยอด: " + missingNames.join(", ") + "\nต้องการบันทึกภาพเลยไหมครับ?");
-        if (!proceed) return;
+        hasTriedSave = true;
+        renderIceControls();
+        showToast("ยังไม่ได้ใส่: " + missingNames.join(", "));
       }
 
       var dateKey = getLocalDateKey();
