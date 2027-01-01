@@ -168,7 +168,7 @@
       border-radius: var(--radius-md);
       padding: 12px 12px 12px;
       margin-bottom: 10px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
     .ice-item-card:last-child { margin-bottom: 0; }
@@ -177,6 +177,11 @@
       background: #ffffff;
       border-color: var(--ice);
       box-shadow: 0 0 0 2px var(--ice-ring);
+    }
+
+    .ice-item-card.is-missing {
+      background: #fffdf7;
+      border-color: #fcd34d;
     }
 
     .ice-item-top {
@@ -200,6 +205,36 @@
       font-weight: 800;
       color: #0c4a6e;
       white-space: nowrap;
+    }
+
+    /* ป้ายเตือนยังไม่ได้ใส่ยอด */
+    .ice-missing-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #b45309;
+      white-space: nowrap;
+    }
+
+    /* แถบสรุปรายการที่ยังไม่ได้ใส่ */
+    .ice-missing-summary {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #b45309;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .ice-missing-summary.is-visible {
+      display: block;
     }
 
     /* ปุ่ม + ฝาก ข้างชื่อรายการ (เฉพาะหลอดใหญ่และหลอดเล็ก) */
@@ -260,8 +295,9 @@
       transform: scale(0.93);
     }
 
-    .ice-qty-input {
-      width: 56px;
+    /* ช่องแสดงตัวเลขอย่างเดียว (ไม่เปิดแป้นพิมพ์) */
+    .ice-qty-display {
+      min-width: 54px;
       height: 36px;
       border-radius: 10px;
       border: 1.5px solid var(--ice-border);
@@ -270,15 +306,18 @@
       font-family: inherit;
       font-size: 18px;
       font-weight: 800;
-      text-align: center;
       font-variant-numeric: tabular-nums;
-      user-select: text !important;
-      -webkit-user-select: text !important;
-      -webkit-touch-callout: default !important;
-      padding: 0 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
     }
 
-    .ice-qty-input:focus { outline: none; border-color: var(--ice); }
+    .ice-qty-display.is-zero {
+      color: #b45309;
+      border-color: #fcd34d;
+      background: #fffbeb;
+    }
 
     .ice-unit-label {
       font-size: 13px;
@@ -808,7 +847,8 @@
 
   <div class="card">
     <div id="ice-controls-list"></div>
-    <div class="ice-hold-hint">กดค้างที่ตัวเลขสั้นๆ เพื่อเลือกจำนวน</div>
+    <div class="ice-missing-summary" id="ice-missing-summary"></div>
+    <div class="ice-hold-hint">กดค้างที่ตัวเลขสั้นๆ หรือกดปุ่ม − / + เพื่อปรับจำนวน</div>
   </div>
 
   <div class="preview-wrap">
@@ -844,13 +884,13 @@
         <div class="ice-item-name">ยอดฝากเพิ่ม</div>
         <div class="ice-stepper">
           <button type="button" class="ice-step-btn" id="deposit-minus-btn">−</button>
-          <input type="number" inputmode="numeric" min="0" class="ice-qty-input" id="deposit-qty-input" value="0" />
+          <div class="ice-qty-display" id="deposit-qty-display">0</div>
           <button type="button" class="ice-step-btn" id="deposit-plus-btn">+</button>
           <span class="ice-unit-label">ถุง</span>
         </div>
       </div>
       <div class="ice-seg-bar is-deposit-bar" id="deposit-seg-bar"></div>
-      <div class="ice-hold-hint">กดค้างที่ตัวเลขสั้นๆ เพื่อเลือกยอดฝาก</div>
+      <div class="ice-hold-hint">กดค้างที่ตัวเลขสั้นๆ หรือกดปุ่ม − / + เพื่อปรับยอดฝาก</div>
       <div class="deposit-modal-actions">
         <button type="button" class="action-btn clear" id="btn-deposit-clear">ล้างจำนวน</button>
         <button type="button" class="action-btn save" id="btn-deposit-confirm">ตกลง</button>
@@ -895,6 +935,14 @@
     function getActiveDepositMax() {
       var found = ICE_ITEMS.find(function(it) { return it.name === activeDepositItem; });
       return (found && found.depositMax) ? found.depositMax : 50;
+    }
+
+    function getMissingItemNames() {
+      return ICE_ITEMS.filter(function(item) {
+        var q = iceQty[item.name] || 0;
+        var dep = item.allowDeposit ? (iceDeposit[item.name] || 0) : 0;
+        return (q + dep) === 0;
+      }).map(function(item) { return item.name; });
     }
 
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
@@ -1314,7 +1362,7 @@
     // ===== ป๊อปอัป + ฝาก =====
     var depositBackdrop = document.getElementById("deposit-modal-backdrop");
     var depositTitleEl = document.getElementById("deposit-modal-title");
-    var depositInputEl = document.getElementById("deposit-qty-input");
+    var depositDisplayEl = document.getElementById("deposit-qty-display");
     var depositSegBar = document.getElementById("deposit-seg-bar");
 
     function renderDepositSegments() {
@@ -1340,7 +1388,8 @@
     function updateDepositModalUI(silent) {
       if (!activeDepositItem) return;
       var dep = iceDeposit[activeDepositItem] || 0;
-      depositInputEl.value = String(dep);
+      depositDisplayEl.textContent = String(dep);
+      depositDisplayEl.classList.toggle("is-zero", dep === 0);
       renderDepositSegments();
       renderIceAll();
       if (!silent) playIceSound("tick");
@@ -1395,13 +1444,6 @@
       updateDepositModalUI(true);
     });
 
-    depositInputEl.addEventListener("change", function() {
-      if (!activeDepositItem) return;
-      var v = parseInt(depositInputEl.value, 10);
-      iceDeposit[activeDepositItem] = (!isNaN(v) && v >= 0) ? v : 0;
-      updateDepositModalUI(false);
-    });
-
     // ===== วาดรายการหลัก =====
     function renderIceControls() {
       var listEl = document.getElementById("ice-controls-list");
@@ -1411,8 +1453,10 @@
         var name = item.name;
         var qty = iceQty[name] || 0;
         var dep = item.allowDeposit ? (iceDeposit[name] || 0) : 0;
+        var hasValue = (qty + dep) > 0;
+
         var card = document.createElement("div");
-        card.className = "ice-item-card" + ((qty > 0 || dep > 0) ? " has-qty" : "");
+        card.className = "ice-item-card" + (hasValue ? " has-qty" : " is-missing");
 
         var top = document.createElement("div");
         top.className = "ice-item-top";
@@ -1438,6 +1482,13 @@
           nameWrap.appendChild(depBtn);
         }
 
+        if (!hasValue) {
+          var missTag = document.createElement("span");
+          missTag.className = "ice-missing-tag";
+          missTag.textContent = "ยังไม่ได้ใส่";
+          nameWrap.appendChild(missTag);
+        }
+
         top.appendChild(nameWrap);
 
         var stepper = document.createElement("div");
@@ -1448,12 +1499,9 @@
         minusBtn.className = "ice-step-btn";
         minusBtn.textContent = "−";
 
-        var input = document.createElement("input");
-        input.type = "number";
-        input.inputMode = "numeric";
-        input.min = "0";
-        input.className = "ice-qty-input";
-        input.value = String(qty);
+        var qtyDisplay = document.createElement("div");
+        qtyDisplay.className = "ice-qty-display" + (qty === 0 ? " is-zero" : "");
+        qtyDisplay.textContent = String(qty);
 
         var plusBtn = document.createElement("button");
         plusBtn.type = "button";
@@ -1478,15 +1526,8 @@
           renderIceAll();
         });
 
-        input.addEventListener("change", function() {
-          var v = parseInt(input.value, 10);
-          iceQty[name] = (!isNaN(v) && v >= 0) ? v : 0;
-          playIceSound("tick");
-          renderIceAll();
-        });
-
         stepper.appendChild(minusBtn);
-        stepper.appendChild(input);
+        stepper.appendChild(qtyDisplay);
         stepper.appendChild(plusBtn);
         stepper.appendChild(unit);
         top.appendChild(stepper);
@@ -1510,6 +1551,18 @@
         card.appendChild(segBar);
         listEl.appendChild(card);
       });
+
+      var missingNames = getMissingItemNames();
+      var summaryEl = document.getElementById("ice-missing-summary");
+      if (summaryEl) {
+        if (missingNames.length > 0) {
+          summaryEl.textContent = "ยังไม่ได้ใส่: " + missingNames.join(", ");
+          summaryEl.classList.add("is-visible");
+        } else {
+          summaryEl.textContent = "";
+          summaryEl.classList.remove("is-visible");
+        }
+      }
     }
 
     function renderIceCard() {
@@ -1612,6 +1665,12 @@
       if (total === 0) {
         showToast("กรุณาเลือกจำนวนน้ำแข็งก่อนบันทึกภาพ");
         return;
+      }
+
+      var missingNames = getMissingItemNames();
+      if (missingNames.length > 0) {
+        var proceed = confirm("ยังไม่ได้ใส่ยอด: " + missingNames.join(", ") + "\nต้องการบันทึกภาพเลยไหมครับ?");
+        if (!proceed) return;
       }
 
       var dateKey = getLocalDateKey();
