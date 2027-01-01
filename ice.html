@@ -137,9 +137,7 @@
       box-shadow: 0 2px 10px rgba(217, 119, 6, 0.08);
     }
 
-    .holiday-banner.is-visible {
-      display: flex;
-    }
+    .holiday-banner.is-visible { display: flex; }
 
     .holiday-banner-badge {
       flex-shrink: 0;
@@ -213,9 +211,7 @@
       white-space: nowrap;
     }
 
-    .ice-item-card.is-missing .ice-item-name {
-      color: #b91c1c;
-    }
+    .ice-item-card.is-missing .ice-item-name { color: #b91c1c; }
 
     .ice-missing-summary {
       display: none;
@@ -230,9 +226,7 @@
       text-align: center;
     }
 
-    .ice-missing-summary.is-visible {
-      display: block;
-    }
+    .ice-missing-summary.is-visible { display: block; }
 
     /* ปุ่ม + ฝาก */
     .btn-deposit-trigger {
@@ -250,9 +244,7 @@
       transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-deposit-trigger:active {
-      transform: scale(0.94);
-    }
+    .btn-deposit-trigger:active { transform: scale(0.94); }
 
     .btn-deposit-trigger.has-deposit {
       background: var(--ice);
@@ -386,25 +378,54 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* ===== โหมด 2: แถบแคปซูลแบ่งช่อง (Segmented Bar) กดค้าง 0.3 วิ ===== */
+    /* ===== โหมด 2: แถบแคปซูล + หลอดเติมสีต่อเนื่องตามค่าจริง ===== */
     .ice-seg-bar {
+      position: relative;
       display: flex;
       align-items: stretch;
       background: #eaf3fa;
       border-radius: 12px;
       padding: 3px;
-      gap: 2px;
+      overflow: hidden;
       touch-action: pan-y;
     }
 
-    .ice-seg-bar.is-deposit-bar {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .ice-seg-bar-inner {
+      position: relative;
+      display: flex;
+      width: 100%;
+      align-items: stretch;
     }
 
-    .ice-seg-bar.is-deposit-bar::-webkit-scrollbar {
-      display: none;
+    .ice-seg-progress-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: stretch;
+      background: var(--ice);
+      border-radius: 9px;
+      pointer-events: none;
+      z-index: 2;
+      transition: clip-path 0.16s ease, -webkit-clip-path 0.16s ease;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+
+    .ice-seg-overlay-label {
+      flex: 1 1 0;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .ice-seg-bar.is-deposit-bar .ice-seg-overlay-label {
+      font-size: 13.5px;
     }
 
     .ice-seg-btn {
@@ -425,37 +446,31 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 0 4px;
+      padding: 0 2px;
+      z-index: 1;
       touch-action: pan-y;
-      transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
     .ice-seg-bar.is-deposit-bar .ice-seg-btn {
-      flex: 1 0 36px;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .ice-seg-btn + .ice-seg-btn::before {
       content: "";
       position: absolute;
-      left: -1px;
-      top: 9px;
-      bottom: 9px;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
       width: 1px;
       background: rgba(12, 74, 110, 0.12);
       pointer-events: none;
-    }
-
-    .ice-seg-btn.is-active::before,
-    .ice-seg-btn.is-active + .ice-seg-btn::before {
-      opacity: 0;
     }
 
     .ice-seg-btn .hold-fill {
       position: absolute;
       inset: 0;
       border-radius: 9px;
-      background: rgba(2, 132, 199, 0.22);
+      background: rgba(2, 132, 199, 0.24);
       transform: scaleX(0);
       transform-origin: center center;
       opacity: 0;
@@ -474,36 +489,17 @@
       line-height: 1;
     }
 
-    .ice-seg-btn.is-active {
-      background: var(--ice);
-      color: #ffffff;
-      font-weight: 800;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+    @keyframes barPopPulse {
+      0% { transform: scale(0.99); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
     }
 
-    .ice-seg-btn.is-active .hold-fill {
-      background: rgba(255, 255, 255, 0.28);
+    .ice-seg-bar.is-just-selected {
+      animation: barPopPulse 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.2);
     }
 
-    @keyframes segPopPulse {
-      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.45); }
-      55% { transform: scale(1.03); box-shadow: 0 0 0 5px rgba(2, 132, 199, 0); }
-      100% { transform: scale(1); box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28); }
-    }
-
-    .ice-seg-btn.is-just-selected {
-      animation: segPopPulse 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-    }
-
-    .ice-hold-hint {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #64748b;
-      text-align: center;
-      margin-top: 8px;
-    }
-
-    /* ===== แถบยอดเงินรวมคร่าวๆ (อยู่นอกกรอบภาพส่ง LINE) ===== */
+    /* ===== แถบยอดสั่งซื้อด้านล่าง (อยู่นอกกรอบภาพส่ง LINE) ===== */
     .cost-estimate-card {
       display: none;
       width: 100%;
@@ -512,42 +508,60 @@
       padding: 12px 14px;
       border-radius: 14px;
       background: #ffffff;
-      border: 1.5px dashed var(--ice-border);
+      border: 1.5px solid var(--ice-border);
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.06);
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.05);
     }
 
-    .cost-estimate-card.is-visible {
-      display: flex;
-    }
+    .cost-estimate-card.is-visible { display: flex; }
 
     .cost-estimate-left {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       min-width: 0;
     }
 
+    .cost-estimate-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .cost-estimate-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
       color: #0c4a6e;
+    }
+
+    .cost-no-img-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .cost-estimate-sub {
       font-size: 12px;
       font-weight: 600;
       color: #64748b;
+      line-height: 1.35;
     }
 
     .cost-estimate-amount {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--ice-dark);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* ===== ป๊อปอัปทั่วไป (ฝาก / รหัสผ่าน / ตั้งค่า) ===== */
@@ -578,9 +592,12 @@
     .modal-card {
       width: 100%;
       max-width: 420px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
       background: #ffffff;
       border-radius: 20px;
-      padding: 18px 16px 18px;
+      padding: 18px 16px 16px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
       border: 1.5px solid var(--ice-border);
       animation: popDepositCard 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -597,8 +614,9 @@
       justify-content: space-between;
       gap: 10px;
       padding-bottom: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
     }
 
     .modal-title {
@@ -606,6 +624,12 @@
       font-size: 18px;
       font-weight: 800;
       color: #0c4a6e;
+    }
+
+    .settings-scroll-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
     }
 
     .deposit-modal-actions {
@@ -629,14 +653,55 @@
       touch-action: manipulation;
     }
 
-    .btn-mini-pill:active {
-      transform: scale(0.94);
+    .btn-mini-pill:active { transform: scale(0.94); }
+
+    /* ===== สวิตช์ Toggle Switch (สไตล์เข้ากับธีมน้ำแข็ง) ===== */
+    .ice-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .ice-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .ice-switch-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.2s ease;
+    }
+
+    .ice-switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease;
+    }
+
+    .ice-switch input:checked + .ice-switch-slider {
+      background: var(--ice);
+    }
+
+    .ice-switch input:checked + .ice-switch-slider::before {
+      transform: translateX(22px);
     }
 
     /* ===== ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า (Pattern Lock) ===== */
-    .pattern-login-box {
-      max-width: 340px;
-    }
+    .pattern-login-box { max-width: 340px; }
 
     .pattern-pad-area {
       position: relative;
@@ -666,9 +731,7 @@
       opacity: 0.72;
     }
 
-    .pattern-pad-area.is-error .pattern-bolt-line {
-      stroke: #ef4444;
-    }
+    .pattern-pad-area.is-error .pattern-bolt-line { stroke: #ef4444; }
 
     .pattern-grid-3x3 {
       position: relative;
@@ -726,7 +789,7 @@
       background: #f8fbfe;
       border: 1.5px solid var(--ice-border);
       border-radius: 14px;
-      padding: 13px 12px;
+      padding: 12px 12px;
       margin-bottom: 10px;
     }
 
@@ -748,6 +811,28 @@
       font-size: 12px;
       font-weight: 600;
       color: #64748b;
+    }
+
+    .settings-cost-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .settings-cost-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e2eef7;
+    }
+
+    .settings-cost-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0c4a6e;
     }
 
     .settings-mode-group {
@@ -780,7 +865,7 @@
 
     .btn-save-settings {
       width: 100%;
-      margin-top: 6px;
+      margin-top: 10px;
       font-family: inherit;
       font-size: 15.5px;
       font-weight: 800;
@@ -790,6 +875,7 @@
       background: var(--ice);
       color: #ffffff;
       cursor: pointer;
+      flex-shrink: 0;
       touch-action: manipulation;
       transition: background 0.15s ease, opacity 0.15s ease;
     }
@@ -818,9 +904,7 @@
       border-top: 5px solid var(--ice);
     }
 
-    #ice-capture-card.is-capturing .cap-deposit-note {
-      display: none !important;
-    }
+    #ice-capture-card.is-capturing .cap-deposit-note { display: none !important; }
 
     .capture-inner-frame { padding: 18px 16px 20px; background: #ffffff; }
 
@@ -1144,10 +1228,13 @@
     </div>
   </div>
 
-  <!-- ยอดเงินรวมคร่าวๆ (อยู่นอกกรอบภาพส่ง LINE) -->
+  <!-- ยอดสั่งซื้อ (อยู่นอกกรอบภาพ ไม่แสดงในรูปส่ง LINE) -->
   <div class="cost-estimate-card" id="cost-estimate-card">
     <div class="cost-estimate-left">
-      <div class="cost-estimate-title">ยอดสั่งซื้อคร่าวๆ (ไม่รวมในภาพ)</div>
+      <div class="cost-estimate-title-row">
+        <span class="cost-estimate-title">ยอดสั่งซื้อ</span>
+        <span class="cost-no-img-badge">ไม่แสดงในรูปภาพ</span>
+      </div>
       <div class="cost-estimate-sub" id="cost-estimate-sub"></div>
     </div>
     <div class="cost-estimate-amount" id="cost-estimate-amount">0 ฿</div>
@@ -1225,29 +1312,35 @@
         <button type="button" class="btn-mini-pill" id="btn-close-settings">ปิด</button>
       </div>
 
-      <!-- 1. ต้นทุนต่อถุง -->
-      <div class="settings-sec">
-        <div class="settings-row-between">
-          <div>
-            <div class="settings-label">ต้นทุนต่อถุง</div>
-            <div class="settings-hint">ราคาเดียวกันทั้ง 4 อย่าง (0 = ซ่อนยอดเงิน)</div>
-          </div>
-          <div class="ice-stepper">
-            <button type="button" class="ice-step-btn" id="cost-minus-btn">−</button>
-            <div class="ice-qty-display" id="cost-qty-display">0</div>
-            <button type="button" class="ice-step-btn" id="cost-plus-btn">+</button>
-            <span class="ice-unit-label">฿</span>
+      <div class="settings-scroll-body">
+        <!-- 1. สวิตช์แสดงยอดเงิน (ไม่แสดงในรูปส่ง LINE) -->
+        <div class="settings-sec">
+          <div class="settings-row-between">
+            <div>
+              <div class="settings-label">แสดงยอดสั่งซื้อ</div>
+              <div class="settings-hint" id="show-cost-hint">แสดงใต้ใบสรุป (ไม่ติดในรูปส่ง LINE)</div>
+            </div>
+            <label class="ice-switch" aria-label="แสดงยอดสั่งซื้อ">
+              <input type="checkbox" id="toggle-show-cost" checked />
+              <span class="ice-switch-slider"></span>
+            </label>
           </div>
         </div>
-      </div>
 
-      <!-- 2. รูปแบบการเลือกจำนวน -->
-      <div class="settings-sec">
-        <div class="settings-label">รูปแบบการเลือกจำนวน</div>
-        <div class="settings-hint" id="mode-setting-hint">แถบสไลด์ลากปุ่มกลม</div>
-        <div class="settings-mode-group">
-          <button type="button" class="settings-mode-btn" id="mode-btn-slider">แถบสไลด์</button>
-          <button type="button" class="settings-mode-btn" id="mode-btn-buttons">ปุ่มตัวเลขกด</button>
+        <!-- 2. แยกต้นทุนต่อถุง 4 หัวข้อ -->
+        <div class="settings-sec">
+          <div class="settings-label">ต้นทุนต่อถุง</div>
+          <div class="settings-cost-list" id="settings-cost-list"></div>
+        </div>
+
+        <!-- 3. รูปแบบการเลือกจำนวน -->
+        <div class="settings-sec" style="margin-bottom: 2px;">
+          <div class="settings-label">รูปแบบการเลือกจำนวน</div>
+          <div class="settings-hint" id="mode-setting-hint">แถบสไลด์ลากปุ่มกลม</div>
+          <div class="settings-mode-group">
+            <button type="button" class="settings-mode-btn" id="mode-btn-slider">แถบสไลด์</button>
+            <button type="button" class="settings-mode-btn" id="mode-btn-buttons">ปุ่มตัวเลขกด</button>
+          </div>
         </div>
       </div>
 
@@ -1289,14 +1382,26 @@
     var THUMB_HIT_RADIUS = 26;
     var HOLD_SELECT_MS = 300;
 
+    function createEmptyCostMap(defaultVal) {
+      var val = Math.max(0, Math.round(Number(defaultVal) || 0));
+      return {
+        "หลอดใหญ่": val,
+        "หลอดเล็ก": val,
+        "บดละเอียด": val,
+        "บดหยาบ": val
+      };
+    }
+
     // ===== การตั้งค่าที่บันทึกลงเครื่อง =====
     var iceSettings = {
-      costPerBag: 0,
+      showCostEstimate: true,
+      costByItem: createEmptyCostMap(0),
       inputMode: "slider", // "slider" | "buttons"
       patternCode: "123568"
     };
     var draftIceSettings = {
-      costPerBag: 0,
+      showCostEstimate: true,
+      costByItem: createEmptyCostMap(0),
       inputMode: "slider"
     };
 
@@ -1306,8 +1411,18 @@
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === "object") {
-            var c = Number(parsed.costPerBag);
-            iceSettings.costPerBag = (!isNaN(c) && c >= 0) ? Math.round(c) : 0;
+            if (typeof parsed.showCostEstimate === "boolean") {
+              iceSettings.showCostEstimate = parsed.showCostEstimate;
+            }
+            if (parsed.costByItem && typeof parsed.costByItem === "object") {
+              ICE_ITEMS.forEach(function(it) {
+                var v = Number(parsed.costByItem[it.name]);
+                iceSettings.costByItem[it.name] = (!isNaN(v) && v >= 0) ? Math.round(v) : 0;
+              });
+            } else if (typeof parsed.costPerBag !== "undefined") {
+              // ย้ายค่าเก่าจากราคาเดียวไปใส่ทั้ง 4 ช่อง
+              iceSettings.costByItem = createEmptyCostMap(parsed.costPerBag);
+            }
             iceSettings.inputMode = parsed.inputMode === "buttons" ? "buttons" : "slider";
             if (parsed.patternCode) iceSettings.patternCode = String(parsed.patternCode);
           }
@@ -1338,6 +1453,31 @@
         var dep = item.allowDeposit ? (iceDeposit[item.name] || 0) : 0;
         return (q + dep) === 0;
       }).map(function(item) { return item.name; });
+    }
+
+    // คำนวณเปอร์เซ็นต์หลอดเติมสีต่อเนื่องสำหรับแถบปุ่มตัวเลขกด
+    function calcSegFillPercent(val, ticks) {
+      if (!val || val <= 0 || !ticks || ticks.length === 0) return 0;
+      var n = ticks.length;
+      var minVal = ticks[0];
+      var maxVal = ticks[n - 1];
+      if (val >= maxVal) return 100;
+      if (val < minVal) {
+        return Math.max(0, (val / minVal) * (100 / n));
+      }
+      var range = Math.max(1, maxVal - minVal);
+      var ratio = (val - minVal) / range;
+      var startPct = 100 / n; // เมื่อถึงค่าแรกให้เต็มช่องแรกพอดี
+      return Math.min(100, startPct + ratio * (100 - startPct));
+    }
+
+    function applySegOverlayClip(overlayEl, fillPct) {
+      if (!overlayEl) return;
+      var rightInset = Math.max(0, 100 - fillPct).toFixed(2) + "%";
+      var clipVal = fillPct <= 0 ? "inset(0 100% 0 0 round 9px)" : "inset(0 " + rightInset + " 0 0 round 9px)";
+      overlayEl.style.clipPath = clipVal;
+      overlayEl.style.webkitClipPath = clipVal;
+      overlayEl.style.opacity = fillPct <= 0 ? "0" : "1";
     }
 
     // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
@@ -1448,16 +1588,13 @@
       if (iceSoundEnabled) playIceSound("unlock");
     });
 
-    // หลังเที่ยง (12:00 น.) ปัดเป็นวันพรุ่งนี้
     function isNextDayOrder() {
       return new Date().getHours() >= 12;
     }
 
     function getOrderDate() {
       var d = new Date();
-      if (d.getHours() >= 12) {
-        d.setDate(d.getDate() + 1);
-      }
+      if (d.getHours() >= 12) d.setDate(d.getDate() + 1);
       return d;
     }
 
@@ -1533,9 +1670,7 @@
       if (polyEl) polyEl.setAttribute("points", "");
 
       var nodes = document.querySelectorAll("#patternGrid .pattern-node-btn");
-      for (var i = 0; i < nodes.length; i++) {
-        nodes[i].classList.remove("is-active");
-      }
+      for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove("is-active");
     }
 
     function findPatternNodeAtClientPoint(clientX, clientY) {
@@ -1656,29 +1791,110 @@
     // ===== ป๊อปอัปตั้งค่า + สถานะปุ่มบันทึก =====
     var settingsModal = document.getElementById("iceSettingsModal");
     var saveSettingsBtn = document.getElementById("btnSaveIceSettings");
+    var toggleShowCostEl = document.getElementById("toggle-show-cost");
+    var settingsCostListEl = document.getElementById("settings-cost-list");
 
     function setSettingsSaveDirty(isDirty) {
       saveSettingsBtn.disabled = !isDirty;
       saveSettingsBtn.textContent = isDirty ? "บันทึกการตั้งค่า" : "บันทึกแล้ว";
     }
 
+    function isDraftSettingsDirty() {
+      if (draftIceSettings.showCostEstimate !== iceSettings.showCostEstimate) return true;
+      if (draftIceSettings.inputMode !== iceSettings.inputMode) return true;
+      for (var i = 0; i < ICE_ITEMS.length; i++) {
+        var name = ICE_ITEMS[i].name;
+        if ((draftIceSettings.costByItem[name] || 0) !== (iceSettings.costByItem[name] || 0)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function renderSettingsCostRows() {
+      settingsCostListEl.innerHTML = "";
+      ICE_ITEMS.forEach(function(item) {
+        var name = item.name;
+        var val = draftIceSettings.costByItem[name] || 0;
+
+        var row = document.createElement("div");
+        row.className = "settings-cost-row";
+
+        var label = document.createElement("div");
+        label.className = "settings-cost-name";
+        label.textContent = name;
+
+        var stepper = document.createElement("div");
+        stepper.className = "ice-stepper";
+
+        var minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "ice-step-btn";
+        minusBtn.textContent = "−";
+
+        var disp = document.createElement("div");
+        disp.className = "ice-qty-display";
+        disp.textContent = String(val);
+
+        var plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "ice-step-btn";
+        plusBtn.textContent = "+";
+
+        var unit = document.createElement("span");
+        unit.className = "ice-unit-label";
+        unit.textContent = "฿";
+
+        minusBtn.addEventListener("click", function() {
+          unlockIceAudioNow();
+          draftIceSettings.costByItem[name] = Math.max(0, (draftIceSettings.costByItem[name] || 0) - 1);
+          disp.textContent = String(draftIceSettings.costByItem[name]);
+          playIceSound("minus");
+          setSettingsSaveDirty(isDraftSettingsDirty());
+        });
+
+        plusBtn.addEventListener("click", function() {
+          unlockIceAudioNow();
+          draftIceSettings.costByItem[name] = (draftIceSettings.costByItem[name] || 0) + 1;
+          disp.textContent = String(draftIceSettings.costByItem[name]);
+          playIceSound("plus");
+          setSettingsSaveDirty(isDraftSettingsDirty());
+        });
+
+        stepper.appendChild(minusBtn);
+        stepper.appendChild(disp);
+        stepper.appendChild(plusBtn);
+        stepper.appendChild(unit);
+
+        row.appendChild(label);
+        row.appendChild(stepper);
+        settingsCostListEl.appendChild(row);
+      });
+    }
+
     function updateSettingsModalUI() {
-      document.getElementById("cost-qty-display").textContent = String(draftIceSettings.costPerBag);
+      toggleShowCostEl.checked = Boolean(draftIceSettings.showCostEstimate);
+      document.getElementById("show-cost-hint").textContent = draftIceSettings.showCostEstimate
+        ? "เปิดอยู่ (ไม่ติดในรูปส่ง LINE)"
+        : "ปิดอยู่ (ซ่อนแถบยอดสั่งซื้อ)";
+
       var isSlider = draftIceSettings.inputMode === "slider";
       document.getElementById("mode-btn-slider").classList.toggle("is-active", isSlider);
       document.getElementById("mode-btn-buttons").classList.toggle("is-active", !isSlider);
       document.getElementById("mode-setting-hint").textContent = isSlider
         ? "แถบสไลด์ลากปุ่มกลม"
-        : "แถบปุ่มตัวเลข (กดค้าง 0.3 วิ)";
+        : "แถบปุ่มตัวเลข (มีหลอดสีฟ้าเติมตามจำนวน)";
 
-      var isDirty = (draftIceSettings.costPerBag !== iceSettings.costPerBag) ||
-        (draftIceSettings.inputMode !== iceSettings.inputMode);
-      setSettingsSaveDirty(isDirty);
+      setSettingsSaveDirty(isDraftSettingsDirty());
     }
 
     function openIceSettingsModal() {
-      draftIceSettings.costPerBag = iceSettings.costPerBag;
+      draftIceSettings.showCostEstimate = Boolean(iceSettings.showCostEstimate);
       draftIceSettings.inputMode = iceSettings.inputMode;
+      ICE_ITEMS.forEach(function(it) {
+        draftIceSettings.costByItem[it.name] = iceSettings.costByItem[it.name] || 0;
+      });
+      renderSettingsCostRows();
       updateSettingsModalUI();
       settingsModal.classList.add("is-visible");
       document.body.classList.add("modal-open");
@@ -1694,17 +1910,10 @@
       if (e.target === settingsModal) closeIceSettingsModal();
     });
 
-    document.getElementById("cost-minus-btn").addEventListener("click", function() {
+    toggleShowCostEl.addEventListener("change", function() {
       unlockIceAudioNow();
-      draftIceSettings.costPerBag = Math.max(0, draftIceSettings.costPerBag - 1);
-      playIceSound("minus");
-      updateSettingsModalUI();
-    });
-
-    document.getElementById("cost-plus-btn").addEventListener("click", function() {
-      unlockIceAudioNow();
-      draftIceSettings.costPerBag = draftIceSettings.costPerBag + 1;
-      playIceSound("plus");
+      draftIceSettings.showCostEstimate = Boolean(this.checked);
+      playIceSound("tick");
       updateSettingsModalUI();
     });
 
@@ -1724,8 +1933,11 @@
 
     saveSettingsBtn.addEventListener("click", function() {
       unlockIceAudioNow();
-      iceSettings.costPerBag = draftIceSettings.costPerBag;
+      iceSettings.showCostEstimate = Boolean(draftIceSettings.showCostEstimate);
       iceSettings.inputMode = draftIceSettings.inputMode;
+      ICE_ITEMS.forEach(function(it) {
+        iceSettings.costByItem[it.name] = draftIceSettings.costByItem[it.name] || 0;
+      });
       saveIceSettingsToStorage();
       setSettingsSaveDirty(false);
       playIceSound("save");
@@ -1937,63 +2149,86 @@
       return Math.abs(clientX - thumbCenterX) <= THUMB_HIT_RADIUS;
     }
 
-    // ===== Helper ปุ่มตัวเลขกด (Segmented Bar กดค้าง 0.3 วิ) =====
-    function createSegmentButton(val, isActive, justSelected, onSelect) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "ice-seg-btn" +
-        (isActive ? " is-active" : "") +
-        (justSelected ? " is-just-selected" : "");
-      btn.setAttribute("aria-label", String(val) + " ถุง");
+    // ===== สร้างแถบปุ่มตัวเลขกดพร้อมหลอดสีฟ้าต่อเนื่อง =====
+    function buildContinuousSegmentedBar(ticks, currentVal, isDeposit, justPop, onSelectVal) {
+      var bar = document.createElement("div");
+      bar.className = "ice-seg-bar" +
+        (isDeposit ? " is-deposit-bar" : "") +
+        (justPop ? " is-just-selected" : "");
 
-      var fill = document.createElement("span");
-      fill.className = "hold-fill";
-      var label = document.createElement("span");
-      label.className = "seg-label";
-      label.textContent = String(val);
+      var inner = document.createElement("div");
+      inner.className = "ice-seg-bar-inner";
 
-      btn.appendChild(fill);
-      btn.appendChild(label);
+      var overlay = document.createElement("div");
+      overlay.className = "ice-seg-progress-overlay";
 
-      var holdTimer = null;
-      var startX = 0, startY = 0;
-      var triggered = false;
+      ticks.forEach(function(presetVal) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ice-seg-btn";
+        btn.setAttribute("aria-label", String(presetVal) + " ถุง");
 
-      function cancelHold() {
-        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
-        btn.classList.remove("is-holding");
-      }
+        var fill = document.createElement("span");
+        fill.className = "hold-fill";
+        var label = document.createElement("span");
+        label.className = "seg-label";
+        label.textContent = String(presetVal);
 
-      btn.addEventListener("pointerdown", function(e) {
-        if (e.button && e.button !== 0) return;
-        cancelHold();
-        triggered = false;
-        startX = e.clientX;
-        startY = e.clientY;
-        unlockIceAudioNow();
-        void fill.offsetWidth;
-        btn.classList.add("is-holding");
-        holdTimer = setTimeout(function() {
-          holdTimer = null;
-          triggered = true;
+        btn.appendChild(fill);
+        btn.appendChild(label);
+
+        var holdTimer = null;
+        var startX = 0, startY = 0;
+        var triggered = false;
+
+        function cancelHold() {
+          if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
           btn.classList.remove("is-holding");
-          onSelect(val);
-        }, HOLD_SELECT_MS);
-      });
-      btn.addEventListener("pointermove", function(e) {
-        if (!holdTimer) return;
-        if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) cancelHold();
-      });
-      btn.addEventListener("pointerup", cancelHold);
-      btn.addEventListener("pointercancel", cancelHold);
-      btn.addEventListener("pointerleave", cancelHold);
-      btn.addEventListener("contextmenu", function(e) { e.preventDefault(); });
-      btn.addEventListener("click", function(e) {
-        if (triggered) { triggered = false; return; }
-        e.preventDefault();
+        }
+
+        btn.addEventListener("pointerdown", function(e) {
+          if (e.button && e.button !== 0) return;
+          cancelHold();
+          triggered = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          unlockIceAudioNow();
+          void fill.offsetWidth;
+          btn.classList.add("is-holding");
+          holdTimer = setTimeout(function() {
+            holdTimer = null;
+            triggered = true;
+            btn.classList.remove("is-holding");
+            onSelectVal(presetVal);
+          }, HOLD_SELECT_MS);
+        });
+        btn.addEventListener("pointermove", function(e) {
+          if (!holdTimer) return;
+          if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) cancelHold();
+        });
+        btn.addEventListener("pointerup", cancelHold);
+        btn.addEventListener("pointercancel", cancelHold);
+        btn.addEventListener("pointerleave", cancelHold);
+        btn.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+        btn.addEventListener("click", function(e) {
+          if (triggered) { triggered = false; return; }
+          e.preventDefault();
+        });
+
+        inner.appendChild(btn);
+
+        var ovLabel = document.createElement("span");
+        ovLabel.className = "ice-seg-overlay-label";
+        ovLabel.textContent = String(presetVal);
+        overlay.appendChild(ovLabel);
       });
 
-      return btn;
+      var fillPct = calcSegFillPercent(currentVal, ticks);
+      applySegOverlayClip(overlay, fillPct);
+
+      inner.appendChild(overlay);
+      bar.appendChild(inner);
+      return bar;
     }
 
     function updateMissingSummary() {
@@ -2012,25 +2247,43 @@
       }
     }
 
+    // ===== คำนวณและแสดงยอดสั่งซื้อ (อยู่นอกกรอบภาพส่ง LINE) =====
     function renderCostEstimateCard() {
       var cardEl = document.getElementById("cost-estimate-card");
       var subEl = document.getElementById("cost-estimate-sub");
       var amtEl = document.getElementById("cost-estimate-amount");
       if (!cardEl || !subEl || !amtEl) return;
 
-      var cost = iceSettings.costPerBag || 0;
-      if (cost <= 0) {
+      if (!iceSettings.showCostEstimate) {
         cardEl.classList.remove("is-visible");
         return;
       }
 
-      var orderedBags = 0;
+      var totalBaht = 0;
+      var totalBags = 0;
+      var breakdownParts = [];
+      var uniquePrices = {};
+
       ICE_ITEMS.forEach(function(item) {
-        orderedBags += (iceQty[item.name] || 0);
+        var q = iceQty[item.name] || 0;
+        var price = iceSettings.costByItem[item.name] || 0;
+        if (q > 0) {
+          totalBags += q;
+          totalBaht += q * price;
+          uniquePrices[price] = true;
+          breakdownParts.push(item.name + " " + q + "×" + price);
+        }
       });
 
-      var totalBaht = orderedBags * cost;
-      subEl.textContent = orderedBags + " ถุง × " + cost.toLocaleString("th-TH") + " บาท (ไม่รวมยอดฝาก)";
+      var priceKeys = Object.keys(uniquePrices);
+      if (totalBags === 0) {
+        subEl.textContent = "ยังไม่มีจำนวนสั่งซื้อ";
+      } else if (priceKeys.length === 1) {
+        subEl.textContent = totalBags.toLocaleString("th-TH") + " ถุง × " + Number(priceKeys[0]).toLocaleString("th-TH") + " ฿";
+      } else {
+        subEl.textContent = breakdownParts.join(" · ");
+      }
+
       amtEl.textContent = totalBaht.toLocaleString("th-TH") + " ฿";
       cardEl.classList.add("is-visible");
     }
@@ -2042,7 +2295,7 @@
     var depositSliderWrap = document.getElementById("deposit-slider-wrap");
     var depositSliderEl = document.getElementById("deposit-range-slider");
     var depositScaleEl = document.getElementById("deposit-slider-scale");
-    var depositSegBar = document.getElementById("deposit-seg-bar");
+    var depositSegContainer = document.getElementById("deposit-seg-bar");
 
     function renderDepositScale(depMax) {
       depositScaleEl.innerHTML = "";
@@ -2054,19 +2307,21 @@
     }
 
     function renderDepositSegments(depMax) {
+      var ticks = [];
+      for (var v = DEPOSIT_START; v <= depMax; v += DEPOSIT_STEP) ticks.push(v);
       var currentDep = iceDeposit[activeDepositItem] || 0;
-      depositSegBar.innerHTML = "";
-      for (var v = DEPOSIT_START; v <= depMax; v += DEPOSIT_STEP) {
-        var isPop = Boolean(lastPopTarget && lastPopTarget.scope === "deposit" && lastPopTarget.name === activeDepositItem && lastPopTarget.val === v);
-        depositSegBar.appendChild(createSegmentButton(v, currentDep === v, isPop, function(selectedVal) {
-          if (!activeDepositItem) return;
-          iceDeposit[activeDepositItem] = selectedVal;
-          lastPopTarget = { scope: "deposit", name: activeDepositItem, val: selectedVal };
-          playIceSound("tick");
-          updateDepositModalUI(true);
-          lastPopTarget = null;
-        }));
-      }
+      var isPop = Boolean(lastPopTarget && lastPopTarget.scope === "deposit" && lastPopTarget.name === activeDepositItem);
+      var built = buildContinuousSegmentedBar(ticks, currentDep, true, isPop, function(selectedVal) {
+        if (!activeDepositItem) return;
+        iceDeposit[activeDepositItem] = selectedVal;
+        lastPopTarget = { scope: "deposit", name: activeDepositItem };
+        playIceSound("tick");
+        updateDepositModalUI(true);
+        lastPopTarget = null;
+      });
+      depositSegContainer.replaceWith(built);
+      built.id = "deposit-seg-bar";
+      depositSegContainer = built;
     }
 
     function updateDepositModalUI(silent) {
@@ -2078,11 +2333,12 @@
       var useButtons = iceSettings.inputMode === "buttons";
       depositSliderWrap.style.display = useButtons ? "none" : "flex";
       depositScaleEl.style.display = useButtons ? "none" : "flex";
-      depositSegBar.style.display = useButtons ? "flex" : "none";
 
       if (useButtons) {
         renderDepositSegments(depMax);
+        depositSegContainer.style.display = "flex";
       } else {
+        depositSegContainer.style.display = "none";
         depositSliderEl.max = String(depMax);
         depositSliderEl.value = String(Math.min(depMax, Math.max(DEPOSIT_MIN, dep)));
         updateSliderTrack(depositSliderEl, dep, DEPOSIT_MIN, depMax);
@@ -2313,19 +2569,15 @@
         card.appendChild(top);
 
         if (useButtons) {
-          var segBar = document.createElement("div");
-          segBar.className = "ice-seg-bar";
-          item.ticks.forEach(function(presetVal) {
-            var isPop = Boolean(lastPopTarget && lastPopTarget.scope === "main" && lastPopTarget.name === name && lastPopTarget.val === presetVal);
-            segBar.appendChild(createSegmentButton(presetVal, qty === presetVal, isPop, function(selectedVal) {
-              iceQty[name] = selectedVal;
-              lastPopTarget = { scope: "main", name: name, val: selectedVal };
-              playIceSound("tick");
-              renderIceAll();
-              lastPopTarget = null;
-            }));
+          var isPop = Boolean(lastPopTarget && lastPopTarget.scope === "main" && lastPopTarget.name === name);
+          var bar = buildContinuousSegmentedBar(item.ticks, qty, false, isPop, function(selectedVal) {
+            iceQty[name] = selectedVal;
+            lastPopTarget = { scope: "main", name: name };
+            playIceSound("tick");
+            renderIceAll();
+            lastPopTarget = null;
           });
-          card.appendChild(segBar);
+          card.appendChild(bar);
         } else {
           var sliderWrap = document.createElement("div");
           sliderWrap.className = "ice-slider-wrap";
