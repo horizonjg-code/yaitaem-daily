@@ -77,7 +77,7 @@
     /* กรอบเล็ง 4 มุมโค้งสไตล์ Google Lens */
     .lens-reticle {
       position: absolute;
-      top: 44%;
+      top: 42%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: min(72vw, 290px);
@@ -98,7 +98,7 @@
 
     #camPlaceholder {
       position: absolute;
-      top: 44%;
+      top: 42%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 16;
@@ -114,7 +114,7 @@
 
     .lens-controls {
       position: absolute;
-      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(152px + env(safe-area-inset-bottom, 0px));
       left: 0;
       right: 0;
       z-index: 25;
@@ -137,11 +137,11 @@
       margin-left: -92px;
     }
     .shutter-btn {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       border: 4px solid rgba(255,255,255,0.9);
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.92);
       box-shadow: 0 4px 18px rgba(0,0,0,0.35);
       cursor: pointer;
       transition: transform 0.1s ease;
@@ -168,7 +168,32 @@
     }
     .lens-status.show { display: block; }
 
-    /* แผ่นผลลัพธ์ลอยขึ้นจากด้านล่างตอนส่องเจอ */
+    /* ป้ายผลลัพธ์แบบ Live Banner (ไม่บังกล้อง) */
+    .live-banner {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      z-index: 32;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      cursor: pointer;
+    }
+    .live-banner.show { display: flex; }
+    .live-banner-name { font-size: 15px; font-weight: 800; line-height: 1.25; }
+    .live-banner-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .live-banner-price { font-size: 20px; font-weight: 900; color: #fbbf24; white-space: nowrap; }
+
+    /* แผ่นผลลัพธ์ขยาย (เมื่อแตะที่ Live Banner เพื่อแก้ราคา) */
     .result-sheet {
       position: fixed;
       left: 12px;
@@ -346,7 +371,7 @@
 </head>
 <body>
 
-  <!-- แท็บ 1: ส่องกล้องเต็มจอสไตล์ Google Lens -->
+  <!-- แท็บ 1: ส่องกล้องเต็มจอสไตล์ Google Lens (Real-Time) -->
   <section id="tab-scan" class="active">
     <video id="video" playsinline autoplay muted></video>
     <img id="previewImg" alt="ภาพที่ถ่าย" style="display:none;" />
@@ -355,7 +380,7 @@
       <a href="index.html" class="lens-icon-btn" title="กลับหน้าหลัก">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </a>
-      <span class="lens-title">เช็กราคา</span>
+      <span class="lens-title">เช็กราคา (Real-Time)</span>
       <button class="lens-icon-btn" id="openSettingsBtn" title="ตั้งค่า">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
@@ -383,9 +408,10 @@
         </svg>
         <input type="file" id="fileInput" accept="image/*" style="display:none;" />
       </label>
-      <button class="shutter-btn" id="shutterBtn" title="กดถ่ายและเช็กราคา"></button>
+      <button class="shutter-btn" id="shutterBtn" title="กดส่องทันที"></button>
     </div>
 
+    <div id="liveBanner" class="live-banner"></div>
     <div id="scanResultSheet" class="result-sheet"></div>
   </section>
 
@@ -478,7 +504,7 @@
       <label class="field-label">Gemini API Key (เก็บไว้ในเครื่องนี้เท่านั้น)</label>
       <input type="password" id="apiKeyInput" class="search-input" placeholder="วางคีย์ AIza..." />
       <label class="field-label">รุ่นโมเดล</label>
-      <input type="text" id="modelInput" class="search-input" value="gemini-2.5-flash" />
+      <input type="text" id="modelInput" class="search-input" value="gemini-3.5-flash-lite" />
       <label class="field-label">Google Apps Script URL (เชื่อม Sheet)</label>
       <input type="url" id="sheetUrlInput" class="search-input" placeholder="https://script.google.com/macros/s/.../exec" />
       <button class="btn btn-outline btn-sm" id="pushAllToSheetBtn" style="width:100%; margin-bottom:10px;">ส่งข้อมูล 311 รายการขึ้น Sheet (กดครั้งแรกครั้งเดียว)</button>
@@ -514,6 +540,7 @@
     const MODEL_STORE = "shohuai_gemini_model";
     const SHEET_URL_STORE = "shohuai_sheet_url";
     const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbxhEBByK4jRmXTzA6wztnZntbW_4YsCR0RINqqxe5fwkJX--fOJQET4Wa1IFfvjgwJM5Q/exec";
+    const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
     function getSheetUrl() {
       return localStorage.getItem(SHEET_URL_STORE) || DEFAULT_SHEET_URL;
@@ -837,6 +864,9 @@
     let activeCategory = "ทั้งหมด";
     let onlyUnpriced = false;
     let stream = null;
+    let autoScanTimer = null;
+    let isAnalyzing = false;
+    let lastMatchedIds = [];
 
     function loadData() {
       try {
@@ -893,6 +923,7 @@
     }
 
     // Tabs
+    const liveBanner = document.getElementById("liveBanner");
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const tab = btn.dataset.tab;
@@ -901,9 +932,17 @@
         document.getElementById("tab-search").classList.toggle("active", tab === "search");
         document.getElementById("tab-manage").classList.toggle("active", tab === "manage");
         document.getElementById("scanResultSheet").classList.remove("show");
-        if (tab === "search") renderSearch();
-        if (tab === "manage") renderManage();
-        if (tab === "scan") startCamera();
+        if (tab === "search") {
+          stopAutoScan();
+          liveBanner.classList.remove("show");
+          renderSearch();
+        } else if (tab === "manage") {
+          stopAutoScan();
+          liveBanner.classList.remove("show");
+          renderManage();
+        } else if (tab === "scan") {
+          startCamera();
+        }
       });
     });
 
@@ -1012,7 +1051,7 @@
     const settingsModal = document.getElementById("settingsModal");
     function openSettings() {
       document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
-      document.getElementById("modelInput").value = localStorage.getItem(MODEL_STORE) || "gemini-2.5-flash";
+      document.getElementById("modelInput").value = localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL;
       document.getElementById("sheetUrlInput").value = getSheetUrl();
       settingsModal.classList.add("open");
     }
@@ -1022,11 +1061,12 @@
     document.getElementById("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
       localStorage.setItem(API_KEY_STORE, document.getElementById("apiKeyInput").value.trim());
-      localStorage.setItem(MODEL_STORE, document.getElementById("modelInput").value.trim() || "gemini-2.5-flash");
+      localStorage.setItem(MODEL_STORE, document.getElementById("modelInput").value.trim() || DEFAULT_MODEL);
       localStorage.setItem(SHEET_URL_STORE, document.getElementById("sheetUrlInput").value.trim());
       settingsModal.classList.remove("open");
       showToast("บันทึกการตั้งค่าแล้ว");
       syncFromSheet();
+      if (document.getElementById("tab-scan").classList.contains("active")) startAutoScan();
     });
     document.getElementById("pushAllToSheetBtn").addEventListener("click", async () => {
       const url = document.getElementById("sheetUrlInput").value.trim() || DEFAULT_SHEET_URL;
@@ -1036,11 +1076,39 @@
       showToast("ส่งข้อมูลขึ้น Sheet แล้ว!");
     });
 
-    // Camera & Google Lens style scanning
+    // Camera & Real-Time AI Scan (Google Lens style)
     const video = document.getElementById("video");
     const previewImg = document.getElementById("previewImg");
     const camPlaceholder = document.getElementById("camPlaceholder");
     const scanResultSheet = document.getElementById("scanResultSheet");
+
+    function startAutoScan() {
+      stopAutoScan();
+      autoScanTimer = setInterval(() => {
+        if (
+          !document.getElementById("tab-scan").classList.contains("active") ||
+          scanResultSheet.classList.contains("show") ||
+          isAnalyzing ||
+          video.style.display !== "block" ||
+          !video.videoWidth ||
+          !localStorage.getItem(API_KEY_STORE)
+        ) return;
+
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 640 / video.videoWidth);
+        canvas.width = Math.round(video.videoWidth * scale);
+        canvas.height = Math.round(video.videoHeight * scale);
+        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+        analyzeImage(canvas.toDataURL("image/jpeg", 0.72), true);
+      }, 3000);
+    }
+
+    function stopAutoScan() {
+      if (autoScanTimer) {
+        clearInterval(autoScanTimer);
+        autoScanTimer = null;
+      }
+    }
 
     async function startCamera() {
       try {
@@ -1051,6 +1119,7 @@
         previewImg.style.display = "none";
         camPlaceholder.style.display = "none";
         setScanStatus("");
+        startAutoScan();
       } catch (err) {
         camPlaceholder.style.display = "block";
         camPlaceholder.textContent = "แตะเพื่อเปิดกล้อง หรือกดไอคอนรูปมุมซ้าย";
@@ -1058,7 +1127,30 @@
     }
     camPlaceholder.addEventListener("click", startCamera);
 
-    // ย่อขนาดรูปให้เหลือด้านกว้างไม่เกิน 800px เพื่อให้ส่ง API ไวและไม่พัง
+    liveBanner.addEventListener("click", () => {
+      if (!lastMatchedIds.length) return;
+      liveBanner.classList.remove("show");
+      renderScanMatches(lastMatchedIds);
+    });
+
+    function showLiveBanner(ids) {
+      lastMatchedIds = ids;
+      const items = ids.map(id => products.find(p => p.id === id)).filter(Boolean);
+      if (!items.length) {
+        liveBanner.classList.remove("show");
+        return;
+      }
+      const top = items[0];
+      liveBanner.innerHTML = `
+        <div style="min-width:0; flex:1;">
+          <div class="live-banner-name">${top.name}</div>
+          <div class="live-banner-sub">${top.id} • แตะเพื่อแก้ราคา / ดูตัวเลือกอื่น</div>
+        </div>
+        <div class="live-banner-price">${top.price == null ? "ยังไม่ใส่ราคา" : top.price + " ฿"}</div>
+      `;
+      liveBanner.classList.add("show");
+    }
+
     function resizeDataUrl(dataUrl, maxW = 800) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1080,12 +1172,14 @@
       const reader = new FileReader();
       reader.onload = async () => {
         const resized = await resizeDataUrl(reader.result, 800);
+        stopAutoScan();
+        liveBanner.classList.remove("show");
         if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
         video.style.display = "none";
         camPlaceholder.style.display = "none";
         previewImg.src = resized;
         previewImg.style.display = "block";
-        analyzeImage(resized);
+        analyzeImage(resized, false);
       };
       reader.readAsDataURL(file);
       e.target.value = "";
@@ -1099,12 +1193,12 @@
         canvas.height = Math.round(video.videoHeight * scale);
         canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
         const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        liveBanner.classList.remove("show");
         previewImg.src = dataUrl;
         previewImg.style.display = "block";
         video.style.display = "none";
-        analyzeImage(dataUrl);
+        analyzeImage(dataUrl, false);
       } else if (previewImg.style.display === "block" && previewImg.src) {
-        // แตะชัตเตอร์ซ้ำเพื่อกลับไปเปิดกล้องส่องชิ้นต่อไป
         scanResultSheet.classList.remove("show");
         startCamera();
       } else {
@@ -1112,48 +1206,64 @@
       }
     });
 
-    async function analyzeImage(dataUrl) {
+    async function callGeminiModel(model, apiKey, prompt, base64) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: "image/jpeg", data: base64 } }
+            ]
+          }],
+          generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error(data.error?.message || `HTTP ${res.status}`);
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    }
+
+    async function analyzeImage(dataUrl, isAuto = false) {
+      if (isAnalyzing) return;
       const apiKey = localStorage.getItem(API_KEY_STORE);
-      const model = localStorage.getItem(MODEL_STORE) || "gemini-2.5-flash";
+      const preferredModel = localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL;
       if (!apiKey) {
-        setScanStatus("กรุณากดรูปฟันเฟืองมุมขวาบน เพื่อใส่ Gemini API Key ก่อนครับ");
+        if (!isAuto) setScanStatus("กรุณากดรูปฟันเฟืองมุมขวาบน เพื่อใส่ Gemini API Key ก่อนครับ");
         return;
       }
-      setScanStatus("กำลังค้นหาสินค้า...");
-      scanResultSheet.classList.remove("show");
+      isAnalyzing = true;
+      if (!isAuto) {
+        setScanStatus("กำลังค้นหาสินค้า...");
+        scanResultSheet.classList.remove("show");
+      }
+
+      const base64 = dataUrl.split(",")[1];
+      const catalog = products.map(p => `${p.id}:${p.name}`).join("\n");
+      const prompt = `ดูรูปสินค้านี้แล้วจับคู่กับรายการสินค้าในร้านด้านล่าง ตอบเป็น JSON เท่านั้น ในรูปแบบ {"matches":["Pxxx","Pyyy","Pzzz"]} เรียงจากตรงที่สุด 3 อันดับแรก:\n${catalog}`;
+      const modelsToTry = [preferredModel, "gemini-2.0-flash", "gemini-2.0-flash-lite"].filter((v, i, a) => a.indexOf(v) === i);
+      let lastErr = "";
+
       try {
-        const base64 = dataUrl.split(",")[1];
-        const catalog = products.map(p => `${p.id}:${p.name}`).join("\n");
-        const prompt = `ดูรูปสินค้านี้แล้วจับคู่กับรายการสินค้าในร้านด้านล่าง ตอบเป็น JSON เท่านั้น ในรูปแบบ {"matches":["Pxxx","Pyyy","Pzzz"]} เรียงจากตรงที่สุด 3 อันดับแรก:\n${catalog}`;
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: "image/jpeg", data: base64 } }
-              ]
-            }],
-            generationConfig: {
-              responseMimeType: "application/json",
-              temperature: 0.1
-            }
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || data.error) {
-          throw new Error(data.error?.message || `HTTP ${res.status}`);
+        for (const mName of modelsToTry) {
+          try {
+            const text = await callGeminiModel(mName, apiKey, prompt, base64);
+            const m = text.match(/\{[\s\S]*\}/);
+            if (!m) throw new Error("AI ไม่ได้ส่ง JSON กลับมา");
+            const parsed = JSON.parse(m[0]);
+            setScanStatus("");
+            if (isAuto) showLiveBanner(parsed.matches || []);
+            else renderScanMatches(parsed.matches || []);
+            return;
+          } catch (err) {
+            lastErr = err.message;
+            if (!/high demand|503|429|overloaded|quota/i.test(lastErr)) break;
+          }
         }
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const m = text.match(/\{[\s\S]*\}/);
-        if (!m) throw new Error("AI ไม่ได้ส่ง JSON กลับมา");
-        const parsed = JSON.parse(m[0]);
-        const ids = parsed.matches || [];
-        setScanStatus("");
-        renderScanMatches(ids);
-      } catch (err) {
-        setScanStatus("ไม่สำเร็จ: " + err.message);
+        if (!isAuto) setScanStatus("ไม่สำเร็จ: " + lastErr);
+      } finally {
+        isAnalyzing = false;
       }
     }
 
