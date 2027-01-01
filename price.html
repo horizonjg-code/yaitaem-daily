@@ -82,11 +82,10 @@
     .card {
       background: #ffffff;
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       margin-bottom: 12px;
     }
-    /* Camera */
     .cam-box {
       position: relative;
       width: 100%;
@@ -99,6 +98,8 @@
       justify-content: center;
       color: #cbd5e1;
       margin-bottom: 12px;
+      text-align: center;
+      padding: 12px;
     }
     .cam-box video,
     .cam-box img {
@@ -125,13 +126,12 @@
     .btn-dark { background: #1e293b; color: #ffffff; }
     .btn-green { background: #15803d; color: #ffffff; }
     .btn-outline { background: #f1f5f9; color: #334155; }
-    .btn-sm { padding: 8px 12px; font-size: 14px; width: auto; }
+    .btn-sm { padding: 9px 12px; font-size: 14px; width: auto; }
     .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    /* Search & chips */
     .search-input {
       width: 100%;
       padding: 12px 14px;
@@ -169,11 +169,10 @@
       color: #ffffff;
       border-color: #f59e0b;
     }
-    /* Product list */
     .item-card {
       background: #ffffff;
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
@@ -183,8 +182,7 @@
     }
     .item-info { flex: 1; min-width: 0; }
     .item-id { font-size: 11px; color: #64748b; font-weight: 700; }
-    .item-name { font-size: 15px; font-weight: 700; color: #0f172a; margin: 2px 0; }
-    .item-cat { font-size: 12px; color: #64748b; }
+    .item-name { font-size: 15px; font-weight: 700; color: #0f172a; margin: 2px 0 0; }
     .item-price {
       font-size: 18px;
       font-weight: 800;
@@ -206,7 +204,6 @@
       border-radius: 8px;
     }
     .price-input:focus { border-color: #f59e0b; outline: none; }
-    /* Result box */
     .result-box {
       border: 2px solid #f59e0b;
       background: #fffbeb;
@@ -231,7 +228,6 @@
       align-items: center;
       cursor: pointer;
     }
-    /* Progress */
     .progress-wrap {
       background: #e2e8f0;
       height: 10px;
@@ -245,7 +241,6 @@
       width: 0%;
       transition: width 0.25s ease;
     }
-    /* Bottom nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -272,7 +267,6 @@
       cursor: pointer;
     }
     .nav-btn.active { color: #d97706; }
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -307,6 +301,7 @@
       font-weight: 600;
       z-index: 60;
       display: none;
+      white-space: nowrap;
     }
     .toast.show { display: block; }
   </style>
@@ -355,21 +350,17 @@
       <div id="searchList"></div>
     </section>
 
-    <!-- แท็บ 3: จัดการราคา -->
+    <!-- แท็บ 3: จัดการราคา (แบบคลีน) -->
     <section id="tab-manage" class="tab-pane">
-      <div class="card">
+      <div class="card" style="padding:12px 14px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>ความคืบหน้าการใส่ราคา</strong>
-          <span id="progressText" style="font-size:14px; font-weight:700; color:#15803d;">0 / 0</span>
+          <strong style="font-size:14px;">ความคืบหน้าการใส่ราคา</strong>
+          <span id="progressText" style="font-size:13px; font-weight:700; color:#15803d;">0 / 0</span>
         </div>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-        <div class="btn-row" style="margin-top:10px;">
-          <button class="btn btn-outline btn-sm" id="filterUnpricedBtn" style="width:100%;">ดูเฉพาะที่ยังไม่ใส่ราคา</button>
-          <button class="btn btn-green btn-sm" id="openAddBtn" style="width:100%;">+ เพิ่มสินค้าใหม่</button>
-        </div>
         <div class="btn-row" style="margin-top:8px;">
-          <button class="btn btn-outline btn-sm" id="copyCsvBtn" style="width:100%;">คัดลอก CSV (วางใน Sheet)</button>
-          <button class="btn btn-outline btn-sm" id="exportJsonBtn" style="width:100%;">ดาวน์โหลด JSON</button>
+          <button class="btn btn-outline btn-sm" id="filterUnpricedBtn" style="width:100%;">ยังไม่ใส่ราคา</button>
+          <button class="btn btn-green btn-sm" id="openAddBtn" style="width:100%;">+ เพิ่มสินค้า</button>
         </div>
       </div>
       <input type="search" id="manageSearchInput" class="search-input" placeholder="ค้นหาเพื่อแก้ราคา..." />
@@ -405,14 +396,17 @@
     </button>
   </nav>
 
-  <!-- Modal ตั้งค่า API Key -->
+  <!-- Modal ตั้งค่า AI & Sheet -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h3>ตั้งค่า AI (Gemini API)</h3>
+      <h3>ตั้งค่า AI &amp; Google Sheet</h3>
       <label class="field-label">Gemini API Key (เก็บไว้ในเครื่องนี้เท่านั้น)</label>
       <input type="password" id="apiKeyInput" class="search-input" placeholder="วางคีย์ AIza..." />
       <label class="field-label">รุ่นโมเดล</label>
       <input type="text" id="modelInput" class="search-input" value="gemini-2.5-flash" />
+      <label class="field-label">Google Apps Script URL (เชื่อม Sheet)</label>
+      <input type="url" id="sheetUrlInput" class="search-input" placeholder="https://script.google.com/macros/s/.../exec" />
+      <button class="btn btn-outline btn-sm" id="pushAllToSheetBtn" style="width:100%; margin-bottom:10px;">ส่งข้อมูล 311 รายการขึ้น Sheet (กดครั้งแรกครั้งเดียว)</button>
       <div class="btn-row">
         <button class="btn btn-outline" id="closeSettingsBtn">ปิด</button>
         <button class="btn btn-primary" id="saveSettingsBtn">บันทึก</button>
@@ -443,6 +437,12 @@
     const STORAGE_KEY = "shohuai_products_v1";
     const API_KEY_STORE = "shohuai_gemini_key";
     const MODEL_STORE = "shohuai_gemini_model";
+    const SHEET_URL_STORE = "shohuai_sheet_url";
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbxhEBByK4jRmXTzA6wztnZntbW_4YsCR0RINqqxe5fwkJX--fOJQET4Wa1IFfvjgwJM5Q/exec";
+
+    function getSheetUrl() {
+      return localStorage.getItem(SHEET_URL_STORE) || DEFAULT_SHEET_URL;
+    }
 
     const DEFAULT_PRODUCTS = [
       { id: "P001", name: "น้ำส้ม ตรา สุวรรณีเบอร์รี่", category: "เครื่องดื่มขวด", price: null },
@@ -560,515 +560,4 @@
       { id: "P113", name: "ยาพาราเซตามอล ไทลินอล 500 มก. (แผง)", category: "ของใช้/ยา", price: null },
       { id: "P114", name: "ยาแก้หวัด ดีคอลเจน พลัส (แผง)", category: "ของใช้/ยา", price: null },
       { id: "P115", name: "พลาสเตอร์ปิดแผล เทนโซพล๊าส (Tensoplast)", category: "ของใช้/ยา", price: null },
-      { id: "P116", name: "ลูกอม Jaxx โดราเอมอน (ซองชมพู)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P117", name: "ดินสอไม้ / ปากกา (แยกด้าม)", category: "ของใช้/ยา", price: null },
-      { id: "P118", name: "ถุงมือผ้าถัก", category: "ของใช้/ยา", price: null },
-      { id: "P119", name: "มีดโกนหนวด Gillette Blue 2 Flexi", category: "ของใช้/ยา", price: null },
-      { id: "P120", name: "ยาเส้นปรุง (ซองเล็ก)", category: "ของใช้/ยา", price: null },
-      { id: "P121", name: "ไฟแช็กแก๊ส (อัน)", category: "ของใช้/ยา", price: null },
-      { id: "P122", name: "เหล้าขาว ตรา รวงข้าว", category: "สุรา/เบียร์", price: null },
-      { id: "P123", name: "สุรา ตรามังกรทอง", category: "สุรา/เบียร์", price: null },
-      { id: "P124", name: "รีเจนซี่ (Regency V.S.O.P.) แบน", category: "สุรา/เบียร์", price: null },
-      { id: "P125", name: "รีเจนซี่ (Regency V.S.O.P.) กลม", category: "สุรา/เบียร์", price: null },
-      { id: "P126", name: "หงส์ทอง (Hong Thong) แบน", category: "สุรา/เบียร์", price: null },
-      { id: "P127", name: "หงส์ทอง (Hong Thong) กลม", category: "สุรา/เบียร์", price: null },
-      { id: "P128", name: "แสงโสม (SangSom) แบน", category: "สุรา/เบียร์", price: null },
-      { id: "P129", name: "แสงโสม (SangSom) กลม", category: "สุรา/เบียร์", price: null },
-      { id: "P130", name: "เบลนด์ 285 (Blend 285) กลม", category: "สุรา/เบียร์", price: null },
-      { id: "P131", name: "เมอริเดียน บรั่นดี (Meridian) แบน", category: "สุรา/เบียร์", price: null },
-      { id: "P132", name: "สุราข้าวหอม 40 ดีกรี (ขวดใหญ่)", category: "สุรา/เบียร์", price: null },
-      { id: "P133", name: "สุราข้าวหอม นิยมไทย 40 ดีกรี (ขวดเล็ก)", category: "สุรา/เบียร์", price: null },
-      { id: "P134", name: "เหล้าขาว 40 ดีกรี โรงงานสุรา (ขวดใหญ่)", category: "สุรา/เบียร์", price: null },
-      { id: "P135", name: "เหล้าขาว 30 ดีกรี ตราเสือขาว", category: "สุรา/เบียร์", price: null },
-      { id: "P136", name: "บะหมี่เกาหลี โครีโน บูลโกกิ ชีสสไปซี่", category: "ของกิน/มาม่า", price: null },
-      { id: "P137", name: "เลย์ สแตคส์ (Lay's Stax) กระป๋องแดง", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P138", name: "ข้าวเกรียบ ตะวัน รสหมึกสามรส (ซองใหญ่)", category: "ขนม/เบเกอรี่", price: 20 },
-      { id: "P139", name: "ข้าวเกรียบ ตะวัน รสลาบแซ่บ (ซองใหญ่)", category: "ขนม/เบเกอรี่", price: 20 },
-      { id: "P140", name: "ยำยำ ช้างน้อย (ซองเล็ก)", category: "ของกิน/มาม่า", price: null },
-      { id: "P141", name: "ขนมข้าวโพดอบกรอบ ตราช้างน้อย", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P142", name: "มินิ โอรีโอ (Mini Oreo) กล่องเล็ก", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P143", name: "ลูกอม ฮอลล์ (Halls) รสเมนโท-ลิปตัส (น้ำเงิน)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P144", name: "ลูกอม ฮอลล์ (Halls) รสน้ำผึ้งผสมเลมอน (เขียว)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P145", name: "ลูกอมมะขามสอดไส้ (ซองเขียว)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P146", name: "โดริโทส (Doritos) รสสไปซี่บาร์บีคิว (แดง)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P147", name: "โดริโทส (Doritos) รสนาโชชีส (ส้ม)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P148", name: "เลย์ ซาวครีมและหัวหอม (ซอง 20 บ.)", category: "ขนม/เบเกอรี่", price: 20 },
-      { id: "P149", name: "เลย์ รสเมี่ยงคำครบรส (ซอง 20 บ.)", category: "ขนม/เบเกอรี่", price: 20 },
-      { id: "P150", name: "เลย์ ร็อค รสมันฝรั่งแท้ (ซอง 20 บ.)", category: "ขนม/เบเกอรี่", price: 20 },
-      { id: "P151", name: "เลย์ รสมันฝรั่งแท้ ซองเหลือง (ซอง 20 บ.)", category: "ขนม/เบเกอรี่", price: 20 },
-      { id: "P152", name: "เลย์ 2in1 รสกุ้งเผา+น้ำจิ้มซีฟู้ด (ซอง 20 บ.)", category: "ขนม/เบเกอรี่", price: 20 },
-      { id: "P153", name: "เลย์ รสโนริสาหร่าย (ซอง 20 บ.)", category: "ขนม/เบเกอรี่", price: 20 },
-      { id: "P154", name: "ขนม ทไวซ์ (Twice) สอดไส้ช็อกโกแลต", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P155", name: "ขนม ทวิสตี้ (Twisty) ซองแดง", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P156", name: "ขนม ปูไทย (ซองแดง)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P157", name: "เลย์ รสมันฝรั่งแท้ ซองเหลือง (ซองเล็ก 5 บ.)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P158", name: "เลย์ รสบาร์บีคิว ซองส้ม (ซองเล็ก 5 บ.)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P159", name: "เลย์ รสโนริสาหร่าย ซองเขียว (ซองเล็ก 5 บ.)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P160", name: "เลย์ รสพริก ซองแดง (ซองเล็ก 5 บ.)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P161", name: "ขนมปาร์ตี้ / ขนมซองเล็ก", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P162", name: "ขนมปาปริก้า (ซองเหลือง)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P163", name: "ขนมคอนเน่ รสข้าวโพด (ซองส้ม)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P164", name: "ข้าวเกรียบกุ้ง ฮานามิ รสดั้งเดิม (ซองแดง)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P165", name: "มันฝรั่งกรอบ โปเต้ (ซองแดง)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P166", name: "ขนมปังกรอบ เนยน้ำตาล (กล่องพลาสติกใส)", category: "ขนม/เบเกอรี่", price: 25 },
-      { id: "P167", name: "ถั่วลิสงทอดสมุนไพร (ซองซิปใส สติกเกอร์เหลือง)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P168", name: "ถั่วสมุนไพรใบมะกรูด (ซองซิปใส สติกเกอร์ขาว)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P169", name: "บ้านพระยา ถั่วกรอบแก้ว (ซองซิปใส)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P170", name: "ขนมเปี๊ยะไส้ถั่ว (ชิ้นเดี่ยว)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P171", name: "ขนมไหว้พระจันทร์ (ชิ้นเดี่ยว)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P172", name: "ขนมโก๋อ่อนสอดไส้ถั่ว (ซองชมพู)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P173", name: "กล้วยฉาบรสหวาน (ถุงลายดอกไม้)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P174", name: "มันม่วงฉาบ / เผือกฉาบ (ถุงลายดอกไม้)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P175", name: "กากหมูคั่วพริกเกลือ รสลาบ (ซองซิปขอบทอง)", category: "ของกิน/มาม่า", price: null },
-      { id: "P176", name: "กากหมูคั่วพริกเกลือ รสดั้งเดิม (ซองซิปขอบทอง)", category: "ของกิน/มาม่า", price: null },
-      { id: "P177", name: "กากหมูคั่วพริกเกลือ รสต้มยำ (ซองซิปขอบทอง)", category: "ของกิน/มาม่า", price: null },
-      { id: "P178", name: "ขนมทองม้วนกรอบ (กระปุกพลาสติกใส)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P179", name: "บ๊วยคืนชีพ (ซองเล็ก)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P180", name: "หมูแผ่นกรอบ / ขนมแผ่นกรอบ (ในโหลฝาแดง)", category: "ของกิน/มาม่า", price: null },
-      { id: "P181", name: "ขนมโคลอน (Collon)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P182", name: "สาหร่ายอบกรอบม้วน รสปลาหมึก (ซองซิปใส)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P183", name: "บ๊วยคลุกน้ำตาล / บ๊วยหวาน (ถุงใส)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P184", name: "ถั่วลิสงปรุงรส AMATA รสชีส (ซองเหลือง)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P185", name: "ถั่วลิสงปรุงรส AMATA รสบาร์บีคิว (ซองชมพู)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P186", name: "ถั่วลิสงปรุงรส AMATA รสฮอทแอนด์สไปซี่ (ซองส้ม)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P187", name: "ถั่วลิสงปรุงรส AMATA รสต้มยำ (ซองแดง)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P188", name: "กูลิโกะ โคลอน รสครีม (กล่องเหลือง)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P189", name: "กูลิโกะ โคลอน รสสตรอเบอร์รี่ (กล่องชมพู)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P190", name: "ขนมพายกรอบ (กล่องพลาสติกใส)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P191", name: "กุนเชียงหมู ปึงหงี่เชียง (ถุงแดง 450 กรัม)", category: "ของกิน/มาม่า", price: null },
-      { id: "P192", name: "แหนมแท่ง / หมูยอแท่ง (แพ็กถุงใส)", category: "ของกิน/มาม่า", price: null },
-      { id: "P193", name: "ไข่เค็ม", category: "ของกิน/มาม่า", price: null },
-      { id: "P194", name: "โดนัทน้ำตาล (ถุงใส)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P195", name: "ขนมปังแถว / ปอนด์เล็ก", category: "ขนม/เบเกอรี่", price: 10 },
-      { id: "P196", name: "แซนด์วิช เบเกอรี่สด (ซองชมพู)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P197", name: "ขนมปังก้อนกล่องใส", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P198", name: "ขนมปังไส้เนยสด", category: "ขนม/เบเกอรี่", price: 10 },
-      { id: "P199", name: "ขนมปังไส้พริกเผาไก่หยอง", category: "ขนม/เบเกอรี่", price: 10 },
-      { id: "P200", name: "ขนมปังไส้ไก่หยอง", category: "ขนม/เบเกอรี่", price: 10 },
-      { id: "P201", name: "ขนมปังไส้หมูหยอง", category: "ขนม/เบเกอรี่", price: 10 },
-      { id: "P202", name: "ขนมปังไส้เผือก", category: "ขนม/เบเกอรี่", price: 10 },
-      { id: "P203", name: "ขนมปังไส้ครีมฝอยทอง", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P204", name: "ขนมปังไส้ลูกตาล", category: "ขนม/เบเกอรี่", price: 10 },
-      { id: "P205", name: "ขนมปังไส้ใบเตย", category: "ขนม/เบเกอรี่", price: 10 },
-      { id: "P206", name: "ขนมปังไส้ถั่วดำ", category: "ขนม/เบเกอรี่", price: 10 },
-      { id: "P207", name: "ขนมฮาซัน กรอบทอง (ถุงใส)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P208", name: "โดนัทจิ๋วคลุกน้ำตาล (ถุงละ 3 ชิ้น)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P209", name: "ขนมทองพับ / ทองม้วน (ถุงใส)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P210", name: "เกี๊ยวทอดกรอบ รสปาปริก้า (แก้วฝาโดม)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P211", name: "เกี๊ยวทอดกรอบ รสชีส (แก้วฝาโดม)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P212", name: "เกี๊ยวทอดกรอบ รสออริจินัล (แก้วฝาโดม)", category: "ขนม/เบเกอรี่", price: null },
-      { id: "P213", name: "หมูกระจก ตรา KJ (ถุงป้ายเหลือง)", category: "ของกิน/มาม่า", price: null },
-      { id: "P214", name: "สเปรย์กำจัดยุง ชิลด์ท้อกซ์ (กระป๋องแดง)", category: "ของใช้/ยา", price: null },
-      { id: "P215", name: "น้ำหวาน เฮลซ์บลูบอย สีแดง (กลิ่นสละ)", category: "เครื่องดื่มขวด", price: null },
-      { id: "P216", name: "น้ำหวาน เฮลซ์บลูบอย สีเขียว (กลิ่นครีมโซดา)", category: "เครื่องดื่มขวด", price: null },
-      { id: "P217", name: "เงาะในน้ำเชื่อม ตรา Thai A.D. (กระป๋อง)", category: "ของกิน/มาม่า", price: null },
-      { id: "P218", name: "น้ำยาปรับผ้านุ่ม ดาวน์นี่ ซันไรท์ เฟรช (ซองขาว)", category: "ของใช้/ยา", price: 20 },
-      { id: "P219", name: "น้ำยาซักผ้าขาว ไฮเตอร์ (ขวดชมพู)", category: "ของใช้/ยา", price: null },
-      { id: "P220", name: "ผงซักฟอก บรีส เอกเซล (ซองขนาด 40 บ.)", category: "ของใช้/ยา", price: 40 },
-      { id: "P221", name: "ผงซักฟอก บรีส เอกเซล (ซองขนาด 20 บ.)", category: "ของใช้/ยา", price: 20 },
-      { id: "P222", name: "ผงปรุงรส รสดี รสหมู (ซองใหญ่)", category: "เครื่องปรุงรส", price: null },
-      { id: "P223", name: "ผงซักฟอก โอโม พลัส (ถุงขนาด 59 บ.)", category: "ของใช้/ยา", price: 59 },
-      { id: "P224", name: "ผงซักฟอก โอโม พลัส (ซองขนาด 20 บ.)", category: "ของใช้/ยา", price: 20 },
-      { id: "P225", name: "ผงซักฟอก โอโม พลัส (ซองขนาด 15 บ.)", category: "ของใช้/ยา", price: 15 },
-      { id: "P226", name: "น้ำยาปรับผ้านุ่ม ไฮยีน ขวดเหลืองฝาส้ม", category: "ของใช้/ยา", price: null },
-      { id: "P227", name: "น้ำยาซักผ้า ไฮยีน เอ็กซ์เพิร์ท วอช (ซอง 15 บ.)", category: "ของใช้/ยา", price: 15 },
-      { id: "P228", name: "น้ำยาซักผ้า ดาวน์นี่ (ซองเขียวฟ้า)", category: "ของใช้/ยา", price: null },
-      { id: "P229", name: "น้ำยาซักผ้า โอโม พลัส ซักกลางคืน (ซองม่วง)", category: "ของใช้/ยา", price: null },
-      { id: "P230", name: "เนสกาแฟ เบลนด์ แอนด์ บรู (ซองเขียว แยกซอง)", category: "นม/กาแฟ", price: null },
-      { id: "P231", name: "โอวัลติน 3in1 (แยกซอง)", category: "นม/กาแฟ", price: null },
-      { id: "P232", name: "น้ำยาปรับผ้านุ่ม ไฮยีน ถุงเติม สีชมพูอ่อน", category: "ของใช้/ยา", price: null },
-      { id: "P233", name: "น้ำยาปรับผ้านุ่ม ไฮยีน ถุงเติม สีฟ้า", category: "ของใช้/ยา", price: null },
-      { id: "P234", name: "น้ำยาปรับผ้านุ่ม ไฮยีน ถุงเติม สีดำ", category: "ของใช้/ยา", price: null },
-      { id: "P235", name: "นมข้นจืด คาร์เนชั่น (กระป๋อง)", category: "นม/กาแฟ", price: null },
-      { id: "P236", name: "นมข้นหวาน ตรามะลิ (หลอดบีบ)", category: "นม/กาแฟ", price: null },
-      { id: "P237", name: "โอวัลติน 3in1 (แพ็กใหญ่)", category: "นม/กาแฟ", price: null },
-      { id: "P238", name: "เนสกาแฟ เรดคัพ (ซองตั้ง 40 กรัม)", category: "นม/กาแฟ", price: null },
-      { id: "P239", name: "กะทิกล่อง ชาวเกาะ", category: "เครื่องปรุงรส", price: null },
-      { id: "P240", name: "ลูกอมโบราณ / ทอฟฟี่หลากสี (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P241", name: "กล้วยกวน สองพี่น้องขนมแผง (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P242", name: "ถั่วลิสงทอดเกลือ (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P243", name: "มะขามจี๊ดจ๊าด / มะขามคลุกบ๊วย (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P244", name: "ลูกอมรสนม / สีเขียวขาว (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P245", name: "พุทราไร้เมล็ด สองพี่น้องขนมแผง (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P246", name: "ลูกไหน / บ๊วยดำ (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P247", name: "ปลาหมึกอบรสเผ็ด / ปลาหมึกแผ่น (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P248", name: "ถั่วปากอ้าทอดเกลือ สองพี่น้องขนมแผง (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P249", name: "บ๊วยเค็ม / บ๊วยขาว (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P250", name: "บ๊วยสามรส / บ๊วยแดง (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P251", name: "เชอร์รี่เชื่อม สีแดง (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P252", name: "จิ้งหรีดทอดปรุงรส (แบบแผง)", category: "ขนม/เบเกอรี่", price: 5 },
-      { id: "P253", name: "โรลออน นีเวีย (Nivea) คละสูตร", category: "ของใช้/ยา", price: 49 },
-      { id: "P254", name: "นีเวีย บอดี้ มิลค์ (โลชั่นขวดใหญ่)", category: "ของใช้/ยา", price: 59 },
-      { id: "P255", name: "นีเวีย บอดี้ มิลค์ (โลชั่นขวดเล็ก)", category: "ของใช้/ยา", price: 19 },
-      { id: "P256", name: "สเปรย์ระงับกลิ่นกาย แอ๊กซ์ แบล็ค", category: "ของใช้/ยา", price: null },
-      { id: "P257", name: "โรลออน เรโซนา (Rexona) คละสี", category: "ของใช้/ยา", price: null },
-      { id: "P258", name: "โลชั่นซอง นีเวีย เอ็กซ์ตร้า ไบรท์ (ส้ม)", category: "ของใช้/ยา", price: null },
-      { id: "P259", name: "ครีมซอง พอนด์ส (ชมพู/ทอง)", category: "ของใช้/ยา", price: null },
-      { id: "P260", name: "ครีมซอง พอนด์ส สยบฝ้าแดด (แดงส้ม)", category: "ของใช้/ยา", price: null },
-      { id: "P261", name: "ครีมซอง พอนด์ส กันแดดผิวฉ่ำ SPF50 (ฟ้า)", category: "ของใช้/ยา", price: 29 },
-      { id: "P262", name: "ครีมซอง โอเลย์ เนเจอรัล ออร่า", category: "ของใช้/ยา", price: 20 },
-      { id: "P263", name: "ครีมซอง จุฬาเฮิร์บ/การ์นิเย่/ซิตร้า", category: "ของใช้/ยา", price: 15 },
-      { id: "P264", name: "ครีมซอง นีเวีย กันแดดคุมมัน SPF50", category: "ของใช้/ยา", price: 20 },
-      { id: "P265", name: "ครีมซอง นีเวีย เมน เอ็กซ์ตร้า ไบรท์", category: "ของใช้/ยา", price: 15 },
-      { id: "P266", name: "บะหมี่กึ่งสำเร็จรูป ไวไว รสปรุงสำเร็จ", category: "ของกิน/มาม่า", price: null },
-      { id: "P267", name: "บะหมี่กึ่งสำเร็จรูป ไวไว ควิก", category: "ของกิน/มาม่า", price: null },
-      { id: "P268", name: "มาม่า รสผัดขี้เมาแห้ง (ซองทอง)", category: "ของกิน/มาม่า", price: null },
-      { id: "P269", name: "มาม่า รสต้มยำกุ้ง (ซองเงิน)", category: "ของกิน/มาม่า", price: null },
-      { id: "P270", name: "มาม่า รสต้มยำกุ้งน้ำข้น (ซองส้ม)", category: "ของกิน/มาม่า", price: null },
-      { id: "P271", name: "โซดาสิงห์ (ขวดแก้ว)", category: "น้ำอัดลม/โซดา", price: null },
-      { id: "P272", name: "โจ๊กคนอร์ แบบซอง รสหมู", category: "ของกิน/มาม่า", price: 10 },
-      { id: "P273", name: "โจ๊กคนอร์ แบบถ้วยคัพ", category: "ของกิน/มาม่า", price: null },
-      { id: "P274", name: "บะหมี่ถ้วย ลิตเติ้ลกุ๊ก รสหม่าล่า", category: "ของกิน/มาม่า", price: null },
-      { id: "P275", name: "บะหมี่ถ้วย ลิตเติ้ลกุ๊ก รสต้มยำกุ้ง", category: "ของกิน/มาม่า", price: null },
-      { id: "P276", name: "บะหมี่ถ้วย มาม่าคัพ / ไวไวคัพ", category: "ของกิน/มาม่า", price: null },
-      { id: "P277", name: "แปรงสีฟัน ดาร์ลี่ คอมแพคท์คลีน", category: "ของใช้/ยา", price: 20 },
-      { id: "P278", name: "แปรงสีฟัน ดาร์ลี่ ขนนุ่มเปลี่ยนสีได้", category: "ของใช้/ยา", price: 20 },
-      { id: "P279", name: "ยาสีฟัน ดาร์ลี่ ออลล์ ชายนี่ ไวท์ (น้ำเงิน)", category: "ของใช้/ยา", price: null },
-      { id: "P280", name: "ยาสีฟัน ดาร์ลี่ ดับเบิ้ล แอ็คชั่น (เล็ก)", category: "ของใช้/ยา", price: null },
-      { id: "P281", name: "ยาสีฟัน ดาร์ลี่ ดับเบิ้ล แอ็คชั่น (ใหญ่)", category: "ของใช้/ยา", price: null },
-      { id: "P282", name: "ยาสีฟัน ดาร์ลี่ สูตรเกลือ (ฟ้า)", category: "ของใช้/ยา", price: null },
-      { id: "P283", name: "ยาสีฟัน ใกล้ชิด (Close-Up) กล่องแดง", category: "ของใช้/ยา", price: null },
-      { id: "P284", name: "สบู่ก้อน เบนเนท (Bennett) สีส้ม", category: "ของใช้/ยา", price: null },
-      { id: "P285", name: "สบู่ก้อน โพรเทคส์ (Protex)", category: "ของใช้/ยา", price: null },
-      { id: "P286", name: "สบู่ก้อน ลักส์ (Lux) คละสี", category: "ของใช้/ยา", price: null },
-      { id: "P287", name: "สบู่ก้อน นกแก้ว (Parrot)", category: "ของใช้/ยา", price: null },
-      { id: "P288", name: "สบู่อาบน้ำเด็ก (ก้อนชมพูขาว)", category: "ของใช้/ยา", price: null },
-      { id: "P289", name: "ครีมอาบน้ำ ลักส์ ขวดชมพู", category: "ของใช้/ยา", price: 40 },
-      { id: "P290", name: "แป้งฝุ่น แคร์ กระป๋องชมพู", category: "ของใช้/ยา", price: null },
-      { id: "P291", name: "สมุดปกแข็ง / สมุดบัญชี", category: "ของใช้/ยา", price: null },
-      { id: "P292", name: "น้ำยาล้างจาน ซันไลต์ เลมอน เทอร์โบ (ใหญ่)", category: "ของใช้/ยา", price: null },
-      { id: "P293", name: "แชมพู รีจอยส์ (Rejoice) ขวดเขียว", category: "ของใช้/ยา", price: null },
-      { id: "P294", name: "แชมพู โดฟ (Dove) ขวดขาวฝาฟ้า", category: "ของใช้/ยา", price: null },
-      { id: "P295", name: "แชมพู เฮด แอนด์ โชว์เดอร์ (ชมพู/เขียว)", category: "ของใช้/ยา", price: 25 },
-      { id: "P296", name: "แชมพู แพนทีน (Pantene) ขวดเล็ก", category: "ของใช้/ยา", price: 10 },
-      { id: "P297", name: "แชมพู ซันซิล (Sunsilk) สีเขียว", category: "ของใช้/ยา", price: 20 },
-      { id: "P298", name: "แชมพู ซันซิล (Sunsilk) สีชมพู", category: "ของใช้/ยา", price: 20 },
-      { id: "P299", name: "แชมพู ซันซิล (Sunsilk) สีส้ม", category: "ของใช้/ยา", price: 20 },
-      { id: "P300", name: "แชมพู ซันซิล (Sunsilk) สีดำ", category: "ของใช้/ยา", price: 20 },
-      { id: "P301", name: "แชมพู เคลียร์ / ซันซิล สีน้ำเงิน", category: "ของใช้/ยา", price: 20 },
-      { id: "P302", name: "ทีพลัส (TEA+) กลิ่นฮันนี่เลมอน (ฝาเหลือง)", category: "เครื่องดื่มขวด", price: 20 },
-      { id: "P303", name: "น้ำดื่ม คริสตัล (Crystal)", category: "เครื่องดื่มขวด", price: null },
-      { id: "P304", name: "น้ำส้มขวดแก้ว (ฝาส้ม แพ็ก 6 ขวด)", category: "เครื่องดื่มขวด", price: null },
-      { id: "P305", name: "น้ำโซดากลิ่นลิ้นจี่ Cielo Sparkling", category: "น้ำอัดลม/โซดา", price: null },
-      { id: "P306", name: "น้ำดื่ม สิงห์ (Singha) ขวดพลาสติก", category: "เครื่องดื่มขวด", price: null },
-      { id: "P307", name: "แบรนด์ซุปไก่สกัด สูตรต้นตำรับ (ขวดแก้ว)", category: "เครื่องดื่มขวด", price: null },
-      { id: "P308", name: "น้ำมะพร้าว มาลี โคโค่ (Malee Coco)", category: "เครื่องดื่มขวด", price: null },
-      { id: "P309", name: "นมตราหมี สเตอริไลส์ (กระป๋อง)", category: "นม/กาแฟ", price: null },
-      { id: "P310", name: "โสมเกาหลีตังกุยจับ (GSD) ขวดแก้ว", category: "ชูกำลัง", price: null },
-      { id: "P311", name: "เนสกาแฟ เบลนด์ แอนด์ บรู (ซองแดง แยกซอง)", category: "นม/กาแฟ", price: null }
-    ];
-
-    let products = [];
-    let activeCategory = "ทั้งหมด";
-    let onlyUnpriced = false;
-    let stream = null;
-
-    function loadData() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          products = JSON.parse(saved);
-          return;
-        }
-      } catch (e) {}
-      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      saveData();
-    }
-
-    function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-      } catch (e) {}
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 1800);
-    }
-
-    // Tabs
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
-        if (tab === "search") renderSearch();
-        if (tab === "manage") renderManage();
-      });
-    });
-
-    // Search
-    function renderCategoryChips() {
-      const cats = ["ทั้งหมด", ...new Set(products.map(p => p.category))];
-      const wrap = document.getElementById("catChips");
-      wrap.innerHTML = cats.map(c =>
-        `<button class="chip ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
-      ).join("");
-      wrap.querySelectorAll(".chip").forEach(ch => {
-        ch.addEventListener("click", () => {
-          activeCategory = ch.dataset.cat;
-          renderSearch();
-        });
-      });
-    }
-
-    function renderSearch() {
-      renderCategoryChips();
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filtered = products.filter(p => {
-        const matchCat = activeCategory === "ทั้งหมด" || p.category === activeCategory;
-        const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-      document.getElementById("searchCount").textContent = `พบ ${filtered.length} รายการ`;
-      document.getElementById("searchList").innerHTML = filtered.map(p => `
-        <div class="item-card">
-          <div class="item-info">
-            <div class="item-id">${p.id} • ${p.category}</div>
-            <div class="item-name">${p.name}</div>
-          </div>
-          <div class="item-price ${p.price == null ? "empty" : ""}">
-            ${p.price == null ? "ยังไม่ใส่ราคา" : p.price + " ฿"}
-          </div>
-        </div>
-      `).join("");
-    }
-    document.getElementById("searchInput").addEventListener("input", renderSearch);
-
-    // Manage
-    function renderManage() {
-      const pricedCount = products.filter(p => p.price != null && p.price !== "").length;
-      const pct = products.length ? Math.round((pricedCount / products.length) * 100) : 0;
-      document.getElementById("progressText").textContent = `${pricedCount} / ${products.length} (${pct}%)`;
-      document.getElementById("progressBar").style.width = pct + "%";
-
-      const q = (document.getElementById("manageSearchInput").value || "").trim().toLowerCase();
-      const list = products.filter(p => {
-        if (onlyUnpriced && p.price != null && p.price !== "") return false;
-        return !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
-      });
-
-      document.getElementById("manageList").innerHTML = list.map(p => `
-        <div class="item-card">
-          <div class="item-info">
-            <div class="item-id">${p.id} • ${p.category}</div>
-            <div class="item-name">${p.name}</div>
-          </div>
-          <input type="number" class="price-input" data-id="${p.id}" value="${p.price ?? ""}" placeholder="ราคา" />
-        </div>
-      `).join("");
-
-      document.querySelectorAll(".price-input").forEach(inp => {
-        inp.addEventListener("change", () => {
-          const item = products.find(x => x.id === inp.dataset.id);
-          if (!item) return;
-          item.price = inp.value === "" ? null : Number(inp.value);
-          saveData();
-          showToast(`บันทึก ${item.id} แล้ว`);
-          const pricedNow = products.filter(p => p.price != null && p.price !== "").length;
-          const pctNow = products.length ? Math.round((pricedNow / products.length) * 100) : 0;
-          document.getElementById("progressText").textContent = `${pricedNow} / ${products.length} (${pctNow}%)`;
-          document.getElementById("progressBar").style.width = pctNow + "%";
-        });
-      });
-    }
-    document.getElementById("manageSearchInput").addEventListener("input", renderManage);
-    document.getElementById("filterUnpricedBtn").addEventListener("click", (e) => {
-      onlyUnpriced = !onlyUnpriced;
-      e.target.textContent = onlyUnpriced ? "แสดงทั้งหมด" : "ดูเฉพาะที่ยังไม่ใส่ราคา";
-      renderManage();
-    });
-
-    // Export CSV / JSON
-    document.getElementById("copyCsvBtn").addEventListener("click", () => {
-      const rows = [["รหัส", "ชื่อสินค้า", "หมวดหมู่", "ราคา"]];
-      products.forEach(p => rows.push([p.id, p.name, p.category, p.price ?? ""]));
-      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-      navigator.clipboard.writeText(csv).then(() => showToast("คัดลอก CSV แล้ว!"));
-    });
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "shohuai-products.json";
-      a.click();
-    });
-
-    // Add modal
-    const addModal = document.getElementById("addModal");
-    document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
-    document.getElementById("closeAddBtn").addEventListener("click", () => addModal.classList.remove("open"));
-    document.getElementById("saveAddBtn").addEventListener("click", () => {
-      const name = document.getElementById("newName").value.trim();
-      const cat = document.getElementById("newCat").value.trim() || "ทั่วไป";
-      const priceVal = document.getElementById("newPrice").value;
-      if (!name) return showToast("กรุณาใส่ชื่อสินค้า");
-      const nextNum = products.length + 1;
-      const id = "P" + String(nextNum).padStart(3, "0");
-      products.unshift({ id, name, category: cat, price: priceVal === "" ? null : Number(priceVal) });
-      saveData();
-      addModal.classList.remove("open");
-      document.getElementById("newName").value = "";
-      document.getElementById("newPrice").value = "";
-      renderManage();
-      showToast("เพิ่มสินค้าเรียบร้อย");
-    });
-
-    // Settings modal
-    const settingsModal = document.getElementById("settingsModal");
-    document.getElementById("openSettingsBtn").addEventListener("click", () => {
-      document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
-      document.getElementById("modelInput").value = localStorage.getItem(MODEL_STORE) || "gemini-2.5-flash";
-      settingsModal.classList.add("open");
-    });
-    document.getElementById("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
-    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-      localStorage.setItem(API_KEY_STORE, document.getElementById("apiKeyInput").value.trim());
-      localStorage.setItem(MODEL_STORE, document.getElementById("modelInput").value.trim() || "gemini-2.5-flash");
-      settingsModal.classList.remove("open");
-      showToast("บันทึกการตั้งค่าแล้ว");
-    });
-
-    // Camera & AI Scan
-    const video = document.getElementById("video");
-    const previewImg = document.getElementById("previewImg");
-    const camPlaceholder = document.getElementById("camPlaceholder");
-    const captureScanBtn = document.getElementById("captureScanBtn");
-    const scanStatus = document.getElementById("scanStatus");
-    const scanResult = document.getElementById("scanResult");
-
-    document.getElementById("startCamBtn").addEventListener("click", async () => {
-      try {
-        if (stream) { stream.getTracks().forEach(t => t.stop()); }
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
-        video.srcObject = stream;
-        video.style.display = "block";
-        previewImg.style.display = "none";
-        camPlaceholder.style.display = "none";
-        captureScanBtn.style.display = "inline-flex";
-        scanStatus.textContent = "";
-      } catch (err) {
-        scanStatus.textContent = "เปิดกล้องไม่ได้ ลองกดปุ่ม 'เลือกรูป' แทนครับ";
-      }
-    });
-
-    document.getElementById("fileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-        video.style.display = "none";
-        camPlaceholder.style.display = "none";
-        previewImg.src = reader.result;
-        previewImg.style.display = "block";
-        captureScanBtn.style.display = "inline-flex";
-        analyzeImage(reader.result);
-      };
-      reader.readAsDataURL(file);
-    });
-
-    captureScanBtn.addEventListener("click", () => {
-      if (video.style.display === "block" && video.videoWidth) {
-        const canvas = document.createElement("canvas");
-        const scale = Math.min(1, 800 / video.videoWidth);
-        canvas.width = video.videoWidth * scale;
-        canvas.height = video.videoHeight * scale;
-        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
-        previewImg.src = dataUrl;
-        previewImg.style.display = "block";
-        video.style.display = "none";
-        if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-        analyzeImage(dataUrl);
-      } else if (previewImg.src) {
-        analyzeImage(previewImg.src);
-      }
-    });
-
-    async function analyzeImage(dataUrl) {
-      const apiKey = localStorage.getItem(API_KEY_STORE);
-      const model = localStorage.getItem(MODEL_STORE) || "gemini-2.5-flash";
-      if (!apiKey) {
-        scanStatus.textContent = "กรุณากดรูปฟันเฟืองมุมขวาบน เพื่อใส่ Gemini API Key ก่อนครับ";
-        return;
-      }
-      scanStatus.textContent = "กำลังวิเคราะห์ภาพ...";
-      scanResult.innerHTML = "";
-      try {
-        const base64 = dataUrl.split(",")[1];
-        const catalog = products.map(p => `${p.id}:${p.name}`).join("\n");
-        const prompt = `ดูรูปสินค้านี้แล้วจับคู่กับรายการสินค้าในร้านด้านล่าง ตอบเป็น JSON เท่านั้น ในรูปแบบ {"matches":["Pxxx","Pyyy","Pzzz"]} เรียงจากตรงที่สุด 3 อันดับแรก:\n${catalog}`;
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: "image/jpeg", data: base64 } }
-              ]
-            }]
-          })
-        });
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const m = text.match(/\{[\s\S]*\}/);
-        if (!m) throw new Error("อ่านผลลัพธ์ไม่สำเร็จ");
-        const parsed = JSON.parse(m[0]);
-        const ids = parsed.matches || [];
-        renderScanMatches(ids);
-        scanStatus.textContent = "";
-      } catch (err) {
-        scanStatus.textContent = "วิเคราะห์ไม่สำเร็จ: " + err.message;
-      }
-    }
-
-    function renderScanMatches(ids) {
-      const items = ids.map(id => products.find(p => p.id === id)).filter(Boolean);
-      if (!items.length) {
-        scanResult.innerHTML = `<div class="result-box">ไม่พบสินค้าที่ตรงกัน ลองถ่ายให้ชัดขึ้นหรือใช้แท็บค้นหาครับ</div>`;
-        return;
-      }
-      const top = items[0];
-      const alts = items.slice(1);
-      scanResult.innerHTML = `
-        <div class="result-box">
-          <div style="font-size:12px; color:#92400e; font-weight:700;">${top.id} • ${top.category}</div>
-          <div style="font-size:18px; font-weight:800; margin-top:2px;">${top.name}</div>
-          <div class="result-price">${top.price == null ? "ยังไม่ใส่ราคา" : top.price + " บาท"}</div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <input type="number" id="quickPriceInput" class="price-input" style="flex:1; text-align:left;" value="${top.price ?? ""}" placeholder="ใส่/แก้ราคาที่นี่" />
-            <button class="btn btn-green btn-sm" id="quickSaveBtn">บันทึกราคา</button>
-          </div>
-          ${alts.length ? `<div style="margin-top:12px; font-size:12px; font-weight:700; color:#78350f;">ตัวเลือกใกล้เคียง:</div>` : ""}
-          ${alts.map(a => `
-            <div class="alt-item" data-id="${a.id}">
-              <span><strong>${a.id}</strong> ${a.name}</span>
-              <strong style="color:#d97706;">${a.price == null ? "-" : a.price + " ฿"}</strong>
-            </div>
-          `).join("")}
-        </div>
-      `;
-      document.getElementById("quickSaveBtn").addEventListener("click", () => {
-        const val = document.getElementById("quickPriceInput").value;
-        top.price = val === "" ? null : Number(val);
-        saveData();
-        showToast("บันทึกราคาเรียบร้อย");
-        renderScanMatches(ids);
-      });
-      scanResult.querySelectorAll(".alt-item").forEach(el => {
-        el.addEventListener("click", () => {
-          const picked = el.dataset.id;
-          renderScanMatches([picked, ...ids.filter(x => x !== picked)]);
-        });
-      });
-    }
-
-    loadData();
-    renderSearch();
-  </script>
-</body>
-</html>
+      { id: "P116", name: "ลูกอม Jaxx โดราเอมอน (ซองชมพู)", category: "ขนม/เบเกอรี่",
