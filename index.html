@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f6f8" />
-  <title>จดแกง • จดน้ำแข็ง</title>
+  <title>จดแกง • จดน้ำแข็ง • เช็กราคา</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="images/daily-icon-192.png" />
   <link rel="apple-touch-icon" href="images/daily-icon.png" />
@@ -43,7 +43,7 @@
     }
 
     .home-title {
-      margin: 0 0 42px 0;
+      margin: 0 0 28px 0;
       font-size: clamp(26px, 6.2vw, 32px);
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -54,20 +54,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 48px;
+      gap: 24px;
       width: 100%;
     }
 
     .home-circle-btn {
-      width: clamp(164px, 44vw, 186px);
-      height: clamp(164px, 44vw, 186px);
+      width: clamp(144px, 38vw, 168px);
+      height: clamp(144px, 38vw, 168px);
       border-radius: 50%;
       border: 4px solid #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       color: #ffffff;
       text-decoration: none;
       cursor: pointer;
@@ -90,8 +90,13 @@
       box-shadow: 0 12px 28px rgba(2, 132, 199, 0.28);
     }
 
+    .home-circle-btn.price {
+      background: linear-gradient(145deg, #f59e0b, #d97706);
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.28);
+    }
+
     .home-circle-label {
-      font-size: clamp(21px, 5vw, 24px);
+      font-size: clamp(19px, 4.8vw, 22px);
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.1;
@@ -104,7 +109,7 @@
 
     <div class="home-circles">
       <a href="curry.html" class="home-circle-btn curry" data-sound="curry" data-page="curry">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3z"></path>
           <path d="M2 11h2"></path>
           <path d="M20 11h2"></path>
@@ -115,7 +120,7 @@
       </a>
 
       <a href="ice.html" class="home-circle-btn ice" data-sound="ice" data-page="ice">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
           <path d="M12 12l8-4.5"></path>
           <path d="M12 12v9"></path>
@@ -123,13 +128,21 @@
         </svg>
         <span class="home-circle-label">จดน้ำแข็ง</span>
       </a>
+
+      <a href="price.html" class="home-circle-btn price" data-sound="price" data-page="price">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+        <span class="home-circle-label">เช็กราคา</span>
+      </a>
     </div>
   </div>
 
   <div id="subpage-view" style="display:none; width:100%;"></div>
 
   <script>
-    // ===== แชร์ AudioContext ตัวเดียวกันทั้ง 3 หน้า (เสียงไม่หลับตอนเปลี่ยนหน้า) =====
+    // ===== แชร์ AudioContext ตัวเดียวกันทุกหน้า (เสียงไม่หลับตอนเปลี่ยนหน้า) =====
     var NativeAudioCtx = window.AudioContext || window.webkitAudioContext;
     var sharedAudioCtx = null;
 
@@ -220,6 +233,23 @@
               over.stop(t + 0.24);
             });
             totalDurationMs = 520;
+          } else if (mode === "price") {
+            var priceNotes = [587.33, 880.0, 1174.66];
+            priceNotes.forEach(function(freq, i) {
+              var t = now + i * 0.08;
+              var osc = ctx.createOscillator();
+              var g = ctx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.exponentialRampToValueAtTime(0.14, t + 0.005);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.22);
+            });
+            totalDurationMs = 500;
           } else {
             var curryNotes = [293.66, 349.23, 440.0];
             curryNotes.forEach(function(freq, i) {
@@ -278,7 +308,7 @@
       subpageView.style.display = "none";
       homeStyle.disabled = false;
       homeView.style.display = "";
-      document.title = "จดแกง • จดน้ำแข็ง";
+      document.title = "จดแกง • จดน้ำแข็ง • เช็กราคา";
       if (themeMeta) themeMeta.setAttribute("content", "#f4f6f8");
       document.documentElement.style.removeProperty("--ref-panel-h");
       window.scrollTo(0, 0);
@@ -377,6 +407,8 @@
         loadSubpage("ice.html", "ice", false);
       } else if (h === "#curry") {
         loadSubpage("curry.html", "curry", false);
+      } else if (h === "#price") {
+        loadSubpage("price.html", "price", false);
       } else {
         clearSubpage();
       }
