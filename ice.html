@@ -578,7 +578,7 @@
       flex-shrink: 0;
     }
 
-    /* ===== ป๊อปอัปทั่วไป (ฝาก / รหัสผ่าน / ตั้งค่า) ===== */
+    /* ===== ป๊อปอัปทั่วไป (ปรับสัดส่วนให้ตรงกับ index.html และแอปออเดอร์) ===== */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -605,14 +605,15 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
-      max-height: 88vh;
+      max-width: 430px;
+      max-height: 86vh;
+      max-height: 86dvh;
       display: flex;
       flex-direction: column;
       background: #ffffff;
-      border-radius: 20px;
-      padding: 18px 16px 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
       border: 1.5px solid var(--ice-border);
       animation: popDepositCard 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -626,9 +627,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
       border-bottom: 1px solid #e2e8f0;
       flex-shrink: 0;
     }
@@ -636,7 +637,7 @@
     .modal-title {
       margin: 0;
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 700;
       color: #0c4a6e;
     }
 
@@ -658,9 +659,9 @@
       color: #0c4a6e;
       border: none;
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
@@ -669,7 +670,7 @@
 
     .btn-mini-pill:active { transform: scale(0.94); }
 
-    /* ===== สวิตช์ Toggle Switch ===== */
+    /* ===== สวิตช์ Toggle Switch (50×28px) ===== */
     .ice-switch {
       position: relative;
       display: inline-block;
@@ -690,7 +691,7 @@
       inset: 0;
       border-radius: 999px;
       background: #cbd5e1;
-      transition: background 0.2s ease;
+      transition: background 0.22s ease;
     }
 
     .ice-switch-slider::before {
@@ -699,11 +700,11 @@
       width: 22px;
       height: 22px;
       left: 3px;
-      top: 3px;
+      bottom: 3px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
-      transition: transform 0.2s ease;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+      transition: transform 0.22s ease;
     }
 
     .ice-switch input:checked + .ice-switch-slider {
@@ -714,14 +715,25 @@
       transform: translateX(22px);
     }
 
-    /* ===== ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า (Pattern Lock) ===== */
-    .pattern-login-box { max-width: 340px; }
+    /* ===== ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า (356px / 312×312px เหมือนหน้าแรกและแอปออเดอร์) ===== */
+    .modal-card.pattern-login-box {
+      max-width: 356px;
+      padding: 18px 16px 20px 16px;
+      touch-action: none;
+    }
+
+    .pattern-login-box .modal-header {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 14px;
+    }
 
     .pattern-pad-area {
       position: relative;
-      width: 264px;
-      height: 264px;
-      margin: 6px auto 4px;
+      width: 312px;
+      height: 312px;
+      margin: 0 auto;
+      padding: 8px;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
@@ -733,67 +745,70 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
 
     .pattern-bolt-line {
       fill: none;
       stroke: var(--ice);
-      stroke-width: 8;
+      stroke-width: 6;
       stroke-linecap: round;
       stroke-linejoin: round;
-      opacity: 0.72;
+      filter: drop-shadow(0 0 6px var(--ice-ring));
     }
 
-    .pattern-pad-area.is-error .pattern-bolt-line { stroke: #ef4444; }
+    .pattern-pad-area.is-error .pattern-bolt-line {
+      stroke: #ef4444;
+      filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.4));
+    }
 
     .pattern-grid-3x3 {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       width: 100%;
       height: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      place-items: center;
+      gap: 28px;
     }
 
     .pattern-node-btn {
-      width: 58px;
-      height: 58px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       border: 2px solid var(--ice-border);
       background: #f0f9ff;
       color: #0c4a6e;
       font-family: inherit;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     }
 
     .pattern-node-btn.is-active {
       background: var(--ice);
       border-color: var(--ice-dark);
       color: #ffffff;
-      transform: scale(1.1);
-      box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.2);
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px var(--ice-ring);
     }
 
     .pattern-pad-area.is-error .pattern-node-btn.is-active {
       background: #ef4444;
       border-color: #b91c1c;
-      box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.2);
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
     }
 
     .pattern-error-msg {
       display: none;
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       color: #dc2626;
       text-align: center;
     }
@@ -802,8 +817,8 @@
     .settings-sec {
       background: #f8fbfe;
       border: 1.5px solid var(--ice-border);
-      border-radius: 14px;
-      padding: 12px 12px;
+      border-radius: 12px;
+      padding: 11px 12px;
       margin-bottom: 10px;
     }
 
@@ -815,15 +830,15 @@
     }
 
     .settings-label {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 700;
       color: #0c4a6e;
       margin-bottom: 2px;
     }
 
     .settings-hint {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 400;
       color: #64748b;
     }
 
@@ -879,12 +894,12 @@
 
     .btn-save-settings {
       width: 100%;
-      margin-top: 10px;
+      margin-top: 8px;
       font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 800;
-      padding: 13px 16px;
-      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 11px 10px;
+      border-radius: 12px;
       border: none;
       background: var(--ice);
       color: #ffffff;
@@ -895,9 +910,10 @@
     }
 
     .btn-save-settings:disabled {
-      background: #cbd5e1;
-      color: #475569;
-      cursor: default;
+      background: #c7c7cc;
+      color: #ffffff;
+      cursor: not-allowed;
+      opacity: 0.78;
     }
 
     /* ===== ตัวอย่างใบสั่งส่ง LINE ===== */
@@ -2034,7 +2050,7 @@
       } catch (e) {}
 
       if (!ICE_SCRIPT_URL) return;
-      fetch(ICE_SCRIPT_URL + "?dateKey=" + encodeURIComponent(dateKey), { cache: "no-cache" })
+      fetch(ICE_SCRIPT_URL + "?dateKey=" + encodeURIComponent(dateKey) + "&t=" + Date.now(), { cache: "no-store" })
         .then(function(res) { return res.json(); })
         .then(function(json) {
           if (json && json.ok) {
@@ -2052,7 +2068,7 @@
         .catch(function() {});
     }
 
-    // ===== ประวัติ 7 วัน & ส่งเข้า Google Sheet =====
+    // ===== ประวัติ 7 วัน & ส่งเข้า Google Sheet (รอให้ส่งเสร็จก่อนแชร์) =====
     function readLocalHistory() {
       try {
         var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
@@ -2082,22 +2098,35 @@
       upsertLocalHistory(payload);
       if (!ICE_SCRIPT_URL) {
         showToast("ไม่พบลิงก์ Google Sheet");
-        return;
+        return Promise.resolve(false);
       }
-      fetch(ICE_SCRIPT_URL, {
+
+      var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timeoutId = setTimeout(function() {
+        if (controller) controller.abort();
+      }, 6000);
+
+      return fetch(ICE_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload),
-        keepalive: true
-      }).then(function(res) { return res.json(); })
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function(res) { return res.json(); })
         .then(function(json) {
+          clearTimeout(timeoutId);
           if (json && json.ok) {
-            showToast("บันทึกภาพและลง Google Sheet แล้ว");
+            showToast("ลง Google Sheet เรียบร้อยแล้ว");
+            return true;
           } else {
             showToast("บันทึกลงประวัติแล้ว แต่ Google Sheet ปฏิเสธข้อมูล");
+            return false;
           }
-        }).catch(function() {
+        })
+        .catch(function() {
+          clearTimeout(timeoutId);
           showToast("บันทึกลงประวัติแล้ว แต่ส่งเข้า Google Sheet ไม่สำเร็จ");
+          return false;
         });
     }
 
@@ -2158,7 +2187,7 @@
         document.getElementById("history-list").innerHTML = "";
         historyStatus.textContent = "กำลังโหลดข้อมูลจาก Google Sheet...";
       }
-      fetch(ICE_SCRIPT_URL, { cache: "no-cache" })
+      fetch(ICE_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" })
         .then(function(res) { return res.json(); })
         .then(function(json) {
           if (json && json.ok && Array.isArray(json.history)) {
@@ -2874,15 +2903,15 @@
       showToast("ล้างจำนวนน้ำแข็งแล้ว");
     });
 
-    // ===== ปุ่มบันทึกภาพ (ส่ง Sheet ทันที + กันกดเบิ้ล) =====
+    // ===== ปุ่มบันทึกภาพ (รอส่ง Sheet ให้เสร็จก่อนค่อยเปิดแชร์ กันโดนตัดตอนสลับแอป) =====
     var saveIceBtn = document.getElementById("btn-ice-save");
     var saveIceBtnDefaultText = saveIceBtn ? saveIceBtn.textContent : "บันทึกภาพ";
 
-    function setSaveButtonBusy(busy) {
+    function setSaveButtonBusy(busy, labelText) {
       isSavingImage = busy;
       if (!saveIceBtn) return;
       saveIceBtn.disabled = busy;
-      saveIceBtn.textContent = busy ? "กำลังสร้างภาพ..." : saveIceBtnDefaultText;
+      saveIceBtn.textContent = busy ? (labelText || "กำลังบันทึก...") : saveIceBtnDefaultText;
     }
 
     saveIceBtn.addEventListener("click", async function() {
@@ -2906,10 +2935,11 @@
         return;
       }
 
-      setSaveButtonBusy(true);
       var dateKey = getLocalDateKey();
+      setSaveButtonBusy(true, "กำลังส่งเข้า Sheet...");
 
-      syncIceToSheet({
+      // รอให้ส่งเข้า Google Sheet เสร็จก่อน (สูงสุด 6 วินาที) ค่อยเด้งแชร์
+      await syncIceToSheet({
         dateKey: dateKey,
         big: big,
         small: small,
@@ -2917,6 +2947,8 @@
         coarse: coarse,
         total: total
       });
+
+      setSaveButtonBusy(true, "กำลังสร้างภาพ...");
 
       var cardEl = document.getElementById("ice-capture-card");
       cardEl.classList.add("is-capturing");
@@ -2958,7 +2990,7 @@
       }
     });
 
-    // ===== รีเซ็ตกลับหน้า index.html เมื่อพับแอปเกิน 5 นาที (Throttle 5 วิ + ซ่อนหน้าค้าง) =====
+    // ===== รีเซ็ตกลับหน้า index.html เมื่อพับแอปเกิน 5 นาที =====
     var IDLE_REDIRECT_MS = 5 * 60 * 1000;
     var SAVE_ACTIVE_THROTTLE_MS = 5000;
     var LAST_ACTIVE_KEY = "daily_app_last_active_ts";
