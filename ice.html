@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f0f9ff" />
   <title>จดน้ำแข็ง</title>
+  <script>
+    (function() {
+      var IDLE_REDIRECT_MS = 5 * 60 * 1000;
+      var LAST_ACTIVE_KEY = "daily_app_last_active_ts";
+      try {
+        var lastTs = Number(localStorage.getItem(LAST_ACTIVE_KEY) || "0");
+        if (lastTs > 0 && (Date.now() - lastTs) >= IDLE_REDIRECT_MS) {
+          document.documentElement.style.visibility = "hidden";
+          localStorage.removeItem(LAST_ACTIVE_KEY);
+          window.location.replace("index.html?v=" + Date.now());
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/png" href="images/daily-icon-192.png" />
   <link rel="apple-touch-icon" href="images/daily-icon.png" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -1360,6 +1374,9 @@
       <div class="history-list" id="history-list"></div>
     </div>
   </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
     var ICE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6GZ2X__y9YY-jifbPGfVFNvh_W-ZIvH0PgbcCQYZNiUTV5VPOOSneHcmarMtADfgl/exec";
     var HISTORY_STORAGE_KEY = "ice_history_7d_v1";
@@ -2944,7 +2961,7 @@
       }
     });
 
-    // ===== รีเซ็ตกลับหน้า index.html เมื่อพับแอปเกิน 5 นาที (Throttle 5 วิ) =====
+    // ===== รีเซ็ตกลับหน้า index.html เมื่อพับแอปเกิน 5 นาที (Throttle 5 วิ + ซ่อนหน้าค้าง) =====
     var IDLE_REDIRECT_MS = 5 * 60 * 1000;
     var SAVE_ACTIVE_THROTTLE_MS = 5000;
     var LAST_ACTIVE_KEY = "daily_app_last_active_ts";
@@ -2961,20 +2978,27 @@
       try {
         var lastTs = Number(localStorage.getItem(LAST_ACTIVE_KEY) || "0");
         if (lastTs > 0 && (Date.now() - lastTs) >= IDLE_REDIRECT_MS) {
+          document.documentElement.style.visibility = "hidden";
           localStorage.removeItem(LAST_ACTIVE_KEY);
           window.location.replace("index.html?v=" + Date.now());
           return true;
         }
       } catch (e) {}
+      document.documentElement.style.visibility = "";
       return false;
     }
 
     document.addEventListener("visibilitychange", function() {
-      if (document.hidden) saveLastActiveTime(true);
-      else if (!checkIdleAndRedirect()) saveLastActiveTime(true);
+      if (document.hidden) {
+        saveLastActiveTime(true);
+      } else {
+        document.documentElement.style.visibility = "hidden";
+        if (!checkIdleAndRedirect()) saveLastActiveTime(true);
+      }
     });
     window.addEventListener("pagehide", function() { saveLastActiveTime(true); });
     window.addEventListener("pageshow", function() {
+      document.documentElement.style.visibility = "hidden";
       if (!checkIdleAndRedirect()) saveLastActiveTime(true);
     });
     document.addEventListener("touchstart", function() { saveLastActiveTime(false); }, { passive: true });
@@ -3001,5 +3025,3 @@
   </script>
 </body>
 </html>
-
-  <div class="toast" id="toast"></div>
