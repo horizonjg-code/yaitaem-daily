@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>เช็กราคาโชห่วย</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Kanit & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Kanit', sans-serif;
+      background-color: #f4f7f6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display {
+      font-family: 'Kanit', 'Noto Sans Thai', sans-serif;
+    }
+    /* ซ่อน Scrollbar แนวนอนสำหรับปุ่มกรองหมวดหมู่ */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* เอฟเฟกต์กรอบสแกนกล้อง */
+    @keyframes scanLine {
+      0% { top: 10%; opacity: 0.2; }
+      50% { top: 85%; opacity: 0.9; }
+      100% { top: 10%; opacity: 0.2; }
+    }
+    .scan-line {
+      animation: scanLine 2.4s ease-in-out infinite;
+    }
+    /* Toast Animation */
+    @keyframes slideUp {
+      from { transform: translate(-50%, 20px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-anim {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-24 select-none">
+
+  <!-- Header ด้านบน -->
+  <header class="sticky top-0 z-30 bg-teal-700 text-white shadow-md">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-xl">
+          🏪
+        </div>
+        <div>
+          <h1 class="font-display font-semibold text-lg leading-tight">เช็กราคาโชห่วย</h1>
+          <p class="text-[11px] text-teal-100" id="headerStats">กำลังโหลดข้อมูล...</p>
+        </div>
+      </div>
+      <button id="openSettingsBtn" onclick="openApiModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition text-xs font-medium flex items-center gap-1" title="ตั้งค่า AI / ข้อมูล">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        ตั้งค่า
+      </button>
+    </div>
+  </header>
+
+  <!-- พื้นที่เนื้อหาหลัก -->
+  <main class="max-w-lg mx-auto px-3 pt-3">
+
+    <!-- ==================== แท็บที่ 1: ส่องราคา ==================== -->
+    <section id="tab-scan" class="space-y-3">
+      <!-- แถบค้นหาด่วน -->
+      <div class="relative">
+        <input
+          type="text"
+          id="quickSearchInput"
+          placeholder="ค้นหาด่วน เช่น โค้ก, ซีอิ๊ว, เลย์..."
+          oninput="handleQuickSearch(this.value)"
+          class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-teal-500"
+        />
+        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
+        <!-- รายการผลลัพธ์ค้นหาด่วน -->
+        <div id="quickSearchResults" class="hidden absolute left-0 right-0 top-full mt-1 bg-white rounded-2xl shadow-xl border border-slate-200 max-h-64 overflow-y-auto z-20 divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- พื้นที่กล้อง / รูปถ่าย -->
+      <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-lg aspect-[4/3] flex items-center justify-center">
+        <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
+        <img id="capturedPreview" class="w-full h-full object-cover hidden" alt="ภาพที่ถ่าย" />
+        <canvas id="captureCanvas" class="hidden"></canvas>
+
+        <!-- กรอบเล็งสินค้า -->
+        <div id="scanOverlay" class="hidden absolute inset-6 border-2 border-white/60 rounded-2xl pointer-events-none">
+          <div class="scan-line absolute left-2 right-2 h-0.5 bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.9)]"></div>
+        </div>
+
+        <!-- ข้อความตอนยังไม่เปิดกล้อง -->
+        <div id="cameraPlaceholder" class="text-center px-6 text-slate-200 space-y-3">
+          <div class="text-5xl">📷</div>
+          <p class="text-base font-medium">กดปุ่ม "เปิดกล้อง" หรือ "เลือกรูป" ด้านล่าง<br/>เพื่อส่องดูราคาสินค้า</p>
+          <p id="cameraErrorMsg" class="text-xs text-amber-300 hidden"></p>
+        </div>
+
+        <!-- กำลังวิเคราะห์ AI -->
+        <div id="aiLoadingOverlay" class="hidden absolute inset-0 bg-slate-900/75 backdrop-blur-sm flex flex-col items-center justify-center text-white space-y-3">
+          <div class="w-12 h-12 border-4 border-teal-400 border-t-transparent rounded-full animate-spin"></div>
+          <p class="font-display text-lg">กำลังให้ AI อ่านสินค้า...</p>
+          <p class="text-xs text-teal-200">เทียบกับฐานข้อมูล 311 รายการ</p>
+        </div>
+      </div>
+
+      <!-- ปุ่มควบคุมกล้อง -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="toggleCameraBtn" onclick="toggleCamera()" class="py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-display font-medium text-base shadow flex items-center justify-center gap-2 active:scale-[0.98] transition">
+          <span>🎥</span> <span id="toggleCameraText">เปิดกล้อง</span>
+        </button>
+
+        <label class="py-3.5 px-4 rounded-2xl bg-white border-2 border-teal-600 text-teal-800 font-display font-medium text-base shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition">
+          <span>🖼️</span> ถ่าย/เลือกรูป
+          <input type="file" id="fileInput" accept="image/*" capture="environment" class="hidden" onchange="handleFileSelect(event)" />
+        </label>
+      </div>
+
+      <!-- ปุ่มหลัก กดส่องราคา -->
+      <button id="scanNowBtn" onclick="captureAndAnalyze()" class="w-full py-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-semibold text-xl shadow-lg shadow-teal-600/30 flex items-center justify-center gap-2.5 active:scale-[0.98] transition">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        กดส่องราคา
+      </button>
+
+      <!-- แจ้งเตือน Error ของ AI -->
+      <div id="aiErrorBox" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm"></div>
+
+      <!-- การ์ดแสดงผลลัพธ์ราคา -->
+      <div id="scanResultContainer" class="hidden space-y-2.5">
+        <!-- การ์ดหลักอันดับ 1 -->
+        <div id="primaryResultCard" class="p-4 rounded-3xl bg-white border-2 border-teal-500 shadow-lg space-y-3"></div>
+
+        <!-- ตัวเลือกอันดับ 2 และ 3 -->
+        <div id="secondaryResultsWrap" class="hidden space-y-1.5">
+          <p class="text-xs font-medium text-slate-500 px-1">หรือหมายถึงสินค้านี้ (แตะเพื่อสลับดูราคา):</p>
+          <div id="secondaryResultsList" class="grid grid-cols-1 gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== แท็บที่ 2: ค้นหา ==================== -->
+    <section id="tab-search" class="hidden space-y-3">
+      <div class="relative">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="พิมพ์ชื่อสินค้า, รหัส (เช่น P002), หมวดหมู่..."
+          oninput="renderSearchList()"
+          class="w-full pl-10 pr-10 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-teal-500"
+        />
+        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
+        <button onclick="document.getElementById('searchInput').value=''; renderSearchList();" class="absolute right-3 top-3 text-slate-400 hover:text-slate-600 p-0.5 text-lg leading-none">×</button>
+      </div>
+
+      <!-- ปุ่มกรองหมวดหมู่เลื่อนแนวนอน -->
+      <div id="categoryChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- จำนวนผลลัพธ์ -->
+      <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+        <span id="searchCountText">แสดง 0 รายการ</span>
+        <span>แตะที่การ์ดเพื่อแก้ราคาได้</span>
+      </div>
+
+      <!-- รายการสินค้า -->
+      <div id="searchProductList" class="space-y-2 pb-4"></div>
+    </section>
+
+    <!-- ==================== แท็บที่ 3: จัดการราคา ==================== -->
+    <section id="tab-manage" class="hidden space-y-3">
+      <!-- การ์ดสรุปความคืบหน้า -->
+      <div class="p-4 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-semibold text-base text-slate-800">สรุปสถานะราคาในร้าน</h2>
+          <button onclick="openAddProductModal()" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-medium shadow-sm active:scale-95 transition">
+            + เพิ่มสินค้าใหม่
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xl font-display font-bold text-slate-800" id="statTotal">0</div>
+            <div class="text-[11px] text-slate-500">ทั้งหมด</div>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-teal-50 border border-teal-200">
+            <div class="text-xl font-display font-bold text-teal-700" id="statPriced">0</div>
+            <div class="text-[11px] text-teal-700">ใส่ราคาแล้ว</div>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-orange-50 border border-orange-200">
+            <div class="text-xl font-display font-bold text-orange-600" id="statMissing">0</div>
+            <div class="text-[11px] text-orange-700">รอใส่ราคา</div>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-teal-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- ปุ่มสำรองข้อมูล -->
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="exportJSON()" class="py-2.5 px-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm active:scale-95">
+          ⬇️ ส่งออก JSON
+        </button>
+        <label class="py-2.5 px-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm text-center cursor-pointer active:scale-95">
+          ⬆️ นำเข้า JSON
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+        </label>
+        <button onclick="copyCSV()" class="py-2.5 px-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm active:scale-95">
+          📋 คัดลอก CSV
+        </button>
+      </div>
+
+      <!-- ตัวกรองสถานะ -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
+        <button id="filter-missing" onclick="setManageFilter('missing')" class="py-2 rounded-xl text-sm font-medium transition bg-white text-orange-600 shadow-sm">
+          รอใส่ราคา
+        </button>
+        <button id="filter-priced" onclick="setManageFilter('priced')" class="py-2 rounded-xl text-sm font-medium transition text-slate-600">
+          ใส่แล้ว
+        </button>
+        <button id="filter-all" onclick="setManageFilter('all')" class="py-2 rounded-xl text-sm font-medium transition text-slate-600">
+          ทั้งหมด
+        </button>
+      </div>
+
+      <!-- ค้นหาในหน้าจัดการ -->
+      <input
+        type="text"
+        id="manageSearchInput"
+        placeholder="กรองชื่อสินค้าที่ต้องการกรอกราคา..."
+        oninput="renderManageList()"
+        class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+      />
+
+      <!-- รายการแก้ราคาแบบ Inline -->
+      <div id="manageProductList" class="space-y-2 pb-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+    <div class="max-w-lg mx-auto grid grid-cols-3 h-20">
+      <button id="nav-scan" onclick="switchTab('scan')" class="flex flex-col items-center justify-center gap-1 text-teal-700 font-semibold transition">
+        <span class="text-2xl leading-none">📷</span>
+        <span class="text-xs">ส่องราคา</span>
+      </button>
+      <button id="nav-search" onclick="switchTab('search')" class="flex flex-col items-center justify-center gap-1 text-slate-400 font-medium transition">
+        <span class="text-2xl leading-none">🔍</span>
+        <span class="text-xs">ค้นหา</span>
+      </button>
+      <button id="nav-manage" onclick="switchTab('manage')" class="flex flex-col items-center justify-center gap-1 text-slate-400 font-medium transition">
+        <span class="text-2xl leading-none">🏷️</span>
+        <span class="text-xs">จัดการราคา</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal แก้ไขสินค้า -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <span id="editProductId" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600"></span>
+          <h3 id="editProductName" class="font-display font-semibold text-lg text-slate-800 mt-1"></h3>
+          <p id="editProductCat" class="text-xs text-slate-500"></p>
+        </div>
+        <button onclick="closeEditModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 text-xl leading-none">×</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">ราคาขาย (บาท)</label>
+          <input type="number" id="editPriceInput" inputmode="decimal" placeholder="กรอกราคา เช่น 20" class="w-full px-4 py-3.5 rounded-2xl border-2 border-teal-500 text-2xl font-display font-bold text-teal-700 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">หมายเหตุ (ถ้ามี)</label>
+          <input type="text" id="editNoteInput" placeholder="เช่น ราคาส่ง 3 ขวด 55 บ." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="closeEditModal()" class="py-3 rounded-2xl bg-slate-100 text-slate-700 font-medium text-base">ยกเลิก</button>
+        <button onclick="saveEditModal()" class="py-3 rounded-2xl bg-teal-600 text-white font-display font-semibold text-base shadow">บันทึกราคา</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal เพิ่มสินค้าใหม่ -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-semibold text-lg text-slate-800">เพิ่มสินค้าใหม่</h3>
+        <button onclick="closeAddProductModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 text-xl leading-none">×</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อสินค้า *</label>
+          <input type="text" id="addNameInput" placeholder="เช่น น้ำดื่มช้าง 600 มล." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">หมวดหมู่</label>
+          <select id="addCategorySelect" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">ราคาขาย (บาท)</label>
+          <input type="number" id="addPriceInput" inputmode="decimal" placeholder="เว้นว่างได้ถ้ายังไม่รู้ราคา" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">หมายเหตุ</label>
+          <input type="text" id="addNoteInput" placeholder="เช่น ขวดสีเขียว" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="closeAddProductModal()" class="py-3 rounded-2xl bg-slate-100 text-slate-700 font-medium text-base">ยกเลิก</button>
+        <button onclick="saveNewProduct()" class="py-3 rounded-2xl bg-teal-600 text-white font-display font-semibold text-base shadow">เพิ่มสินค้า</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ตั้งค่า Gemini API Key -->
+  <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-semibold text-lg text-slate-800">ตั้งค่าการส่องราคา AI</h3>
+        <button onclick="closeApiModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 text-xl leading-none">×</button>
+      </div>
+      <div class="space-y-2 text-sm text-slate-600">
+        <p>หากเปิดใช้ผ่านระบบพรีวิวนี้สามารถส่องได้ทันที หรือหากนำไปวางบน GitHub/Netlify สามารถใส่ <strong>Gemini API Key</strong> ของคุณเองได้ด้านล่าง (เก็บไว้ในเครื่องนี้เท่านั้น)</p>
+        <input type="password" id="apiKeyInput" placeholder="วาง Gemini API Key (AIza...)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="resetAllData()" class="py-2.5 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-medium">รีเซ็ตข้อมูลเริ่มต้น</button>
+        <button onclick="saveApiKey()" class="py-2.5 rounded-xl bg-teal-600 text-white font-medium text-sm shadow">บันทึก API Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือน -->
+  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium shadow-xl toast-anim whitespace-nowrap"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ฐานข้อมูลสินค้าเริ่มต้นครบ 311 รายการ (P001 - P311)
+    // =========================================================================
+    const STORAGE_KEY = 'chohuai_products_v1';
+    const API_KEY_STORAGE = 'chohuai_gemini_key_v1';
+
+    const CATEGORIES = [
+      'ทั้งหมด',
+      'เครื่องดื่มขวด/น้ำดื่ม',
+      'น้ำอัดลม/โซดา',
+      'นม/กาแฟ/ชง',
+      'ชูกำลัง',
+      'สุรา/เบียร์',
+      'ขนม/เบเกอรี่/ขนมแผง',
+      'ของกิน/บะหมี่/โจ๊ก',
+      'เครื่องปรุงรส/น้ำมัน',
+      'ของใช้/ซักผ้า/ยา'
+    ];
+
+    const INITIAL_PRODUCTS = [
+      // ชุดที่ 1: เครื่องดื่มขวดและนมกล่อง (P001 - P016)
+      { id: "P001", name: "น้ำส้ม ตรา สุวรรณีเบอร์รี่", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P002", name: "ทีพลัส (TEA+) น้ำตาลน้อย (สีน้ำตาล)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P003", name: "ทีพลัส (TEA+) ฟูจิ แอปเปิ้ล", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P004", name: "ทีพลัส (TEA+) รสกลมกล่อม/Tasty (สีเขียว)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P005", name: "สปาย ค็อกเทล (SPY) Butterfly Kiss (ม่วง)", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P006", name: "สปาย ไวน์ คูลเลอร์ (SPY) Classic (ชมพู)", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P007", name: "สปาย ไวน์ คูลเลอร์ (SPY) Red (แดง)", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P008", name: "แลคตาซอย ออริจินัล (300 มล.)", category: "นม/กาแฟ/ชง", price: null, note: "กล่องใหญ่ ฟรี 50 มล." },
+      { id: "P009", name: "นมไทย-เดนมาร์ค รสหวาน", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P010", name: "ไมโล (MILO) กล่อง UHT", category: "นม/กาแฟ/ชง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P011", name: "แลคตาซอย ออริจินัล (กล่องเล็ก)", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P012", name: "ดีน่า งาดำ 2 เท่า", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P013", name: "ดัชมิลล์ 4อิน1 รสสตรอเบอร์รี่", category: "นม/กาแฟ/ชง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P014", name: "ดัชมิลล์ 4อิน1 รสส้ม", category: "นม/กาแฟ/ชง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P015", name: "โอวัลติน (Ovaltine) กล่อง UHT", category: "นม/กาแฟ/ชง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P016", name: "ดัชมิลล์ 4อิน1 รสผลไม้รวม", category: "นม/กาแฟ/ชง", price: 10, note: "เห็นป้าย 10 บ." },
+
+      // ชุดที่ 2: ตู้แช่เป๊ปซี่และโค้ก (P017 - P084)
+      { id: "P017", name: "อิชิตัน น้ำผึ้งมะนาว", category: "เครื่องดื่มขวด/น้ำดื่ม", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P018", name: "อิชิตัน รสต้นตำรับ/ส้ม", category: "เครื่องดื่มขวด/น้ำดื่ม", price: 10, note: "" },
+      { id: "P019", name: "โออิชิ กรีนที ฮันนี่เลมอน", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P020", name: "โออิชิ กรีนที รสต้นตำรับ", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P021", name: "โออิชิ กรีนที องุ่นเคียวโฮ", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P022", name: "โออิชิ กรีนที ข้าวญี่ปุ่น/น้ำผึ้ง", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P023", name: "โออิชิ กรีนที ลิ้นจี่", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P024", name: "โออิชิ กรีนที เก็นไมฉะ", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P025", name: "เย็นเย็น จับเลี้ยง", category: "เครื่องดื่มขวด/น้ำดื่ม", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P026", name: "ลิปตัน ไอซ์ที เลมอน", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P027", name: "เป๊ปซี่ กระป๋อง", category: "น้ำอัดลม/โซดา", price: null, note: "" },
+      { id: "P028", name: "เป๊ปซี่ ขวดเล็ก/ขวดแก้ว", category: "น้ำอัดลม/โซดา", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P029", name: "เป๊ปซี่ ขวดกลาง", category: "น้ำอัดลม/โซดา", price: null, note: "" },
+      { id: "P030", name: "โออิชิ กรีนที ขวดแก้ว", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P031", name: "เป๊ปซี่ ขวดใหญ่ (1.25-1.5 ลิตร)", category: "น้ำอัดลม/โซดา", price: null, note: "" },
+      { id: "P032", name: "โออิชิ ชาคูลล์ซ่า ฮันนี่เลมอน (กระป๋อง)", category: "น้ำอัดลม/โซดา", price: 16, note: "325 มล." },
+      { id: "P033", name: "โออิชิ ชาคูลล์ซ่า องุ่นเคียวโฮ (กระป๋อง)", category: "น้ำอัดลม/โซดา", price: 16, note: "325 มล." },
+      { id: "P034", name: "โออิชิ ชาคูลล์ซ่า สตรอเบอร์รี่/แตงโม (กระป๋อง)", category: "น้ำอัดลม/โซดา", price: 16, note: "325 มล." },
+      { id: "P035", name: "สิงห์ เลมอนโซดา (เหลือง)", category: "น้ำอัดลม/โซดา", price: 16, note: "325 มล." },
+      { id: "P036", name: "สิงห์ เลมอนโซดา แดง", category: "น้ำอัดลม/โซดา", price: 16, note: "325 มล." },
+      { id: "P037", name: "สิงห์ เลมอนโซดา ยูซุ/เขียว", category: "น้ำอัดลม/โซดา", price: 16, note: "325 มล." },
+      { id: "P038", name: "สิงห์ เลมอนโซดา พิ้งค์/ชมพู", category: "น้ำอัดลม/โซดา", price: 16, note: "325 มล." },
+      { id: "P039", name: "คาราบาวแดง", category: "ชูกำลัง", price: null, note: "" },
+      { id: "P040", name: "กระทิงแดง", category: "ชูกำลัง", price: null, note: "" },
+      { id: "P041", name: "M-150 (ฝาเหลือง)", category: "ชูกำลัง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P042", name: "M-150 (ฝาส้ม/น้ำผึ้ง)", category: "ชูกำลัง", price: 12, note: "เห็นป้าย 12 บ." },
+      { id: "P043", name: "ลิโพวิตัน-ดี", category: "ชูกำลัง", price: null, note: "" },
+      { id: "P044", name: "กระทิงแดง Theoplex-L (ฝาขาว)", category: "ชูกำลัง", price: null, note: "" },
+      { id: "P045", name: "น้ำมะพร้าว IF (Namhom)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P046", name: "แฟนต้า น้ำเขียว (330 มล.)", category: "น้ำอัดลม/โซดา", price: 13, note: "330 มล." },
+      { id: "P047", name: "แฟนต้า น้ำแดง (330 มล.)", category: "น้ำอัดลม/โซดา", price: 13, note: "330 มล." },
+      { id: "P048", name: "แฟนต้า น้ำส้ม (330 มล.)", category: "น้ำอัดลม/โซดา", price: 13, note: "330 มล." },
+      { id: "P049", name: "สไปรท์ (330 มล.)", category: "น้ำอัดลม/โซดา", price: 13, note: "330 มล." },
+      { id: "P050", name: "โค้ก (330 มล.)", category: "น้ำอัดลม/โซดา", price: 13, note: "330 มล." },
+      { id: "P051", name: "โค้ก (500 มล.)", category: "น้ำอัดลม/โซดา", price: 17, note: "500 มล." },
+      { id: "P052", name: "เบียร์ช้าง กระป๋องเล็ก", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P053", name: "เบียร์ลีโอ กระป๋องเล็ก", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P054", name: "เบียร์สิงห์ กระป๋องยาว", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P055", name: "เบียร์ลีโอ กระป๋องยาว", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P056", name: "เบียร์ช้าง กระป๋องยาว", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P057", name: "คาลพิส แลคโตะ โซดา องุ่น", category: "น้ำอัดลม/โซดา", price: null, note: "" },
+      { id: "P058", name: "ชเวปส์ มะนาวโซดา (ไม่มีน้ำตาล)", category: "น้ำอัดลม/โซดา", price: null, note: "" },
+      { id: "P059", name: "เบอร์ดี้ โรบัสต้า กระป๋อง", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P060", name: "เนสกาแฟ เอสเปรสโซ่ โรสต์ กระป๋อง", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P061", name: "C-vitt รสเลมอน", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P062", name: "C-vitt รสส้ม", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P063", name: "C-vitt รสทับทิม", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P064", name: "C-vitt รสองุ่น (0% น้ำตาล)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P065", name: "สปอนเซอร์ ขวดแก้ว", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P066", name: "ไวตามิ้ลค์ ขวดแก้ว", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P067", name: "โค้ก ไม่มีน้ำตาล (ขวดเล็ก 330 มล.)", category: "น้ำอัดลม/โซดา", price: 13, note: "330 มล." },
+      { id: "P068", name: "บีทาเก้น ขวดกลาง", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P069", name: "โวลต์ (Volt) กระป๋อง", category: "ชูกำลัง", price: null, note: "" },
+      { id: "P070", name: "เรดดี้ (Ready) ขวดแก้ว (สีแดง/ดำ)", category: "ชูกำลัง", price: null, note: "" },
+      { id: "P071", name: "มินิทเมด รสส้ม", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P072", name: "บิ๊ก (Big) น้ำส้ม/น้ำเขียว/โคล่า/น้ำแดง", category: "น้ำอัดลม/โซดา", price: null, note: "" },
+      { id: "P073", name: "น้ำทิพย์ (550 มล.)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: 7, note: "550 มล." },
+      { id: "P074", name: "เบียร์สิงห์ ขวดใหญ่", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P075", name: "เบียร์ลีโอ ขวดใหญ่", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P076", name: "เบียร์ช้าง ขวดใหญ่", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P077", name: "โยเกิร์ตดัชชี่ (วุ้นมะพร้าว/สตรอเบอร์รี่/รวมมิตร)", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P078", name: "ยาคูลท์", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P079", name: "แบรนด์วีต้า (พรุน/เบอร์รี่)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P080", name: "แบรนด์ซุปไก่สกัด (กล่องเขียว)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P081", name: "โค้ก ขวดใหญ่ (2 ลิตร)", category: "น้ำอัดลม/โซดา", price: 40, note: "2 ลิตร" },
+      { id: "P082", name: "โค้ก ขวดใหญ่ (1.25 ลิตร)", category: "น้ำอัดลม/โซดา", price: 32, note: "1.25 ลิตร" },
+      { id: "P083", name: "น้ำทิพย์ (1.5 ลิตร)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: 15, note: "1.5 ลิตร" },
+      { id: "P084", name: "แหนมดอนเมือง เจ๊ดา", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+
+      // ชุดที่ 3: เครื่องปรุงรส น้ำมัน ซอส (P085 - P108)
+      { id: "P085", name: "น้ำมันถั่วเหลือง ตราองุ่น (ขวดใหญ่)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P086", name: "น้ำมันพืช ตราผึ้ง (ขวดเล็ก ฝาเขียว)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P087", name: "น้ำมันพืช ตราลีลา (ขวดใหญ่ ฝาเขียว)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P088", name: "น้ำจิ้มไก่ ตราแม่ประนอม (ขวดแก้ว)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P089", name: "ซีอิ๊วขาว ตราเด็กสมบูรณ์ (สูตร 1 ฉลากแดง)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P090", name: "ซอสปรุงรสฝาเขียว ตราภูเขาทอง (ขวดใหญ่)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P091", name: "ซอสปรุงรสฝาเขียว ตราภูเขาทอง (ขวดเล็ก)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P092", name: "ซอสพริก ตราภูเขาทอง (ขวดกลาง/เล็ก)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P093", name: "ซอสพริกเผ็ดน้อย ตราภูเขาทอง (แกลลอน 3 กก.)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P094", name: "ซอสปรุงรส แม็กกี้ (ขวดเล็ก ฝาเหลือง)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P095", name: "ซอสหอยนางรม ตราโรซ่า", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P096", name: "เต้าเจี้ยว (ขวดแก้วฝาเหลือง ฉลากฟ้า)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P097", name: "ซอสมะเขือเทศ ตราภูเขาทอง (ขวดใหญ่)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P098", name: "น้ำมะนาวขวด (ฝาขาว ฉลากเขียว)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P099", name: "น้ำมันงาจีน ตรามังกรคู่ (ขวดแก้ว ฝาแดง)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P100", name: "ซีอิ๊วขาว ตราช้อนเงิน (ฉลากฟ้า)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P101", name: "น้ำปลาผสม ตรารื่นรส (ฝาเหลือง ฉลากฟ้า)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P102", name: "น้ำปลาร้าต้มสุก (ขวดฝาแดง)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P103", name: "ซอสแดงเย็นตาโฟ ตรา KMP (ขวดใหญ่)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P104", name: "ซอสหอยนางรม ตราแม่ครัว (ขวดใหญ่)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P105", name: "ซอสหอยนางรม ตราแม่ครัว (ขวดเล็ก 150 มล.)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P106", name: "ซีอิ๊วขาวเห็ดหอม ตราเด็กสมบูรณ์ (ขวดฝาขาว)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P107", name: "น้ำส้มสายชูกลั่น ตรา อสร. (ขวดเล็ก)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P108", name: "น้ำส้มสายชูกลั่น ตรา อสร. (ขวดใหญ่ 700 มล.)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+
+      // ชุดที่ 4: ยา ของใช้ สุรา ขนม (P109 - P161)
+      { id: "P109", name: "แปรงสีฟัน ซายูริ (Sayuri)", category: "ของใช้/ซักผ้า/ยา", price: 5, note: "เห็นป้าย 5 บ." },
+      { id: "P110", name: "ยาอมสมุนไพร ยูอีคอฟ กลิ่นมะขามป้อม", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P111", name: "ถ่านไฟฉาย Panasonic Gold (AA)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P112", name: "ถ่านไฟฉาย Panasonic Gold (AAA)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P113", name: "ยาพาราเซตามอล ไทลินอล 500 มก. (แผง)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P114", name: "ยาแก้หวัด ดีคอลเจน พลัส (แผง)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P115", name: "พลาสเตอร์ปิดแผล เทนโซพล๊าส (Tensoplast)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P116", name: "ลูกอม Jaxx โดราเอมอน (ซองชมพู)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P117", name: "ดินสอไม้ / ปากกา (แยกด้าม)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P118", name: "ถุงมือผ้าถัก", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P119", name: "มีดโกนหนวด Gillette Blue 2 Flexi", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P120", name: "ยาเส้นปรุง (ซองเล็ก)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P121", name: "ไฟแช็กแก๊ส (อัน)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P122", name: "เหล้าขาว ตรา รวงข้าว", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P123", name: "สุรา ตรามังกรทอง", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P124", name: "รีเจนซี่ (Regency V.S.O.P.) แบน", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P125", name: "รีเจนซี่ (Regency V.S.O.P.) กลม", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P126", name: "หงส์ทอง (Hong Thong) แบน", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P127", name: "หงส์ทอง (Hong Thong) กลม", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P128", name: "แสงโสม (SangSom) แบน", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P129", name: "แสงโสม (SangSom) กลม", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P130", name: "เบลนด์ 285 (Blend 285) กลม", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P131", name: "เมอริเดียน บรั่นดี (Meridian) แบน", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P132", name: "สุราข้าวหอม 40 ดีกรี (ขวดใหญ่)", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P133", name: "สุราข้าวหอม นิยมไทย 40 ดีกรี (ขวดเล็ก)", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P134", name: "เหล้าขาว 40 ดีกรี โรงงานสุรา (ขวดใหญ่)", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P135", name: "เหล้าขาว 30 ดีกรี ตราเสือขาว", category: "สุรา/เบียร์", price: null, note: "" },
+      { id: "P136", name: "บะหมี่เกาหลี โครีโน บูลโกกิ ชีสสไปซี่", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P137", name: "เลย์ สแตคส์ กระป๋องแดง รสกุ้งมังกรสไปซี่", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P138", name: "ข้าวเกรียบ ตะวัน รสหมึกสามรส (ซองใหญ่)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P139", name: "ข้าวเกรียบ ตะวัน รสลาบแซ่บ (ซองใหญ่)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P140", name: "ยำยำ ช้างน้อย (ซองเล็ก)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P141", name: "ขนมข้าวโพดอบกรอบ ตราช้างน้อย", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P142", name: "มินิ โอรีโอ (Mini Oreo) กล่องเล็ก", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P143", name: "ลูกอม ฮอลล์ รสเมนโท-ลิปตัส (น้ำเงิน)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P144", name: "ลูกอม ฮอลล์ รสน้ำผึ้งผสมเลมอน (เขียว)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P145", name: "ลูกอมมะขามสอดไส้ (ซองเขียว)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P146", name: "โดริโทส รสสไปซี่บาร์บีคิว (แดง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P147", name: "โดริโทส รสนาโชชีส (ส้ม)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P148", name: "เลย์ ซาวครีมและหัวหอม (ซอง 20 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P149", name: "เลย์ รสเมี่ยงคำครบรส (ซอง 20 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P150", name: "เลย์ ร็อค รสมันฝรั่งแท้ (ซอง 20 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P151", name: "เลย์ รสมันฝรั่งแท้ ซองเหลือง (ซอง 20 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P152", name: "เลย์ 2in1 กุ้งเผา+น้ำจิ้มซีฟู้ด (ซอง 20 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P153", name: "เลย์ รสโนริสาหร่าย (ซอง 20 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P154", name: "ขนม ทไวซ์ (Twice) สอดไส้ช็อกโกแลต", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P155", name: "ขนม ทวิสตี้ (Twisty) ซองแดง", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P156", name: "ขนม ปูไทย (ซองแดง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P157", name: "เลย์ รสมันฝรั่งแท้ (ซองเล็ก 5 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "เห็นป้าย 5 บ." },
+      { id: "P158", name: "เลย์ รสบาร์บีคิว (ซองเล็ก 5 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "เห็นป้าย 5 บ." },
+      { id: "P159", name: "เลย์ รสโนริสาหร่าย (ซองเล็ก 5 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "เห็นป้าย 5 บ." },
+      { id: "P160", name: "เลย์ รสพริก (ซองเล็ก 5 บ.)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "เห็นป้าย 5 บ." },
+      { id: "P161", name: "ขนมปาร์ตี้ / ขนมซองเล็ก", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+
+      // ชุดที่ 5: ขนมชั้นวาง, เบเกอรี่, ของฝาก, ขนมแผง (P162 - P213)
+      { id: "P162", name: "ขนมปาปริก้า (ซองเหลือง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P163", name: "ขนมคอนเน่ รสข้าวโพด (ซองส้ม)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P164", name: "ข้าวเกรียบกุ้ง ฮานามิ รสดั้งเดิม (ซองแดง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P165", name: "มันฝรั่งกรอบ โปเต้ (ซองแดง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P166", name: "ขนมปังกรอบ เนยน้ำตาล (กล่องพลาสติกใส)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 25, note: "เห็นป้าย 25 บ." },
+      { id: "P167", name: "ถั่วลิสงทอดสมุนไพร (ซองซิปใส สติกเกอร์เหลือง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P168", name: "ถั่วสมุนไพรใบมะกรูด (ซองซิปใส สติกเกอร์ขาว)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P169", name: "บ้านพระยา ถั่วกรอบแก้ว (ซองซิปใส)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P170", name: "ขนมเปี๊ยะไส้ถั่ว (ชิ้นเดี่ยว)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "แป้งขาว/เขียว" },
+      { id: "P171", name: "ขนมไหว้พระจันทร์ (ชิ้นเดี่ยว)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P172", name: "ขนมโก๋อ่อนสอดไส้ถั่ว (ซองชมพู)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P173", name: "กล้วยฉาบรสหวาน (ถุงลายดอกไม้)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "ป้าย 'หวาน'" },
+      { id: "P174", name: "มันม่วงฉาบ / เผือกฉาบ (ถุงลายดอกไม้)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P175", name: "กากหมูคั่วพริกเกลือ รสลาบ (ซองซิปขอบทอง)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "สติกเกอร์แดง" },
+      { id: "P176", name: "กากหมูคั่วพริกเกลือ รสดั้งเดิม (ซองซิปขอบทอง)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "สติกเกอร์น้ำตาล/ดำ" },
+      { id: "P177", name: "กากหมูคั่วพริกเกลือ รสต้มยำ (ซองซิปขอบทอง)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "สติกเกอร์เหลือง" },
+      { id: "P178", name: "ขนมทองม้วนกรอบ (กระปุกพลาสติกใส)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P179", name: "บ๊วยคืนชีพ (ซองเล็ก)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P180", name: "หมูแผ่นกรอบ / ขนมแผ่นกรอบ (ในโหลฝาแดง)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P181", name: "ขนมโคลอน (Collon)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P182", name: "สาหร่ายอบกรอบม้วน รสปลาหมึก (ซองซิปใส)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "สติกเกอร์ม่วง" },
+      { id: "P183", name: "บ๊วยคลุกน้ำตาล / บ๊วยหวาน (ถุงใส)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P184", name: "ถั่วลิสงปรุงรส AMATA รสชีส (เหลือง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P185", name: "ถั่วลิสงปรุงรส AMATA รสบาร์บีคิว (ชมพู)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P186", name: "ถั่วลิสงปรุงรส AMATA รสฮอทแอนด์สไปซี่ (ส้ม)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P187", name: "ถั่วลิสงปรุงรส AMATA รสต้มยำ (แดง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P188", name: "กูลิโกะ โคลอน รสครีม (กล่องเหลือง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P189", name: "กูลิโกะ โคลอน รสสตรอเบอร์รี่ (กล่องชมพู)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P190", name: "ขนมพายกรอบ (กล่องพลาสติกใส)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P191", name: "กุนเชียงหมู ปึงหงี่เชียง (ถุงแดง 450 กรัม)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P192", name: "แหนมแท่ง / หมูยอแท่ง (แพ็กถุงใส)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P193", name: "ไข่เค็ม", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "ฟองสีขาว" },
+      { id: "P194", name: "โดนัทน้ำตาล (ถุงใส)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P195", name: "ขนมปังแถว / ปอนด์เล็ก", category: "ขนม/เบเกอรี่/ขนมแผง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P196", name: "แซนด์วิช เบเกอรี่สด (ซองชมพู)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P197", name: "ขนมปังก้อนกล่องใส", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P198", name: "ขนมปังไส้เนยสด", category: "ขนม/เบเกอรี่/ขนมแผง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P199", name: "ขนมปังไส้พริกเผาไก่หยอง", category: "ขนม/เบเกอรี่/ขนมแผง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P200", name: "ขนมปังไส้ไก่หยอง", category: "ขนม/เบเกอรี่/ขนมแผง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P201", name: "ขนมปังไส้หมูหยอง", category: "ขนม/เบเกอรี่/ขนมแผง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P202", name: "ขนมปังไส้เผือก", category: "ขนม/เบเกอรี่/ขนมแผง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P203", name: "ขนมปังไส้ครีมฝอยทอง", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "สติกเกอร์ส้ม" },
+      { id: "P204", name: "ขนมปังไส้ลูกตาล", category: "ขนม/เบเกอรี่/ขนมแผง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P205", name: "ขนมปังไส้ใบเตย", category: "ขนม/เบเกอรี่/ขนมแผง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P206", name: "ขนมปังไส้ถั่วดำ", category: "ขนม/เบเกอรี่/ขนมแผง", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P207", name: "ขนมฮาซัน กรอบทอง (ถุงใส)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "สติกเกอร์ดำทอง" },
+      { id: "P208", name: "โดนัทจิ๋วคลุกน้ำตาล (ถุงละ 3 ชิ้น)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P209", name: "ขนมทองพับ / ทองม้วน (ถุงใส)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P210", name: "เกี๊ยวทอดกรอบ รสปาปริก้า (แก้วฝาโดม)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P211", name: "เกี๊ยวทอดกรอบ รสชีส (แก้วฝาโดม)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P212", name: "เกี๊ยวทอดกรอบ รสออริจินัล (แก้วฝาโดม)", category: "ขนม/เบเกอรี่/ขนมแผง", price: null, note: "" },
+      { id: "P213", name: "หมูกระจก ตรา KJ (ถุงป้ายเหลือง)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+
+      // ชุดที่ 6: ของใช้ในบ้าน ซักผ้า กาแฟ อาหารกระป๋อง (P214 - P239)
+      { id: "P214", name: "สเปรย์กำจัดยุง ชิลด์ท้อกซ์ (กระป๋องแดง)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P215", name: "น้ำหวาน เฮลซ์บลูบอย สีแดง (กลิ่นสละ)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P216", name: "น้ำหวาน เฮลซ์บลูบอย สีเขียว (กลิ่นครีมโซดา)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P217", name: "เงาะในน้ำเชื่อม ตรา Thai A.D. (กระป๋อง)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P218", name: "น้ำยาปรับผ้านุ่ม ดาวน์นี่ ซันไรท์ เฟรช (ซองขาว)", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P219", name: "น้ำยาซักผ้าขาว ไฮเตอร์ (ขวดชมพู)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P220", name: "ผงซักฟอก บรีส เอกเซล (ซอง 40 บ.)", category: "ของใช้/ซักผ้า/ยา", price: 40, note: "เห็นป้าย 40 บ." },
+      { id: "P221", name: "ผงซักฟอก บรีส เอกเซล (ซอง 20 บ.)", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P222", name: "ผงปรุงรส รสดี รสหมู (ซองใหญ่)", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+      { id: "P223", name: "ผงซักฟอก โอโม พลัส (ถุง 59 บ.)", category: "ของใช้/ซักผ้า/ยา", price: 59, note: "เห็นป้าย 59 บ." },
+      { id: "P224", name: "ผงซักฟอก โอโม พลัส (ซอง 20 บ.)", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P225", name: "ผงซักฟอก โอโม พลัส (ซอง 15 บ.)", category: "ของใช้/ซักผ้า/ยา", price: 15, note: "เห็นป้าย 15 บ." },
+      { id: "P226", name: "น้ำยาปรับผ้านุ่ม ไฮยีน ขวดเหลืองฝาส้ม", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P227", name: "น้ำยาซักผ้า ไฮยีน เอ็กซ์เพิร์ท วอช (ซอง 15 บ.)", category: "ของใช้/ซักผ้า/ยา", price: 15, note: "เห็นป้าย 15 บ." },
+      { id: "P228", name: "น้ำยาซักผ้า ดาวน์นี่ (ซองเขียวฟ้า)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P229", name: "น้ำยาซักผ้า โอโม พลัส ซักกลางคืน (ซองม่วง)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P230", name: "เนสกาแฟ เบลนด์ แอนด์ บรู ริช อโรมา (ซองเขียว)", category: "นม/กาแฟ/ชง", price: null, note: "แยกซอง" },
+      { id: "P231", name: "โอวัลติน 3in1 (แยกซอง)", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P232", name: "น้ำยาปรับผ้านุ่ม ไฮยีน ถุงเติม ชมพูอ่อน (มัมส์ทัช)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P233", name: "น้ำยาปรับผ้านุ่ม ไฮยีน ถุงเติม ฟ้า (ซันคิส)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P234", name: "น้ำยาปรับผ้านุ่ม ไฮยีน ถุงเติม ดำ (พีโอนี)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P235", name: "นมข้นจืด คาร์เนชั่น (กระป๋อง)", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P236", name: "นมข้นหวาน ตรามะลิ (หลอดบีบ)", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P237", name: "โอวัลติน 3in1 (แพ็กใหญ่)", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P238", name: "เนสกาแฟ เรดคัพ (ซองตั้ง 40 กรัม)", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P239", name: "กะทิกล่อง ชาวเกาะ", category: "เครื่องปรุงรส/น้ำมัน", price: null, note: "" },
+
+      // ชุดที่ 7: ขนมแผงแขวน (P240 - P252)
+      { id: "P240", name: "ลูกอมโบราณ / ทอฟฟี่หลากสี (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "สองพี่น้องขนมแผง" },
+      { id: "P241", name: "กล้วยกวน สองพี่น้องขนมแผง (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "ชิ้นสี่เหลี่ยมห่อใส" },
+      { id: "P242", name: "ถั่วลิสงทอดเกลือ (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P243", name: "มะขามจี๊ดจ๊าด / มะขามคลุกบ๊วย (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P244", name: "ลูกอมรสนม / ลูกอมสีเขียวขาว (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P245", name: "พุทราไร้เมล็ด สองพี่น้องขนมแผง (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P246", name: "ลูกไหน / บ๊วยดำ (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P247", name: "ปลาหมึกอบรสเผ็ด / ปลาหมึกแผ่น (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P248", name: "ถั่วปากอ้าทอดเกลือ สองพี่น้องขนมแผง (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P249", name: "บ๊วยเค็ม / บ๊วยขาว (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P250", name: "บ๊วยสามรส / บ๊วยแดง (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P251", name: "เชอร์รี่เชื่อม สีแดง (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+      { id: "P252", name: "จิ้งหรีดทอดปรุงรส (แบบแผง)", category: "ขนม/เบเกอรี่/ขนมแผง", price: 5, note: "" },
+
+      // ชุดที่ 8: โรลออน ครีมซอง บะหมี่ โจ๊ก (P253 - P276)
+      { id: "P253", name: "โรลออน นีเวีย (Nivea) คละสูตร", category: "ของใช้/ซักผ้า/ยา", price: 49, note: "เห็นป้าย 49 บ." },
+      { id: "P254", name: "นีเวีย บอดี้ มิลค์ (โลชั่นขวดใหญ่)", category: "ของใช้/ซักผ้า/ยา", price: 59, note: "เห็นป้าย 59 บ." },
+      { id: "P255", name: "นีเวีย บอดี้ มิลค์ (โลชั่นขวดเล็ก)", category: "ของใช้/ซักผ้า/ยา", price: 19, note: "เห็นป้าย 19 บ." },
+      { id: "P256", name: "สเปรย์ระงับกลิ่นกาย แอ๊กซ์ แบล็ค (AXE Black)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P257", name: "โรลออน เรโซนา (Rexona) คละสี", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P258", name: "โลชั่นซอง นีเวีย เอ็กซ์ตร้า ไบรท์ (ซองส้ม)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P259", name: "ครีมซอง พอนด์ส (Pond's) สีชมพู / สีทอง", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P260", name: "ครีมซอง พอนด์ส สยบฝ้าแดด (ซองแดงส้ม)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P261", name: "ครีมซอง พอนด์ส กันแดดผิวฉ่ำ SPF50 (ซองฟ้า)", category: "ของใช้/ซักผ้า/ยา", price: 29, note: "เห็นป้าย 29 บ." },
+      { id: "P262", name: "ครีมซอง โอเลย์ เนเจอรัล ออร่า (ชมพู/ม่วง/ขาว)", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P263", name: "ครีมซอง จุฬาเฮิร์บ / การ์นิเย่ / ซิตร้า", category: "ของใช้/ซักผ้า/ยา", price: 15, note: "เห็นป้าย 15 บ." },
+      { id: "P264", name: "ครีมซอง นีเวีย กันแดดคุมมัน SPF50 (ฟ้า/เขียว)", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P265", name: "ครีมซอง นีเวีย เมน เอ็กซ์ตร้า ไบรท์ เซรั่ม (ดำ)", category: "ของใช้/ซักผ้า/ยา", price: 15, note: "เห็นป้าย 15 บ." },
+      { id: "P266", name: "บะหมี่กึ่งสำเร็จรูป ไวไว รสปรุงสำเร็จ (แดงเหลือง)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P267", name: "บะหมี่กึ่งสำเร็จรูป ไวไว ควิก ต้มยำ/ต้มโคล้ง", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P268", name: "บะหมี่กึ่งสำเร็จรูป มาม่า รสผัดขี้เมาแห้ง (ทอง)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P269", name: "บะหมี่กึ่งสำเร็จรูป มาม่า รสต้มยำกุ้ง (เงิน)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P270", name: "บะหมี่กึ่งสำเร็จรูป มาม่า รสต้มยำกุ้งน้ำข้น (ส้ม)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P271", name: "โซดาสิงห์ (ขวดแก้ว)", category: "น้ำอัดลม/โซดา", price: null, note: "" },
+      { id: "P272", name: "โจ๊กคนอร์ แบบซอง รสหมู", category: "ของกิน/บะหมี่/โจ๊ก", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P273", name: "โจ๊กคนอร์ แบบถ้วยคัพ", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P274", name: "บะหมี่ถ้วย ลิตเติ้ลกุ๊ก รสหม่าล่า (ถ้วยใหญ่)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P275", name: "บะหมี่ถ้วย ลิตเติ้ลกุ๊ก รสต้มยำกุ้ง (ถ้วยใหญ่)", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+      { id: "P276", name: "บะหมี่ถ้วย มาม่าคัพ / ไวไวคัพ", category: "ของกิน/บะหมี่/โจ๊ก", price: null, note: "" },
+
+      // ชุดที่ 9: แปรงสีฟัน ยาสีฟัน สบู่ แชมพู (P277 - P301)
+      { id: "P277", name: "แปรงสีฟัน ดาร์ลี่ คอมแพคท์คลีน", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P278", name: "แปรงสีฟัน ดาร์ลี่ ขนนุ่มเปลี่ยนสีได้", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P279", name: "ยาสีฟัน ดาร์ลี่ ออลล์ ชายนี่ ไวท์ (น้ำเงิน)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P280", name: "ยาสีฟัน ดาร์ลี่ ดับเบิ้ล แอ็คชั่น (กล่องเล็ก)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P281", name: "ยาสีฟัน ดาร์ลี่ ดับเบิ้ล แอ็คชั่น (กล่องใหญ่)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P282", name: "ยาสีฟัน ดาร์ลี่ สูตรเกลือ (กล่องฟ้า)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P283", name: "ยาสีฟัน ใกล้ชิด (Close-Up) กล่องแดง", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P284", name: "สบู่ก้อน เบนเนท (Bennett) สีส้ม", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P285", name: "สบู่ก้อน โพรเทคส์ (Protex)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P286", name: "สบู่ก้อน ลักส์ (Lux) คละสี", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P287", name: "สบู่ก้อน นกแก้ว (Parrot)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P288", name: "สบู่อาบน้ำเด็ก (ก้อนชมพูขาว)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P289", name: "ครีมอาบน้ำ ลักส์ ขวดชมพู", category: "ของใช้/ซักผ้า/ยา", price: 40, note: "เห็นป้าย 40 บ." },
+      { id: "P290", name: "แป้งฝุ่น แคร์ กระป๋องชมพู", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P291", name: "สมุดปกแข็ง / สมุดบัญชี", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P292", name: "น้ำยาล้างจาน ซันไลต์ เลมอน เทอร์โบ (ขวดใหญ่)", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P293", name: "แชมพู รีจอยส์ (Rejoice) ขวดเขียว", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P294", name: "แชมพู โดฟ (Dove) ขวดขาวฝาฟ้า", category: "ของใช้/ซักผ้า/ยา", price: null, note: "" },
+      { id: "P295", name: "แชมพู เฮด แอนด์ โชว์เดอร์ (ชมพู/เขียว)", category: "ของใช้/ซักผ้า/ยา", price: 25, note: "เห็นป้าย 25 บ." },
+      { id: "P296", name: "แชมพู แพนทีน (Pantene) ขวดเล็ก", category: "ของใช้/ซักผ้า/ยา", price: 10, note: "เห็นป้าย 10 บ." },
+      { id: "P297", name: "แชมพู ซันซิล (Sunsilk) สีเขียว", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P298", name: "แชมพู ซันซิล (Sunsilk) สีชมพู", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P299", name: "แชมพู ซันซิล (Sunsilk) สีส้ม", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P300", name: "แชมพู ซันซิล (Sunsilk) สีดำ", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P301", name: "แชมพู เคลียร์ / ซันซิล สีน้ำเงิน", category: "ของใช้/ซักผ้า/ยา", price: 20, note: "เห็นป้าย 20 บ." },
+
+      // ชุดที่ 10: เครื่องดื่มสต็อกยกแพ็ก & กาแฟซองแดง (P302 - P311)
+      { id: "P302", name: "ทีพลัส (TEA+) กลิ่นฮันนี่เลมอน (ฝาเหลือง)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: 20, note: "เห็นป้าย 20 บ." },
+      { id: "P303", name: "น้ำดื่ม คริสตัล (Crystal)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P304", name: "น้ำส้มขวดแก้ว (ฝาส้ม แพ็ก 6 ขวด)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P305", name: "น้ำโซดากลิ่นลิ้นจี่ Cielo Sparkling (ฝาชมพู)", category: "น้ำอัดลม/โซดา", price: null, note: "" },
+      { id: "P306", name: "น้ำดื่ม สิงห์ (Singha) ขวดพลาสติก", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P307", name: "แบรนด์ซุปไก่สกัด สูตรต้นตำรับ (ขวดแก้ว)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P308", name: "น้ำมะพร้าว มาลี โคโค่ (Malee Coco)", category: "เครื่องดื่มขวด/น้ำดื่ม", price: null, note: "" },
+      { id: "P309", name: "นมตราหมี สเตอริไลส์ (กระป๋อง)", category: "นม/กาแฟ/ชง", price: null, note: "" },
+      { id: "P310", name: "โสมเกาหลีตังกุยจับ (GSD) ขวดแก้ว", category: "ชูกำลัง", price: null, note: "" },
+      { id: "P311", name: "เนสกาแฟ เบลนด์ แอนด์ บรู ริช อโรมา (ซองแดง)", category: "นม/กาแฟ/ชง", price: null, note: "แยกซอง" }
+    ];
+
+    // =========================================================================
+    // 2. State & LocalStorage
+    // =========================================================================
+    let products = [];
+    let selectedCategory = 'ทั้งหมด';
+    let manageFilter = 'missing';
+    let editingProductId = null;
+    let cameraStream = null;
+    let lastCapturedBase64 = null;
+    let currentMatches = [];
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            products = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('ไม่สามารถอ่านข้อมูลเดิมจาก localStorage ได้', e);
+      }
+      products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+      saveProducts();
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      } catch (e) {
+        showToast('บันทึกข้อมูลไม่สำเร็จ (พื้นที่เต็ม)');
+      }
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      const total = products.length;
+      const priced = products.filter(p => p.price !== null && p.price !== '' && !isNaN(Number(p.price))).length;
+      const missing = total - priced;
+      const pct = total > 0 ? Math.round((priced / total) * 100) : 0;
+
+      document.getElementById('headerStats').textContent = `มีราคาแล้ว ${priced}/${total} รายการ (${pct}%)`;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statPriced').textContent = priced;
+      document.getElementById('statMissing').textContent = missing;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    // =========================================================================
+    // 3. การสลับแท็บ (Navigation)
+    // =========================================================================
+    function switchTab(tab) {
+      ['scan', 'search', 'manage'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          navBtn.classList.add('text-teal-700', 'font-semibold');
+          navBtn.classList.remove('text-slate-400', 'font-medium');
+        } else {
+          navBtn.classList.remove('text-teal-700', 'font-semibold');
+          navBtn.classList.add('text-slate-400', 'font-medium');
+        }
+      });
+
+      if (tab === 'search') renderSearchList();
+      if (tab === 'manage') renderManageList();
+    }
+
+    // =========================================================================
+    // 4. ระบบกล้อง & ย่อรูปภาพ & เรียก Gemini AI
+    // =========================================================================
+    async function toggleCamera() {
+      const video = document.getElementById('cameraVideo');
+      const placeholder = document.getElementById('cameraPlaceholder');
+      const overlay = document.getElementById('scanOverlay');
+      const preview = document.getElementById('capturedPreview');
+      const errMsg = document.getElementById('cameraErrorMsg');
+      const btnText = document.getElementById('toggleCameraText');
+
+      if (cameraStream) {
+        stopCamera();
+        return;
+      }
+
+      errMsg.classList.add('hidden');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        errMsg.textContent = 'อุปกรณ์นี้ไม่รองรับการเปิดกล้องในหน้าเว็บ กรุณาใช้ปุ่ม "ถ่าย/เลือกรูป" แทนครับ';
+        errMsg.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        video.srcObject = cameraStream;
+        video.classList.remove('hidden');
+        preview.classList.add('hidden');
+        placeholder.classList.add('hidden');
+        overlay.classList.remove('hidden');
+        btnText.textContent = 'ปิดกล้อง';
+      } catch (err) {
+        errMsg.textContent = 'เปิดกล้องไม่ได้ (อาจไม่ได้อนุญาตสิทธิ์กล้อง) ลองกดปุ่ม "ถ่าย/เลือกรูป" แทนนะครับ';
+        errMsg.classList.remove('hidden');
+      }
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      document.getElementById('cameraVideo').classList.add('hidden');
+      document.getElementById('scanOverlay').classList.add('hidden');
+      document.getElementById('toggleCameraText').textContent = 'เปิดกล้อง';
+      if (document.getElementById('capturedPreview').classList.contains('hidden')) {
+        document.getElementById('cameraPlaceholder').classList.remove('hidden');
+      }
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          stopCamera();
+          const base64 = resizeImageToBase64(img, 800);
+          lastCapturedBase64 = base64;
+          const preview = document.getElementById('capturedPreview');
+          preview.src = `data:image/jpeg;base64,${base64}`;
+          preview.classList.remove('hidden');
+          document.getElementById('cameraPlaceholder').classList.add('hidden');
+          analyzeWithGemini(base64);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function resizeImageToBase64(source, maxDim = 800) {
+      const canvas = document.getElementById('captureCanvas');
+      const w = source.videoWidth || source.naturalWidth || source.width;
+      const h = source.videoHeight || source.naturalHeight || source.height;
+      let targetW = w;
+      let targetH = h;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) {
+          targetW = maxDim;
+          targetH = Math.round((h * maxDim) / w);
+        } else {
+          targetH = maxDim;
+          targetW = Math.round((w * maxDim) / h);
+        }
+      }
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(source, 0, 0, targetW, targetH);
+      return canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
+    }
+
+    async function captureAndAnalyze() {
+      const video = document.getElementById('cameraVideo');
+      if (cameraStream && video.videoWidth > 0) {
+        const base64 = resizeImageToBase64(video, 800);
+        lastCapturedBase64 = base64;
+        const preview = document.getElementById('capturedPreview');
+        preview.src = `data:image/jpeg;base64,${base64}`;
+        preview.classList.remove('hidden');
+        video.classList.add('hidden');
+        document.getElementById('scanOverlay').classList.add('hidden');
+        stopCamera();
+        await analyzeWithGemini(base64);
+      } else if (lastCapturedBase64) {
+        await analyzeWithGemini(lastCapturedBase64);
+      } else {
+        // เปิดตัวเลือกรูป/กล้องมือถืออัตโนมัติหากยังไม่ได้เปิดกล้อง
+        document.getElementById('fileInput').click();
+      }
+    }
+
+    async function analyzeWithGemini(base64Image) {
+      const loading = document.getElementById('aiLoadingOverlay');
+      const errorBox = document.getElementById('aiErrorBox');
+      const resultContainer = document.getElementById('scanResultContainer');
+
+      loading.classList.remove('hidden');
+      errorBox.classList.add('hidden');
+      resultContainer.classList.add('hidden');
+
+      const apiKey = localStorage.getItem(API_KEY_STORAGE) || "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      // สร้างรายการย่อสำหรับส่งให้ AI จับคู่
+      const catalogText = products.map(p => `${p.id}|${p.name}|${p.category}`).join('\n');
+
+      const prompt = `คุณคือผู้ช่วยร้านโชห่วยไทย จงดูรูปภาพสินค้านี้ แล้วจับคู่กับรหัสสินค้าในรายการของร้านด้านล่างให้แม่นยำที่สุด
+เลือกมา 3 อันดับที่ใกล้เคียงที่สุด (อันดับ 1 คือเหมือนที่สุด)
+ตอบเป็น JSON array ของรหัสและเหตุผลสั้นๆ เท่านั้น ตาม schema ที่กำหนด
+
+รายการสินค้าของร้าน (รหัส|ชื่อ|หมวดหมู่):
+${catalogText}`;
+
+      const payload = {
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: prompt },
+              {
+                inlineData: {
+                  mimeType: "image/jpeg",
+                  data: base64Image
+                }
+              }
+            ]
+          }
+        ],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                id: { type: "STRING" },
+                confidence: { type: "STRING" },
+                reason: { type: "STRING" }
+              },
+              propertyOrdering: ["id", "confidence", "reason"]
+            }
+          }
+        }
+      };
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!jsonText) throw new Error('ไม่ได้รับคำตอบจาก AI');
+
+        const parsed = JSON.parse(jsonText);
+        currentMatches = parsed
+          .map(item => {
+            const p = products.find(x => x.id === item.id);
+            return p ? { product: p, confidence: item.confidence || '', reason: item.reason || '' } : null;
+          })
+          .filter(Boolean);
+
+        if (currentMatches.length === 0) {
+          throw new Error('ไม่พบสินค้าที่ตรงกับฐานข้อมูลร้าน ลองถ่ายให้สว่างขึ้นหรือพิมพ์ค้นหาด้านบนครับ');
+        }
+
+        renderScanResults(0);
+      } catch (err) {
+        errorBox.innerHTML = `<strong>ไม่สามารถอ่านภาพได้:</strong> ${err.message}<br/><span class="text-xs text-red-600">หากนำไปวางบน GitHub/Netlify กรุณากดปุ่ม "ตั้งค่า" มุมขวาบนเพื่อใส่ Gemini API Key ก่อนใช้งานครับ</span>`;
+        errorBox.classList.remove('hidden');
+      } finally {
+        loading.classList.add('hidden');
+      }
+    }
+
+    function renderScanResults(activeIndex = 0) {
+      const container = document.getElementById('scanResultContainer');
+      const primaryCard = document.getElementById('primaryResultCard');
+      const secondaryWrap = document.getElementById('secondaryResultsWrap');
+      const secondaryList = document.getElementById('secondaryResultsList');
+
+      if (!currentMatches || currentMatches.length === 0) return;
+
+      const active = currentMatches[activeIndex];
+      const p = active.product;
+      const hasPrice = p.price !== null && p.price !== '' && !isNaN(Number(p.price));
+
+      primaryCard.className = hasPrice
+        ? 'p-5 rounded-3xl bg-white border-2 border-teal-500 shadow-lg space-y-3'
+        : 'p-5 rounded-3xl bg-orange-50/70 border-2 border-orange-400 shadow-lg space-y-3';
+
+      primaryCard.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${p.id}</span>
+              <span class="text-xs px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 font-medium">${p.category}</span>
+            </div>
+            <h3 class="font-display font-semibold text-xl text-slate-900 leading-snug">${p.name}</h3>
+            ${p.note ? `<p class="text-xs text-slate-500 mt-0.5">หมายเหตุ: ${p.note}</p>` : ''}
+          </div>
+          <button onclick="openEditModal('${p.id}')" class="shrink-0 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium">
+            แก้ไข
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-sm text-slate-500 font-medium">ราคาขายหน้าร้าน</span>
+          ${hasPrice
+            ? `<div class="font-display font-bold text-4xl text-teal-700">${p.price} <span class="text-lg font-medium text-teal-600">บาท</span></div>`
+            : `<button onclick="openEditModal('${p.id}')" class="px-4 py-2.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-display font-semibold text-base shadow active:scale-95 transition">
+                + กดใส่ราคาตอนนี้
+              </button>`
+          }
+        </div>
+      `;
+
+      const others = currentMatches
+        .map((m, idx) => ({ ...m, idx }))
+        .filter(item => item.idx !== activeIndex);
+
+      if (others.length > 0) {
+        secondaryList.innerHTML = others.map(item => {
+          const op = item.product;
+          const oHasPrice = op.price !== null && op.price !== '' && !isNaN(Number(op.price));
+          return `
+            <button onclick="renderScanResults(${item.idx})" class="w-full p-3 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between text-left active:scale-[0.99] transition">
+              <div class="pr-2">
+                <div class="text-sm font-medium text-slate-800">${op.name}</div>
+                <div class="text-[11px] text-slate-400">${op.id} · ${op.category}</div>
+              </div>
+              <div class="shrink-0 font-display font-semibold text-base ${oHasPrice ? 'text-teal-700' : 'text-orange-500'}">
+                ${oHasPrice ? `${op.price} บ.` : 'รอราคา'}
+              </div>
+            </button>
+          `;
+        }).join('');
+        secondaryWrap.classList.remove('hidden');
+      } else {
+        secondaryWrap.classList.add('hidden');
+      }
+
+      container.classList.remove('hidden');
+    }
+
+    // ค้นหาด่วนบนแท็บส่องราคา
+    function handleQuickSearch(query) {
+      const box = document.getElementById('quickSearchResults');
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const matched = products.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.id.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q)
+      ).slice(0, 8);
+
+      if (matched.length === 0) {
+        box.innerHTML = `<div class="p-3 text-sm text-slate-400 text-center">ไม่พบสินค้าที่ตรงกับ "${query}"</div>`;
+      } else {
+        box.innerHTML = matched.map(p => {
+          const hasPrice = p.price !== null && p.price !== '' && !isNaN(Number(p.price));
+          return `
+            <button onclick="selectQuickSearch('${p.id}')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-50">
+              <div class="pr-2">
+                <div class="text-sm font-medium text-slate-800">${p.name}</div>
+                <div class="text-[11px] text-slate-400">${p.id} · ${p.category}</div>
+              </div>
+              <div class="shrink-0 font-display font-bold text-base ${hasPrice ? 'text-teal-700' : 'text-orange-500'}">
+                ${hasPrice ? `${p.price} บ.` : 'ยังไม่ใส่'}
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+      box.classList.remove('hidden');
+    }
+
+    function selectQuickSearch(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('quickSearchResults').classList.add('hidden');
+      document.getElementById('quickSearchInput').value = '';
+      currentMatches = [{ product: p, confidence: '', reason: '' }];
+      renderScanResults(0);
+    }
+
+    // =========================================================================
+    // 5. แท็บค้นหา (Search & Category Filter)
+    // =========================================================================
+    function renderCategoryChips() {
+      const wrap = document.getElementById('categoryChips');
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === selectedCategory;
+        return `
+          <button
+            onclick="selectedCategory='${cat}'; renderCategoryChips(); renderSearchList();"
+            class="shrink-0 px-3.5 py-2 rounded-full text-xs font-medium transition border ${
+              active
+                ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSearchList() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = selectedCategory === 'ทั้งหมด' || p.category === selectedCategory;
+        const matchQ = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.id.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.note && p.note.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('searchCountText').textContent = `แสดง ${filtered.length} รายการ`;
+
+      const listEl = document.getElementById('searchProductList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="py-12 text-center text-slate-400 text-sm">ไม่พบสินค้าที่ค้นหา</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const hasPrice = p.price !== null && p.price !== '' && !isNaN(Number(p.price));
+        return `
+          <button
+            onclick="openEditModal('${p.id}')"
+            class="w-full p-3.5 rounded-2xl border shadow-sm flex items-center justify-between text-left active:scale-[0.99] transition ${
+              hasPrice ? 'bg-white border-slate-200' : 'bg-orange-50/70 border-orange-200'
+            }"
+          >
+            <div class="pr-3">
+              <div class="font-medium text-base text-slate-800 leading-snug">${p.name}</div>
+              <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${p.id}</span>
+                <span>${p.category}</span>
+              </div>
+              ${p.note ? `<div class="text-[11px] text-slate-400 mt-0.5">${p.note}</div>` : ''}
+            </div>
+            <div class="shrink-0 text-right">
+              ${hasPrice
+                ? `<div class="font-display font-bold text-xl text-teal-700">${p.price} <span class="text-xs font-normal">บ.</span></div>`
+                : `<span class="inline-block px-2.5 py-1 rounded-xl bg-orange-100 text-orange-700 text-xs font-semibold">รอราคา</span>`
+              }
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. แท็บจัดการราคา (Inline Edit + Filter + Export/Import)
+    // =========================================================================
+    function setManageFilter(filter) {
+      manageFilter = filter;
+      ['missing', 'priced', 'all'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === filter) {
+          btn.className = 'py-2 rounded-xl text-sm font-medium transition bg-white shadow-sm ' +
+            (f === 'missing' ? 'text-orange-600' : f === 'priced' ? 'text-teal-700' : 'text-slate-800');
+        } else {
+          btn.className = 'py-2 rounded-xl text-sm font-medium transition text-slate-600';
+        }
+      });
+      renderManageList();
+    }
+
+    function renderManageList() {
+      const q = document.getElementById('manageSearchInput').value.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const hasPrice = p.price !== null && p.price !== '' && !isNaN(Number(p.price));
+        if (manageFilter === 'missing' && hasPrice) return false;
+        if (manageFilter === 'priced' && !hasPrice) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !p.id.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('manageProductList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="py-10 text-center text-slate-400 text-sm">ไม่มีรายการในหมวดนี้</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const hasPrice = p.price !== null && p.price !== '' && !isNaN(Number(p.price));
+        return `
+          <div class="p-3 rounded-2xl border flex items-center justify-between gap-2 ${
+            hasPrice ? 'bg-white border-slate-200' : 'bg-orange-50/70 border-orange-200'
+          }">
+            <div class="min-w-0 flex-1" onclick="openEditModal('${p.id}')">
+              <div class="text-sm font-medium text-slate-800 truncate">${p.name}</div>
+              <div class="text-[11px] text-slate-500">${p.id} · ${p.category}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <input
+                type="number"
+                inputmode="decimal"
+                value="${hasPrice ? p.price : ''}"
+                placeholder="ราคา"
+                onchange="updatePriceInline('${p.id}', this.value)"
+                class="w-20 px-2.5 py-2 rounded-xl border text-right font-display font-bold text-base focus:outline-none focus:ring-2 focus:ring-teal-500 ${
+                  hasPrice ? 'border-teal-300 text-teal-700 bg-white' : 'border-orange-300 text-orange-700 bg-white'
+                }"
+              />
+              <span class="text-xs text-slate-500">บ.</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updatePriceInline(id, val) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      p.price = val.trim() === '' ? null : Number(val);
+      saveProducts();
+      showToast(`บันทึกแล้ว: ${p.name} ${p.price !== null ? p.price + ' บ.' : '(ล้างราคา)'}`);
+    }
+
+    // =========================================================================
+    // 7. Modals: แก้ไข / เพิ่มสินค้า / ตั้งค่า API
+    // =========================================================================
+    function openEditModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      editingProductId = id;
+      document.getElementById('editProductId').textContent = p.id;
+      document.getElementById('editProductName').textContent = p.name;
+      document.getElementById('editProductCat').textContent = p.category;
+      document.getElementById('editPriceInput').value = p.price !== null ? p.price : '';
+      document.getElementById('editNoteInput').value = p.note || '';
+      document.getElementById('editModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('editPriceInput').focus(), 100);
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.add('hidden');
+      editingProductId = null;
+    }
+
+    function saveEditModal() {
+      if (!editingProductId) return;
+      const p = products.find(x => x.id === editingProductId);
+      if (!p) return;
+      const priceVal = document.getElementById('editPriceInput').value.trim();
+      p.price = priceVal === '' ? null : Number(priceVal);
+      p.note = document.getElementById('editNoteInput').value.trim();
+      saveProducts();
+      closeEditModal();
+      showToast('บันทึกข้อมูลแล้ว ✓');
+
+      // อัปเดต UI ทุกหน้า
+      if (!document.getElementById('scanResultContainer').classList.contains('hidden')) {
+        renderScanResults(0);
+      }
+      renderSearchList();
+      renderManageList();
+    }
+
+    function openAddProductModal() {
+      const sel = document.getElementById('addCategorySelect');
+      sel.innerHTML = CATEGORIES.filter(c => c !== 'ทั้งหมด').map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('addNameInput').value = '';
+      document.getElementById('addPriceInput').value = '';
+      document.getElementById('addNoteInput').value = '';
+      document.getElementById('addModal').classList.remove('hidden');
+    }
+
+    function closeAddProductModal() {
+      document.getElementById('addModal').classList.add('hidden');
+    }
+
+    function saveNewProduct() {
+      const name = document.getElementById('addNameInput').value.trim();
+      if (!name) {
+        showToast('กรุณากรอกชื่อสินค้า');
+        return;
+      }
+      const nextNum = products.length + 1;
+      const id = `P${String(nextNum).padStart(3, '0')}`;
+      const priceVal = document.getElementById('addPriceInput').value.trim();
+      products.unshift({
+        id,
+        name,
+        category: document.getElementById('addCategorySelect').value,
+        price: priceVal === '' ? null : Number(priceVal),
+        note: document.getElementById('addNoteInput').value.trim()
+      });
+      saveProducts();
+      closeAddProductModal();
+      renderManageList();
+      renderSearchList();
+      showToast(`เพิ่มสินค้า ${id} แล้ว ✓`);
+    }
+
+    function openApiModal() {
+      document.getElementById('apiKeyInput').value = localStorage.getItem(API_KEY_STORAGE) || '';
+      document.getElementById('apiModal').classList.remove('hidden');
+    }
+
+    function closeApiModal() {
+      document.getElementById('apiModal').classList.add('hidden');
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      localStorage.setItem(API_KEY_STORAGE, key);
+      closeApiModal();
+      showToast(key ? 'บันทึก API Key แล้ว' : 'ล้าง API Key แล้ว');
+    }
+
+    function resetAllData() {
+      products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+      saveProducts();
+      closeApiModal();
+      renderSearchList();
+      renderManageList();
+      showToast('รีเซ็ตกลับเป็นข้อมูลเริ่มต้น 311 รายการแล้ว');
+    }
+
+    // =========================================================================
+    // 8. ส่งออก / นำเข้า JSON และ คัดลอก CSV สำหรับ Google Sheets
+    // =========================================================================
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `chohuai-prices-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์ JSON แล้ว');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error('รูปแบบไฟล์ไม่ถูกต้อง');
+          products = parsed;
+          saveProducts();
+          renderSearchList();
+          renderManageList();
+          showToast(`นำเข้าสำเร็จ ${products.length} รายการ`);
+        } catch (err) {
+          showToast('นำเข้าไม่สำเร็จ: ไฟล์ JSON ไม่ถูกต้อง');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function copyCSV() {
+      const header = 'id,name,category,price,note';
+      const rows = products.map(p => {
+        const cleanName = `"${String(p.name || '').replace(/"/g, '""')}"`;
+        const cleanCat = `"${String(p.category || '').replace(/"/g, '""')}"`;
+        const cleanNote = `"${String(p.note || '').replace(/"/g, '""')}"`;
+        return `${p.id},${cleanName},${cleanCat},${p.price !== null ? p.price : ''},${cleanNote}`;
+      });
+      const csv = [header, ...rows].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = csv;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('คัดลอก CSV แล้ว! วางใน Google Sheets ได้เลย');
+    }
+
+    // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บ
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProducts();
+      renderCategoryChips();
+      updateStatsUI();
+      renderSearchList();
+      renderManageList();
+    });
+  </script>
+</body>
+</html>
