@@ -655,7 +655,7 @@
 
     .btn-mini-pill:active { transform: scale(0.94); }
 
-    /* ===== สวิตช์ Toggle Switch (สไตล์เข้ากับธีมน้ำแข็ง) ===== */
+    /* ===== สวิตช์ Toggle Switch ===== */
     .ice-switch {
       position: relative;
       display: inline-block;
@@ -1317,7 +1317,6 @@
       </div>
 
       <div class="settings-scroll-body">
-        <!-- 1. สวิตช์แสดงยอดเงิน (ไม่แสดงในรูปส่ง LINE) -->
         <div class="settings-sec">
           <div class="settings-row-between">
             <div>
@@ -1331,13 +1330,11 @@
           </div>
         </div>
 
-        <!-- 2. แยกต้นทุนต่อถุง 4 หัวข้อ -->
         <div class="settings-sec">
           <div class="settings-label">ต้นทุนต่อถุง</div>
           <div class="settings-cost-list" id="settings-cost-list"></div>
         </div>
 
-        <!-- 3. รูปแบบการเลือกจำนวน -->
         <div class="settings-sec" style="margin-bottom: 2px;">
           <div class="settings-label">รูปแบบการเลือกจำนวน</div>
           <div class="settings-hint" id="mode-setting-hint">แถบสไลด์ลากปุ่มกลม</div>
@@ -1365,7 +1362,8 @@
   </div>
 
   <div class="toast" id="toast"></div>
-    <script>
+
+  <script>
     var ICE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6GZ2X__y9YY-jifbPGfVFNvh_W-ZIvH0PgbcCQYZNiUTV5VPOOSneHcmarMtADfgl/exec";
     var HISTORY_STORAGE_KEY = "ice_history_7d_v1";
     var HOLIDAY_CACHE_KEY = "ice_holiday_cache_v1";
@@ -1395,11 +1393,10 @@
       };
     }
 
-    // ===== การตั้งค่าที่บันทึกลงเครื่อง =====
     var iceSettings = {
       showCostEstimate: true,
       costByItem: createEmptyCostMap(0),
-      inputMode: "slider", // "slider" | "buttons"
+      inputMode: "slider",
       patternCode: "123568"
     };
     var draftIceSettings = {
@@ -1443,8 +1440,6 @@
     var activeDepositItem = null;
     var hasTriedSave = false;
     var isSavingImage = false;
-
-    // เก็บ reference ของ DOM เพื่ออัปเดตค่าโดยไม่ลบสร้างใหม่ (ให้ CSS transition ทำงานลื่นๆ)
     var iceControlRefs = {};
     var builtControlMode = null;
 
@@ -1461,7 +1456,6 @@
       }).map(function(item) { return item.name; });
     }
 
-    // คำนวณเปอร์เซ็นต์หลอดเติมสีต่อเนื่องสำหรับแถบปุ่มตัวเลขกด
     function calcSegFillPercent(val, ticks) {
       if (!val || val <= 0 || !ticks || ticks.length === 0) return 0;
       var n = ticks.length;
@@ -1493,7 +1487,7 @@
       barEl.classList.add("is-just-selected");
     }
 
-    // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง (Web Audio API) =====
+    // ===== ระบบเสียงกิมมิกสไตล์น้ำแข็ง =====
     var iceSoundEnabled = true;
     var iceAudioCtx = null;
 
@@ -1575,22 +1569,12 @@
           src.start(now);
         }
 
-        if (type === "plus") {
-          clink(1480 + Math.random() * 160, 0, 0.11, 0.12);
-        } else if (type === "tick") {
-          clink(1760 + Math.random() * 180, 0, 0.075, 0.085);
-        } else if (type === "minus") {
-          clink(980, 0, 0.095, 0.10);
-        } else if (type === "unlock") {
-          clink(1318.5, 0, 0.14, 0.11);
-          clink(1975.5, 0.045, 0.18, 0.10);
-        } else if (type === "clear") {
-          playCrunch();
-        } else if (type === "save") {
-          clink(1046.5, 0, 0.18, 0.11);
-          clink(1318.5, 0.08, 0.22, 0.12);
-          clink(1567.98, 0.16, 0.32, 0.13);
-        }
+        if (type === "plus") clink(1480 + Math.random() * 160, 0, 0.11, 0.12);
+        else if (type === "tick") clink(1760 + Math.random() * 180, 0, 0.075, 0.085);
+        else if (type === "minus") clink(980, 0, 0.095, 0.10);
+        else if (type === "unlock") { clink(1318.5, 0, 0.14, 0.11); clink(1975.5, 0.045, 0.18, 0.10); }
+        else if (type === "clear") playCrunch();
+        else if (type === "save") { clink(1046.5, 0, 0.18, 0.11); clink(1318.5, 0.08, 0.22, 0.12); clink(1567.98, 0.16, 0.32, 0.13); }
       } catch (e) {}
     }
 
@@ -1601,9 +1585,7 @@
       if (iceSoundEnabled) playIceSound("unlock");
     });
 
-    function isNextDayOrder() {
-      return new Date().getHours() >= 12;
-    }
+    function isNextDayOrder() { return new Date().getHours() >= 12; }
 
     function getOrderDate() {
       var d = new Date();
@@ -1633,7 +1615,7 @@
       showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
     }
 
-    // ===== ระบบลากนิ้วผ่านตัวเลขปลดล็อกตั้งค่า (Pattern Lock) =====
+    // ===== Pattern Lock =====
     var patternSequence = [];
     var isDrawingPattern = false;
     var activePatternPointerId = null;
@@ -1801,7 +1783,7 @@
       if (e.target === patternModal) closePatternLoginModal();
     });
 
-    // ===== ป๊อปอัปตั้งค่า + สถานะปุ่มบันทึก =====
+    // ===== ป๊อปอัปตั้งค่า =====
     var settingsModal = document.getElementById("iceSettingsModal");
     var saveSettingsBtn = document.getElementById("btnSaveIceSettings");
     var toggleShowCostEl = document.getElementById("toggle-show-cost");
@@ -1817,9 +1799,7 @@
       if (draftIceSettings.inputMode !== iceSettings.inputMode) return true;
       for (var i = 0; i < ICE_ITEMS.length; i++) {
         var name = ICE_ITEMS[i].name;
-        if ((draftIceSettings.costByItem[name] || 0) !== (iceSettings.costByItem[name] || 0)) {
-          return true;
-        }
+        if ((draftIceSettings.costByItem[name] || 0) !== (iceSettings.costByItem[name] || 0)) return true;
       }
       return false;
     }
@@ -1963,7 +1943,7 @@
       showToast("บันทึกการตั้งค่าแล้ว");
     });
 
-    // ===== เช็กวันพิเศษ/วันหยุดจาก Google Calendar ผ่าน Apps Script =====
+    // ===== วันพิเศษ / วันหยุด =====
     function renderHolidayBanner(holidayName) {
       var banner = document.getElementById("holiday-banner");
       var textEl = document.getElementById("holiday-banner-text");
@@ -1974,8 +1954,7 @@
         textEl.textContent = "";
         return;
       }
-      var prefix = isNextDayOrder() ? "พรุ่งนี้ " : "วันนี้ ";
-      textEl.textContent = prefix + clean;
+      textEl.textContent = (isNextDayOrder() ? "พรุ่งนี้ " : "วันนี้ ") + clean;
       banner.classList.add("is-visible");
     }
 
@@ -1985,31 +1964,25 @@
         var cachedRaw = localStorage.getItem(HOLIDAY_CACHE_KEY);
         if (cachedRaw) {
           var cached = JSON.parse(cachedRaw);
-          if (cached && cached.dateKey === dateKey) {
-            renderHolidayBanner(cached.holiday || "");
-          }
+          if (cached && cached.dateKey === dateKey) renderHolidayBanner(cached.holiday || "");
         }
       } catch (e) {}
 
       if (!ICE_SCRIPT_URL) return;
-      var url = ICE_SCRIPT_URL + "?dateKey=" + encodeURIComponent(dateKey);
-      fetch(url, { cache: "no-cache" })
+      fetch(ICE_SCRIPT_URL + "?dateKey=" + encodeURIComponent(dateKey), { cache: "no-cache" })
         .then(function(res) { return res.json(); })
         .then(function(json) {
           if (json && json.ok && typeof json.holiday === "string") {
             renderHolidayBanner(json.holiday);
             try {
-              localStorage.setItem(HOLIDAY_CACHE_KEY, JSON.stringify({
-                dateKey: dateKey,
-                holiday: json.holiday
-              }));
+              localStorage.setItem(HOLIDAY_CACHE_KEY, JSON.stringify({ dateKey: dateKey, holiday: json.holiday }));
             } catch (e) {}
           }
         })
         .catch(function() {});
     }
 
-    // ===== ประวัติย้อนหลัง 7 วัน =====
+    // ===== ประวัติ 7 วัน & ส่งเข้า Google Sheet =====
     function readLocalHistory() {
       try {
         var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
@@ -2037,15 +2010,25 @@
 
     function syncIceToSheet(payload) {
       upsertLocalHistory(payload);
-      if (!ICE_SCRIPT_URL) return;
+      if (!ICE_SCRIPT_URL) {
+        showToast("ไม่พบลิงก์ Google Sheet");
+        return;
+      }
       fetch(ICE_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        keepalive: true
       }).then(function(res) { return res.json(); })
         .then(function(json) {
-          if (json && json.ok) showToast("บันทึกภาพและลง Google Sheet แล้ว");
-        }).catch(function() {});
+          if (json && json.ok) {
+            showToast("บันทึกภาพและลง Google Sheet แล้ว");
+          } else {
+            showToast("บันทึกลงประวัติแล้ว แต่ Google Sheet ปฏิเสธข้อมูล");
+          }
+        }).catch(function() {
+          showToast("บันทึกลงประวัติแล้ว แต่ส่งเข้า Google Sheet ไม่สำเร็จ");
+        });
     }
 
     function renderHistoryItems(items) {
@@ -2167,7 +2150,7 @@
       return Math.abs(clientX - thumbCenterX) <= THUMB_HIT_RADIUS;
     }
 
-    // ===== สร้างแถบปุ่มตัวเลขกดพร้อมหลอดสีฟ้าต่อเนื่อง (คืนค่าทั้ง bar และ overlay) =====
+    // ===== แถบปุ่มตัวเลขกดพร้อมหลอดสีฟ้าต่อเนื่อง =====
     function buildContinuousSegmentedBar(ticks, currentVal, isDeposit, onSelectVal) {
       var bar = document.createElement("div");
       bar.className = "ice-seg-bar" + (isDeposit ? " is-deposit-bar" : "");
@@ -2239,9 +2222,7 @@
         overlay.appendChild(ovLabel);
       });
 
-      var fillPct = calcSegFillPercent(currentVal, ticks);
-      applySegOverlayClip(overlay, fillPct);
-
+      applySegOverlayClip(overlay, calcSegFillPercent(currentVal, ticks));
       inner.appendChild(overlay);
       bar.appendChild(inner);
       return { bar: bar, overlay: overlay, ticks: ticks };
@@ -2263,7 +2244,6 @@
       }
     }
 
-    // ===== คำนวณและแสดงยอดสั่งซื้อ (อยู่นอกกรอบภาพส่ง LINE) =====
     function renderCostEstimateCard() {
       var cardEl = document.getElementById("cost-estimate-card");
       var subEl = document.getElementById("cost-estimate-sub");
@@ -2292,19 +2272,15 @@
       });
 
       var priceKeys = Object.keys(uniquePrices);
-      if (totalBags === 0) {
-        subEl.textContent = "ยังไม่มีจำนวนสั่งซื้อ";
-      } else if (priceKeys.length === 1) {
-        subEl.textContent = totalBags.toLocaleString("th-TH") + " ถุง × " + Number(priceKeys[0]).toLocaleString("th-TH") + " ฿";
-      } else {
-        subEl.textContent = breakdownParts.join(" · ");
-      }
+      if (totalBags === 0) subEl.textContent = "ยังไม่มีจำนวนสั่งซื้อ";
+      else if (priceKeys.length === 1) subEl.textContent = totalBags.toLocaleString("th-TH") + " ถุง × " + Number(priceKeys[0]).toLocaleString("th-TH") + " ฿";
+      else subEl.textContent = breakdownParts.join(" · ");
 
       amtEl.textContent = totalBaht.toLocaleString("th-TH") + " ฿";
       cardEl.classList.add("is-visible");
     }
 
-    // ===== ป๊อปอัป + ฝาก (แยกการสร้าง DOM ออกจากการอัปเดตค่า) =====
+    // ===== ป๊อปอัป + ฝาก =====
     var depositBackdrop = document.getElementById("deposit-modal-backdrop");
     var depositTitleEl = document.getElementById("deposit-modal-title");
     var depositDisplayEl = document.getElementById("deposit-qty-display");
@@ -2326,9 +2302,7 @@
     }
 
     function ensureDepositSegmentsBuilt(depMax) {
-      if (depositSegBuiltMax === depMax && depositSegOverlay) {
-        return;
-      }
+      if (depositSegBuiltMax === depMax && depositSegOverlay) return;
       var ticks = [];
       for (var v = DEPOSIT_START; v <= depMax; v += DEPOSIT_STEP) ticks.push(v);
       var currentDep = activeDepositItem ? (iceDeposit[activeDepositItem] || 0) : 0;
@@ -2495,7 +2469,7 @@
       });
     })();
 
-    // ===== วาดรายการหลัก (แยกสร้าง DOM และอัปเดตค่า) =====
+    // ===== วาดรายการหลัก =====
     var activeMouseDrag = null;
     window.addEventListener("mousemove", function(e) {
       if (!activeMouseDrag) return;
@@ -2680,12 +2654,7 @@
             e.preventDefault();
             unlockIceAudioNow();
             slider.classList.add("is-dragging");
-            activeMouseDrag = {
-              slider: slider,
-              minVal: minVal,
-              maxVal: maxVal,
-              applyVal: applyVal
-            };
+            activeMouseDrag = { slider: slider, minVal: minVal, maxVal: maxVal, applyVal: applyVal };
           });
 
           sliderWrap.appendChild(slider);
@@ -2835,7 +2804,7 @@
       showToast("ล้างจำนวนน้ำแข็งแล้ว");
     });
 
-    // ===== กันกดปุ่ม "บันทึกภาพ" เบิ้ล + ส่งเข้า Google Sheet หลังแชร์/บันทึกสำเร็จเท่านั้น =====
+    // ===== ปุ่มบันทึกภาพ (ส่ง Sheet ทันที + กันกดเบิ้ล) =====
     var saveIceBtn = document.getElementById("btn-ice-save");
     var saveIceBtnDefaultText = saveIceBtn ? saveIceBtn.textContent : "บันทึกภาพ";
 
@@ -2869,14 +2838,15 @@
 
       setSaveButtonBusy(true);
       var dateKey = getLocalDateKey();
-      var sheetPayload = {
+
+      syncIceToSheet({
         dateKey: dateKey,
         big: big,
         small: small,
         fine: fine,
         coarse: coarse,
         total: total
-      };
+      });
 
       var cardEl = document.getElementById("ice-capture-card");
       cardEl.classList.add("is-capturing");
@@ -2893,13 +2863,9 @@
               if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 try {
                   await navigator.share({ files: [file], title: "รายการสั่งน้ำแข็ง" });
-                  syncIceToSheet(sheetPayload);
                   return;
                 } catch (err) {
-                  if (err.name === "AbortError") {
-                    showToast("ยกเลิกการแชร์ (ยังไม่บันทึกลง Sheet)");
-                    return;
-                  }
+                  if (err.name === "AbortError") return;
                 }
               }
               var url = URL.createObjectURL(blob);
@@ -2908,7 +2874,6 @@
               link.href = url;
               link.click();
               setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-              syncIceToSheet(sheetPayload);
               showToast("บันทึกภาพเรียบร้อยแล้ว");
             } finally {
               resolve();
@@ -2923,7 +2888,7 @@
       }
     });
 
-    // ===== รีเซ็ตกลับหน้า index.html เมื่อพับแอปหรือเปิดค้างไว้เกิน 5 นาที (Throttle 5 วิ) =====
+    // ===== รีเซ็ตกลับหน้า index.html เมื่อพับแอปเกิน 5 นาที (Throttle 5 วิ) =====
     var IDLE_REDIRECT_MS = 5 * 60 * 1000;
     var SAVE_ACTIVE_THROTTLE_MS = 5000;
     var LAST_ACTIVE_KEY = "daily_app_last_active_ts";
@@ -2931,9 +2896,7 @@
 
     function saveLastActiveTime(force) {
       var now = Date.now();
-      if (!force && (now - lastActiveSavedTs) < SAVE_ACTIVE_THROTTLE_MS) {
-        return;
-      }
+      if (!force && (now - lastActiveSavedTs) < SAVE_ACTIVE_THROTTLE_MS) return;
       lastActiveSavedTs = now;
       try { localStorage.setItem(LAST_ACTIVE_KEY, String(now)); } catch (e) {}
     }
