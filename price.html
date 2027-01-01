@@ -67,11 +67,12 @@
     .lens-status {
       position: absolute; top: calc(68px + env(safe-area-inset-top, 0px));
       left: 50%; transform: translateX(-50%); z-index: 28;
-      background: rgba(0,0,0,0.72); color: #ffffff;
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: rgba(0,0,0,0.78); color: #ffffff;
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
       display: none; max-width: 90vw; text-align: center;
     }
     .lens-status.show { display: block; }
+    .lens-status.warn { background: rgba(217, 119, 6, 0.92); }
 
     /* Live Banner */
     .live-banner {
@@ -84,6 +85,7 @@
     }
     .live-banner.show { display: flex; }
     .live-banner.is-new { border: 1.5px solid #22c55e; }
+    .live-banner.is-multi { border: 1.5px solid #f59e0b; background: rgba(120, 53, 15, 0.92); }
     .live-banner-name { font-size: 15px; font-weight: 800; line-height: 1.25; }
     .live-banner-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
     .live-banner-price { font-size: 20px; font-weight: 900; color: #fbbf24; white-space: nowrap; }
@@ -148,10 +150,13 @@
     }
     .chip.active { background: #f59e0b; color: #ffffff; border-color: #f59e0b; }
     .item-card {
+      position: relative;
       background: #ffffff; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.04); user-select: none; -webkit-user-select: none;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
+    .item-card.is-holding { background: #fffbeb; transform: scale(0.98); }
     .item-card.editing { border: 1.5px solid #f59e0b; background: #fffbeb; }
     .item-info { flex: 1; min-width: 0; }
     .item-id { font-size: 11px; color: #64748b; font-weight: 700; }
@@ -167,10 +172,16 @@
       background: #dc2626; color: #fff; font-weight: 900; font-size: 18px;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 auto;
     }
+    .edit-bar-banner {
+      display: none; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border-radius: 12px; margin-bottom: 10px;
+      background: #fffbeb; border: 1.5px solid #f59e0b; font-size: 13px; font-weight: 700; color: #92400e;
+    }
+    .edit-bar-banner.show { display: flex; }
     .progress-wrap { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
     .progress-bar { background: #16a34a; height: 100%; width: 0%; transition: width 0.25s ease; }
 
-    /* Pill Nav (เหลือ 2 ปุ่มโล่งๆ) */
+    /* Pill Nav */
     .pill-nav {
       position: fixed; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
       left: 50%; transform: translateX(-50%); z-index: 40;
@@ -185,17 +196,43 @@
     }
     .nav-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
 
-    /* Modals & Toast */
+    /* Modals & Pattern Lock */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.55);
       display: none; align-items: center; justify-content: center; padding: 16px;
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #ffffff; width: 100%; max-width: 420px; border-radius: 16px;
-      padding: 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      background: #ffffff; width: 100%; max-width: 420px; border-radius: 20px;
+      padding: 18px; box-shadow: 0 16px 36px rgba(0,0,0,0.25);
     }
-    .modal h3 { margin: 0 0 12px; font-size: 18px; }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+    }
+    .modal-header h3 { margin: 0; font-size: 18px; color: #0f172a; }
+    .btn-mini-pill {
+      background: #f1f5f9; color: #334155; border: none; border-radius: 999px;
+      padding: 5px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Pattern Lock 3x3 (สไตล์แอปจดแกง) */
+    .pattern-login-box { max-width: 340px; }
+    .pattern-pad-area { position: relative; width: 264px; height: 264px; margin: 6px auto 4px; touch-action: none; }
+    .pattern-svg-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .pattern-bolt-line { fill: none; stroke: #d97706; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
+    .pattern-pad-area.is-error .pattern-bolt-line { stroke: #ef4444; }
+    .pattern-grid-3x3 { position: relative; z-index: 2; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; }
+    .pattern-node-btn {
+      width: 58px; height: 58px; border-radius: 50%; border: 2px solid #cbd5e1;
+      background: #f8fafc; color: #334155; font-family: inherit;
+      font-size: 20px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; pointer-events: none;
+    }
+    .pattern-node-btn.is-active { background: #d97706; border-color: #b45309; color: #fff; transform: scale(1.1); box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.2); }
+    .pattern-pad-area.is-error .pattern-node-btn.is-active { background: #ef4444; border-color: #b91c1c; box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.2); }
+    .pattern-error-msg { display: none; margin-top: 8px; font-size: 13px; font-weight: 700; color: #dc2626; text-align: center; }
+
     .field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #334155; }
     .toast {
       position: fixed; top: calc(70px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
@@ -247,10 +284,11 @@
       <div class="chips" id="catChips"></div>
       <div id="searchCount" style="font-size:13px; color:#64748b; margin-bottom:8px;"></div>
       <div id="searchList"></div>
+      <button class="btn btn-outline" id="loadMoreSearchBtn" style="display:none; margin-top:8px;">แสดงเพิ่มเติม</button>
     </div>
   </section>
 
-  <!-- แท็บ 3: จัดการราคา/รายการ (เข้าได้ผ่านตั้งค่า+รหัสผ่านเท่านั้น) -->
+  <!-- แท็บ 3: จัดการราคา/รายการ (เข้าได้ผ่าน Pattern Lock เท่านั้น) -->
   <section id="tab-manage" class="tab-pane-standard">
     <header class="app-header">
       <div class="header-left"><button class="back-btn" id="exitManageBtn">← กลับ</button><h1 class="app-title">จัดการรายการ</h1></div>
@@ -271,8 +309,15 @@
         </div>
         <div style="font-size:11px; color:#64748b; margin-top:8px; text-align:center;">กดค้างที่รายการสินค้าเพื่อแก้ชื่อหรือลบ</div>
       </div>
+
+      <div class="edit-bar-banner" id="editBarBanner">
+        <span>แตะชื่อเพื่อแก้ไข • กด − เพื่อลบ</span>
+        <button class="btn btn-green btn-sm" id="doneBannerBtn" style="padding:5px 12px; font-size:12px;">เสร็จสิ้น</button>
+      </div>
+
       <input type="search" id="manageSearchInput" class="search-input" placeholder="ค้นหาเพื่อแก้ชื่อ / ราคา..." />
       <div id="manageList"></div>
+      <button class="btn btn-outline" id="loadMoreManageBtn" style="display:none; margin-top:8px;">แสดงเพิ่มเติม</button>
     </div>
   </section>
 
@@ -288,51 +333,66 @@
     </button>
   </nav>
 
-  <!-- Modal ใส่รหัสผ่านก่อนเข้าตั้งค่า -->
-  <div class="modal-backdrop" id="pinModal">
-    <div class="modal">
-      <h3>ใส่รหัสผ่านตั้งค่า</h3>
-      <input type="password" inputmode="numeric" id="pinInput" class="search-input" placeholder="รหัสผ่าน (ค่าเริ่มต้น 1234)" style="text-align:center; font-size:20px; letter-spacing:4px;" />
-      <div class="btn-row">
-        <button class="btn btn-outline" id="closePinBtn">ยกเลิก</button>
-        <button class="btn btn-primary" id="confirmPinBtn">ตกลง</button>
+  <!-- Modal ลากนิ้ว Pattern Lock 3x3 -->
+  <div class="modal-backdrop" id="patternLoginModal">
+    <div class="modal pattern-login-box">
+      <div class="modal-header">
+        <h3>ปลดล็อกตั้งค่า</h3>
+        <button type="button" class="btn-mini-pill" id="btn-close-pattern">ปิด</button>
       </div>
+      <div id="patternPadArea" class="pattern-pad-area">
+        <svg class="pattern-svg-overlay" viewBox="0 0 312 312" aria-hidden="true">
+          <polyline id="patternBoltPolyline" class="pattern-bolt-line" points=""></polyline>
+        </svg>
+        <div class="pattern-grid-3x3" id="patternGrid">
+          <button type="button" class="pattern-node-btn" data-num="1" tabindex="-1">1</button>
+          <button type="button" class="pattern-node-btn" data-num="2" tabindex="-1">2</button>
+          <button type="button" class="pattern-node-btn" data-num="3" tabindex="-1">3</button>
+          <button type="button" class="pattern-node-btn" data-num="4" tabindex="-1">4</button>
+          <button type="button" class="pattern-node-btn" data-num="5" tabindex="-1">5</button>
+          <button type="button" class="pattern-node-btn" data-num="6" tabindex="-1">6</button>
+          <button type="button" class="pattern-node-btn" data-num="7" tabindex="-1">7</button>
+          <button type="button" class="pattern-node-btn" data-num="8" tabindex="-1">8</button>
+          <button type="button" class="pattern-node-btn" data-num="9" tabindex="-1">9</button>
+        </div>
+      </div>
+      <div id="passErrorMsg" class="pattern-error-msg">รหัสไม่ถูกต้อง ลองลากใหม่อีกครั้ง (ค่าเริ่มต้น 123568)</div>
     </div>
   </div>
 
-  <!-- Modal ตั้งค่า AI & Sheet & จัดการรายการ -->
+  <!-- Modal ตั้งค่า AI & Sheet & จัดการรายการ (ปิดได้เฉพาะปุ่มปิด) -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h3>ตั้งค่าระบบ</h3>
+      <div class="modal-header">
+        <h3>ตั้งค่าระบบ</h3>
+        <button type="button" class="btn-mini-pill" id="closeSettingsBtn">ปิด</button>
+      </div>
       <button class="btn btn-green btn-sm" id="goManageFromSettings" style="width:100%; margin-bottom:12px;">จัดการรายการ / แก้ชื่อ &amp; ราคา</button>
       <label class="field-label">Gemini API Key (เก็บในเครื่องนี้เท่านั้น)</label>
       <input type="password" id="apiKeyInput" class="search-input" placeholder="วางคีย์ AIza..." />
       <label class="field-label">รุ่นโมเดล</label>
-      <input type="text" id="modelInput" class="search-input" value="gemini-3.5-flash-lite" />
+      <input type="text" id="modelInput" class="search-input" value="gemini-2.0-flash-lite" />
       <label class="field-label">Google Apps Script URL</label>
       <input type="url" id="sheetUrlInput" class="search-input" />
       <button class="btn btn-outline btn-sm" id="pushAllToSheetBtn" style="width:100%; margin-bottom:10px;">ส่งข้อมูลทั้งหมดขึ้น Sheet</button>
-      <div class="btn-row">
-        <button class="btn btn-outline" id="closeSettingsBtn">ปิด</button>
-        <button class="btn btn-primary" id="saveSettingsBtn">บันทึก</button>
-      </div>
+      <button class="btn btn-primary" id="saveSettingsBtn">บันทึกการตั้งค่า</button>
     </div>
   </div>
 
   <!-- Modal เพิ่มสินค้า -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal">
-      <h3>เพิ่มสินค้าใหม่</h3>
+      <div class="modal-header">
+        <h3>เพิ่มสินค้าใหม่</h3>
+        <button type="button" class="btn-mini-pill" id="closeAddBtn">ปิด</button>
+      </div>
       <label class="field-label">ชื่อสินค้า</label>
       <input type="text" id="newName" class="search-input" placeholder="เช่น น้ำดื่มช้าง 600 มล." />
       <label class="field-label">หมวดหมู่</label>
       <input type="text" id="newCat" class="search-input" value="ทั่วไป" />
       <label class="field-label">ราคา (บาท)</label>
       <input type="number" id="newPrice" class="search-input" placeholder="เว้นว่างได้" />
-      <div class="btn-row">
-        <button class="btn btn-outline" id="closeAddBtn">ยกเลิก</button>
-        <button class="btn btn-green" id="saveAddBtn">เพิ่ม</button>
-      </div>
+      <button class="btn btn-green" id="saveAddBtn">เพิ่มสินค้า</button>
     </div>
   </div>
 
@@ -343,20 +403,23 @@
     const API_KEY_STORE = "shohuai_gemini_key";
     const MODEL_STORE = "shohuai_gemini_model";
     const SHEET_URL_STORE = "shohuai_sheet_url";
-    const SETTINGS_PIN = "1234"; // เปลี่ยนรหัสผ่านเข้าตั้งค่าได้ที่นี่
+    const PATTERN_CODE = "123568"; // รหัสลากนิ้วเหมือนแอปจดแกง
     const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbxhEBByK4jRmXTzA6wztnZntbW_4YsCR0RINqqxe5fwkJX--fOJQET4Wa1IFfvjgwJM5Q/exec";
-    const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-    const DEFAULT_PRODUCTS = []; // ข้อมูล 311 รายการจะดึงจาก Google Sheets และ localStorage อัตโนมัติ
+    const DEFAULT_MODEL = "gemini-2.0-flash-lite";
+    const DEFAULT_PRODUCTS = [];
+
+    const PAGE_SIZE = 50;
+    let searchLimit = PAGE_SIZE;
+    let manageLimit = PAGE_SIZE;
 
     function getSheetUrl() { return localStorage.getItem(SHEET_URL_STORE) || DEFAULT_SHEET_URL; }
-        let products = [];
+    let products = [];
     let activeCategory = "ทั้งหมด";
     let onlyUnpriced = false;
     let stream = null;
     let autoScanTimer = null;
     let isAnalyzing = false;
     let lastMatchedIds = [];
-    let pressTimer = null;
     let editingId = null;
 
     function loadData() {
@@ -376,13 +439,20 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2000);
     }
 
-    function setScanStatus(msg) {
+    function setScanStatus(msg, isWarn = false) {
       const el = document.getElementById("scanStatus");
+      el.classList.toggle("warn", isWarn);
       if (!msg) { el.classList.remove("show"); el.textContent = ""; }
       else { el.textContent = msg; el.classList.add("show"); }
+    }
+
+    function debounce(fn, ms) {
+      let timer;
+      return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
     }
 
     async function syncFromSheet() {
@@ -413,26 +483,64 @@
       } catch (e) {}
     }
 
-    // Tabs
+    // ===== ควบคุมการเปิด/ปิดกล้อง =====
+    const video = document.getElementById("video");
+    const previewImg = document.getElementById("previewImg");
+    const camPlaceholder = document.getElementById("camPlaceholder");
+    const scanResultSheet = document.getElementById("scanResultSheet");
     const liveBanner = document.getElementById("liveBanner");
     const pillNav = document.getElementById("pillNav");
 
+    function stopAutoScan() {
+      if (autoScanTimer) { clearInterval(autoScanTimer); autoScanTimer = null; }
+    }
+
+    function stopCamera() {
+      stopAutoScan();
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+      video.style.display = "none";
+      camPlaceholder.style.display = "block";
+    }
+
+    async function startCamera() {
+      try {
+        stopCamera();
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+        video.srcObject = stream;
+        video.style.display = "block";
+        previewImg.style.display = "none";
+        camPlaceholder.style.display = "none";
+        setScanStatus("");
+        startAutoScan();
+      } catch (err) {
+        camPlaceholder.style.display = "block";
+        camPlaceholder.textContent = "แตะเพื่อเปิดกล้อง หรือกดไอคอนรูปมุมซ้าย";
+      }
+    }
+    camPlaceholder.addEventListener("click", startCamera);
+
+    // Tabs (ปิดกล้องทันทีเมื่อไปหน้าค้นหาหรือจัดการ)
     function switchTab(tab) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("tab-scan").classList.toggle("active", tab === "scan");
       document.getElementById("tab-search").classList.toggle("active", tab === "search");
       document.getElementById("tab-manage").classList.toggle("active", tab === "manage");
-      document.getElementById("scanResultSheet").classList.remove("show");
+      scanResultSheet.classList.remove("show");
+      liveBanner.classList.remove("show");
       pillNav.style.display = tab === "manage" ? "none" : "flex";
 
       if (tab === "search") {
-        stopAutoScan();
-        liveBanner.classList.remove("show");
+        stopCamera();
+        searchLimit = PAGE_SIZE;
         renderSearch();
       } else if (tab === "manage") {
-        stopAutoScan();
-        liveBanner.classList.remove("show");
+        stopCamera();
         editingId = null;
+        manageLimit = PAGE_SIZE;
         renderManage();
       } else if (tab === "scan") {
         startCamera();
@@ -444,7 +552,7 @@
     });
     document.getElementById("exitManageBtn").addEventListener("click", () => switchTab("scan"));
 
-    // Search
+    // Search (Debounce + Pagination)
     function renderCategoryChips() {
       const cats = ["ทั้งหมด", ...new Set(products.map(p => p.category))];
       const wrap = document.getElementById("catChips");
@@ -452,7 +560,11 @@
         `<button class="chip ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
       ).join("");
       wrap.querySelectorAll(".chip").forEach(ch => {
-        ch.addEventListener("click", () => { activeCategory = ch.dataset.cat; renderSearch(); });
+        ch.addEventListener("click", () => {
+          activeCategory = ch.dataset.cat;
+          searchLimit = PAGE_SIZE;
+          renderSearch();
+        });
       });
     }
 
@@ -464,8 +576,9 @@
         const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
-      document.getElementById("searchCount").textContent = `พบ ${filtered.length} รายการ`;
-      document.getElementById("searchList").innerHTML = filtered.map(p => `
+      const shown = filtered.slice(0, searchLimit);
+      document.getElementById("searchCount").textContent = `พบ ${filtered.length} รายการ (แสดง ${shown.length})`;
+      document.getElementById("searchList").innerHTML = shown.map(p => `
         <div class="item-card">
           <div class="item-info">
             <div class="item-id">${p.id} • ${p.category}</div>
@@ -476,25 +589,47 @@
           </div>
         </div>
       `).join("");
-    }
-    document.getElementById("searchInput").addEventListener("input", renderSearch);
 
-    // Long press helper (กดค้าง 0.6 วิ เพื่อแก้ชื่อ/ลบเฉพาะรายการที่กด)
+      const loadMoreBtn = document.getElementById("loadMoreSearchBtn");
+      loadMoreBtn.style.display = filtered.length > searchLimit ? "inline-flex" : "none";
+      loadMoreBtn.textContent = `แสดงเพิ่มเติม (เหลืออีก ${filtered.length - searchLimit} รายการ)`;
+    }
+    document.getElementById("searchInput").addEventListener("input", debounce(() => {
+      searchLimit = PAGE_SIZE;
+      renderSearch();
+    }, 150));
+    document.getElementById("loadMoreSearchBtn").addEventListener("click", () => {
+      searchLimit += PAGE_SIZE;
+      renderSearch();
+    });
+
+    // Long press helper (สไตล์แอปจดแกง)
     function bindLongPress(el, itemId) {
-      const start = () => {
+      let holdTimer = null, startX = 0, startY = 0;
+      const cancel = () => {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        el.classList.remove("is-holding");
+      };
+      el.addEventListener("pointerdown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
         if (editingId === itemId) return;
-        pressTimer = setTimeout(() => {
+        startX = e.clientX; startY = e.clientY;
+        el.classList.add("is-holding");
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          el.classList.remove("is-holding");
+          if (navigator.vibrate) navigator.vibrate(25);
           editingId = itemId;
           renderManage();
-        }, 600);
-      };
-      const cancel = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
-      el.addEventListener("touchstart", start, { passive: true });
-      el.addEventListener("touchend", cancel);
-      el.addEventListener("touchmove", cancel);
-      el.addEventListener("mousedown", start);
-      el.addEventListener("mouseup", cancel);
-      el.addEventListener("mouseleave", cancel);
+        }, 450);
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!holdTimer) return;
+        if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) cancel();
+      });
+      el.addEventListener("pointerup", cancel);
+      el.addEventListener("pointercancel", cancel);
+      el.addEventListener("pointerleave", cancel);
     }
 
     function updateProgressUI() {
@@ -504,17 +639,24 @@
       document.getElementById("progressBar").style.width = pct + "%";
     }
 
-    // Manage (กดค้างแก้ชื่อ + ลบ + แก้ราคา)
+    document.getElementById("doneBannerBtn").addEventListener("click", () => {
+      editingId = null;
+      renderManage();
+    });
+
+    // Manage
     function renderManage() {
       updateProgressUI();
+      document.getElementById("editBarBanner").classList.toggle("show", editingId !== null);
       const q = (document.getElementById("manageSearchInput").value || "").trim().toLowerCase();
-      const list = products.filter(p => {
+      const filtered = products.filter(p => {
         if (onlyUnpriced && p.price != null && p.price !== "") return false;
         return !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
       });
+      const shown = filtered.slice(0, manageLimit);
 
       const wrap = document.getElementById("manageList");
-      wrap.innerHTML = list.map(p => {
+      wrap.innerHTML = shown.map(p => {
         const isEdit = p.id === editingId;
         if (isEdit) {
           return `
@@ -540,9 +682,11 @@
         `;
       }).join("");
 
-      wrap.querySelectorAll(".manage-row").forEach(row => {
-        bindLongPress(row, row.dataset.id);
-      });
+      const loadMoreBtn = document.getElementById("loadMoreManageBtn");
+      loadMoreBtn.style.display = filtered.length > manageLimit ? "inline-flex" : "none";
+      loadMoreBtn.textContent = `แสดงเพิ่มเติม (เหลืออีก ${filtered.length - manageLimit} รายการ)`;
+
+      wrap.querySelectorAll(".manage-row").forEach(row => bindLongPress(row, row.dataset.id));
 
       wrap.querySelectorAll(".price-input").forEach(inp => {
         inp.addEventListener("change", () => {
@@ -588,9 +732,17 @@
         });
       });
     }
-    document.getElementById("manageSearchInput").addEventListener("input", renderManage);
+    document.getElementById("manageSearchInput").addEventListener("input", debounce(() => {
+      manageLimit = PAGE_SIZE;
+      renderManage();
+    }, 150));
+    document.getElementById("loadMoreManageBtn").addEventListener("click", () => {
+      manageLimit += PAGE_SIZE;
+      renderManage();
+    });
     document.getElementById("filterUnpricedBtn").addEventListener("click", (e) => {
       onlyUnpriced = !onlyUnpriced;
+      manageLimit = PAGE_SIZE;
       e.target.textContent = onlyUnpriced ? "แสดงทั้งหมด" : "ยังไม่ใส่ราคา";
       renderManage();
     });
@@ -618,14 +770,115 @@
       showToast(`เพิ่ม ${name} แล้ว`);
     });
 
-    // PIN & Settings modal (ปิดได้เฉพาะปุ่มปิด ไม่ปิดเมื่อแตะข้างนอก)
-    const pinModal = document.getElementById("pinModal");
+    // ===== Pattern Lock 3x3 (เหมือนแอปจดแกง) =====
+    const patternModal = document.getElementById("patternLoginModal");
     const settingsModal = document.getElementById("settingsModal");
+    let patternSequence = [], isDrawingPattern = false, activePatternPointerId = null;
+    let patternErrorResetTimer = null, patternSuccessTimer = null;
+
+    function getPatternNodeCenterInPad(numStr) {
+      const padEl = document.getElementById("patternPadArea");
+      const btnEl = document.querySelector(`#patternGrid .pattern-node-btn[data-num="${numStr}"]`);
+      if (!padEl || !btnEl) return null;
+      const pr = padEl.getBoundingClientRect(), br = btnEl.getBoundingClientRect();
+      return {
+        x: (br.left - pr.left + br.width / 2) * (312 / Math.max(1, pr.width)),
+        y: (br.top - pr.top + br.height / 2) * (312 / Math.max(1, pr.height))
+      };
+    }
+    function updatePatternBoltLine(pt) {
+      const poly = document.getElementById("patternBoltPolyline");
+      if (!poly) return;
+      const pts = [];
+      patternSequence.forEach(n => {
+        const c = getPatternNodeCenterInPad(n);
+        if (c) pts.push(`${c.x.toFixed(1)},${c.y.toFixed(1)}`);
+      });
+      if (pt && patternSequence.length > 0 && patternSequence.join("") !== PATTERN_CODE) {
+        pts.push(`${pt.x.toFixed(1)},${pt.y.toFixed(1)}`);
+      }
+      poly.setAttribute("points", pts.join(" "));
+    }
+    function resetPatternLockState() {
+      clearTimeout(patternErrorResetTimer); clearTimeout(patternSuccessTimer);
+      isDrawingPattern = false; activePatternPointerId = null; patternSequence = [];
+      document.getElementById("patternPadArea").classList.remove("is-error");
+      document.getElementById("passErrorMsg").style.display = "none";
+      document.getElementById("patternBoltPolyline").setAttribute("points", "");
+      document.querySelectorAll("#patternGrid .pattern-node-btn").forEach(b => b.classList.remove("is-active"));
+    }
+    function findNodeAt(x, y) {
+      const nodes = document.querySelectorAll("#patternGrid .pattern-node-btn");
+      for (let i = 0; i < nodes.length; i++) {
+        const r = nodes[i].getBoundingClientRect();
+        if (x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 2 && y <= r.bottom + 2) return nodes[i];
+      }
+      return null;
+    }
+    function toSvgPt(x, y) {
+      const r = document.getElementById("patternPadArea").getBoundingClientRect();
+      return { x: ((x - r.left) / Math.max(1, r.width)) * 312, y: ((y - r.top) / Math.max(1, r.height)) * 312 };
+    }
+    function addNode(el, pt) {
+      const num = el.getAttribute("data-num");
+      if (!num || patternSequence[patternSequence.length - 1] === num) return;
+      patternSequence.push(num);
+      el.classList.add("is-active");
+      updatePatternBoltLine(pt);
+      if (patternSequence.join("") === PATTERN_CODE) {
+        isDrawingPattern = false;
+        updatePatternBoltLine(null);
+        patternSuccessTimer = setTimeout(() => {
+          patternModal.classList.remove("open");
+          resetPatternLockState();
+          openSettings();
+        }, 120);
+      }
+    }
+    (function bindPattern() {
+      const pad = document.getElementById("patternPadArea");
+      pad.addEventListener("pointerdown", ev => {
+        ev.preventDefault();
+        resetPatternLockState();
+        isDrawingPattern = true;
+        if (ev.pointerId !== undefined) {
+          activePatternPointerId = ev.pointerId;
+          try { pad.setPointerCapture(ev.pointerId); } catch (e) {}
+        }
+        const hit = findNodeAt(ev.clientX, ev.clientY);
+        if (hit) addNode(hit, toSvgPt(ev.clientX, ev.clientY));
+      });
+      pad.addEventListener("pointermove", ev => {
+        if (!isDrawingPattern) return;
+        ev.preventDefault();
+        const pt = toSvgPt(ev.clientX, ev.clientY);
+        const hit = findNodeAt(ev.clientX, ev.clientY);
+        if (hit) addNode(hit, pt); else updatePatternBoltLine(pt);
+      });
+      const end = () => {
+        if (!isDrawingPattern) return;
+        isDrawingPattern = false;
+        if (activePatternPointerId !== null) {
+          try { pad.releasePointerCapture(activePatternPointerId); } catch (e) {}
+          activePatternPointerId = null;
+        }
+        if (patternSequence.length > 0 && patternSequence.join("") !== PATTERN_CODE) {
+          updatePatternBoltLine(null);
+          pad.classList.add("is-error");
+          document.getElementById("passErrorMsg").style.display = "block";
+          patternErrorResetTimer = setTimeout(resetPatternLockState, 600);
+        } else {
+          resetPatternLockState();
+        }
+      };
+      pad.addEventListener("pointerup", end);
+      pad.addEventListener("pointercancel", end);
+    })();
 
     function requestSettingsAccess() {
       stopAutoScan();
-      document.getElementById("pinInput").value = "";
-      pinModal.classList.add("open");
+      resetPatternLockState();
+      patternModal.classList.add("open");
     }
     function openSettings() {
       document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
@@ -636,17 +889,10 @@
     ["openSettingsBtn", "openSettingsBtn2", "openSettingsBtn3"].forEach(id => {
       document.getElementById(id).addEventListener("click", requestSettingsAccess);
     });
-    document.getElementById("closePinBtn").addEventListener("click", () => {
-      pinModal.classList.remove("open");
+    document.getElementById("btn-close-pattern").addEventListener("click", () => {
+      patternModal.classList.remove("open");
+      resetPatternLockState();
       if (document.getElementById("tab-scan").classList.contains("active")) startAutoScan();
-    });
-    document.getElementById("confirmPinBtn").addEventListener("click", () => {
-      if (document.getElementById("pinInput").value === SETTINGS_PIN) {
-        pinModal.classList.remove("open");
-        openSettings();
-      } else {
-        showToast("รหัสผ่านไม่ถูกต้อง");
-      }
     });
     document.getElementById("goManageFromSettings").addEventListener("click", () => {
       settingsModal.classList.remove("open");
@@ -673,19 +919,14 @@
       showToast("ส่งข้อมูลขึ้น Sheet แล้ว!");
     });
 
-    // Camera & Fast Real-Time AI Scan
-    const video = document.getElementById("video");
-    const previewImg = document.getElementById("previewImg");
-    const camPlaceholder = document.getElementById("camPlaceholder");
-    const scanResultSheet = document.getElementById("scanResultSheet");
-
+    // ===== Fast Real-Time AI Scan + แจ้งเตือนหลายรายการ =====
     function startAutoScan() {
       stopAutoScan();
       autoScanTimer = setInterval(() => {
         if (
           !document.getElementById("tab-scan").classList.contains("active") ||
           scanResultSheet.classList.contains("show") ||
-          pinModal.classList.contains("open") ||
+          patternModal.classList.contains("open") ||
           settingsModal.classList.contains("open") ||
           addModal.classList.contains("open") ||
           isAnalyzing ||
@@ -695,36 +936,30 @@
         ) return;
 
         const canvas = document.createElement("canvas");
-        const scale = Math.min(1, 480 / video.videoWidth);
+        const scale = Math.min(1, 360 / video.videoWidth);
         canvas.width = Math.round(video.videoWidth * scale);
         canvas.height = Math.round(video.videoHeight * scale);
         canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-        analyzeImage(canvas.toDataURL("image/jpeg", 0.62), true);
-      }, 1800);
+        analyzeImage(canvas.toDataURL("image/jpeg", 0.55), true);
+      }, 2200);
     }
-
-    function stopAutoScan() {
-      if (autoScanTimer) { clearInterval(autoScanTimer); autoScanTimer = null; }
-    }
-
-    async function startCamera() {
-      try {
-        if (stream) { stream.getTracks().forEach(t => t.stop()); }
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
-        video.srcObject = stream;
-        video.style.display = "block";
-        previewImg.style.display = "none";
-        camPlaceholder.style.display = "none";
-        setScanStatus("");
-        startAutoScan();
-      } catch (err) {
-        camPlaceholder.style.display = "block";
-        camPlaceholder.textContent = "แตะเพื่อเปิดกล้อง หรือกดไอคอนรูปมุมซ้าย";
-      }
-    }
-    camPlaceholder.addEventListener("click", startCamera);
 
     function showLiveBanner(parsed) {
+      if (parsed.multiple_items) {
+        liveBanner.classList.remove("is-new");
+        liveBanner.classList.add("is-multi", "show");
+        liveBanner.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <div class="live-banner-name">พบหลายรายการในภาพ</div>
+            <div class="live-banner-sub">กรุณาเข้าใกล้ แล้วส่องทีละชิ้นเพื่อความไวและประหยัด Token</div>
+          </div>
+          <div class="live-banner-price" style="font-size:14px; color:#fcd34d;">เข้าใกล้</div>
+        `;
+        liveBanner.onclick = () => liveBanner.classList.remove("show");
+        return;
+      }
+      liveBanner.classList.remove("is-multi");
+
       if (parsed.is_new && (parsed.confidence || 0) >= 80 && parsed.suggested_name) {
         liveBanner.classList.add("is-new", "show");
         liveBanner.innerHTML = `
@@ -761,7 +996,7 @@
       };
     }
 
-    function resizeDataUrl(dataUrl, maxW = 640) {
+    function resizeDataUrl(dataUrl, maxW = 480) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
@@ -770,7 +1005,7 @@
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.72));
+          resolve(canvas.toDataURL("image/jpeg", 0.65));
         };
         img.src = dataUrl;
       });
@@ -781,11 +1016,9 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = async () => {
-        const resized = await resizeDataUrl(reader.result, 640);
-        stopAutoScan();
+        const resized = await resizeDataUrl(reader.result, 480);
+        stopCamera();
         liveBanner.classList.remove("show");
-        if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-        video.style.display = "none";
         camPlaceholder.style.display = "none";
         previewImg.src = resized;
         previewImg.style.display = "block";
@@ -798,11 +1031,12 @@
     document.getElementById("shutterBtn").addEventListener("click", () => {
       if (video.style.display === "block" && video.videoWidth) {
         const canvas = document.createElement("canvas");
-        const scale = Math.min(1, 640 / video.videoWidth);
+        const scale = Math.min(1, 480 / video.videoWidth);
         canvas.width = Math.round(video.videoWidth * scale);
         canvas.height = Math.round(video.videoHeight * scale);
         canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+        stopAutoScan();
         liveBanner.classList.remove("show");
         previewImg.src = dataUrl;
         previewImg.style.display = "block";
@@ -842,13 +1076,14 @@
       if (!isAuto) { setScanStatus("กำลังค้นหาสินค้า..."); scanResultSheet.classList.remove("show"); }
 
       const base64 = dataUrl.split(",")[1];
-      const catalog = products.map(p => `${p.id}:${p.name}`).join("\n");
-      const prompt = `ดูรูปสินค้านี้แล้วจับคู่กับรายการสินค้าในร้านด้านล่าง ตอบเป็น JSON เท่านั้น:
-{"matches":["Pxxx","Pyyy"],"is_new":false,"suggested_name":"","confidence":0}
-- ถ้าตรงกับสินค้าในรายการ ให้ is_new:false และใส่รหัสใน matches
-- ถ้าไม่มีในรายการจริงๆ และภาพชัดมากๆ ให้ is_new:true และใส่ชื่อภาษาไทยใน suggested_name พร้อม confidence 0-100
-รายการ:\n${catalog}`;
-      const modelsToTry = [preferredModel, "gemini-2.0-flash", "gemini-2.0-flash-lite"].filter((v, i, a) => a.indexOf(v) === i);
+      const catalog = products.map(p => `${p.id}:${p.name}`).join("|");
+      const prompt = `จับคู่สินค้าเด่น1ชิ้น ตอบJSONเท่านั้น:
+{"multiple_items":false,"matches":["Pxxx"],"is_new":false,"suggested_name":"","confidence":0}
+-ถ้าภาพมีสินค้าชัดเจน2ชิ้นขึ้นไปปนกัน ให้ multiple_items:true, matches:[]
+-ถ้าชิ้นเดียวตรงรายการ ใส่รหัสใน matches
+-ถ้าไม่มีในรายการและชัดมาก ให้ is_new:true ใส่ชื่อไทยใน suggested_name
+รายการ:${catalog}`;
+      const modelsToTry = [preferredModel, "gemini-2.0-flash-lite", "gemini-2.0-flash"].filter((v, i, a) => a.indexOf(v) === i);
       let lastErr = "";
 
       try {
@@ -859,8 +1094,29 @@
             if (!m) throw new Error("AI ไม่ได้ส่ง JSON กลับมา");
             const parsed = JSON.parse(m[0]);
             setScanStatus("");
-            if (isAuto) showLiveBanner(parsed);
-            else renderScanMatches(parsed.matches || []);
+            if (isAuto) {
+              showLiveBanner(parsed);
+            } else {
+              if (parsed.multiple_items) {
+                setScanStatus("พบหลายรายการ กรุณาเข้าใกล้แล้วถ่ายทีละชิ้นครับ", true);
+                scanResultSheet.innerHTML = `
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                    <div>
+                      <strong style="color:#d97706;">พบสินค้าหลายรายการในภาพ</strong>
+                      <div style="font-size:13px; color:#475569; margin-top:2px;">กรุณาเข้าใกล้แล้วถ่ายทีละชิ้นเพื่อความไวและประหยัด Token</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="closeSheetBtn">ถ่ายใหม่</button>
+                  </div>
+                `;
+                scanResultSheet.classList.add("show");
+                document.getElementById("closeSheetBtn").addEventListener("click", () => {
+                  scanResultSheet.classList.remove("show");
+                  startCamera();
+                });
+              } else {
+                renderScanMatches(parsed.matches || []);
+              }
+            }
             return;
           } catch (err) {
             lastErr = err.message;
