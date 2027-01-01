@@ -104,7 +104,7 @@
       padding: 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
 
-    /* Search Tab */
+    /* Search Tab (ค้นหา + เพิ่ม/แก้/ลบ อยู่ที่นี่ทั้งหมด) */
     .app-header {
       position: sticky; top: 0; z-index: 20;
       background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
@@ -133,14 +133,15 @@
     }
     .btn-primary { background: #f59e0b; color: #fff; }
     .btn-green { background: #15803d; color: #fff; }
-    .btn-outline { background: #f1f5f9; color: #334155; }
+    .btn-outline { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
     .btn-sm { padding: 9px 12px; font-size: 14px; width: auto; }
+    .search-action-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .search-input {
       width: 100%; padding: 12px 14px; font-size: 16px;
       border: 1.5px solid #cbd5e1; border-radius: 12px; outline: none; background: #fff; margin-bottom: 10px;
     }
     .search-input:focus { border-color: #f59e0b; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; -webkit-overflow-scrolling: touch; }
     .chip {
       flex: 0 0 auto; padding: 7px 12px; border-radius: 999px;
       border: 1px solid #e2e8f0; background: #fff; font-size: 13px; font-weight: 600; color: #475569; cursor: pointer;
@@ -157,12 +158,11 @@
     .item-info { flex: 1; min-width: 0; }
     .item-id { font-size: 11px; color: #64748b; font-weight: 700; }
     .item-name { font-size: 15px; font-weight: 700; color: #0f172a; margin: 2px 0 0; }
-    .item-price { font-size: 18px; font-weight: 800; color: #d97706; white-space: nowrap; }
-    .item-price.empty { font-size: 13px; color: #94a3b8; font-weight: 600; }
     .price-input {
       width: 78px; padding: 8px; font-size: 16px; font-weight: 700;
-      text-align: right; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff;
+      text-align: right; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; color: #d97706;
     }
+    .price-input::placeholder { font-size: 12px; font-weight: 600; color: #94a3b8; }
     .del-circle {
       width: 28px; height: 28px; border-radius: 50%; border: none;
       background: #dc2626; color: #fff; font-weight: 900; font-size: 18px;
@@ -170,7 +170,7 @@
     }
     .edit-bar-banner {
       display: none; align-items: center; justify-content: space-between;
-      padding: 8px 12px; border-radius: 12px; margin-bottom: 8px;
+      padding: 8px 12px; border-radius: 12px; margin-bottom: 10px;
       background: #fffbeb; border: 1.5px solid #f59e0b; font-size: 12.5px; font-weight: 700; color: #92400e;
     }
     .edit-bar-banner.show { display: flex; }
@@ -198,12 +198,12 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff; width: 100%; max-width: 440px; border-radius: 20px;
+      background: #fff; width: 100%; max-width: 420px; border-radius: 20px;
       padding: 16px; box-shadow: 0 16px 36px rgba(0,0,0,0.25);
     }
     .modal-header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0;
+      gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
     }
     .modal-header h3 { margin: 0; font-size: 17px; color: #0f172a; }
     .btn-mini-pill {
@@ -265,7 +265,7 @@
     <div id="scanResultSheet" class="result-sheet"></div>
   </section>
 
-  <!-- แท็บ 2: ค้นหา (ปิดกล้องอัตโนมัติ) -->
+  <!-- แท็บ 2: ค้นหา + เพิ่ม/แก้/ลบ (ปิดกล้องอัตโนมัติ) -->
   <section id="tab-search" class="tab-pane-standard">
     <header class="app-header">
       <div class="header-left"><a href="index.html" class="back-btn">← หน้าหลัก</a><h1 class="app-title">ค้นหาสินค้า</h1></div>
@@ -274,9 +274,20 @@
       </button>
     </header>
     <div class="container">
+      <div class="search-action-row">
+        <button class="btn btn-green btn-sm" id="openAddBtn" style="flex:1;">+ เพิ่มสินค้า</button>
+        <button class="btn btn-outline btn-sm" id="filterUnpricedBtn" style="flex:1;">ยังไม่ใส่ราคา</button>
+      </div>
+
       <input type="search" id="searchInput" class="search-input" placeholder="ค้นหาชื่อสินค้า เช่น โค้ก, ซีอิ๊ว, เลย์..." />
       <div class="chips" id="catChips"></div>
-      <div id="searchCount" style="font-size:13px; color:#64748b; margin-bottom:8px;"></div>
+
+      <div class="edit-bar-banner" id="editBarBanner">
+        <span>แตะชื่อเพื่อแก้ไข • กด − เพื่อลบ</span>
+        <button class="btn btn-green btn-sm" id="doneBannerBtn" style="padding:4px 10px; font-size:12px;">เสร็จสิ้น</button>
+      </div>
+
+      <div id="searchCount" style="font-size:12.5px; color:#64748b; margin-bottom:8px;"></div>
       <div id="searchList"></div>
       <button class="btn btn-outline" id="loadMoreSearchBtn" style="display:none; margin-top:8px;">แสดงเพิ่มเติม</button>
     </div>
@@ -321,41 +332,12 @@
     </div>
   </div>
 
-  <!-- Modal ตั้งค่าหลัก: เข้ามาเจอจัดการรายชื่อสินค้า & ราคาเลย (เหมือนแอปจดแกง) -->
+  <!-- Modal ตั้งค่า (เหลือเฉพาะระบบ/Key เท่านั้น ไม่มีเมนูจัดการรายชื่อแล้ว) -->
   <div class="modal-backdrop" id="settingsModal">
-    <div class="modal" style="max-width:500px; max-height:88vh; display:flex; flex-direction:column;">
-      <div class="modal-header">
-        <h3>จัดการรายชื่อ &amp; ราคา</h3>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button type="button" class="btn-mini-pill" id="openSystemKeyBtn" style="background:#fffbeb; color:#b45309; border:1px solid #fcd34d;">⚙ ระบบ/Key</button>
-          <button type="button" class="btn-mini-pill" id="closeSettingsBtn">ปิด</button>
-        </div>
-      </div>
-
-      <div style="display:flex; gap:6px; margin-bottom:8px;">
-        <button class="btn btn-green btn-sm" id="openAddBtn" style="flex:1;">+ เพิ่มสินค้า</button>
-        <button class="btn btn-outline btn-sm" id="filterUnpricedModalBtn" style="flex:1;">ยังไม่ใส่ราคา</button>
-      </div>
-
-      <div class="edit-bar-banner" id="editBarBanner">
-        <span>แตะชื่อเพื่อแก้ไข • กด − เพื่อลบ</span>
-        <button class="btn btn-green btn-sm" id="doneBannerBtn" style="padding:4px 10px; font-size:12px;">เสร็จสิ้น</button>
-      </div>
-
-      <input type="search" id="manageSearchInput" class="search-input" placeholder="ค้นหาเพื่อแก้ชื่อ / ราคา..." style="margin-bottom:6px;" />
-      <div style="font-size:11px; color:#64748b; margin-bottom:6px; text-align:center;">กดค้างที่รายการเพื่อแก้ชื่อหรือลบ</div>
-
-      <div id="manageList" style="overflow-y:auto; flex:1; min-height:200px; max-height:50vh; padding-right:2px;"></div>
-      <button class="btn btn-outline btn-sm" id="loadMoreManageBtn" style="display:none; width:100%; margin-top:8px;">แสดงเพิ่มเติม</button>
-    </div>
-  </div>
-
-  <!-- Modal ย่อย (ซ้อนอีกชั้น): เอาไว้เก็บ API Key, Model, Sheet URL -->
-  <div class="modal-backdrop" id="systemKeyModal" style="z-index:65;">
     <div class="modal">
       <div class="modal-header">
         <h3>ตั้งค่าระบบ / API Key</h3>
-        <button type="button" class="btn-mini-pill" id="closeSystemKeyBtn">ปิด</button>
+        <button type="button" class="btn-mini-pill" id="closeSettingsBtn">ปิด</button>
       </div>
       <label class="field-label">Gemini API Key (เก็บในเครื่องนี้เท่านั้น)</label>
       <input type="password" id="apiKeyInput" class="search-input" placeholder="วางคีย์ AIza..." />
@@ -398,7 +380,6 @@
 
     const PAGE_SIZE = 50;
     let searchLimit = PAGE_SIZE;
-    let manageLimit = PAGE_SIZE;
 
     function getSheetUrl() { return localStorage.getItem(SHEET_URL_STORE) || DEFAULT_SHEET_URL; }
     let products = [];
@@ -453,12 +434,10 @@
           products = data.products;
           saveData();
           if (document.getElementById("tab-search").classList.contains("active")) renderSearch();
-          if (settingsModal.classList.contains("open")) renderManage();
         }
       } catch (e) {}
     }
 
-    // ส่งขึ้น Google Sheets แบบ Background (Local-First ไม่รอเน็ต ไม่ทำให้แอปค้าง)
     function postToSheet(payload) {
       const url = getSheetUrl();
       if (!url) return;
@@ -471,7 +450,7 @@
       }).catch(() => {});
     }
 
-    // ===== ควบคุมกล้อง =====
+    // ===== ควบคุมกล้อง (Force Release เพื่อแก้ Safari iOS ค้างจุดเขียว/ไอคอนกล้องสีแดง) =====
     const video = document.getElementById("video");
     const previewImg = document.getElementById("previewImg");
     const camPlaceholder = document.getElementById("camPlaceholder");
@@ -484,20 +463,36 @@
 
     function stopCamera() {
       stopAutoScan();
+      if (video.srcObject) {
+        try {
+          video.srcObject.getTracks().forEach(t => { t.stop(); t.enabled = false; });
+        } catch (e) {}
+      }
       if (stream) {
-        stream.getTracks().forEach(t => t.stop());
+        try {
+          stream.getTracks().forEach(t => { t.stop(); t.enabled = false; });
+        } catch (e) {}
         stream = null;
       }
+      try { video.pause(); } catch (e) {}
       video.srcObject = null;
+      video.removeAttribute("src");
+      try { video.load(); } catch (e) {}
       video.style.display = "none";
       camPlaceholder.style.display = "block";
     }
 
     async function startCamera() {
+      if (!document.getElementById("tab-scan").classList.contains("active")) return;
       try {
         stopCamera();
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+        if (!document.getElementById("tab-scan").classList.contains("active")) {
+          stopCamera();
+          return;
+        }
         video.srcObject = stream;
+        await video.play().catch(() => {});
         video.style.display = "block";
         previewImg.style.display = "none";
         camPlaceholder.style.display = "none";
@@ -510,6 +505,15 @@
     }
     camPlaceholder.addEventListener("click", startCamera);
 
+    // ปิดกล้องทันทีเมื่อพับแอปหรือสลับหน้า
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopCamera();
+      else if (document.getElementById("tab-scan").classList.contains("active") && !previewImg.style.display.includes("block")) {
+        startCamera();
+      }
+    });
+    window.addEventListener("pagehide", stopCamera);
+
     // ===== แท็บ (ปิดกล้องทันทีเมื่อไปหน้าค้นหา) =====
     function switchTab(tab) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -517,6 +521,7 @@
       document.getElementById("tab-search").classList.toggle("active", tab === "search");
       scanResultSheet.classList.remove("show");
       liveBanner.classList.remove("show");
+      editingId = null;
 
       if (tab === "search") {
         stopCamera();
@@ -530,7 +535,7 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // ===== หน้าค้นหา =====
+    // ===== หน้าค้นหา (รองรับ เพิ่ม / แก้ชื่อ / แก้ราคา / ลบ) =====
     function renderCategoryChips() {
       const cats = ["ทั้งหมด", ...new Set(products.map(p => p.category))];
       const wrap = document.getElementById("catChips");
@@ -541,44 +546,12 @@
         ch.addEventListener("click", () => {
           activeCategory = ch.dataset.cat;
           searchLimit = PAGE_SIZE;
+          editingId = null;
           renderSearch();
         });
       });
     }
 
-    function renderSearch() {
-      renderCategoryChips();
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filtered = products.filter(p => {
-        const matchCat = activeCategory === "ทั้งหมด" || p.category === activeCategory;
-        const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-      const shown = filtered.slice(0, searchLimit);
-      document.getElementById("searchCount").textContent = `พบ ${filtered.length} รายการ (แสดง ${shown.length})`;
-      document.getElementById("searchList").innerHTML = shown.map(p => `
-        <div class="item-card">
-          <div class="item-info">
-            <div class="item-id">${p.id} • ${p.category}</div>
-            <div class="item-name">${p.name}</div>
-          </div>
-          <div class="item-price ${p.price == null ? "empty" : ""}">
-            ${p.price == null ? "ยังไม่ใส่ราคา" : p.price + " ฿"}
-          </div>
-        </div>
-      `).join("");
-      const btn = document.getElementById("loadMoreSearchBtn");
-      btn.style.display = filtered.length > searchLimit ? "inline-flex" : "none";
-      btn.textContent = `แสดงเพิ่มเติม (เหลืออีก ${filtered.length - searchLimit} รายการ)`;
-    }
-    document.getElementById("searchInput").addEventListener("input", debounce(() => {
-      searchLimit = PAGE_SIZE; renderSearch();
-    }, 150));
-    document.getElementById("loadMoreSearchBtn").addEventListener("click", () => {
-      searchLimit += PAGE_SIZE; renderSearch();
-    });
-
-    // ===== หน้าต่างจัดการสินค้า (อยู่หน้าแรกของตั้งค่า) =====
     function bindLongPress(el, itemId) {
       let holdTimer = null, startX = 0, startY = 0;
       const cancel = () => {
@@ -595,7 +568,7 @@
           el.classList.remove("is-holding");
           if (navigator.vibrate) navigator.vibrate(25);
           editingId = itemId;
-          renderManage();
+          renderSearch();
         }, 420);
       });
       el.addEventListener("pointermove", e => {
@@ -608,18 +581,24 @@
     }
 
     document.getElementById("doneBannerBtn").addEventListener("click", () => {
-      editingId = null; renderManage();
+      editingId = null; renderSearch();
     });
 
-    function renderManage() {
+    function renderSearch() {
+      renderCategoryChips();
       document.getElementById("editBarBanner").classList.toggle("show", editingId !== null);
-      const q = (document.getElementById("manageSearchInput").value || "").trim().toLowerCase();
+
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const filtered = products.filter(p => {
         if (onlyUnpriced && p.price != null && p.price !== "") return false;
-        return !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        const matchCat = activeCategory === "ทั้งหมด" || p.category === activeCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        return matchCat && matchQ;
       });
-      const shown = filtered.slice(0, manageLimit);
-      const wrap = document.getElementById("manageList");
+      const shown = filtered.slice(0, searchLimit);
+      document.getElementById("searchCount").textContent = `พบ ${filtered.length} รายการ (แสดง ${shown.length}) • กดค้างเพื่อแก้ชื่อ/ลบ`;
+
+      const wrap = document.getElementById("searchList");
       wrap.innerHTML = shown.map(p => {
         if (p.id === editingId) {
           return `
@@ -635,21 +614,21 @@
           `;
         }
         return `
-          <div class="item-card manage-row" data-id="${p.id}">
+          <div class="item-card search-row" data-id="${p.id}">
             <div class="item-info">
               <div class="item-id">${p.id} • ${p.category}</div>
               <div class="item-name">${p.name}</div>
             </div>
-            <input type="number" class="price-input" data-id="${p.id}" value="${p.price ?? ""}" placeholder="ราคา" />
+            <input type="number" class="price-input" data-id="${p.id}" value="${p.price ?? ""}" placeholder="ยังไม่ใส่" />
           </div>
         `;
       }).join("");
 
-      const loadMoreBtn = document.getElementById("loadMoreManageBtn");
-      loadMoreBtn.style.display = filtered.length > manageLimit ? "inline-flex" : "none";
-      loadMoreBtn.textContent = `แสดงเพิ่มเติม (เหลืออีก ${filtered.length - manageLimit} รายการ)`;
+      const btn = document.getElementById("loadMoreSearchBtn");
+      btn.style.display = filtered.length > searchLimit ? "inline-flex" : "none";
+      btn.textContent = `แสดงเพิ่มเติม (เหลืออีก ${filtered.length - searchLimit} รายการ)`;
 
-      wrap.querySelectorAll(".manage-row").forEach(row => bindLongPress(row, row.dataset.id));
+      wrap.querySelectorAll(".search-row").forEach(row => bindLongPress(row, row.dataset.id));
 
       wrap.querySelectorAll(".price-input").forEach(inp => {
         inp.addEventListener("change", () => {
@@ -675,39 +654,40 @@
         });
       });
 
-      wrap.querySelectorAll(".done-edit-btn").forEach(btn => {
-        btn.addEventListener("click", () => { editingId = null; renderManage(); });
+      wrap.querySelectorAll(".done-edit-btn").forEach(b => {
+        b.addEventListener("click", () => { editingId = null; renderSearch(); });
       });
 
-      wrap.querySelectorAll(".del-circle").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.del;
+      wrap.querySelectorAll(".del-circle").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.del;
           products = products.filter(p => p.id !== id);
           editingId = null;
           saveData();
-          renderManage();
+          renderSearch();
           showToast(`ลบ ${id} แล้ว`);
           postToSheet({ action: "delete_item", id });
         });
       });
     }
-    document.getElementById("manageSearchInput").addEventListener("input", debounce(() => {
-      manageLimit = PAGE_SIZE; renderManage();
+
+    document.getElementById("searchInput").addEventListener("input", debounce(() => {
+      searchLimit = PAGE_SIZE; editingId = null; renderSearch();
     }, 150));
-    document.getElementById("loadMoreManageBtn").addEventListener("click", () => {
-      manageLimit += PAGE_SIZE; renderManage();
+    document.getElementById("loadMoreSearchBtn").addEventListener("click", () => {
+      searchLimit += PAGE_SIZE; renderSearch();
     });
-    document.getElementById("filterUnpricedModalBtn").addEventListener("click", e => {
+    document.getElementById("filterUnpricedBtn").addEventListener("click", e => {
       onlyUnpriced = !onlyUnpriced;
-      manageLimit = PAGE_SIZE;
+      searchLimit = PAGE_SIZE;
+      editingId = null;
       e.target.textContent = onlyUnpriced ? "แสดงทั้งหมด" : "ยังไม่ใส่ราคา";
-      renderManage();
+      renderSearch();
     });
 
-    // ===== Modals: Pattern Lock, Settings (จัดการสินค้า), System/Key (ซ้อน), Add =====
+    // ===== Modals: Pattern Lock, Settings (Key เท่านั้น), Add =====
     const patternModal = document.getElementById("patternLoginModal");
     const settingsModal = document.getElementById("settingsModal");
-    const systemKeyModal = document.getElementById("systemKeyModal");
     const addModal = document.getElementById("addModal");
 
     document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
@@ -725,7 +705,6 @@
       addModal.classList.remove("open");
       document.getElementById("newName").value = "";
       document.getElementById("newPrice").value = "";
-      if (settingsModal.classList.contains("open")) renderManage();
       if (document.getElementById("tab-search").classList.contains("active")) renderSearch();
       showToast(`เพิ่ม ${name} แล้ว`);
       postToSheet({ action: "add_product", id, name, category: cat, price });
@@ -834,14 +813,14 @@
     })();
 
     function requestSettingsAccess() {
-      stopAutoScan();
+      stopCamera();
       resetPatternLockState();
       patternModal.classList.add("open");
     }
     function openSettings() {
-      editingId = null;
-      manageLimit = PAGE_SIZE;
-      renderManage();
+      document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
+      document.getElementById("modelInput").value = localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL;
+      document.getElementById("sheetUrlInput").value = getSheetUrl();
       settingsModal.classList.add("open");
     }
     ["openSettingsBtn", "openSettingsBtn2"].forEach(id => {
@@ -850,32 +829,20 @@
     document.getElementById("btn-close-pattern").addEventListener("click", () => {
       patternModal.classList.remove("open");
       resetPatternLockState();
-      if (document.getElementById("tab-scan").classList.contains("active")) startAutoScan();
+      if (document.getElementById("tab-scan").classList.contains("active")) startCamera();
     });
     document.getElementById("closeSettingsBtn").addEventListener("click", () => {
       settingsModal.classList.remove("open");
-      editingId = null;
-      if (document.getElementById("tab-search").classList.contains("active")) renderSearch();
-      if (document.getElementById("tab-scan").classList.contains("active")) startAutoScan();
-    });
-
-    // ปุ่มซ้อน API Key / Sheet URL
-    document.getElementById("openSystemKeyBtn").addEventListener("click", () => {
-      document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORE) || "";
-      document.getElementById("modelInput").value = localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL;
-      document.getElementById("sheetUrlInput").value = getSheetUrl();
-      systemKeyModal.classList.add("open");
-    });
-    document.getElementById("closeSystemKeyBtn").addEventListener("click", () => {
-      systemKeyModal.classList.remove("open");
+      if (document.getElementById("tab-scan").classList.contains("active")) startCamera();
     });
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
       localStorage.setItem(API_KEY_STORE, document.getElementById("apiKeyInput").value.trim());
       localStorage.setItem(MODEL_STORE, document.getElementById("modelInput").value.trim() || DEFAULT_MODEL);
       localStorage.setItem(SHEET_URL_STORE, document.getElementById("sheetUrlInput").value.trim());
-      systemKeyModal.classList.remove("open");
+      settingsModal.classList.remove("open");
       showToast("บันทึกการตั้งค่าแล้ว");
       syncFromSheet();
+      if (document.getElementById("tab-scan").classList.contains("active")) startCamera();
     });
     document.getElementById("pushAllToSheetBtn").addEventListener("click", () => {
       const url = document.getElementById("sheetUrlInput").value.trim() || DEFAULT_SHEET_URL;
@@ -893,7 +860,6 @@
           scanResultSheet.classList.contains("show") ||
           patternModal.classList.contains("open") ||
           settingsModal.classList.contains("open") ||
-          systemKeyModal.classList.contains("open") ||
           addModal.classList.contains("open") ||
           isAnalyzing ||
           video.style.display !== "block" ||
@@ -1002,11 +968,11 @@
         canvas.height = Math.round(video.videoHeight * scale);
         canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
         const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
-        stopAutoScan();
+        stopCamera();
         liveBanner.classList.remove("show");
+        camPlaceholder.style.display = "none";
         previewImg.src = dataUrl;
         previewImg.style.display = "block";
-        video.style.display = "none";
         analyzeImage(dataUrl, false);
       } else if (previewImg.style.display === "block" && previewImg.src) {
         scanResultSheet.classList.remove("show");
@@ -1035,7 +1001,7 @@
       const apiKey = localStorage.getItem(API_KEY_STORE);
       const preferredModel = localStorage.getItem(MODEL_STORE) || DEFAULT_MODEL;
       if (!apiKey) {
-        if (!isAuto) setScanStatus("กดฟันเฟืองมุมขวาบน → ⚙ ระบบ/Key เพื่อใส่ Gemini API Key ก่อนครับ");
+        if (!isAuto) setScanStatus("กดฟันเฟืองมุมขวาบน เพื่อใส่ Gemini API Key ก่อนครับ");
         return;
       }
       isAnalyzing = true;
