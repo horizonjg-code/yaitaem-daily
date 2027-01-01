@@ -1360,9 +1360,6 @@
       <div class="history-list" id="history-list"></div>
     </div>
   </div>
-
-  <div class="toast" id="toast"></div>
-
   <script>
     var ICE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6GZ2X__y9YY-jifbPGfVFNvh_W-ZIvH0PgbcCQYZNiUTV5VPOOSneHcmarMtADfgl/exec";
     var HISTORY_STORAGE_KEY = "ice_history_7d_v1";
@@ -1783,7 +1780,7 @@
       if (e.target === patternModal) closePatternLoginModal();
     });
 
-    // ===== ป๊อปอัปตั้งค่า =====
+    // ===== ป๊อปอัปตั้งค่า + ซิงก์ข้ามเครื่องผ่าน Google Sheet =====
     var settingsModal = document.getElementById("iceSettingsModal");
     var saveSettingsBtn = document.getElementById("btnSaveIceSettings");
     var toggleShowCostEl = document.getElementById("toggle-show-cost");
@@ -1924,6 +1921,28 @@
       updateSettingsModalUI();
     });
 
+    function syncSettingsToSheet(settingsObj) {
+      if (!ICE_SCRIPT_URL) return;
+      fetch(ICE_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "save_settings",
+          settings: settingsObj
+        }),
+        keepalive: true
+      }).then(function(res) { return res.json(); })
+        .then(function(json) {
+          if (json && json.ok) {
+            showToast("บันทึกและซิงก์ทุกเครื่องแล้ว");
+          } else {
+            showToast("บันทึกในเครื่องแล้ว (ซิงก์ Sheet ไม่สำเร็จ)");
+          }
+        }).catch(function() {
+          showToast("บันทึกในเครื่องแล้ว (เชื่อมต่อ Sheet ไม่ได้)");
+        });
+    }
+
     saveSettingsBtn.addEventListener("click", function() {
       unlockIceAudioNow();
       var modeChanged = (iceSettings.inputMode !== draftIceSettings.inputMode);
@@ -1940,10 +1959,15 @@
         depositSegBuiltMax = null;
       }
       renderIceAll();
-      showToast("บันทึกการตั้งค่าแล้ว");
+      syncSettingsToSheet({
+        showCostEstimate: iceSettings.showCostEstimate,
+        costByItem: iceSettings.costByItem,
+        inputMode: iceSettings.inputMode,
+        patternCode: iceSettings.patternCode
+      });
     });
 
-    // ===== วันพิเศษ / วันหยุด =====
+    // ===== วันพิเศษ / วันหยุด & ดึงค่าตั้งค่าจาก Sheet =====
     function renderHolidayBanner(holidayName) {
       var banner = document.getElementById("holiday-banner");
       var textEl = document.getElementById("holiday-banner-text");
@@ -1956,6 +1980,33 @@
       }
       textEl.textContent = (isNextDayOrder() ? "พรุ่งนี้ " : "วันนี้ ") + clean;
       banner.classList.add("is-visible");
+    }
+
+    function applyRemoteSettings(remote) {
+      if (!remote || typeof remote !== "object") return;
+      var modeChanged = false;
+      if (typeof remote.showCostEstimate === "boolean") {
+        iceSettings.showCostEstimate = remote.showCostEstimate;
+      }
+      if (remote.costByItem && typeof remote.costByItem === "object") {
+        ICE_ITEMS.forEach(function(it) {
+          var v = Number(remote.costByItem[it.name]);
+          if (!isNaN(v) && v >= 0) iceSettings.costByItem[it.name] = Math.round(v);
+        });
+      }
+      if (remote.inputMode === "buttons" || remote.inputMode === "slider") {
+        if (iceSettings.inputMode !== remote.inputMode) modeChanged = true;
+        iceSettings.inputMode = remote.inputMode;
+      }
+      if (remote.patternCode) {
+        iceSettings.patternCode = String(remote.patternCode);
+      }
+      saveIceSettingsToStorage();
+      if (modeChanged) {
+        buildIceControls();
+        depositSegBuiltMax = null;
+      }
+      renderIceAll();
     }
 
     function checkOrderDateHoliday() {
@@ -1972,11 +2023,16 @@
       fetch(ICE_SCRIPT_URL + "?dateKey=" + encodeURIComponent(dateKey), { cache: "no-cache" })
         .then(function(res) { return res.json(); })
         .then(function(json) {
-          if (json && json.ok && typeof json.holiday === "string") {
-            renderHolidayBanner(json.holiday);
-            try {
-              localStorage.setItem(HOLIDAY_CACHE_KEY, JSON.stringify({ dateKey: dateKey, holiday: json.holiday }));
-            } catch (e) {}
+          if (json && json.ok) {
+            if (typeof json.holiday === "string") {
+              renderHolidayBanner(json.holiday);
+              try {
+                localStorage.setItem(HOLIDAY_CACHE_KEY, JSON.stringify({ dateKey: dateKey, holiday: json.holiday }));
+              } catch (e) {}
+            }
+            if (json.settings && typeof json.settings === "object") {
+              applyRemoteSettings(json.settings);
+            }
           }
         })
         .catch(function() {});
@@ -2945,3 +3001,5 @@
   </script>
 </body>
 </html>
+
+  <div class="toast" id="toast"></div>
