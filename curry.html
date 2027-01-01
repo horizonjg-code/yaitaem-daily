@@ -1167,7 +1167,6 @@
       document.body.classList.remove("modal-open");
     }
     document.getElementById("btn-close-settings").addEventListener("click", closeSettingsModal);
-    settingsModal.addEventListener("click", function(e) { if (e.target === settingsModal) closeSettingsModal(); });
 
     document.getElementById("tab-savory").addEventListener("click", function() {
       settingsTab = "savory";
