@@ -60,6 +60,11 @@
       padding: calc(10px + env(safe-area-inset-top, 0px) + var(--ref-panel-h)) clamp(8px, 2.4vw, 20px) calc(88px + env(safe-area-inset-bottom, 0px)) clamp(8px, 2.4vw, 20px);
     }
 
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
+    }
+
     .btn-back-home {
       display: inline-flex;
       align-items: center;
@@ -77,158 +82,58 @@
       touch-action: manipulation;
     }
 
-    .th-chunk {
-      display: inline-block;
-      white-space: nowrap;
-    }
+    .th-chunk { display: inline-block; white-space: nowrap; }
 
+    /* ===== แถบรูปใบรายการด้านบน ===== */
     .ref-fixed-wrap {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 850;
       display: none;
-      padding: calc(6px + env(safe-area-inset-top, 0px)) clamp(8px, 2.4vw, 20px) 0 clamp(8px, 2.4vw, 20px);
+      padding: calc(6px + env(safe-area-inset-top, 0px)) clamp(8px, 2.4vw, 20px) 0;
       background: rgba(243, 247, 244, 0.96);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
-
     .ref-fixed-wrap.show { display: block; }
-
     .ref-fixed-card {
-      width: 100%;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1.5px solid var(--accent-dark);
-      border-radius: 14px;
-      box-shadow: 0 6px 20px rgba(20, 38, 28, 0.14);
-      overflow: hidden;
+      width: 100%; margin: 0 auto; background: #fff;
+      border: 1.5px solid var(--accent-dark); border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(20, 38, 28, 0.14); overflow: hidden;
     }
-
     .ref-fixed-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      padding: 6px 8px;
-      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 4px; padding: 6px 8px; background: var(--accent-soft);
       border-bottom: 1px solid var(--border);
     }
-
     .ref-fixed-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-dark);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
+      font-size: 12px; font-weight: 700; color: var(--accent-dark);
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
-
     .ref-count-pill {
-      background: var(--accent-dark);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 999px;
+      background: var(--accent-dark); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
     }
-
     .ref-bar-actions { display: inline-flex; gap: 4px; align-items: center; }
-
     .ref-mini-btn {
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-primary);
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; color: var(--text-primary); cursor: pointer; white-space: nowrap;
     }
-
-    .ref-mini-btn.add { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+    .ref-mini-btn.add { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
     .ref-mini-btn.close { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
-
     .ref-img-box { position: relative; padding: 6px; background: #f8faf9; }
     .ref-img-box.collapsed { display: none; }
-
-    .ref-carousel {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      border-radius: 8px;
-      background: #eef2ef;
-      touch-action: none;
-    }
-
-    .ref-track {
-      display: flex;
-      width: 100%;
-      will-change: transform;
-      transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-
-    .ref-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      max-height: 44vh;
-      max-height: 44dvh;
-    }
-
-    .ref-slide img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 44vh;
-      max-height: 44dvh;
-      object-fit: contain;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-drag: none;
-      transform-origin: center center;
-      will-change: transform;
-    }
-
-    .ref-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.34);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      z-index: 3;
-    }
-
+    .ref-carousel { position: relative; width: 100%; overflow: hidden; border-radius: 8px; background: #eef2ef; touch-action: none; }
+    .ref-track { display: flex; width: 100%; will-change: transform; transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1); }
+    .ref-slide { flex: 0 0 100%; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; max-height: 44dvh; }
+    .ref-slide img { display: block; width: 100%; height: auto; max-height: 44dvh; object-fit: contain; pointer-events: none; transform-origin: center center; }
+    .ref-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.34); z-index: 3; }
     .ref-dots.show { display: flex; }
+    .ref-dot { width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0; background: rgba(255, 255, 255, 0.55); cursor: pointer; }
+    .ref-dot.active { background: #fff; transform: scale(1.22); }
 
-    .ref-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      border: none;
-      padding: 0;
-      background: rgba(255, 255, 255, 0.55);
-      cursor: pointer;
-    }
-
-    .ref-dot.active { background: #ffffff; transform: scale(1.22); }
-
+    /* ===== การ์ดหลัก ===== */
     .card {
       width: 100%;
       background: var(--surface);
@@ -244,27 +149,23 @@
       justify-content: space-between;
       margin-bottom: 10px;
     }
-
-    .btn-header-left, .btn-header-right {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--accent-dark);
+    .header-right-group {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      touch-action: manipulation;
+      gap: 6px;
     }
-
-    .btn-header-right.is-muted { color: #94a3b8; }
-    .btn-header-right .icon-on { display: block; }
-    .btn-header-right .icon-off { display: none; }
-    .btn-header-right.is-muted .icon-on { display: none; }
-    .btn-header-right.is-muted .icon-off { display: block; }
+    .btn-header-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--accent-dark); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; padding: 0; touch-action: manipulation;
+    }
+    .btn-header-icon:active { transform: scale(0.94); }
+    .btn-header-icon.is-muted { color: #94a3b8; }
+    .btn-header-icon .icon-on { display: block; }
+    .btn-header-icon .icon-off { display: none; }
+    .btn-header-icon.is-muted .icon-on { display: none; }
+    .btn-header-icon.is-muted .icon-off { display: block; }
 
     .add-box {
       background: var(--surface-alt);
@@ -275,554 +176,326 @@
     }
 
     .voice-center-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 4px 0 12px;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 7px; padding: 4px 0 12px;
     }
-
     .btn-voice-big {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: 3px solid #ffffff;
-      background: var(--accent-dark);
-      color: #ffffff;
+      width: 72px; height: 72px; border-radius: 50%;
+      border: 3px solid #fff; background: var(--accent-dark); color: #fff;
       box-shadow: 0 6px 18px rgba(20, 83, 45, 0.28);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      touch-action: manipulation;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; touch-action: manipulation;
     }
-
     .btn-voice-big:active { transform: scale(0.94); }
-
-    .btn-voice-big.is-listening {
-      background: #dc2626;
-      animation: micPulse 1.35s infinite;
-    }
-
+    .btn-voice-big.is-listening { background: #dc2626; animation: micPulse 1.35s infinite; }
     @keyframes micPulse {
       0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
       70% { box-shadow: 0 0 0 16px rgba(220, 38, 38, 0); }
       100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
     }
-
-    .voice-status-text {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-dark);
-      text-align: center;
-    }
-
+    .voice-status-text { font-size: 13px; font-weight: 700; color: var(--accent-dark); text-align: center; }
     .voice-status-text.is-listening { color: #dc2626; }
 
     .add-row { display: flex; align-items: stretch; gap: 6px; margin-bottom: 8px; }
-
-    .input-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      display: flex;
-    }
-
+    .input-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
     .add-input {
-      width: 100%;
-      min-height: 54px;
-      max-height: 180px;
-      padding: 12px 38px 12px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 16px;
-      line-height: 1.38;
-      background: var(--surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      resize: none;
-      overflow-y: auto;
-      user-select: text !important;
-      -webkit-user-select: text !important;
-      -webkit-touch-callout: default !important;
-      touch-action: manipulation;
+      width: 100%; min-height: 54px; max-height: 180px;
+      padding: 12px 38px 12px 11px; border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 16px; line-height: 1.38;
+      background: var(--surface); color: var(--text-primary); font-family: inherit;
+      resize: none; overflow-y: auto;
+      user-select: text !important; -webkit-user-select: text !important;
+      -webkit-touch-callout: default !important; touch-action: manipulation;
     }
-
     .add-input:focus { outline: none; border-color: var(--accent-dark); }
     .add-input.is-listening { border-color: #dc2626; background: #fff9f9; }
-
     .btn-clear-input {
-      position: absolute;
-      top: 50%;
-      right: 7px;
-      transform: translateY(-50%);
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: none;
-      background: #e2e8e4;
-      color: #4b5d52;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      touch-action: manipulation;
+      position: absolute; top: 50%; right: 7px; transform: translateY(-50%);
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      background: #e2e8e4; color: #4b5d52; font-size: 16px; font-weight: 700;
+      line-height: 1; display: none; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; touch-action: manipulation;
     }
-
     .btn-clear-input.show { display: inline-flex; }
     .btn-clear-input:active { background: #fecaca; color: #dc2626; }
-
     .btn-add-custom {
-      min-height: 54px;
-      align-self: stretch;
-      background: var(--accent-dark);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 0 16px;
-      font-size: 14.5px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 54px; background: var(--accent-dark); color: #fff;
+      border: none; border-radius: var(--radius-sm); padding: 0 16px;
+      font-size: 14.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
     }
 
-    .smart-match-box {
-      display: none;
-      background: #ffffff;
-      border: 1px solid #cbd9cf;
-      border-radius: var(--radius-sm);
-      padding: 8px;
-      margin-bottom: 4px;
-    }
-
+    .smart-match-box { display: none; background: #fff; border: 1px solid #cbd9cf; border-radius: var(--radius-sm); padding: 8px; margin-bottom: 4px; }
     .smart-match-box.show { display: block; }
-
-    .smart-match-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
+    .smart-match-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
     .smart-match-label { font-size: 12.5px; font-weight: 700; color: var(--accent-dark); }
-
     .btn-select-all-matched {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent-dark);
-      color: #ffffff;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; border: none; background: var(--accent-dark); color: #fff; cursor: pointer;
     }
-
     .btn-select-all-matched:disabled { background: #cbd5d0; color: #4b5d52; cursor: default; }
     .smart-match-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-
     .match-chip {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1.5px solid #9cc2aa;
-      background: #f2f8f4;
-      color: var(--accent-dark);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      touch-action: manipulation;
+      font-family: inherit; font-size: 13px; font-weight: 600; padding: 5px 10px;
+      border-radius: 999px; border: 1.5px solid #9cc2aa; background: #f2f8f4; color: var(--accent-dark);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
-
     .match-chip.is-guess { border-style: dashed; }
     .match-chip.is-sweet { border-color: #fdba74; background: #fff7ed; color: var(--sweet); }
-    .match-chip.is-selected { background: var(--accent-dark); border-color: var(--accent-dark); border-style: solid; color: #ffffff; }
-    .match-chip.is-sweet.is-selected { background: var(--sweet); border-color: var(--sweet); border-style: solid; color: #ffffff; }
+    .match-chip.is-selected { background: var(--accent-dark); border-color: var(--accent-dark); border-style: solid; color: #fff; }
+    .match-chip.is-sweet.is-selected { background: var(--sweet); border-color: var(--sweet); border-style: solid; color: #fff; }
+    .match-price-tag { font-size: 11px; font-weight: 800; padding: 0 5px; border-radius: 999px; background: rgba(20, 83, 45, 0.14); color: #0f4725; }
+    .match-chip.is-selected .match-price-tag { background: rgba(255, 255, 255, 0.28); color: #fff; }
+    .smart-leftover-note { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e2ebe5; font-size: 12px; color: #9a3412; font-weight: 600; word-break: break-word; }
 
-    .match-price-tag {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: rgba(20, 83, 45, 0.14);
-      color: #0f4725;
-    }
-
-    .match-chip.is-selected .match-price-tag { background: rgba(255, 255, 255, 0.28); color: #ffffff; }
-
-    .smart-leftover-note {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #e2ebe5;
-      font-size: 12px;
-      color: #9a3412;
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    .all-menus-box {
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      background: #f8faf9;
-      overflow: hidden;
-    }
-
+    /* ===== รายการทั้งหมด ===== */
+    .all-menus-box { border: 1.5px solid var(--border); border-radius: var(--radius-md); background: #f8faf9; overflow: hidden; }
     .btn-toggle-all-menus {
-      width: 100%;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 9px 12px;
-      border: none;
-      background: #eef4f0;
-      color: var(--accent-dark);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      touch-action: manipulation;
+      width: 100%; font-family: inherit; font-size: 13.5px; font-weight: 700;
+      padding: 9px 12px; border: none; background: #eef4f0; color: var(--accent-dark);
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
     }
-
-    .all-menus-wrap { display: none; padding: 10px 9px 11px; border-top: 1px solid var(--border); background: #ffffff; }
+    .all-menus-wrap { display: none; padding: 10px 9px 11px; border-top: 1px solid var(--border); background: #fff; }
     .all-menus-wrap.show { display: block; }
-
     .section { padding: 0 0 12px 0; margin-bottom: 12px; border-bottom: 1px solid #e6ece8; }
     .section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
     .section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 7px 2px; }
     .section-title { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--accent-dark); }
     .section-title.sweet { color: var(--sweet); }
     .section-count { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
-
     .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-
     .menu-chip {
-      position: relative;
-      overflow: hidden;
-      font-family: inherit;
-      font-size: clamp(13px, 3.3vw, 14.5px);
-      font-weight: 600;
-      text-align: left;
-      padding: 9px 8px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid #bfd3c6;
-      background: #ffffff;
-      color: var(--text-primary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 5px;
-      min-height: 44px;
-      line-height: 1.28;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-      touch-action: pan-y;
+      position: relative; overflow: hidden; font-family: inherit;
+      font-size: clamp(13px, 3.3vw, 14.5px); font-weight: 600; text-align: left;
+      padding: 9px 8px; border-radius: var(--radius-sm); border: 1.5px solid #bfd3c6;
+      background: #fff; color: var(--text-primary); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
+      min-height: 44px; line-height: 1.28; touch-action: pan-y;
     }
-
     .menu-chip.sweet-chip { border-color: #fdba74; background: #fffaf5; }
-    .menu-chip .hold-fill-bar { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: rgba(5, 150, 66, 0.28); z-index: 1; pointer-events: none; }
-    .menu-chip.sweet-chip .hold-fill-bar { background: rgba(194, 65, 12, 0.28); }
-    .menu-chip.is-holding .hold-fill-bar { width: 100%; transition: width 0.72s linear; }
-    .menu-chip .chip-label-wrap, .menu-chip .chip-right-wrap { position: relative; z-index: 2; }
     .menu-chip.selected { background: var(--accent-soft); border: 2px solid var(--accent-dark); color: var(--accent-dark); font-weight: 700; box-shadow: 0 0 0 2px var(--accent-ring); }
     .menu-chip.sweet-chip.selected { background: var(--sweet-soft); border: 2px solid var(--sweet); color: var(--sweet); font-weight: 700; box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.18); }
-
     .chip-label-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; flex: 1; }
     .chip-name { word-break: keep-all; overflow-wrap: break-word; }
     .chip-right-wrap { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
-
-    .price-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--accent-dark); color: #ffffff; line-height: 1.25; white-space: nowrap; }
+    .price-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--accent-dark); color: #fff; white-space: nowrap; }
     .sweet-chip .price-pill { background: var(--sweet); }
-
+    .deposit-pill { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 5px; border-radius: 999px; background: #0284c7; color: #fff; white-space: nowrap; }
     .check-box {
-      width: 17px;
-      height: 17px;
-      border-radius: 5px;
-      border: 1.5px solid #94a3b8;
-      background: #ffffff;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1;
-      color: transparent;
+      width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid #94a3b8;
+      background: #fff; flex-shrink: 0; display: inline-flex; align-items: center;
+      justify-content: center; font-size: 11px; font-weight: 800; color: transparent;
     }
+    .menu-chip.selected .check-box { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+    .menu-chip.sweet-chip.selected .check-box { background: var(--sweet); border-color: var(--sweet); color: #fff; }
 
-    .menu-chip.selected .check-box { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
-    .menu-chip.sweet-chip.selected .check-box { background: var(--sweet); border-color: var(--sweet); color: #ffffff; }
-
+    /* ===== ตัวอย่างภาพที่จะส่งเข้า LINE ===== */
     .preview-wrap { width: 100%; margin: 0 auto; }
-    .preview-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 4px 4px 6px 4px; }
-
+    .preview-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 4px 4px 6px; }
     #capture-card {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #cddad1;
-      border-top: 5px solid #14532d;
-      border-radius: 0;
-      padding: 0;
-      box-shadow: 0 4px 16px rgba(20, 38, 28, 0.08);
+      width: 100%; background: #fff; border: 1px solid #cddad1;
+      border-top: 5px solid #14532d; box-shadow: 0 4px 16px rgba(20, 38, 28, 0.08);
     }
-
     #capture-card.is-capturing { box-shadow: none !important; border-color: #d6e2d9; border-top: 5px solid #14532d; }
-    .capture-inner-frame { background: #ffffff; padding: 18px 16px 20px; }
-
-    .capture-header {
-      text-align: center;
-      padding: 0 0 12px;
-      margin-bottom: 14px;
-      border-bottom: 1.5px solid #d5e2d9;
-    }
-
-    .capture-title {
-      font-size: clamp(23px, 5.6vw, 27px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #0f4725;
-      margin: 0 0 4px 0;
-      line-height: 1.2;
-    }
-
+    #capture-card.is-capturing .cap-action-row,
+    #capture-card.is-capturing .cap-deposit-note { display: none !important; }
+    .capture-inner-frame { background: #fff; padding: 18px 16px 20px; }
+    .capture-header { text-align: center; padding: 0 0 12px; margin-bottom: 14px; border-bottom: 1.5px solid #d5e2d9; }
+    .capture-title { font-size: clamp(23px, 5.6vw, 27px); font-weight: 800; color: #0f4725; margin: 0 0 4px; line-height: 1.2; }
     .capture-date { font-size: 13.5px; font-weight: 600; color: #425549; margin: 0; }
-    .capture-body-wrap { padding: 0; }
     .capture-group { margin-bottom: 16px; }
     .capture-group:last-child { margin-bottom: 0; }
-
     .capture-group-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f4725;
-      background: #e2f1e7;
-      border-left: 4px solid #14532d;
-      padding: 6px 10px;
-      margin: 0 0 8px 0;
-      border-radius: 0 6px 6px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 15px; font-weight: 800; color: #0f4725; background: #e2f1e7;
+      border-left: 4px solid #14532d; padding: 6px 10px; margin: 0 0 8px; border-radius: 0 6px 6px 0;
     }
-
     .capture-group-title .cap-group-count { font-size: 12.5px; font-weight: 700; color: #14532d; }
     .capture-group-title.sweet { color: #9a3412; background: #ffe8d1; border-left-color: #c2410c; }
     .capture-group-title.sweet .cap-group-count { color: #9a3412; }
 
-    .capture-list {
-      list-style: none;
-      margin: 0;
-      padding: 0 2px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 16px;
-    }
-
+    .capture-list { list-style: none; margin: 0; padding: 0 2px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
     .capture-list li {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 4px;
-      padding: 6px 0;
-      border-bottom: 1px solid #e6eee8;
-      line-height: 1.3;
-      word-break: keep-all;
-      overflow-wrap: break-word;
+      display: flex; flex-direction: column; gap: 4px; padding: 7px 0;
+      border-bottom: 1px solid #e6eee8; line-height: 1.3;
     }
-
     .capture-group.sweet-group .capture-list li { border-bottom-color: #f6e2d0; }
+    .cap-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
     .cap-item-left { display: flex; align-items: flex-start; gap: 7px; min-width: 0; flex: 1; }
-
     .cap-num {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #14532d;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-      padding-bottom: 1px;
-      margin-top: 1px;
-      font-variant-numeric: tabular-nums;
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+      background: #14532d; color: #fff; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      line-height: 1; padding-bottom: 1px; margin-top: 1px;
     }
-
-    .capture-group.sweet-group .cap-num { background: #c2410c; color: #ffffff; }
+    .capture-group.sweet-group .cap-num { background: #c2410c; }
+    .cap-name-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
     .cap-name { font-size: clamp(13.5px, 3.4vw, 15px); font-weight: 600; color: #111b15; word-break: keep-all; overflow-wrap: break-word; padding-top: 2px; }
-
     .cap-price-badge {
-      display: inline-block;
-      margin-left: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #0f4725;
-      background: #d8efe0;
-      padding: 0 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-      vertical-align: middle;
+      display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 700;
+      color: #0f4725; background: #d8efe0; padding: 0 6px; border-radius: 999px; white-space: nowrap; vertical-align: middle;
     }
-
     .capture-group.sweet-group .cap-price-badge { color: #9a3412; background: #fed7aa; }
+    .cap-deposit-note { font-size: 11.5px; font-weight: 700; color: #0369a1; }
 
-    .btn-del-card-item {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 1px solid #fecaca;
-      background: #fee2e2;
-      color: #dc2626;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
-      touch-action: manipulation;
+    .cap-action-row { display: flex; flex-wrap: wrap; gap: 4px; padding-left: 29px; }
+    .cap-mini-btn {
+      font-family: inherit; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; border: 1px solid #cbd9cf;
+      background: #f5f9f6; color: #14532d; cursor: pointer; white-space: nowrap;
     }
-
-    #capture-card.is-capturing .btn-del-card-item { display: none !important; }
+    .cap-mini-btn.has-val { background: #14532d; border-color: #14532d; color: #fff; }
+    .cap-mini-btn.dep-btn { border-color: #bae6fd; background: #f0f9ff; color: #0369a1; }
+    .cap-mini-btn.dep-btn.has-val { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .cap-mini-btn.del-btn { border-color: #fecaca; background: #fef2f2; color: #dc2626; }
     .empty-msg { text-align: center; color: var(--text-secondary); font-size: 14px; padding: 18px 0; }
 
+    /* ===== แถบด้านล่าง ===== */
     .bottom-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 900;
-      background: rgba(243, 247, 244, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      padding: 9px clamp(8px, 2.4vw, 20px) calc(9px + env(safe-area-inset-bottom, 0px)) clamp(8px, 2.4vw, 20px);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+      background: rgba(243, 247, 244, 0.94); backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--border);
+      padding: 9px clamp(8px, 2.4vw, 20px) calc(9px + env(safe-area-inset-bottom, 0px));
     }
-
-    .bottom-inner { width: 100%; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 8px; }
-
+    .bottom-inner { width: 100%; max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 8px; }
     .action-btn {
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      padding: 12px 18px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text-primary);
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
+      font-family: inherit; font-size: 14.5px; font-weight: 700;
+      padding: 12px 18px; border-radius: var(--radius-md); border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text-primary); cursor: pointer; white-space: nowrap;
     }
-
     .action-btn.clear { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
-    .action-btn.save { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; font-size: 15.5px; }
+    .action-btn.save { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; font-size: 15.5px; }
+    .action-btn.save:disabled { opacity: 0.7; cursor: wait; }
 
-    .price-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 38, 28, 0.42);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1500;
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
+    /* ===== ป๊อปอัปมาตรฐาน (ราคา / +ฝาก / Pattern Lock / ตั้งค่า) ===== */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px); align-items: center; justify-content: center;
+      padding: 16px; overflow: hidden;
     }
-
-    .price-backdrop.show { display: flex; }
-
-    .price-modal {
-      background: var(--surface);
-      border-radius: 22px;
-      padding: 18px 14px 16px;
-      width: 100%;
-      max-width: 340px;
-      text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-    }
-
-    .price-modal-title { font-size: 16px; font-weight: 700; color: var(--text-primary); margin: 0 0 4px 0; }
-    .price-modal-sub { font-size: 12.5px; color: var(--text-secondary); margin: 0 0 14px 0; }
-    .price-circles { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
-
-    .price-circle-btn {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-dark);
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-family: inherit;
-      font-size: 19px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: manipulation;
-    }
-
-    .price-circle-btn:active, .price-circle-btn.active { background: var(--accent-dark); color: #ffffff; }
-    .price-actions { display: flex; gap: 8px; }
-
-    .price-cancel-btn, .price-remove-btn {
-      flex: 1;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 10px;
-      cursor: pointer;
+    .modal-backdrop.is-visible { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 420px; max-height: 88vh;
+      display: flex; flex-direction: column; background: #fff;
+      border-radius: 20px; padding: 18px 16px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
       border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-primary);
-      touch-action: manipulation;
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding-bottom: 11px; margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8e4; flex-shrink: 0;
+    }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--accent-dark); }
+    .btn-mini-pill {
+      background: var(--accent-soft); color: var(--accent-dark); border: none;
+      border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
     }
 
-    .price-remove-btn { border-color: #ffccc7; background: #fff1f0; color: #cf1322; }
+    /* Stepper / Preset ในป๊อปอัปราคาและ +ฝาก */
+    .stepper-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .stepper-label { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+    .stepper-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .step-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1.5px solid var(--accent-dark); background: var(--accent-soft);
+      color: var(--accent-dark); font-family: inherit; font-size: 20px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .step-val {
+      min-width: 58px; height: 38px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--accent-dark);
+      font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 8px;
+    }
+    .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .preset-btn {
+      font-family: inherit; font-size: 15.5px; font-weight: 800; padding: 11px 0;
+      border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface-alt);
+      color: var(--accent-dark); cursor: pointer;
+    }
+    .preset-btn.is-active { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+    .modal-actions-2 { display: grid; grid-template-columns: auto 1fr; gap: 8px; margin-top: 8px; }
+
+    /* Pattern Lock */
+    .pattern-login-box { max-width: 340px; }
+    .pattern-pad-area { position: relative; width: 264px; height: 264px; margin: 6px auto 4px; touch-action: none; }
+    .pattern-svg-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .pattern-bolt-line { fill: none; stroke: var(--accent-dark); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.72; }
+    .pattern-pad-area.is-error .pattern-bolt-line { stroke: #ef4444; }
+    .pattern-grid-3x3 { position: relative; z-index: 2; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; }
+    .pattern-node-btn {
+      width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--border);
+      background: var(--accent-soft); color: var(--accent-dark); font-family: inherit;
+      font-size: 20px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; pointer-events: none;
+    }
+    .pattern-node-btn.is-active { background: var(--accent-dark); border-color: #0f3d21; color: #fff; transform: scale(1.1); box-shadow: 0 0 0 6px rgba(20, 83, 45, 0.18); }
+    .pattern-pad-area.is-error .pattern-node-btn.is-active { background: #ef4444; border-color: #b91c1c; box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.2); }
+    .pattern-error-msg { display: none; margin-top: 8px; font-size: 13px; font-weight: 700; color: #dc2626; text-align: center; }
+
+    /* ตั้งค่ารายชื่อเมนู */
+    .settings-modal-card { max-width: 500px; }
+    .settings-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
+    .settings-tab-btn {
+      font-family: inherit; font-size: 14px; font-weight: 800; padding: 9px 8px;
+      border-radius: 11px; border: 1.5px solid var(--border); background: #f8faf9;
+      color: var(--text-secondary); cursor: pointer;
+    }
+    .settings-tab-btn.is-active.savory { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+    .settings-tab-btn.is-active.sweet { background: var(--sweet); border-color: var(--sweet); color: #fff; }
+
+    .settings-search-row { display: flex; gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
+    .settings-input {
+      flex: 1; min-width: 0; font-family: inherit; font-size: 14.5px; padding: 9px 11px;
+      border-radius: 10px; border: 1.5px solid var(--border); background: #fff;
+      color: var(--text-primary); user-select: text !important; -webkit-user-select: text !important;
+    }
+    .settings-input:focus { outline: none; border-color: var(--accent-dark); }
+    .settings-add-btn {
+      font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 0 14px;
+      border-radius: 10px; border: none; background: var(--accent-dark); color: #fff; cursor: pointer; white-space: nowrap;
+    }
+    .settings-list-wrap {
+      overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; min-height: 180px;
+      max-height: 46vh; display: flex; flex-direction: column; gap: 6px; padding-right: 2px;
+    }
+    .settings-menu-row {
+      display: flex; align-items: center; gap: 6px; background: #f8faf9;
+      border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px;
+    }
+    .settings-name-input {
+      flex: 1; min-width: 0; font-family: inherit; font-size: 14px; font-weight: 600;
+      padding: 6px 8px; border-radius: 8px; border: 1px solid transparent; background: #fff;
+      color: var(--text-primary); user-select: text !important; -webkit-user-select: text !important;
+    }
+    .settings-name-input:focus { outline: none; border-color: var(--accent-dark); }
+    .settings-cat-toggle {
+      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 8px;
+      border-radius: 8px; border: 1px solid var(--border); background: #eef4f0;
+      color: var(--accent-dark); cursor: pointer; white-space: nowrap;
+    }
+    .settings-cat-toggle.is-sweet { background: #fff7ed; border-color: #fdba74; color: var(--sweet); }
+    .settings-del-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid #fecaca;
+      background: #fef2f2; color: #dc2626; font-size: 16px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-save-settings {
+      width: 100%; margin-top: 10px; font-family: inherit; font-size: 15.5px; font-weight: 800;
+      padding: 13px 16px; border-radius: var(--radius-md); border: none;
+      background: var(--accent-dark); color: #fff; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-save-settings:disabled { background: #cbd5d0; color: #4b5d52; cursor: default; }
 
     .toast {
-      position: fixed;
-      top: calc(14px + env(safe-area-inset-top, 0px));
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      background: rgba(20, 38, 28, 0.92);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.18s ease;
-      z-index: 2000;
-      white-space: nowrap;
+      position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%;
+      transform: translateX(-50%) translateY(-16px); background: rgba(20, 38, 28, 0.94);
+      color: #fff; font-size: 13px; font-weight: 600; padding: 8px 16px;
+      border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.18s ease;
+      z-index: 10002; white-space: nowrap;
     }
-
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 359px) {
@@ -830,15 +503,12 @@
       .capture-list { gap: 0 8px; }
       .cap-name { font-size: 13px; }
     }
-
     @media (min-width: 640px) {
       .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .menu-chip { padding: 11px 10px; font-size: 14.5px; }
       .preview-wrap { max-width: 640px; }
       .capture-inner-frame { padding: 22px 22px 24px; }
       .capture-list { gap: 0 20px; }
     }
-
     @media (min-width: 960px) {
       .menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     }
@@ -872,7 +542,7 @@
   <div class="card">
     <div class="shop-header">
       <input type="file" id="ref-file-input" accept="image/*" multiple style="display:none" />
-      <button type="button" class="btn-header-left" id="ref-upload-btn" title="แนบรูปใบรายการเพื่อดูเทียบ">
+      <button type="button" class="btn-header-icon" id="ref-upload-btn" title="แนบรูปใบรายการเพื่อดูเทียบ">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
           <circle cx="8.5" cy="8.5" r="1.5"></circle>
@@ -880,17 +550,26 @@
         </svg>
       </button>
 
-      <button type="button" class="btn-header-right" id="sound-toggle-btn" title="เปิด/ปิดเสียง">
-        <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-        <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
+      <div class="header-right-group">
+        <button type="button" class="btn-header-icon" id="sound-toggle-btn" title="เปิด/ปิดเสียง">
+          <svg class="icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg class="icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-header-icon" id="btn-open-settings" title="ตั้งค่า" aria-label="ตั้งค่า">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div class="add-box">
@@ -972,44 +651,129 @@
     </div>
   </div>
 
-  <div class="price-backdrop" id="price-backdrop">
-    <div class="price-modal">
-      <div class="price-modal-title" id="price-modal-title">เลือกราคา</div>
-      <div class="price-modal-sub">กดตัวเลขเพื่อใส่ราคาต่อท้ายชื่อเมนู</div>
-      <div class="price-circles">
-        <button type="button" class="price-circle-btn" data-price="20">20</button>
-        <button type="button" class="price-circle-btn" data-price="30">30</button>
-        <button type="button" class="price-circle-btn" data-price="40">40</button>
-        <button type="button" class="price-circle-btn" data-price="50">50</button>
+  <!-- ป๊อปอัปกำหนดราคา -->
+  <div class="modal-backdrop" id="price-modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="price-modal-title">กำหนดราคา</h3>
+        <button type="button" class="btn-mini-pill" id="btn-close-price">ปิด</button>
       </div>
-      <div class="price-actions">
-        <button type="button" class="price-remove-btn" id="price-remove-btn">เอาออก</button>
-        <button type="button" class="price-cancel-btn" id="price-cancel-btn">ยกเลิก</button>
+      <div class="stepper-row">
+        <div class="stepper-label">ราคา</div>
+        <div class="stepper-ctrl">
+          <button type="button" class="step-btn" id="price-minus-btn">−</button>
+          <div class="step-val" id="price-val-display">0</div>
+          <button type="button" class="step-btn" id="price-plus-btn">+</button>
+          <span style="font-size:13px;font-weight:700;color:#52665a;">฿</span>
+        </div>
+      </div>
+      <div class="preset-grid" id="price-preset-grid">
+        <button type="button" class="preset-btn" data-price="20">20</button>
+        <button type="button" class="preset-btn" data-price="30">30</button>
+        <button type="button" class="preset-btn" data-price="40">40</button>
+        <button type="button" class="preset-btn" data-price="50">50</button>
+      </div>
+      <div class="modal-actions-2">
+        <button type="button" class="action-btn clear" id="btn-price-remove">เอาราคาออก</button>
+        <button type="button" class="action-btn save" id="btn-price-confirm">ตกลง</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
-  <script>
-    function isInsideRefCarousel(target) {
-      return Boolean(target && target.closest && target.closest("#ref-carousel"));
-    }
-    document.addEventListener("gesturestart", function(e) {
-      if (!isInsideRefCarousel(e.target)) e.preventDefault();
-    }, { passive: false });
-    document.addEventListener("gesturechange", function(e) {
-      if (!isInsideRefCarousel(e.target)) e.preventDefault();
-    }, { passive: false });
-    document.addEventListener("gestureend", function(e) {
-      if (!isInsideRefCarousel(e.target)) e.preventDefault();
-    }, { passive: false });
-    document.addEventListener("touchmove", function(e) {
-      if (e.touches && e.touches.length > 1 && !isInsideRefCarousel(e.target)) {
-        e.preventDefault();
-      }
-    }, { passive: false });
+  <!-- ป๊อปอัป + ฝาก -->
+  <div class="modal-backdrop" id="deposit-modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="deposit-modal-title">+ ฝาก</h3>
+        <button type="button" class="btn-mini-pill" id="btn-close-deposit">ปิด</button>
+      </div>
+      <div class="stepper-row">
+        <div class="stepper-label">จำนวนฝาก</div>
+        <div class="stepper-ctrl">
+          <button type="button" class="step-btn" id="dep-minus-btn">−</button>
+          <div class="step-val" id="dep-val-display">0</div>
+          <button type="button" class="step-btn" id="dep-plus-btn">+</button>
+          <span style="font-size:13px;font-weight:700;color:#52665a;">ถุง</span>
+        </div>
+      </div>
+      <div class="preset-grid" id="dep-preset-grid">
+        <button type="button" class="preset-btn" data-dep="1">1</button>
+        <button type="button" class="preset-btn" data-dep="2">2</button>
+        <button type="button" class="preset-btn" data-dep="3">3</button>
+        <button type="button" class="preset-btn" data-dep="5">5</button>
+      </div>
+      <div class="modal-actions-2">
+        <button type="button" class="action-btn clear" id="btn-dep-clear">ล้างฝาก</button>
+        <button type="button" class="action-btn save" id="btn-dep-confirm">ตกลง</button>
+      </div>
+    </div>
+  </div>
 
-    // ===== ข้อมูลเมนูจดแกง =====
+  <!-- ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า -->
+  <div class="modal-backdrop" id="patternLoginModal">
+    <div class="modal-card pattern-login-box">
+      <div class="modal-header">
+        <h3 class="modal-title">ปลดล็อกตั้งค่า</h3>
+        <button type="button" class="btn-mini-pill" id="btn-close-pattern">ปิด</button>
+      </div>
+      <div id="patternPadArea" class="pattern-pad-area">
+        <svg class="pattern-svg-overlay" viewBox="0 0 312 312" aria-hidden="true">
+          <polyline id="patternBoltPolyline" class="pattern-bolt-line" points=""></polyline>
+        </svg>
+        <div class="pattern-grid-3x3" id="patternGrid">
+          <button type="button" class="pattern-node-btn" data-num="1" tabindex="-1">1</button>
+          <button type="button" class="pattern-node-btn" data-num="2" tabindex="-1">2</button>
+          <button type="button" class="pattern-node-btn" data-num="3" tabindex="-1">3</button>
+          <button type="button" class="pattern-node-btn" data-num="4" tabindex="-1">4</button>
+          <button type="button" class="pattern-node-btn" data-num="5" tabindex="-1">5</button>
+          <button type="button" class="pattern-node-btn" data-num="6" tabindex="-1">6</button>
+          <button type="button" class="pattern-node-btn" data-num="7" tabindex="-1">7</button>
+          <button type="button" class="pattern-node-btn" data-num="8" tabindex="-1">8</button>
+          <button type="button" class="pattern-node-btn" data-num="9" tabindex="-1">9</button>
+        </div>
+      </div>
+      <div id="passErrorMsg" class="pattern-error-msg">รหัสไม่ถูกต้อง ลองลากใหม่อีกครั้ง</div>
+    </div>
+  </div>
+
+  <!-- ป๊อปอัปตั้งค่า (แก้ไขรายชื่อแกง / ขนมหวาน + ซิงก์ Google Sheet) -->
+  <div class="modal-backdrop" id="currySettingsModal">
+    <div class="modal-card settings-modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">จัดการรายชื่อแกง / ขนม</h3>
+        <button type="button" class="btn-mini-pill" id="btn-close-settings">ปิด</button>
+      </div>
+
+      <div class="settings-tabs">
+        <button type="button" class="settings-tab-btn savory is-active" id="tab-savory">แกง / ต้ม / ผัด</button>
+        <button type="button" class="settings-tab-btn sweet" id="tab-sweet">ขนมหวาน</button>
+      </div>
+
+      <div class="settings-search-row">
+        <input type="text" class="settings-input" id="settings-new-input" placeholder="พิมพ์ชื่อใหม่..." autocomplete="off" />
+        <button type="button" class="settings-add-btn" id="btn-settings-add">+ เพิ่ม</button>
+      </div>
+
+      <div class="settings-search-row">
+        <input type="text" class="settings-input" id="settings-search-input" placeholder="ค้นหาชื่อเมนู..." autocomplete="off" />
+      </div>
+
+      <div class="settings-list-wrap" id="settings-list-wrap"></div>
+
+      <button type="button" class="btn-save-settings" id="btn-save-settings" disabled>บันทึกแล้ว</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== Google Sheet Web App URL =====
+    var CURRY_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDBPTXdV8WXpzSdvMfqHAD6ndRHaikL8bi8jZ4vymJGa3ugOAlqAG75hRM5H4q631b/exec";
+
+    var MENUS_CACHE_KEY = "yt_curry_menus_v2";
+    var SETTINGS_KEY = "yt_curry_settings_v2";
+    var HISTORY_STORAGE_KEY = "yt_daily_history";
+
     var defaultSavoryItems = [
       "กะเพราไก่", "กะเพราหมูกรอบ", "กะเพราหมูกับตับ", "กะเพราหมูสับหมูกรอบ", "กระเพาะปลา",
       "แกงไก่หน่อไม้สด", "แกงขี้เหล็กหมูย่าง", "แกงเขียวหวานไก่", "แกงเขียวหวานปลากราย", "แกงคั่วแฟงปลาโอ", "แกงคั่วมะระกอ",
@@ -1018,24 +782,24 @@
       "แกงส้มผักรวมปลาทอด", "แกงส้มมะละกอใส่กุ้ง", "แกงส้มสับปะรดหอย", "แกงหมูฟักทอง", "แกงหมูหน่อไม้ดอง", "แกงหมูหน่อไม้สับ",
       "แกงหมูใส่มัน", "แกงหอยขมหน่อไม้สับ", "แกงใบยอปลาดุก", "ข้าวสวย", "คั่วกลิ้งหมูสับ",
       "ต้มกะทิวุ้นเส้น", "ต้มข่าไก่", "ต้มข่าไก่เห็ดฟาง", "ต้มข่าหมูไข่", "ต้มจืดซี่โครงเยื่อไผ่", "ต้มจืดเต้าหู้สาหร่ายหมูสับ",
-      "ต้มจืดผักกาดดองซี่โครงหมู", "ต้มจืดแฟงโบราณ", "ต้มจืดมะระซี่โครงหมู", "ต้มจืดมะระยัดไส้", "ต้มจืดหน่อไม้กระดูกหมู", "ต้มจืดไข่เต้าหู้โครงหมู",
-      "ต้มแซ่บกระดูกหมู", "ต้มแซ่บเล้ง", "ต้มปลาร้า", "ต้มปลาร้าหน่อไม้", "ต้มพะโล้หมูไข่", "ต้มยำกุ้งเห็ด",
-      "ต้มยำขาหมู", "ต้มยำไก่", "ต้มยำซี่โครงหมู", "ต้มยำปลากระพง", "ต้มยำรวมมิตร", "ตุ๋นฟักน่องไก่",
+      "ต้มจืดผักกาดดองซี่โครงหมู", "ต้มจืดแฟงโบราณ", "ต้มจืดมะระยัดไส้", "ต้มจืดหน่อไม้กระดูกหมู", "ต้มจืดไข่เต้าหู้โครงหมู", "ต้มแซ่บกระดูกหมู",
+      "ต้มแซ่บเล้ง", "ต้มปลาร้า", "ต้มปลาร้าหน่อไม้", "ต้มพะโล้หมูไข่", "ต้มยำกุ้งเห็ด",
+      "ต้มยำขาหมู", "ต้มยำไก่", "ต้มยำปลากระพง", "ต้มยำรวมมิตร", "ตุ๋นฟักน่องไก่",
       "เต้าเจี้ยวหลน", "ทอดมันปลากราย", "น่องไก่ทอดคั่วเกลือ", "น้ำพริกกะปิปลาทู", "น้ำพริกเผา",
-      "ปลาดุกฟู", "ปลานิลทอดน้ำจิ้ม", "ปลานิลหั่นชิ้นทอดสามรส", "ปลาร้าทรงเครื่อง", "ปลาร้าหลนหมูสับ", "ปลาสวายผัดกะเพรา",
+      "ปลาดุกฟู", "ปลานิลทอดน้ำจิ้ม", "ปลาร้าทรงเครื่อง", "ปลาร้าหลนหมูสับ", "ปลาสวายผัดกะเพรา",
       "ปลาสลิด", "ปลาเค็มทอด", "ปูหลน", "ผัดกะเพราหมูสับหมูกรอบ", "ผัดกระหล่ำปลีหมูกุ้ง",
-      "ผัดกุ้งอบวุ้นเส้น", "ผัดขิงไก่", "ผัดขิงหมู", "ผัดฉ่าปลากราย", "ผัดบวบใส่ไข่", "ผัดเปรี้ยวหวาน",
+      "ผัดกุ้งอบวุ้นเส้น", "ผัดขิงไก่", "ผัดฉ่าปลากราย", "ผัดบวบใส่ไข่", "ผัดเปรี้ยวหวาน",
       "ผัดผักรวมหมูกุ้ง", "ผัดผักรวมใส่หมู", "ผัดเผ็ดไก่หน่อไม้", "ผัดเผ็ดซี่โครงหมู", "ผัดเผ็ดหมูป่า",
-      "ผัดพริกปลาแขยง", "ผัดพริกผักบุ้งกุ้งฝอย", "ผัดพริกหมูถั่ว", "ผัดฟักทองใส่ไข่", "ผัดวุ้นเส้นใส่ไข่", "ผัดหมี่แฉะ", "ผัดหมี่หมู",
+      "ผัดพริกปลาแขยง", "ผัดพริกผักบุ้งกุ้งฝอย", "ผัดพริกหมูถั่ว", "ผัดฟักทองใส่ไข่", "ผัดหมี่แฉะ", "ผัดหมี่หมู",
       "พริกเผาหมูสับ", "พะแนงไก่", "พะแนงเนื้อ", "พะแนงหมู", "พะโล้ขาหมูผักกาดดอง",
       "พะโล้ขาหมูไข่", "มัสมั่นน่องไก่", "มัสมั่นหมู", "ยำวุ้นเส้นโบราณ", "ยำหมูพริกเผา",
-      "ยำหมูย่าง", "หมูกระเทียม", "หมูกระเทียมปั้นก้อน", "หมูแดดเดียว", "หมูปนตับผัดพริกอ่อน", "หมูสามชั้นคั่วเกลือ"
+      "ยำหมูย่าง", "หมูกระเทียม", "หมูแดดเดียว", "หมูปนตับผัดพริกอ่อน", "หมูสามชั้นคั่วเกลือ"
     ];
 
     var defaultSweetItems = [
       "กล้วยบวชชี", "ขนมขวดเผือก", "ขนมตาล", "ขนมถ้วย", "ขนมต้ม", "ขนมปลากริม",
-      "ขนมฟักทอง", "ขนมมัน", "ข้าวต้มจิ้ม", "ข้าวต้มมัด", "ข้าวเหนียวถั่วดำ", "ข้าวเหนียวเปียกข้าวโพด", "ข้าวเหนียวเปียกลำไย",
-      "ข้าวเหนียวหน้ากุ้ง", "ข้าวเหนียวหน้าปลา", "ข้าวเหนียวหมูปิ้ง", "ครองแครง", "ครองแครงมะพร้าวอ่อน", "ไข่หงส์", "เค้กกล้วยหอม", "เค้กส้ม",
+      "ขนมฟักทอง", "ขนมมัน", "ข้าวต้มมัด", "ข้าวเหนียวถั่วดำ", "ข้าวเหนียวเปียกข้าวโพด", "ข้าวเหนียวเปียกลำไย",
+      "ข้าวเหนียวหน้ากุ้ง", "ข้าวเหนียวหน้าปลา", "ข้าวเหนียวหมูปิ้ง", "ครองแครง", "ไข่หงส์", "เค้กกล้วยหอม", "เค้กส้ม",
       "โดนัทน้ำตาล", "ตะโก้", "เต้าส่วน", "ถั่วแปป", "ทองม้วน", "น้ำมะพร้าว",
       "บวชเผือก", "บวชฟักทอง", "บัวลอย", "บัวลอยแก้ว", "บัวลอยไข่หวาน",
       "บัวลอยมะพร้าวอ่อน", "เปียกปูน", "มันต้มน้ำขิง", "มันสำปะหลังเชื่อม", "โรตีกรอบ",
@@ -1043,1185 +807,161 @@
       "สาคูไส้หมู"
     ];
 
-    var THAI_MENU_CHUNKS = {
-      "กะเพราไก่": ["กะเพรา", "ไก่"],
-      "กะเพราหมูกรอบ": ["กะเพรา", "หมูกรอบ"],
-      "กะเพราหมูกับตับ": ["กะเพราหมู", "กับตับ"],
-      "กะเพราหมูสับหมูกรอบ": ["กะเพราหมูสับ", "หมูกรอบ"],
-      "กระเพาะปลา": ["กระเพาะปลา"],
-      "แกงไก่หน่อไม้สด": ["แกงไก่", "หน่อไม้สด"],
-      "แกงขี้เหล็กหมูย่าง": ["แกงขี้เหล็ก", "หมูย่าง"],
-      "แกงเขียวหวานไก่": ["แกงเขียวหวาน", "ไก่"],
-      "แกงเขียวหวานปลากราย": ["แกงเขียวหวาน", "ปลากราย"],
-      "แกงคั่วแฟงปลาโอ": ["แกงคั่วแฟง", "ปลาโอ"],
-      "แกงคั่วมะระกอ": ["แกงคั่ว", "มะระกอ"],
-      "แกงบอน": ["แกงบอน"],
-      "แกงปลาสร้อยส้มมะระ": ["แกงปลาสร้อย", "ส้มมะระ"],
-      "แกงปลาสวายสายบัว": ["แกงปลาสวาย", "สายบัว"],
-      "แกงปลากรายมะเขือพวง": ["แกงปลากราย", "มะเขือพวง"],
-      "แกงปลากรายมะระ": ["แกงปลากราย", "มะระ"],
-      "แกงปลากรายหน่อไม้สับ": ["แกงปลากราย", "หน่อไม้สับ"],
-      "แกงผักบุ้งเทโพ": ["แกงผักบุ้ง", "เทโพ"],
-      "แกงผักบุ้งหมูเทโพ": ["แกงผักบุ้ง", "หมูเทโพ"],
-      "แกงมะพร้าวอ่อน": ["แกง", "มะพร้าวอ่อน"],
-      "แกงเลียงผักรวม": ["แกงเลียง", "ผักรวม"],
-      "แกงส้มผักรวมกุ้ง": ["แกงส้ม", "ผักรวมกุ้ง"],
-      "แกงส้มผักรวมปลาทอด": ["แกงส้มผักรวม", "ปลาทอด"],
-      "แกงส้มมะละกอใส่กุ้ง": ["แกงส้มมะละกอ", "ใส่กุ้ง"],
-      "แกงส้มสับปะรดหอย": ["แกงส้ม", "สับปะรดหอย"],
-      "แกงหมูฟักทอง": ["แกงหมู", "ฟักทอง"],
-      "แกงหมูหน่อไม้ดอง": ["แกงหมู", "หน่อไม้ดอง"],
-      "แกงหมูหน่อไม้สับ": ["แกงหมู", "หน่อไม้สับ"],
-      "แกงหมูใส่มัน": ["แกงหมู", "ใส่มัน"],
-      "แกงหอยขมหน่อไม้สับ": ["แกงหอยขม", "หน่อไม้สับ"],
-      "แกงใบยอปลาดุก": ["แกงใบยอ", "ปลาดุก"],
-      "ข้าวสวย": ["ข้าวสวย"],
-      "คั่วกลิ้งหมูสับ": ["คั่วกลิ้ง", "หมูสับ"],
-      "ต้มกะทิวุ้นเส้น": ["ต้มกะทิ", "วุ้นเส้น"],
-      "ต้มข่าไก่": ["ต้มข่าไก่"],
-      "ต้มข่าไก่เห็ดฟาง": ["ต้มข่าไก่", "เห็ดฟาง"],
-      "ต้มข่าหมูไข่": ["ต้มข่า", "หมูไข่"],
-      "ต้มจืดซี่โครงเยื่อไผ่": ["ต้มจืด", "ซี่โครง", "เยื่อไผ่"],
-      "ต้มจืดเต้าหู้สาหร่ายหมูสับ": ["ต้มจืด", "เต้าหู้สาหร่าย", "หมูสับ"],
-      "ต้มจืดผักกาดดองซี่โครงหมู": ["ต้มจืด", "ผักกาดดอง", "ซี่โครงหมู"],
-      "ต้มจืดแฟงโบราณ": ["ต้มจืดแฟง", "โบราณ"],
-      "ต้มจืดมะระซี่โครงหมู": ["ต้มจืดมะระ", "ซี่โครงหมู"],
-      "ต้มจืดมะระยัดไส้": ["ต้มจืด", "มะระยัดไส้"],
-      "ต้มจืดหน่อไม้กระดูกหมู": ["ต้มจืดหน่อไม้", "กระดูกหมู"],
-      "ต้มจืดไข่เต้าหู้โครงหมู": ["ต้มจืด", "ไข่เต้าหู้", "โครงหมู"],
-      "ต้มแซ่บกระดูกหมู": ["ต้มแซ่บ", "กระดูกหมู"],
-      "ต้มแซ่บเล้ง": ["ต้มแซ่บ", "เล้ง"],
-      "ต้มปลาร้า": ["ต้มปลาร้า"],
-      "ต้มปลาร้าหน่อไม้": ["ต้มปลาร้า", "หน่อไม้"],
-      "ต้มพะโล้หมูไข่": ["ต้มพะโล้", "หมูไข่"],
-      "ต้มยำกุ้งเห็ด": ["ต้มยำ", "กุ้งเห็ด"],
-      "ต้มยำขาหมู": ["ต้มยำ", "ขาหมู"],
-      "ต้มยำไก่": ["ต้มยำ", "ไก่"],
-      "ต้มยำซี่โครงหมู": ["ต้มยำ", "ซี่โครงหมู"],
-      "ต้มยำปลากระพง": ["ต้มยำ", "ปลากระพง"],
-      "ต้มยำรวมมิตร": ["ต้มยำ", "รวมมิตร"],
-      "ตุ๋นฟักน่องไก่": ["ตุ๋นฟัก", "น่องไก่"],
-      "เต้าเจี้ยวหลน": ["เต้าเจี้ยวหลน"],
-      "ทอดมันปลากราย": ["ทอดมัน", "ปลากราย"],
-      "น่องไก่ทอดคั่วเกลือ": ["น่องไก่ทอด", "คั่วเกลือ"],
-      "น้ำพริกกะปิปลาทู": ["น้ำพริกกะปิ", "ปลาทู"],
-      "น้ำพริกเผา": ["น้ำพริกเผา"],
-      "ปลาดุกฟู": ["ปลาดุกฟู"],
-      "ปลานิลทอดน้ำจิ้ม": ["ปลานิลทอด", "น้ำจิ้ม"],
-      "ปลานิลหั่นชิ้นทอดสามรส": ["ปลานิลหั่นชิ้น", "ทอดสามรส"],
-      "ปลาร้าทรงเครื่อง": ["ปลาร้า", "ทรงเครื่อง"],
-      "ปลาร้าหลนหมูสับ": ["ปลาร้าหลน", "หมูสับ"],
-      "ปลาสวายผัดกะเพรา": ["ปลาสวาย", "ผัดกะเพรา"],
-      "ปลาสลิด": ["ปลาสลิด"],
-      "ปลาเค็มทอด": ["ปลาเค็มทอด"],
-      "ปูหลน": ["ปูหลน"],
-      "ผัดกะเพราหมูสับหมูกรอบ": ["ผัดกะเพรา", "หมูสับ", "หมูกรอบ"],
-      "ผัดกระหล่ำปลีหมูกุ้ง": ["ผัดกระหล่ำปลี", "หมูกุ้ง"],
-      "ผัดกุ้งอบวุ้นเส้น": ["ผัดกุ้ง", "อบวุ้นเส้น"],
-      "ผัดขิงไก่": ["ผัดขิง", "ไก่"],
-      "ผัดขิงหมู": ["ผัดขิง", "หมู"],
-      "ผัดฉ่าปลากราย": ["ผัดฉ่า", "ปลากราย"],
-      "ผัดบวบใส่ไข่": ["ผัดบวบ", "ใส่ไข่"],
-      "ผัดเปรี้ยวหวาน": ["ผัดเปรี้ยวหวาน"],
-      "ผัดผักรวมหมูกุ้ง": ["ผัดผักรวม", "หมูกุ้ง"],
-      "ผัดผักรวมใส่หมู": ["ผัดผักรวม", "ใส่หมู"],
-      "ผัดเผ็ดไก่หน่อไม้": ["ผัดเผ็ดไก่", "หน่อไม้"],
-      "ผัดเผ็ดซี่โครงหมู": ["ผัดเผ็ด", "ซี่โครงหมู"],
-      "ผัดเผ็ดหมูป่า": ["ผัดเผ็ด", "หมูป่า"],
-      "ผัดพริกปลาแขยง": ["ผัดพริก", "ปลาแขยง"],
-      "ผัดพริกผักบุ้งกุ้งฝอย": ["ผัดพริกผักบุ้ง", "กุ้งฝอย"],
-      "ผัดพริกหมูถั่ว": ["ผัดพริก", "หมูถั่ว"],
-      "ผัดฟักทองใส่ไข่": ["ผัดฟักทอง", "ใส่ไข่"],
-      "ผัดวุ้นเส้นใส่ไข่": ["ผัดวุ้นเส้น", "ใส่ไข่"],
-      "ผัดหมี่แฉะ": ["ผัดหมี่แฉะ"],
-      "ผัดหมี่หมู": ["ผัดหมี่", "หมู"],
-      "พริกเผาหมูสับ": ["พริกเผา", "หมูสับ"],
-      "พะแนงไก่": ["พะแนง", "ไก่"],
-      "พะแนงเนื้อ": ["พะแนง", "เนื้อ"],
-      "พะแนงหมู": ["พะแนง", "หมู"],
-      "พะโล้ขาหมูผักกาดดอง": ["พะโล้ขาหมู", "ผักกาดดอง"],
-      "พะโล้ขาหมูไข่": ["พะโล้ขาหมู", "ไข่"],
-      "มัสมั่นน่องไก่": ["มัสมั่น", "น่องไก่"],
-      "มัสมั่นหมู": ["มัสมั่น", "หมู"],
-      "ยำวุ้นเส้นโบราณ": ["ยำวุ้นเส้น", "โบราณ"],
-      "ยำหมูพริกเผา": ["ยำหมู", "พริกเผา"],
-      "ยำหมูย่าง": ["ยำ", "หมูย่าง"],
-      "หมูกระเทียม": ["หมู", "กระเทียม"],
-      "หมูกระเทียมปั้นก้อน": ["หมูกระเทียม", "ปั้นก้อน"],
-      "หมูแดดเดียว": ["หมูแดดเดียว"],
-      "หมูปนตับผัดพริกอ่อน": ["หมูปนตับ", "ผัดพริกอ่อน"],
-      "หมูสามชั้นคั่วเกลือ": ["หมูสามชั้น", "คั่วเกลือ"],
-      "กล้วยบวชชี": ["กล้วยบวชชี"],
-      "ขนมขวดเผือก": ["ขนมขวด", "เผือก"],
-      "ขนมตาล": ["ขนมตาล"],
-      "ขนมถ้วย": ["ขนมถ้วย"],
-      "ขนมต้ม": ["ขนมต้ม"],
-      "ขนมปลากริม": ["ขนมปลากริม"],
-      "ขนมฟักทอง": ["ขนมฟักทอง"],
-      "ขนมมัน": ["ขนมมัน"],
-      "ข้าวต้มจิ้ม": ["ข้าวต้มจิ้ม"],
-      "ข้าวต้มมัด": ["ข้าวต้มมัด"],
-      "ข้าวเหนียวถั่วดำ": ["ข้าวเหนียว", "ถั่วดำ"],
-      "ข้าวเหนียวเปียกข้าวโพด": ["ข้าวเหนียวเปียก", "ข้าวโพด"],
-      "ข้าวเหนียวเปียกลำไย": ["ข้าวเหนียวเปียก", "ลำไย"],
-      "ข้าวเหนียวหน้ากุ้ง": ["ข้าวเหนียว", "หน้ากุ้ง"],
-      "ข้าวเหนียวหน้าปลา": ["ข้าวเหนียว", "หน้าปลา"],
-      "ข้าวเหนียวหมูปิ้ง": ["ข้าวเหนียว", "หมูปิ้ง"],
-      "ครองแครง": ["ครองแครง"],
-      "ครองแครงมะพร้าวอ่อน": ["ครองแครง", "มะพร้าวอ่อน"],
-      "ไข่หงส์": ["ไข่หงส์"],
-      "เค้กกล้วยหอม": ["เค้ก", "กล้วยหอม"],
-      "เค้กส้ม": ["เค้กส้ม"],
-      "โดนัทน้ำตาล": ["โดนัท", "น้ำตาล"],
-      "ตะโก้": ["ตะโก้"],
-      "เต้าส่วน": ["เต้าส่วน"],
-      "ถั่วแปป": ["ถั่วแปป"],
-      "ทองม้วน": ["ทองม้วน"],
-      "น้ำมะพร้าว": ["น้ำมะพร้าว"],
-      "บวชเผือก": ["บวชเผือก"],
-      "บวชฟักทอง": ["บวชฟักทอง"],
-      "บัวลอย": ["บัวลอย"],
-      "บัวลอยแก้ว": ["บัวลอยแก้ว"],
-      "บัวลอยไข่หวาน": ["บัวลอย", "ไข่หวาน"],
-      "บัวลอยมะพร้าวอ่อน": ["บัวลอย", "มะพร้าวอ่อน"],
-      "เปียกปูน": ["เปียกปูน"],
-      "มันต้มน้ำขิง": ["มันต้ม", "น้ำขิง"],
-      "มันสำปะหลังเชื่อม": ["มันสำปะหลัง", "เชื่อม"],
-      "โรตีกรอบ": ["โรตีกรอบ"],
-      "ลอดช่องแตงไทยน้ำกะทิ": ["ลอดช่องแตงไทย", "น้ำกะทิ"],
-      "ลอดช่องเผือกกะทิ": ["ลอดช่องเผือก", "กะทิ"],
-      "ลอดช่องสิงคโปร์": ["ลอดช่อง", "สิงคโปร์"],
-      "วุ้นกะทิมะพร้าวอ่อน": ["วุ้นกะทิ", "มะพร้าวอ่อน"],
-      "วุ้นกะทิสลิ่ม": ["วุ้นกะทิ", "สลิ่ม"],
-      "สาคูไส้หมู": ["สาคูไส้หมู"]
-    };
-
-    var thaiSegmenter = (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function")
-      ? new Intl.Segmenter("th", { granularity: "word" })
-      : null;
-
-    function getThaiChunks(name) {
-      if (THAI_MENU_CHUNKS[name]) return THAI_MENU_CHUNKS[name];
-      if (name.indexOf(" ") !== -1) {
-        return name.split(/(\s+)/).filter(function(p) { return p.length > 0; });
-      }
-      if (!thaiSegmenter) return [name];
-
-      var raw = [];
-      var iter = thaiSegmenter.segment(name);
-      for (var seg of iter) {
-        if (seg.segment) raw.push(seg.segment);
-      }
-      if (raw.length <= 1) return [name];
-
-      var merged = [];
-      for (var i = 0; i < raw.length; i++) {
-        var part = raw[i];
-        if (merged.length === 0) {
-          merged.push(part);
-        } else if (part.length <= 3 && (merged[merged.length - 1].length + part.length) <= 10) {
-          merged[merged.length - 1] += part;
-        } else if (merged[merged.length - 1].length <= 3 && (merged[merged.length - 1].length + part.length) <= 10) {
-          merged[merged.length - 1] += part;
-        } else {
-          merged.push(part);
-        }
-      }
-      return merged;
-    }
-
-    function appendThaiChunkedText(container, name) {
-      var chunks = getThaiChunks(name);
-      chunks.forEach(function(chunk) {
-        if (/^\s+$/.test(chunk)) {
-          container.appendChild(document.createTextNode(" "));
-        } else {
-          var span = document.createElement("span");
-          span.className = "th-chunk";
-          span.textContent = chunk;
-          container.appendChild(span);
-        }
-      });
-    }
-
-    var CUSTOM_SAVORY_KEY = "yt_custom_savory_v1";
-    var CUSTOM_SWEET_KEY = "yt_custom_sweet_v1";
-    var HISTORY_STORAGE_KEY = "yt_daily_history";
-
-    function isInvalidPriceOnlyMenu(str) {
-      var s = String(str || "").trim();
-      return /^\d+(\s*(บาท|\.-|฿))?$/.test(s) || /^(บาท|กล่องละ|ถุงละ|ชุดละ|ชิ้นละ)$/.test(s);
-    }
-
-    function getLocalDateKey() {
-      var d = new Date();
-      var y = d.getFullYear();
-      var m = String(d.getMonth() + 1).padStart(2, "0");
-      var day = String(d.getDate()).padStart(2, "0");
-      return y + "-" + m + "-" + day;
-    }
-
-    function saveCustomLists() {
-      try {
-        localStorage.setItem(CUSTOM_SAVORY_KEY, JSON.stringify(Array.from(customSavorySet)));
-        localStorage.setItem(CUSTOM_SWEET_KEY, JSON.stringify(Array.from(customSweetSet)));
-      } catch (e) {}
-    }
-
     var baseSavoryItems = defaultSavoryItems.slice().sort(function(a, b) { return a.localeCompare(b, "th"); });
     var baseSweetItems = defaultSweetItems.slice().sort(function(a, b) { return a.localeCompare(b, "th"); });
     var baseSavorySet = new Set(baseSavoryItems);
     var baseSweetSet = new Set(baseSweetItems);
 
-    var customSavorySet = new Set();
-    var customSweetSet = new Set();
-    saveCustomLists();
-
+    var currySettings = { patternCode: "123568" };
     var selectedSavory = new Set();
     var selectedSweet = new Set();
+    var customSavorySet = new Set();
+    var customSweetSet = new Set();
     var itemPrices = {};
-    var activePriceItem = null;
+    var itemDeposits = {};
     var isAllMenusExpanded = false;
 
-    function autoResizeInput(el) {
-      if (!el) return;
-      el.style.height = "auto";
-      var nextH = Math.min(180, Math.max(54, el.scrollHeight));
-      el.style.height = nextH + "px";
+    function rebuildBaseSets() {
+      baseSavoryItems.sort(function(a, b) { return a.localeCompare(b, "th"); });
+      baseSweetItems.sort(function(a, b) { return a.localeCompare(b, "th"); });
+      baseSavorySet = new Set(baseSavoryItems);
+      baseSweetSet = new Set(baseSweetItems);
     }
 
-    function updateClearInputBtn() {
-      var inputEl = document.getElementById("custom-input");
-      var clearBtn = document.getElementById("btn-clear-input");
-      if (clearBtn && inputEl) {
-        clearBtn.classList.toggle("show", inputEl.value.length > 0);
-      }
+    function saveMenusCache() {
+      try {
+        localStorage.setItem(MENUS_CACHE_KEY, JSON.stringify({
+          savory: baseSavoryItems,
+          sweet: baseSweetItems
+        }));
+      } catch (e) {}
     }
 
-    var SWEET_KEYWORDS = [
-      "ขนม", "กล้วยบวช", "บวชชี", "บวชเผือก", "บวชฟักทอง", "บัวลอย", "ลอดช่อง",
-      "วุ้น", "เค้ก", "โดนัท", "ตะโก้", "ถั่วแปป", "ทองม้วน", "น้ำมะพร้าว",
-      "เปียกปูน", "มันต้มน้ำขิง", "มันเชื่อม", "สำปะหลังเชื่อม", "โรตี", "สาคู",
-      "ครองแครง", "ไข่หงส์", "ข้าวต้มมัด", "ข้าวต้มจิ้ม", "ข้าวเหนียว", "สลิ่ม", "เชื่อม", "สังขยา",
-      "ฝอยทอง", "ทองหยิบ", "ทองหยอด", "ปลากริม", "เต้าส่วน", "เฉาก๊วย", "พุดดิ้ง"
-    ];
-
-    var SAVORY_KEYWORDS = [
-      "แกง", "ต้ม", "ผัด", "ยำ", "ทอด", "น้ำพริก", "หลน", "พะแนง", "มัสมั่น",
-      "กะเพรา", "คั่วกลิ้ง", "ตุ๋น", "พะโล้", "ปลาสลิด", "ปลาเค็ม", "ปลาดุกฟู",
-      "กระเพาะปลา", "หมูกระเทียม", "หมูแดดเดียว", "ข้าวสวย"
-    ];
-
-    function detectMenuCategory(name) {
-      var text = String(name || "").replace(/\s+/g, "");
-      for (var i = 0; i < SAVORY_KEYWORDS.length; i++) {
-        if (text.indexOf(SAVORY_KEYWORDS[i]) !== -1) return "savory";
-      }
-      for (var j = 0; j < SWEET_KEYWORDS.length; j++) {
-        if (text.indexOf(SWEET_KEYWORDS[j]) !== -1) return "sweet";
-      }
-      return "savory";
-    }
-
-    var SPEECH_TYPO_RULES = [
-      [/ประกาย/g, "ปลากราย"],
-      [/ปะกาย/g, "ปลากราย"],
-      [/ปลากาย/g, "ปลากราย"],
-      [/กระเพรา/g, "กะเพรา"],
-      [/กะเพา/g, "กะเพรา"],
-      [/กระเพา/g, "กะเพรา"],
-      [/ปลากะพง/g, "ปลากระพง"],
-      [/กะหล่ำปลี/g, "กระหล่ำปลี"],
-      [/ถั่วแปบ/g, "ถั่วแปป"],
-      [/ขี้เหลก/g, "ขี้เหล็ก"],
-      [/กระทิ/g, "กะทิ"],
-      [/พะโล(?!้)/g, "พะโล้"],
-      [/บวดชี/g, "บวชชี"],
-      [/บวชชี่/g, "บวชชี"],
-      [/พระแนง/g, "พะแนง"],
-      [/พะแน่ง/g, "พะแนง"],
-      [/แผนง/g, "พะแนง"],
-      [/มัดสะหมั่น/g, "มัสมั่น"],
-      [/มัสมัน(?!่)/g, "มัสมั่น"],
-      [/พริกเผ่า/g, "พริกเผา"],
-      [/คั่วกลิง/g, "คั่วกลิ้ง"],
-      [/เตาหู้/g, "เต้าหู้"],
-      [/หนอไม้/g, "หน่อไม้"],
-      [/น่อไม้/g, "หน่อไม้"],
-      [/สลิม/g, "สลิ่ม"],
-      [/ปลาดุ๊ก/g, "ปลาดุก"],
-      [/มูกรอบ/g, "หมูกรอบ"],
-      [/มูสับ/g, "หมูสับ"],
-      [/สีโครง/g, "ซี่โครง"],
-      [/ซี้โครง/g, "ซี่โครง"],
-      [/ปั้นก่อน/g, "ปั้นก้อน"],
-      [/หันชิ้น/g, "หั่นชิ้น"],
-      [/ทอดสามรถ/g, "ทอดสามรส"],
-      [/ผัดวุนเส้น/g, "ผัดวุ้นเส้น"],
-      [/ข้าวต้มจิม/g, "ข้าวต้มจิ้ม"],
-      [/คองแคลง/g, "ครองแครง"],
-      [/คองแครง/g, "ครองแครง"],
-      [/สัปปะรด/g, "สับปะรด"],
-      [/สับปารด/g, "สับปะรด"],
-      [/กล้วยกล้วย/g, "กล้วย"],
-      [/(กล่องละ|ถุงละ|ชุดละ|ชิ้นละ|อันละ)/g, " "]
-    ];
-
-    function normalizeThaiForMatch(str) {
-      var s = String(str || "").toLowerCase();
-      for (var i = 0; i < SPEECH_TYPO_RULES.length; i++) {
-        s = s.replace(SPEECH_TYPO_RULES[i][0], SPEECH_TYPO_RULES[i][1]);
-      }
-      return s.replace(/[\s,،.·\/|\n\r\t()]+/g, "");
-    }
-
-    function normalizeTextWithDisplay(rawText) {
-      var clean = String(rawText || "");
-      for (var i = 0; i < SPEECH_TYPO_RULES.length; i++) {
-        clean = clean.replace(SPEECH_TYPO_RULES[i][0], SPEECH_TYPO_RULES[i][1]);
-      }
-      return clean.replace(/[,،.·\/|\n\r\t()]+/g, " ");
-    }
-
-    function levenshteinDist(a, b) {
-      var m = a.length, n = b.length;
-      if (m === 0) return n;
-      if (n === 0) return m;
-      var dp = new Array(n + 1);
-      for (var j = 0; j <= n; j++) dp[j] = j;
-      for (var i = 1; i <= m; i++) {
-        var prev = dp[0];
-        dp[0] = i;
-        for (var k = 1; k <= n; k++) {
-          var temp = dp[k];
-          var cost = (a[i - 1] === b[k - 1]) ? 0 : 1;
-          dp[k] = Math.min(dp[k] + 1, dp[k - 1] + 1, prev + cost);
-          prev = temp;
-        }
-      }
-      return dp[n];
-    }
-
-    function similarityScore(a, b) {
-      if (!a || !b) return 0;
-      if (a === b) return 1;
-      var maxLen = Math.max(a.length, b.length);
-      var dist = levenshteinDist(a, b);
-      var charScore = 1 - (dist / maxLen);
-
-      var bigramsA = new Set();
-      var bigramsB = new Set();
-      for (var i = 0; i < a.length - 1; i++) bigramsA.add(a.slice(i, i + 2));
-      for (var j = 0; j < b.length - 1; j++) bigramsB.add(b.slice(j, j + 2));
-      var overlap = 0;
-      bigramsA.forEach(function(bg) { if (bigramsB.has(bg)) overlap++; });
-      var bgScore = (bigramsA.size + bigramsB.size) > 0
-        ? (2 * overlap) / (bigramsA.size + bigramsB.size)
-        : 0;
-
-      return (charScore * 0.6) + (bgScore * 0.4);
-    }
-
-    function buildMatchIndex() {
-      var list = [];
-      baseSavoryItems.forEach(function(name) {
-        list.push({ name: name, norm: normalizeThaiForMatch(name), isSweet: false });
-      });
-      baseSweetItems.forEach(function(name) {
-        list.push({ name: name, norm: normalizeThaiForMatch(name), isSweet: true });
-      });
-      list.sort(function(a, b) {
-        if (b.norm.length !== a.norm.length) return b.norm.length - a.norm.length;
-        return a.name.localeCompare(b.name, "th");
-      });
-      return list;
-    }
-
-    function findBestFuzzyMatch(phrase, catalog, seenNames) {
-      var normPhrase = normalizeThaiForMatch(phrase);
-      if (normPhrase.length < 4) return null;
-
-      var best = null;
-      var bestScore = 0;
-
-      for (var i = 0; i < catalog.length; i++) {
-        var item = catalog[i];
-        if (seenNames.has(item.name)) continue;
-        var lenDiff = Math.abs(item.norm.length - normPhrase.length);
-        if (lenDiff > Math.max(3, Math.floor(item.norm.length * 0.35))) continue;
-
-        var score = similarityScore(normPhrase, item.norm);
-        if (score > bestScore) {
-          bestScore = score;
-          best = item;
-        }
-      }
-
-      if (best && bestScore >= 0.62) {
-        return { name: best.name, isSweet: best.isSweet, isGuess: true, price: "" };
-      }
-      return null;
-    }
-
-    function extractTrailingPriceAt(compactStr, startIdx, usedCompact) {
-      var slice = compactStr.slice(startIdx, startIdx + 10);
-      var m = slice.match(/^(\d{2,3})(บาท|฿|\.-)?/);
-      if (!m) return { price: "", len: 0 };
-      var priceNum = parseInt(m[1], 10);
-      if (isNaN(priceNum) || priceNum < 5 || priceNum > 999) return { price: "", len: 0 };
-      for (var k = startIdx; k < startIdx + m[0].length; k++) {
-        if (usedCompact[k]) return { price: "", len: 0 };
-      }
-      for (var j = startIdx; j < startIdx + m[0].length; j++) {
-        usedCompact[j] = true;
-      }
-      return { price: String(priceNum), len: m[0].length };
-    }
-
-    function parseVoiceInputMatches(rawInput) {
-      var raw = String(rawInput || "").trim();
-      if (!raw) return { matches: [], leftover: "" };
-
-      var typoFixed = normalizeTextWithDisplay(raw);
-      var compact = "";
-      var compactToOrigIdx = [];
-      for (var i = 0; i < typoFixed.length; i++) {
-        var ch = typoFixed[i];
-        if (!/\s/.test(ch)) {
-          compact += ch.toLowerCase();
-          compactToOrigIdx.push(i);
-        }
-      }
-
-      if (!compact) return { matches: [], leftover: "" };
-
-      var catalog = buildMatchIndex();
-      var usedCompact = new Array(compact.length).fill(false);
-      var foundWithPos = [];
-
-      for (var c = 0; c < catalog.length; c++) {
-        var item = catalog[c];
-        if (!item.norm) continue;
-        var searchFrom = 0;
-        while (searchFrom <= compact.length - item.norm.length) {
-          var idx = compact.indexOf(item.norm, searchFrom);
-          if (idx === -1) break;
-          var overlaps = false;
-          for (var k = idx; k < idx + item.norm.length; k++) {
-            if (usedCompact[k]) { overlaps = true; break; }
+    function loadMenusCache() {
+      try {
+        var raw = localStorage.getItem(MENUS_CACHE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.savory) && Array.isArray(parsed.sweet) && (parsed.savory.length > 0 || parsed.sweet.length > 0)) {
+            baseSavoryItems = parsed.savory.slice();
+            baseSweetItems = parsed.sweet.slice();
+            rebuildBaseSets();
           }
-          if (!overlaps) {
-            for (var m = idx; m < idx + item.norm.length; m++) {
-              usedCompact[m] = true;
-            }
-            var afterIdx = idx + item.norm.length;
-            var priceInfo = extractTrailingPriceAt(compact, afterIdx, usedCompact);
-            foundWithPos.push({
-              pos: compactToOrigIdx[idx],
-              name: item.name,
-              isSweet: item.isSweet,
-              isGuess: false,
-              price: priceInfo.price
+        }
+        var rawSet = localStorage.getItem(SETTINGS_KEY);
+        if (rawSet) {
+          var s = JSON.parse(rawSet);
+          if (s && s.patternCode) currySettings.patternCode = String(s.patternCode);
+        }
+      } catch (e) {}
+    }
+
+    function buildMenuPayloadArray() {
+      var arr = [];
+      baseSavoryItems.forEach(function(name, i) {
+        arr.push({ id: "s_" + (i + 1), name: name, category: "savory", defaultPrice: "" });
+      });
+      baseSweetItems.forEach(function(name, i) {
+        arr.push({ id: "w_" + (i + 1), name: name, category: "sweet", defaultPrice: "" });
+      });
+      return arr;
+    }
+
+    function fetchMenusFromSheet() {
+      if (!CURRY_SCRIPT_URL) return;
+      fetch(CURRY_SCRIPT_URL, { cache: "no-cache" })
+        .then(function(res) { return res.json(); })
+        .then(function(json) {
+          if (!json || !json.ok) return;
+          if (json.settings && json.settings.patternCode) {
+            currySettings.patternCode = String(json.settings.patternCode);
+            try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(currySettings)); } catch (e) {}
+          }
+          if (Array.isArray(json.menus) && json.menus.length > 0) {
+            var nextSavory = [];
+            var nextSweet = [];
+            json.menus.forEach(function(m) {
+              var n = String(m.name || "").trim();
+              if (!n) return;
+              if (m.category === "sweet" || m.category === "ขนม") {
+                if (nextSweet.indexOf(n) === -1) nextSweet.push(n);
+              } else {
+                if (nextSavory.indexOf(n) === -1) nextSavory.push(n);
+              }
             });
-            searchFrom = afterIdx + priceInfo.len;
-          } else {
-            searchFrom = idx + item.norm.length;
-          }
-        }
-      }
-
-      var seenNames = new Set();
-      foundWithPos.sort(function(a, b) { return a.pos - b.pos; });
-      var allFound = [];
-      foundWithPos.forEach(function(entry) {
-        if (!seenNames.has(entry.name)) {
-          seenNames.add(entry.name);
-          allFound.push(entry);
-        }
-      });
-
-      var usedOrig = new Array(typoFixed.length).fill(false);
-      for (var u = 0; u < usedCompact.length; u++) {
-        if (usedCompact[u]) usedOrig[compactToOrigIdx[u]] = true;
-      }
-      var leftoverRaw = "";
-      for (var j = 0; j < typoFixed.length; j++) {
-        leftoverRaw += usedOrig[j] ? " " : typoFixed[j];
-      }
-      var leftoverCleaned = leftoverRaw.replace(/(^|\s+)(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ|บาท)(?=\s+|$)/g, function(full) {
-        return " ".repeat(full.length);
-      });
-
-      var stillLeftover = [];
-      var tokenRegex = /\S+/g;
-      var tokArr = [];
-      var tm;
-      while ((tm = tokenRegex.exec(leftoverCleaned)) !== null) {
-        tokArr.push({ text: tm[0], pos: tm.index });
-      }
-
-      for (var t = 0; t < tokArr.length; t++) {
-        var tokObj = tokArr[t];
-        var tok = tokObj.text;
-        if (isInvalidPriceOnlyMenu(tok)) continue;
-
-        var tokPrice = "";
-        var tokMatch = tok.match(/^(.+?)(\d{2,3})(บาท|฿|\.-)?$/);
-        var baseTok = tok;
-        if (tokMatch && tokMatch[1]) {
-          baseTok = tokMatch[1];
-          tokPrice = tokMatch[2];
-        } else if (t + 1 < tokArr.length && isInvalidPriceOnlyMenu(tokArr[t + 1].text)) {
-          var nextDigits = tokArr[t + 1].text.match(/\d{2,3}/);
-          if (nextDigits) {
-            tokPrice = nextDigits[0];
-            t += 1;
-          }
-        }
-
-        var fuzzy = findBestFuzzyMatch(baseTok, catalog, seenNames);
-        if (fuzzy) {
-          fuzzy.price = tokPrice;
-          fuzzy.pos = tokObj.pos;
-          seenNames.add(fuzzy.name);
-          allFound.push(fuzzy);
-        } else if (!isInvalidPriceOnlyMenu(baseTok)) {
-          stillLeftover.push(tokPrice ? (baseTok + " " + tokPrice) : baseTok);
-        }
-      }
-
-      // เรียงตามลำดับตำแหน่งที่พูด/พิมพ์จริง
-      allFound.sort(function(a, b) { return a.pos - b.pos; });
-      var matches = allFound.map(function(entry) {
-        return {
-          name: entry.name,
-          isSweet: entry.isSweet,
-          isGuess: entry.isGuess,
-          price: entry.price
-        };
-      });
-
-      return { matches: matches, leftover: stillLeftover.join(" ").trim() };
-    }
-
-    function renderSmartMatchPreview() {
-      var inputEl = document.getElementById("custom-input");
-      autoResizeInput(inputEl);
-      updateClearInputBtn();
-
-      var boxEl = document.getElementById("smart-match-box");
-      var labelEl = document.getElementById("smart-match-label");
-      var chipsEl = document.getElementById("smart-match-chips");
-      var selectAllBtn = document.getElementById("btn-select-all-matched");
-      var leftoverEl = document.getElementById("smart-leftover-note");
-
-      var parsed = parseVoiceInputMatches(inputEl.value);
-
-      if (parsed.matches.length === 0) {
-        boxEl.classList.remove("show");
-        chipsEl.innerHTML = "";
-        leftoverEl.style.display = "none";
-        return;
-      }
-
-      boxEl.classList.add("show");
-      var pendingCount = 0;
-      chipsEl.innerHTML = "";
-
-      parsed.matches.forEach(function(item) {
-        var isSel = item.isSweet ? selectedSweet.has(item.name) : selectedSavory.has(item.name);
-        var needsPriceApply = Boolean(item.price && itemPrices[item.name] !== item.price);
-        if (!isSel || needsPriceApply) pendingCount += 1;
-
-        var chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "match-chip" +
-          (item.isSweet ? " is-sweet" : "") +
-          (item.isGuess ? " is-guess" : "") +
-          (isSel ? " is-selected" : "");
-
-        var textSpan = document.createElement("span");
-        textSpan.textContent = (isSel ? "✓ " : (item.isGuess ? "~ " : "")) + item.name;
-        chip.appendChild(textSpan);
-
-        if (item.price) {
-          var pTag = document.createElement("span");
-          pTag.className = "match-price-tag";
-          pTag.textContent = item.price + ".-";
-          chip.appendChild(pTag);
-        }
-
-        chip.addEventListener("click", function() {
-          if (item.price) itemPrices[item.name] = item.price;
-          if (item.isSweet) {
-            if (selectedSweet.has(item.name) && !needsPriceApply) {
-              selectedSweet.delete(item.name);
-              playDailySound("unselect");
-            } else {
-              selectedSweet.add(item.name);
-              playDailySound("select");
+            if (nextSavory.length > 0 || nextSweet.length > 0) {
+              baseSavoryItems = nextSavory;
+              baseSweetItems = nextSweet;
+              rebuildBaseSets();
+              saveMenusCache();
+              renderAll();
             }
-          } else {
-            if (selectedSavory.has(item.name) && !needsPriceApply) {
-              selectedSavory.delete(item.name);
-              playDailySound("unselect");
-            } else {
-              selectedSavory.add(item.name);
-              playDailySound("select");
-            }
+          } else if (Array.isArray(json.menus) && json.menus.length === 0) {
+            // ถ้า Sheet ยังว่าง ให้ส่งรายการเริ่มต้นขึ้นไปตั้งต้นอัตโนมัติ
+            syncMenusToSheet(buildMenuPayloadArray(), true);
           }
-          renderAll();
+        })
+        .catch(function() {});
+    }
+
+    function syncMenusToSheet(menuArray, silent) {
+      if (!CURRY_SCRIPT_URL) return;
+      fetch(CURRY_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "save_menus", menus: menuArray }),
+        keepalive: true
+      }).then(function(res) { return res.json(); })
+        .then(function(json) {
+          if (!silent) {
+            showToast(json && json.ok ? "บันทึกและซิงก์ Google Sheet แล้ว" : "บันทึกในเครื่องแล้ว (ซิงก์ Sheet ไม่สำเร็จ)");
+          }
+        })
+        .catch(function() {
+          if (!silent) showToast("บันทึกในเครื่องแล้ว (เชื่อมต่อ Sheet ไม่ได้)");
         });
-        chipsEl.appendChild(chip);
+    }
+
+    // ===== Helper ตัดคำภาษาไทย =====
+    var thaiSegmenter = (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function")
+      ? new Intl.Segmenter("th", { granularity: "word" })
+      : null;
+
+    function appendThaiChunkedText(container, name) {
+      if (name.indexOf(" ") !== -1 || !thaiSegmenter) {
+        container.appendChild(document.createTextNode(name));
+        return;
+      }
+      var raw = [];
+      for (var seg of thaiSegmenter.segment(name)) {
+        if (seg.segment) raw.push(seg.segment);
+      }
+      if (raw.length <= 1) {
+        container.appendChild(document.createTextNode(name));
+        return;
+      }
+      var merged = [];
+      for (var i = 0; i < raw.length; i++) {
+        var part = raw[i];
+        if (merged.length === 0) merged.push(part);
+        else if ((part.length <= 3 || merged[merged.length - 1].length <= 3) && (merged[merged.length - 1].length + part.length) <= 10) {
+          merged[merged.length - 1] += part;
+        } else {
+          merged.push(part);
+        }
+      }
+      merged.forEach(function(chunk) {
+        var span = document.createElement("span");
+        span.className = "th-chunk";
+        span.textContent = chunk;
+        container.appendChild(span);
       });
-
-      labelEl.textContent = "จับคู่เจอ " + parsed.matches.length + " อย่าง";
-      if (pendingCount > 0) {
-        selectAllBtn.disabled = false;
-        selectAllBtn.textContent = "เลือก " + parsed.matches.length + " อย่าง";
-      } else {
-        selectAllBtn.disabled = true;
-        selectAllBtn.textContent = "เลือกครบแล้ว";
-      }
-
-      if (parsed.leftover) {
-        leftoverEl.style.display = "block";
-        leftoverEl.textContent = 'ยังไม่เจอในรายการ: "' + parsed.leftover + '"';
-      } else {
-        leftoverEl.style.display = "none";
-        leftoverEl.textContent = "";
-      }
     }
 
-    function applyAllMatchedItems() {
-      var inputEl = document.getElementById("custom-input");
-      var parsed = parseVoiceInputMatches(inputEl.value);
-      if (parsed.matches.length === 0) return false;
-
-      parsed.matches.forEach(function(item) {
-        if (item.isSweet) selectedSweet.add(item.name);
-        else selectedSavory.add(item.name);
-        if (item.price) itemPrices[item.name] = item.price;
-      });
-
-      playDailySound("confirm");
-
-      if (parsed.leftover) {
-        inputEl.value = parsed.leftover;
-        renderAll();
-        showToast("เลือก " + parsed.matches.length + " อย่างแล้ว • เหลือคำที่ไม่เจอ");
-      } else {
-        inputEl.value = "";
-        renderAll();
-        showToast("เลือก " + parsed.matches.length + " อย่างเรียบร้อย");
-      }
-      return true;
+    function getLocalDateKey() {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
-
-    // ===== ระบบไมค์ =====
-    var SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-    var voiceRecog = null;
-    var isVoiceListening = false;
-    var voiceBaseText = "";
-
-    var btnVoiceBig = document.getElementById("btn-voice-big");
-    var voiceStatusText = document.getElementById("voice-status-text");
-    var customInputEl = document.getElementById("custom-input");
-
-    function updateVoiceUI(listening) {
-      isVoiceListening = listening;
-      btnVoiceBig.classList.toggle("is-listening", listening);
-      voiceStatusText.classList.toggle("is-listening", listening);
-      customInputEl.classList.toggle("is-listening", listening);
-      voiceStatusText.textContent = listening
-        ? "กำลังฟัง... แตะอีกครั้งเพื่อหยุด"
-        : "แตะไมค์เพื่อพูดชื่อเมนู";
-    }
-
-    function stopVoiceRecognition() {
-      if (voiceRecog) {
-        try { voiceRecog.stop(); } catch (e) {}
-      }
-      updateVoiceUI(false);
-    }
-
-    document.getElementById("btn-clear-input").addEventListener("click", function() {
-      stopVoiceRecognition();
-      voiceBaseText = "";
-      customInputEl.value = "";
-      renderSmartMatchPreview();
-      playDailySound("delete");
-      customInputEl.focus();
-    });
-
-    btnVoiceBig.addEventListener("click", function() {
-      if (isVoiceListening) {
-        stopVoiceRecognition();
-        return;
-      }
-
-      if (!SpeechRecognitionAPI) {
-        showToast("เบราว์เซอร์นี้ไม่รองรับไมค์โดยตรง ให้แตะช่องพิมพ์แทนครับ");
-        return;
-      }
-
-      voiceBaseText = customInputEl.value.trim();
-
-      try {
-        voiceRecog = new SpeechRecognitionAPI();
-        voiceRecog.lang = "th-TH";
-        voiceRecog.continuous = true;
-        voiceRecog.interimResults = true;
-
-        voiceRecog.onstart = function() {
-          playDailySound("select");
-          updateVoiceUI(true);
-        };
-
-        voiceRecog.onresult = function(event) {
-          var finalParts = "";
-          var interimParts = "";
-          for (var i = 0; i < event.results.length; i++) {
-            var res = event.results[i];
-            if (res.isFinal) finalParts += res[0].transcript + " ";
-            else interimParts += res[0].transcript;
-          }
-          var combined = (voiceBaseText ? voiceBaseText + " " : "") + finalParts + interimParts;
-          customInputEl.value = combined.replace(/\s+/g, " ").trim();
-          customInputEl.scrollTop = customInputEl.scrollHeight;
-          renderSmartMatchPreview();
-        };
-
-        voiceRecog.onerror = function(event) {
-          if (event && event.error === "not-allowed") {
-            showToast("กรุณาอนุญาตการใช้ไมโครโฟนในตั้งค่าเบราว์เซอร์ครับ");
-          } else if (event && event.error !== "no-speech" && event.error !== "aborted") {
-            showToast("ไมค์ขัดข้อง ลองกดพูดใหม่อีกครั้งครับ");
-          }
-          updateVoiceUI(false);
-        };
-
-        voiceRecog.onend = function() {
-          updateVoiceUI(false);
-          renderSmartMatchPreview();
-        };
-
-        voiceRecog.start();
-      } catch (err) {
-        updateVoiceUI(false);
-        showToast("เปิดไมค์ไม่สำเร็จ ลองกดใหม่อีกครั้งครับ");
-      }
-    });
-
-    function saveDailyHistory() {
-      try {
-        var todayKey = getLocalDateKey();
-        var sList = getOrderedCardList(false);
-        var wList = getOrderedCardList(true);
-        if (sList.length === 0 && wList.length === 0) return;
-        var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
-        var history = raw ? JSON.parse(raw) : {};
-        var pricesToday = {};
-        sList.concat(wList).forEach(function(name) {
-          if (itemPrices[name]) pricesToday[name] = itemPrices[name];
-        });
-        history[todayKey] = {
-          date: todayKey,
-          savory: sList,
-          sweet: wList,
-          prices: pricesToday,
-          updatedAt: Date.now()
-        };
-        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
-      } catch (e) {}
-    }
-
-    var dailySoundEnabled = true;
-    var dailyAudioCtx = null;
-
-    function getDailyAudioCtx() {
-      var AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!dailyAudioCtx || dailyAudioCtx.state === "closed") dailyAudioCtx = new AudioCtx();
-      if (dailyAudioCtx.state === "suspended" && typeof dailyAudioCtx.resume === "function") {
-        dailyAudioCtx.resume().catch(function() {});
-      }
-      return dailyAudioCtx;
-    }
-
-    function playDailySound(type) {
-      if (!dailySoundEnabled) return;
-      try {
-        var ctx = getDailyAudioCtx();
-        if (!ctx) return;
-        var now = ctx.currentTime + 0.005;
-        function tone(freq, startOffset, dur, vol, wave, slideTo) {
-          var osc = ctx.createOscillator();
-          var g = ctx.createGain();
-          osc.type = wave || "sine";
-          osc.frequency.setValueAtTime(freq, now + startOffset);
-          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + startOffset + dur);
-          g.gain.setValueAtTime(0.0001, now + startOffset);
-          g.gain.exponentialRampToValueAtTime(vol, now + startOffset + 0.012);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
-          osc.connect(g);
-          g.connect(ctx.destination);
-          osc.start(now + startOffset);
-          osc.stop(now + startOffset + dur + 0.02);
-        }
-        if (type === "select") tone(523.25, 0, 0.09, 0.14, "triangle", 659.25);
-        else if (type === "unselect") tone(440, 0, 0.08, 0.10, "sine", 349.23);
-        else if (type === "priceOpen") { tone(659.25, 0, 0.12, 0.14, "sine"); tone(987.77, 0.07, 0.18, 0.12, "sine"); }
-        else if (type === "confirm") { tone(587.33, 0, 0.11, 0.13, "triangle"); tone(880, 0.08, 0.22, 0.15, "sine"); }
-        else if (type === "delete") tone(330, 0, 0.10, 0.11, "triangle", 220);
-        else if (type === "saved") { tone(523.25, 0, 0.14, 0.13, "triangle"); tone(659.25, 0.09, 0.16, 0.14, "triangle"); tone(783.99, 0.18, 0.30, 0.15, "sine"); }
-      } catch (e) {}
-    }
-
-    document.getElementById("sound-toggle-btn").addEventListener("click", function() {
-      dailySoundEnabled = !dailySoundEnabled;
-      this.classList.toggle("is-muted", !dailySoundEnabled);
-      if (dailySoundEnabled) playDailySound("select");
-    });
-
-    var btnToggleAll = document.getElementById("btn-toggle-all-menus");
-    var allMenusWrap = document.getElementById("all-menus-wrap");
-    var toggleAllArrow = document.getElementById("toggle-all-arrow");
-
-    btnToggleAll.addEventListener("click", function() {
-      isAllMenusExpanded = !isAllMenusExpanded;
-      allMenusWrap.classList.toggle("show", isAllMenusExpanded);
-      toggleAllArrow.textContent = isAllMenusExpanded ? "▲" : "▼";
-    });
-
-    var refImages = [];
-    var refSlideIdx = 0;
-    var refResetTimer = null;
-    var refIsDragging = false;
-    var refStartX = 0;
-    var refDeltaX = 0;
-    var refZoom = 1, refPanX = 0, refPanY = 0;
-    var refIsPinching = false, refPinchStartDist = 0, refPinchStartZoom = 1;
-    var refPanStartX = 0, refPanStartY = 0, refPanBaseX = 0, refPanBaseY = 0;
-    var refLastTapTs = 0;
-
-    var refFileInput = document.getElementById("ref-file-input");
-    var refFixedWrap = document.getElementById("ref-fixed-wrap");
-    var refImgBox = document.getElementById("ref-img-box");
-    var refCarousel = document.getElementById("ref-carousel");
-    var refTrack = document.getElementById("ref-track");
-    var refDotsWrap = document.getElementById("ref-dots");
-    var refToggleBtn = document.getElementById("ref-toggle-btn");
-
-    function updateRefPanelOffset() {
-      if (refFixedWrap.classList.contains("show")) {
-        document.documentElement.style.setProperty("--ref-panel-h", Math.ceil(refFixedWrap.getBoundingClientRect().height) + "px");
-      } else {
-        document.documentElement.style.setProperty("--ref-panel-h", "0px");
-      }
-    }
-
-    function getActiveRefImg() {
-      var slides = refTrack.querySelectorAll(".ref-slide");
-      var slide = slides[refSlideIdx];
-      return slide ? slide.querySelector("img") : null;
-    }
-
-    function clampRefPan() {
-      if (refZoom <= 1) { refPanX = 0; refPanY = 0; return; }
-      var maxX = (refCarousel.clientWidth * (refZoom - 1)) / 2;
-      var maxY = (refCarousel.clientHeight * (refZoom - 1)) / 2;
-      refPanX = Math.max(-maxX, Math.min(maxX, refPanX));
-      refPanY = Math.max(-maxY, Math.min(maxY, refPanY));
-    }
-
-    function applyRefTransform() {
-      var img = getActiveRefImg();
-      if (!img) return;
-      clampRefPan();
-      img.style.transform = "translate3d(" + refPanX.toFixed(1) + "px, " + refPanY.toFixed(1) + "px, 0) scale(" + refZoom.toFixed(3) + ")";
-    }
-
-    function resetRefZoom() {
-      refZoom = 1; refPanX = 0; refPanY = 0;
-      var allImgs = refTrack.querySelectorAll(".ref-slide img");
-      for (var i = 0; i < allImgs.length; i++) {
-        allImgs[i].style.transform = "translate3d(0, 0, 0) scale(1)";
-      }
-    }
-
-    function updateRefActiveDot() {
-      var total = refImages.length;
-      if (total === 0) return;
-      var activeDotIdx = ((refSlideIdx % total) + total) % total;
-      var dots = refDotsWrap.querySelectorAll(".ref-dot");
-      for (var i = 0; i < dots.length; i++) {
-        dots[i].classList.toggle("active", i === activeDotIdx);
-      }
-    }
-
-    function advanceRefForward() {
-      var total = refImages.length;
-      if (total <= 1) return;
-      resetRefZoom(); clearTimeout(refResetTimer);
-      if (refSlideIdx >= total) {
-        refSlideIdx = 0;
-        refTrack.style.transition = "none";
-        refTrack.style.transform = "translate3d(0%, 0, 0)";
-        void refTrack.offsetWidth;
-      }
-      refSlideIdx += 1;
-      refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
-      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-      updateRefActiveDot();
-      if (refSlideIdx === total) {
-        refResetTimer = setTimeout(function() {
-          refTrack.style.transition = "none";
-          refSlideIdx = 0;
-          refTrack.style.transform = "translate3d(0%, 0, 0)";
-        }, 360);
-      }
-    }
-
-    function moveRefBackward() {
-      var total = refImages.length;
-      if (total <= 1) return;
-      resetRefZoom(); clearTimeout(refResetTimer);
-      if (refSlideIdx <= 0) {
-        refSlideIdx = total;
-        refTrack.style.transition = "none";
-        refTrack.style.transform = "translate3d(-" + (total * 100) + "%, 0, 0)";
-        void refTrack.offsetWidth;
-      }
-      refSlideIdx -= 1;
-      refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
-      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-      updateRefActiveDot();
-    }
-
-    function jumpRefToIndex(targetIdx) {
-      var total = refImages.length;
-      if (total <= 1) return;
-      resetRefZoom(); clearTimeout(refResetTimer);
-      var currentReal = refSlideIdx % total;
-      if (currentReal === total - 1 && targetIdx === 0) { advanceRefForward(); return; }
-      refSlideIdx = targetIdx;
-      refTrack.style.transition = "transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1)";
-      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-      updateRefActiveDot();
-    }
-
-    function createRefSlide(url, idx) {
-      var slide = document.createElement("div");
-      slide.className = "ref-slide";
-      var img = document.createElement("img");
-      img.src = url;
-      img.alt = "รูปใบรายการ " + (idx + 1);
-      img.draggable = false;
-      img.addEventListener("load", updateRefPanelOffset);
-      slide.appendChild(img);
-      return slide;
-    }
-
-    function rebuildRefCarousel(jumpIdx) {
-      clearTimeout(refResetTimer);
-      refTrack.innerHTML = "";
-      refDotsWrap.innerHTML = "";
-      resetRefZoom();
-      var total = refImages.length;
-      if (total === 0) return;
-      for (var i = 0; i < total; i++) refTrack.appendChild(createRefSlide(refImages[i], i));
-      if (total > 1) {
-        refTrack.appendChild(createRefSlide(refImages[0], 0));
-        refDotsWrap.classList.add("show");
-        for (var d = 0; d < total; d++) {
-          var dot = document.createElement("button");
-          dot.type = "button";
-          dot.className = "ref-dot" + (d === 0 ? " active" : "");
-          dot.setAttribute("aria-label", "รูปที่ " + (d + 1));
-          dot.addEventListener("click", (function(target) {
-            return function(ev) { ev.stopPropagation(); jumpRefToIndex(target); };
-          })(d));
-          refDotsWrap.appendChild(dot);
-        }
-      } else {
-        refDotsWrap.classList.remove("show");
-      }
-      refSlideIdx = (typeof jumpIdx === "number" && jumpIdx >= 0 && jumpIdx < total) ? jumpIdx : 0;
-      refTrack.style.transition = "none";
-      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-      updateRefActiveDot();
-      requestAnimationFrame(updateRefPanelOffset);
-    }
-
-    function getTouchDistance(t1, t2) {
-      var dx = t2.clientX - t1.clientX, dy = t2.clientY - t1.clientY;
-      return Math.sqrt(dx * dx + dy * dy);
-    }
-
-    refCarousel.addEventListener("touchstart", function(e) {
-      if (refImages.length === 0) return;
-      if (e.touches.length === 2) {
-        e.preventDefault();
-        refIsPinching = true; refIsDragging = false;
-        refPinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
-        refPinchStartZoom = refZoom;
-        return;
-      }
-      if (e.touches.length === 1) {
-        var now = Date.now();
-        if (now - refLastTapTs < 260 && refZoom > 1) { resetRefZoom(); refLastTapTs = 0; return; }
-        refLastTapTs = now;
-        if (refZoom > 1) {
-          refPanStartX = e.touches[0].clientX; refPanStartY = e.touches[0].clientY;
-          refPanBaseX = refPanX; refPanBaseY = refPanY;
-          refIsDragging = false;
-          return;
-        }
-        if (refImages.length > 1) {
-          clearTimeout(refResetTimer);
-          if (refSlideIdx >= refImages.length) {
-            refSlideIdx = 0;
-            refTrack.style.transition = "none";
-            refTrack.style.transform = "translate3d(0%, 0, 0)";
-            void refTrack.offsetWidth;
-          }
-          refIsDragging = true;
-          refStartX = e.touches[0].clientX; refDeltaX = 0;
-          refTrack.style.transition = "none";
-        }
-      }
-    }, { passive: false });
-
-    refCarousel.addEventListener("touchmove", function(e) {
-      if (refIsPinching && e.touches.length === 2) {
-        e.preventDefault();
-        var dist = getTouchDistance(e.touches[0], e.touches[1]);
-        if (refPinchStartDist > 0) {
-          refZoom = Math.max(1, Math.min(4, refPinchStartZoom * (dist / refPinchStartDist)));
-          applyRefTransform();
-        }
-        return;
-      }
-      if (refZoom > 1 && e.touches.length === 1) {
-        e.preventDefault();
-        refPanX = refPanBaseX + (e.touches[0].clientX - refPanStartX);
-        refPanY = refPanBaseY + (e.touches[0].clientY - refPanStartY);
-        applyRefTransform();
-        return;
-      }
-      if (refIsDragging && e.touches.length === 1) {
-        e.preventDefault();
-        var width = refCarousel.clientWidth || 1;
-        refDeltaX = e.touches[0].clientX - refStartX;
-        var basePct = -(refSlideIdx * 100);
-        var dragPct = (refDeltaX / width) * 100;
-        refTrack.style.transform = "translate3d(" + (basePct + dragPct) + "%, 0, 0)";
-      }
-    }, { passive: false });
-
-    refCarousel.addEventListener("touchend", function(e) {
-      if (refIsPinching && e.touches.length < 2) {
-        refIsPinching = false;
-        if (refZoom < 1.05) resetRefZoom();
-        return;
-      }
-      if (refIsDragging) {
-        refIsDragging = false;
-        var width = refCarousel.clientWidth || 1;
-        var threshold = Math.min(45, width * 0.14);
-        if (refDeltaX < -threshold) advanceRefForward();
-        else if (refDeltaX > threshold) moveRefBackward();
-        else {
-          refTrack.style.transition = "transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1)";
-          refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-        }
-        refDeltaX = 0;
-      }
-    });
-
-    refCarousel.addEventListener("touchcancel", function() {
-      refIsPinching = false; refIsDragging = false; refDeltaX = 0;
-      refTrack.style.transition = "transform 0.26s cubic-bezier(0.25, 0.8, 0.25, 1)";
-      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%, 0, 0)";
-    });
-
-    window.addEventListener("resize", function() {
-      updateRefPanelOffset();
-      if (refZoom > 1) applyRefTransform();
-    });
-
-    document.getElementById("ref-upload-btn").addEventListener("click", function() { refFileInput.click(); });
-    document.getElementById("ref-add-more-btn").addEventListener("click", function() { refFileInput.click(); });
-
-    refFileInput.addEventListener("change", function(e) {
-      var files = e.target.files ? Array.from(e.target.files) : [];
-      if (files.length === 0) return;
-      var firstNewIdx = refImages.length;
-      files.forEach(function(file) { refImages.push(URL.createObjectURL(file)); });
-      refImgBox.classList.remove("collapsed");
-      refToggleBtn.textContent = "ย่อ";
-      refFixedWrap.classList.add("show");
-      rebuildRefCarousel(firstNewIdx);
-      playDailySound("confirm");
-      refFileInput.value = "";
-    });
-
-    refToggleBtn.addEventListener("click", function() {
-      var isCollapsed = refImgBox.classList.toggle("collapsed");
-      refToggleBtn.textContent = isCollapsed ? "ดูรูป" : "ย่อ";
-      updateRefPanelOffset();
-    });
-
-    document.getElementById("ref-close-btn").addEventListener("click", function() {
-      clearTimeout(refResetTimer);
-      refFixedWrap.classList.remove("show");
-      updateRefPanelOffset();
-      refImages.forEach(function(url) { URL.revokeObjectURL(url); });
-      refImages = []; refSlideIdx = 0; resetRefZoom();
-      refTrack.innerHTML = ""; refDotsWrap.innerHTML = "";
-      refDotsWrap.classList.remove("show");
-    });
-
-    var HOLD_START_DELAY_MS = 220, HOLD_FILL_MS = 720;
-    var activeHoldDelayTimer = null, activeHoldCompleteTimer = null, activeHoldBtn = null;
-    var didJustCompleteHold = false, tapStartX = 0, tapStartY = 0, tapMoved = false;
-
-    function cancelChipHold() {
-      if (activeHoldDelayTimer) { clearTimeout(activeHoldDelayTimer); activeHoldDelayTimer = null; }
-      if (activeHoldCompleteTimer) { clearTimeout(activeHoldCompleteTimer); activeHoldCompleteTimer = null; }
-      if (activeHoldBtn) { activeHoldBtn.classList.remove("is-holding"); activeHoldBtn = null; }
-    }
-
-    function startChipHold(btn, name, isSweet, ev) {
-      cancelChipHold();
-      didJustCompleteHold = false; tapMoved = false;
-      if (ev) { tapStartX = ev.clientX || 0; tapStartY = ev.clientY || 0; }
-      activeHoldBtn = btn;
-      activeHoldDelayTimer = setTimeout(function() {
-        activeHoldDelayTimer = null;
-        if (!activeHoldBtn) return;
-        void activeHoldBtn.offsetWidth;
-        activeHoldBtn.classList.add("is-holding");
-        activeHoldCompleteTimer = setTimeout(function() {
-          didJustCompleteHold = true;
-          cancelChipHold();
-          if (navigator.vibrate) navigator.vibrate(25);
-          playDailySound("priceOpen");
-          openPriceModal(name, isSweet);
-        }, HOLD_FILL_MS);
-      }, HOLD_START_DELAY_MS);
-    }
-
-    function checkChipHoldMove(btn, ev) {
-      if (ev && (Math.abs(ev.clientX - tapStartX) > 10 || Math.abs(ev.clientY - tapStartY) > 10)) tapMoved = true;
-      if ((!activeHoldDelayTimer && !activeHoldCompleteTimer) || !btn || !ev) return;
-      var rect = btn.getBoundingClientRect();
-      if (ev.clientX < rect.left - 12 || ev.clientX > rect.right + 12 || ev.clientY < rect.top - 12 || ev.clientY > rect.bottom + 12) {
-        cancelChipHold();
-      }
-    }
-    window.addEventListener("scroll", cancelChipHold, { passive: true });
 
     function formatThaiDate() {
       return new Date().toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -2235,173 +975,790 @@
       showToast._timer = setTimeout(function() { el.classList.remove("show"); }, 2200);
     }
 
+    // ===== เสียง =====
+    var dailySoundEnabled = true;
+    var dailyAudioCtx = null;
+    function getDailyAudioCtx() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!dailyAudioCtx || dailyAudioCtx.state === "closed") dailyAudioCtx = new AudioCtx();
+      if (dailyAudioCtx.state === "suspended" && dailyAudioCtx.resume) dailyAudioCtx.resume().catch(function() {});
+      return dailyAudioCtx;
+    }
+    function playDailySound(type) {
+      if (!dailySoundEnabled) return;
+      try {
+        var ctx = getDailyAudioCtx();
+        if (!ctx) return;
+        var now = ctx.currentTime + 0.005;
+        function tone(freq, offset, dur, vol, wave, slideTo) {
+          var osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = wave || "sine";
+          osc.frequency.setValueAtTime(freq, now + offset);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + offset + dur);
+          g.gain.setValueAtTime(0.0001, now + offset);
+          g.gain.exponentialRampToValueAtTime(vol, now + offset + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + offset); osc.stop(now + offset + dur + 0.02);
+        }
+        if (type === "select") tone(523.25, 0, 0.09, 0.14, "triangle", 659.25);
+        else if (type === "unselect") tone(440, 0, 0.08, 0.10, "sine", 349.23);
+        else if (type === "confirm") { tone(587.33, 0, 0.11, 0.13, "triangle"); tone(880, 0.08, 0.22, 0.15, "sine"); }
+        else if (type === "delete") tone(330, 0, 0.10, 0.11, "triangle", 220);
+        else if (type === "saved") { tone(523.25, 0, 0.14, 0.13, "triangle"); tone(659.25, 0.09, 0.16, 0.14, "triangle"); tone(783.99, 0.18, 0.30, 0.15, "sine"); }
+      } catch (e) {}
+    }
+    document.getElementById("sound-toggle-btn").addEventListener("click", function() {
+      dailySoundEnabled = !dailySoundEnabled;
+      this.classList.toggle("is-muted", !dailySoundEnabled);
+      if (dailySoundEnabled) playDailySound("select");
+    });
+
+    // ===== Pattern Lock =====
+    var patternSequence = [], isDrawingPattern = false, activePatternPointerId = null;
+    var patternErrorResetTimer = null, patternSuccessTimer = null;
+
+    function getPatternNodeCenterInPad(numStr) {
+      var padEl = document.getElementById("patternPadArea");
+      var btnEl = document.querySelector('#patternGrid .pattern-node-btn[data-num="' + numStr + '"]');
+      if (!padEl || !btnEl) return null;
+      var pr = padEl.getBoundingClientRect(), br = btnEl.getBoundingClientRect();
+      return {
+        x: (br.left - pr.left + br.width / 2) * (312 / Math.max(1, pr.width)),
+        y: (br.top - pr.top + br.height / 2) * (312 / Math.max(1, pr.height))
+      };
+    }
+    function updatePatternBoltLine(pt) {
+      var poly = document.getElementById("patternBoltPolyline");
+      if (!poly) return;
+      var pts = [];
+      patternSequence.forEach(function(n) {
+        var c = getPatternNodeCenterInPad(n);
+        if (c) pts.push(c.x.toFixed(1) + "," + c.y.toFixed(1));
+      });
+      if (pt && patternSequence.length > 0 && patternSequence.join("") !== currySettings.patternCode) {
+        pts.push(pt.x.toFixed(1) + "," + pt.y.toFixed(1));
+      }
+      poly.setAttribute("points", pts.join(" "));
+    }
+    function resetPatternLockState() {
+      clearTimeout(patternErrorResetTimer); clearTimeout(patternSuccessTimer);
+      patternErrorResetTimer = null; patternSuccessTimer = null;
+      isDrawingPattern = false; activePatternPointerId = null; patternSequence = [];
+      var pad = document.getElementById("patternPadArea");
+      pad.classList.remove("is-error");
+      document.getElementById("passErrorMsg").style.display = "none";
+      document.getElementById("patternBoltPolyline").setAttribute("points", "");
+      document.querySelectorAll("#patternGrid .pattern-node-btn").forEach(function(b) { b.classList.remove("is-active"); });
+    }
+    function findNodeAt(x, y) {
+      var nodes = document.querySelectorAll("#patternGrid .pattern-node-btn");
+      for (var i = 0; i < nodes.length; i++) {
+        var r = nodes[i].getBoundingClientRect();
+        if (x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 2 && y <= r.bottom + 2) return nodes[i];
+      }
+      return null;
+    }
+    function toSvgPt(x, y) {
+      var r = document.getElementById("patternPadArea").getBoundingClientRect();
+      return { x: ((x - r.left) / Math.max(1, r.width)) * 312, y: ((y - r.top) / Math.max(1, r.height)) * 312 };
+    }
+    function addNode(el, pt) {
+      var num = el.getAttribute("data-num");
+      if (!num || patternSequence[patternSequence.length - 1] === num) return;
+      patternSequence.push(num);
+      el.classList.add("is-active");
+      updatePatternBoltLine(pt);
+      if (patternSequence.join("") === currySettings.patternCode) {
+        isDrawingPattern = false;
+        updatePatternBoltLine(null);
+        playDailySound("confirm");
+        patternSuccessTimer = setTimeout(function() {
+          closePatternModal();
+          openSettingsModal();
+        }, 120);
+      }
+    }
+    (function bindPattern() {
+      var pad = document.getElementById("patternPadArea");
+      pad.addEventListener("pointerdown", function(ev) {
+        if (patternSuccessTimer) return;
+        ev.preventDefault();
+        resetPatternLockState();
+        isDrawingPattern = true;
+        if (ev.pointerId !== undefined) {
+          activePatternPointerId = ev.pointerId;
+          try { pad.setPointerCapture(ev.pointerId); } catch (e) {}
+        }
+        var hit = findNodeAt(ev.clientX, ev.clientY);
+        if (hit) addNode(hit, toSvgPt(ev.clientX, ev.clientY));
+      });
+      pad.addEventListener("pointermove", function(ev) {
+        if (!isDrawingPattern) return;
+        ev.preventDefault();
+        var pt = toSvgPt(ev.clientX, ev.clientY);
+        var hit = findNodeAt(ev.clientX, ev.clientY);
+        if (hit) addNode(hit, pt); else updatePatternBoltLine(pt);
+      });
+      function end() {
+        if (!isDrawingPattern) return;
+        isDrawingPattern = false;
+        if (activePatternPointerId !== null) {
+          try { pad.releasePointerCapture(activePatternPointerId); } catch (e) {}
+          activePatternPointerId = null;
+        }
+        if (patternSequence.length > 0 && patternSequence.join("") !== currySettings.patternCode) {
+          updatePatternBoltLine(null);
+          pad.classList.add("is-error");
+          document.getElementById("passErrorMsg").style.display = "block";
+          patternErrorResetTimer = setTimeout(resetPatternLockState, 500);
+        } else {
+          resetPatternLockState();
+        }
+      }
+      pad.addEventListener("pointerup", end);
+      pad.addEventListener("pointercancel", end);
+    })();
+
+    var patternModal = document.getElementById("patternLoginModal");
+    function openPatternModal() {
+      resetPatternLockState();
+      patternModal.classList.add("is-visible");
+      document.body.classList.add("modal-open");
+    }
+    function closePatternModal() {
+      resetPatternLockState();
+      patternModal.classList.remove("is-visible");
+      document.body.classList.remove("modal-open");
+    }
+    document.getElementById("btn-open-settings").addEventListener("click", openPatternModal);
+    document.getElementById("btn-close-pattern").addEventListener("click", closePatternModal);
+    patternModal.addEventListener("click", function(e) { if (e.target === patternModal) closePatternModal(); });
+
+    // ===== หน้าต่างตั้งค่าแก้ไขชื่อแกง / ขนมหวาน =====
+    var settingsModal = document.getElementById("currySettingsModal");
+    var settingsTab = "savory";
+    var draftSavory = [];
+    var draftSweet = [];
+    var settingsDirty = false;
+    var saveSettingsBtn = document.getElementById("btn-save-settings");
+    var settingsSearchInput = document.getElementById("settings-search-input");
+    var settingsNewInput = document.getElementById("settings-new-input");
+
+    function setSettingsDirty(flag) {
+      settingsDirty = flag;
+      saveSettingsBtn.disabled = !flag;
+      saveSettingsBtn.textContent = flag ? "บันทึกและซิงก์" : "บันทึกแล้ว";
+    }
+
+    function openSettingsModal() {
+      draftSavory = baseSavoryItems.slice();
+      draftSweet = baseSweetItems.slice();
+      settingsSearchInput.value = "";
+      settingsNewInput.value = "";
+      setSettingsDirty(false);
+      renderSettingsList();
+      settingsModal.classList.add("is-visible");
+      document.body.classList.add("modal-open");
+    }
+    function closeSettingsModal() {
+      settingsModal.classList.remove("is-visible");
+      document.body.classList.remove("modal-open");
+    }
+    document.getElementById("btn-close-settings").addEventListener("click", closeSettingsModal);
+    settingsModal.addEventListener("click", function(e) { if (e.target === settingsModal) closeSettingsModal(); });
+
+    document.getElementById("tab-savory").addEventListener("click", function() {
+      settingsTab = "savory";
+      this.classList.add("is-active");
+      document.getElementById("tab-sweet").classList.remove("is-active");
+      renderSettingsList();
+    });
+    document.getElementById("tab-sweet").addEventListener("click", function() {
+      settingsTab = "sweet";
+      this.classList.add("is-active");
+      document.getElementById("tab-savory").classList.remove("is-active");
+      renderSettingsList();
+    });
+    settingsSearchInput.addEventListener("input", renderSettingsList);
+
+    document.getElementById("btn-settings-add").addEventListener("click", function() {
+      var name = settingsNewInput.value.trim();
+      if (!name) return;
+      var target = settingsTab === "sweet" ? draftSweet : draftSavory;
+      if (target.indexOf(name) === -1) {
+        target.unshift(name);
+        setSettingsDirty(true);
+        playDailySound("select");
+      } else {
+        showToast("มีชื่อนี้อยู่แล้วครับ");
+      }
+      settingsNewInput.value = "";
+      renderSettingsList();
+    });
+
+    function renderSettingsList() {
+      var wrap = document.getElementById("settings-list-wrap");
+      wrap.innerHTML = "";
+      var q = settingsSearchInput.value.trim().toLowerCase();
+      var list = settingsTab === "sweet" ? draftSweet : draftSavory;
+      var filteredCount = 0;
+
+      list.forEach(function(name, idx) {
+        if (q && name.toLowerCase().indexOf(q) === -1) return;
+        filteredCount++;
+
+        var row = document.createElement("div");
+        row.className = "settings-menu-row";
+
+        var input = document.createElement("input");
+        input.type = "text";
+        input.className = "settings-name-input";
+        input.value = name;
+        input.addEventListener("change", function() {
+          var nextVal = this.value.trim();
+          if (!nextVal) { this.value = list[idx]; return; }
+          list[idx] = nextVal;
+          setSettingsDirty(true);
+        });
+
+        var catBtn = document.createElement("button");
+        catBtn.type = "button";
+        catBtn.className = "settings-cat-toggle" + (settingsTab === "sweet" ? " is-sweet" : "");
+        catBtn.textContent = settingsTab === "sweet" ? "→ แกง" : "→ ขนม";
+        catBtn.addEventListener("click", function() {
+          var moved = list.splice(idx, 1)[0];
+          if (settingsTab === "sweet") {
+            if (draftSavory.indexOf(moved) === -1) draftSavory.unshift(moved);
+          } else {
+            if (draftSweet.indexOf(moved) === -1) draftSweet.unshift(moved);
+          }
+          setSettingsDirty(true);
+          renderSettingsList();
+        });
+
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "settings-del-btn";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", function() {
+          list.splice(idx, 1);
+          setSettingsDirty(true);
+          playDailySound("delete");
+          renderSettingsList();
+        });
+
+        row.appendChild(input);
+        row.appendChild(catBtn);
+        row.appendChild(delBtn);
+        wrap.appendChild(row);
+      });
+
+      if (filteredCount === 0) {
+        wrap.innerHTML = '<div class="empty-msg">ไม่พบรายชื่อที่ค้นหา</div>';
+      }
+    }
+
+    saveSettingsBtn.addEventListener("click", function() {
+      baseSavoryItems = draftSavory.map(function(s) { return s.trim(); }).filter(Boolean);
+      baseSweetItems = draftSweet.map(function(s) { return s.trim(); }).filter(Boolean);
+      rebuildBaseSets();
+      saveMenusCache();
+      setSettingsDirty(false);
+      playDailySound("saved");
+      renderAll();
+      syncMenusToSheet(buildMenuPayloadArray(), false);
+    });
+
+    // ===== ป๊อปอัปกำหนดราคา (แบบจดน้ำแข็ง) =====
+    var priceBackdrop = document.getElementById("price-modal-backdrop");
+    var activePriceItem = null;
+    var draftPriceVal = 0;
+
+    function updatePriceModalUI() {
+      document.getElementById("price-val-display").textContent = String(draftPriceVal);
+      document.querySelectorAll("#price-preset-grid .preset-btn").forEach(function(b) {
+        b.classList.toggle("is-active", Number(b.getAttribute("data-price")) === draftPriceVal);
+      });
+    }
     function openPriceModal(name, isSweet) {
       activePriceItem = { name: name, isSweet: isSweet };
-      document.getElementById("price-modal-title").textContent = name;
-      var currentPrice = itemPrices[name] || "";
-      document.querySelectorAll(".price-circle-btn").forEach(function(b) {
-        b.classList.toggle("active", b.getAttribute("data-price") === currentPrice);
-      });
-      document.getElementById("price-backdrop").classList.add("show");
+      draftPriceVal = Number(itemPrices[name] || 0);
+      document.getElementById("price-modal-title").textContent = "ราคา • " + name;
+      updatePriceModalUI();
+      priceBackdrop.classList.add("is-visible");
+      document.body.classList.add("modal-open");
     }
-
     function closePriceModal() {
-      document.getElementById("price-backdrop").classList.remove("show");
+      priceBackdrop.classList.remove("is-visible");
+      document.body.classList.remove("modal-open");
       activePriceItem = null;
     }
+    document.getElementById("btn-close-price").addEventListener("click", closePriceModal);
+    priceBackdrop.addEventListener("click", function(e) { if (e.target === priceBackdrop) closePriceModal(); });
+    document.getElementById("price-minus-btn").addEventListener("click", function() {
+      draftPriceVal = Math.max(0, draftPriceVal - 5); updatePriceModalUI(); playDailySound("unselect");
+    });
+    document.getElementById("price-plus-btn").addEventListener("click", function() {
+      draftPriceVal += 5; updatePriceModalUI(); playDailySound("select");
+    });
+    document.querySelectorAll("#price-preset-grid .preset-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        draftPriceVal = Number(btn.getAttribute("data-price")); updatePriceModalUI(); playDailySound("select");
+      });
+    });
+    document.getElementById("btn-price-remove").addEventListener("click", function() {
+      if (!activePriceItem) return;
+      delete itemPrices[activePriceItem.name];
+      closePriceModal(); playDailySound("unselect"); renderAll();
+    });
+    document.getElementById("btn-price-confirm").addEventListener("click", function() {
+      if (!activePriceItem) return;
+      if (draftPriceVal > 0) itemPrices[activePriceItem.name] = String(draftPriceVal);
+      else delete itemPrices[activePriceItem.name];
+      if (activePriceItem.isSweet) selectedSweet.add(activePriceItem.name);
+      else selectedSavory.add(activePriceItem.name);
+      closePriceModal(); playDailySound("confirm"); renderAll();
+    });
 
-    function removeFromCard(name, isSweet) {
-      if (isSweet) {
-        selectedSweet.delete(name);
-        customSweetSet.delete(name);
-      } else {
-        selectedSavory.delete(name);
-        customSavorySet.delete(name);
-      }
-      saveCustomLists();
-      delete itemPrices[name];
-      playDailySound("delete");
-      renderAll();
-      showToast('ลบ "' + name + '" ออกแล้ว');
+    // ===== ป๊อปอัป + ฝาก (แบบจดน้ำแข็ง) =====
+    var depBackdrop = document.getElementById("deposit-modal-backdrop");
+    var activeDepItem = null;
+    var draftDepVal = 0;
+
+    function updateDepModalUI() {
+      document.getElementById("dep-val-display").textContent = String(draftDepVal);
+      document.querySelectorAll("#dep-preset-grid .preset-btn").forEach(function(b) {
+        b.classList.toggle("is-active", Number(b.getAttribute("data-dep")) === draftDepVal);
+      });
     }
+    function openDepositModal(name) {
+      activeDepItem = name;
+      draftDepVal = Number(itemDeposits[name] || 0);
+      document.getElementById("deposit-modal-title").textContent = "+ ฝาก • " + name;
+      updateDepModalUI();
+      depBackdrop.classList.add("is-visible");
+      document.body.classList.add("modal-open");
+    }
+    function closeDepositModal() {
+      depBackdrop.classList.remove("is-visible");
+      document.body.classList.remove("modal-open");
+      activeDepItem = null;
+    }
+    document.getElementById("btn-close-deposit").addEventListener("click", closeDepositModal);
+    depBackdrop.addEventListener("click", function(e) { if (e.target === depBackdrop) closeDepositModal(); });
+    document.getElementById("dep-minus-btn").addEventListener("click", function() {
+      draftDepVal = Math.max(0, draftDepVal - 1); updateDepModalUI(); playDailySound("unselect");
+    });
+    document.getElementById("dep-plus-btn").addEventListener("click", function() {
+      draftDepVal += 1; updateDepModalUI(); playDailySound("select");
+    });
+    document.querySelectorAll("#dep-preset-grid .preset-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        draftDepVal = Number(btn.getAttribute("data-dep")); updateDepModalUI(); playDailySound("select");
+      });
+    });
+    document.getElementById("btn-dep-clear").addEventListener("click", function() {
+      if (!activeDepItem) return;
+      delete itemDeposits[activeDepItem];
+      closeDepositModal(); playDailySound("delete"); renderAll();
+    });
+    document.getElementById("btn-dep-confirm").addEventListener("click", function() {
+      if (!activeDepItem) return;
+      if (draftDepVal > 0) itemDeposits[activeDepItem] = draftDepVal;
+      else delete itemDeposits[activeDepItem];
+      closeDepositModal(); playDailySound("confirm"); renderAll();
+    });
 
-    function createMenuChip(name, selectedSet, isSweet) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "menu-chip" + (isSweet ? " sweet-chip" : "") + (selectedSet.has(name) ? " selected" : "");
-      var fillBar = document.createElement("span");
-      fillBar.className = "hold-fill-bar";
-      btn.appendChild(fillBar);
+    // ===== ระบบจับคู่เสียง + เรียงลำดับตามที่พูด/แตะ =====
+    var SWEET_KEYWORDS = ["ขนม","กล้วยบวช","บวชชี","บวชเผือก","บวชฟักทอง","บัวลอย","ลอดช่อง","วุ้น","เค้ก","โดนัท","ตะโก้","ถั่วแปป","ทองม้วน","น้ำมะพร้าว","เปียกปูน","มันต้มน้ำขิง","มันเชื่อม","สำปะหลังเชื่อม","โรตี","สาคู","ครองแครง","ไข่หงส์","ข้าวต้มมัด","ข้าวเหนียว","สลิ่ม","เชื่อม","สังขยา","ฝอยทอง","ทองหยิบ","ทองหยอด","ปลากริม","เต้าส่วน","เฉาก๊วย","พุดดิ้ง"];
+    var SAVORY_KEYWORDS = ["แกง","ต้ม","ผัด","ยำ","ทอด","น้ำพริก","หลน","พะแนง","มัสมั่น","กะเพรา","คั่วกลิ้ง","ตุ๋น","พะโล้","ปลาสลิด","ปลาเค็ม","ปลาดุกฟู","กระเพาะปลา","หมูกระเทียม","หมูแดดเดียว","ข้าวสวย"];
+    var SPEECH_TYPO_RULES = [
+      [/ประกาย/g,"ปลากราย"],[/ปะกาย/g,"ปลากราย"],[/ปลากาย/g,"ปลากราย"],
+      [/กระเพรา/g,"กะเพรา"],[/กะเพา/g,"กะเพรา"],[/กระเพา/g,"กะเพรา"],
+      [/ปลากะพง/g,"ปลากระพง"],[/กะหล่ำปลี/g,"กระหล่ำปลี"],[/ถั่วแปบ/g,"ถั่วแปป"],
+      [/ขี้เหลก/g,"ขี้เหล็ก"],[/กระทิ/g,"กะทิ"],[/พะโล(?!้)/g,"พะโล้"],
+      [/บวดชี/g,"บวชชี"],[/บวชชี่/g,"บวชชี"],[/พระแนง/g,"พะแนง"],[/พะแน่ง/g,"พะแนง"],
+      [/มัดสะหมั่น/g,"มัสมั่น"],[/มัสมัน(?!่)/g,"มัสมั่น"],[/พริกเผ่า/g,"พริกเผา"],
+      [/คั่วกลิง/g,"คั่วกลิ้ง"],[/เตาหู้/g,"เต้าหู้"],[/หนอไม้/g,"หน่อไม้"],[/น่อไม้/g,"หน่อไม้"],
+      [/สลิม/g,"สลิ่ม"],[/ปลาดุ๊ก/g,"ปลาดุก"],[/มูกรอบ/g,"หมูกรอบ"],[/มูสับ/g,"หมูสับ"],
+      [/(กล่องละ|ถุงละ|ชุดละ|ชิ้นละ|อันละ)/g," "]
+    ];
 
-      var wrap = document.createElement("span");
-      wrap.className = "chip-label-wrap";
-      var label = document.createElement("span");
-      label.className = "chip-name";
-      appendThaiChunkedText(label, name);
-      wrap.appendChild(label);
+    function isInvalidPriceOnlyMenu(str) {
+      var s = String(str || "").trim();
+      return /^\d+(\s*(บาท|\.-|฿))?$/.test(s) || /^(บาท|กล่องละ|ถุงละ|ชุดละ|ชิ้นละ)$/.test(s);
+    }
+    function detectMenuCategory(name) {
+      var text = String(name || "").replace(/\s+/g, "");
+      for (var i = 0; i < SAVORY_KEYWORDS.length; i++) if (text.indexOf(SAVORY_KEYWORDS[i]) !== -1) return "savory";
+      for (var j = 0; j < SWEET_KEYWORDS.length; j++) if (text.indexOf(SWEET_KEYWORDS[j]) !== -1) return "sweet";
+      return "savory";
+    }
+    function normalizeTextWithDisplay(rawText) {
+      var clean = String(rawText || "");
+      for (var i = 0; i < SPEECH_TYPO_RULES.length; i++) clean = clean.replace(SPEECH_TYPO_RULES[i][0], SPEECH_TYPO_RULES[i][1]);
+      return clean.replace(/[,،.·\/|\n\r\t()]+/g, " ");
+    }
+    function normalizeThaiForMatch(str) {
+      return normalizeTextWithDisplay(str).toLowerCase().replace(/\s+/g, "");
+    }
+    function levenshteinDist(a, b) {
+      var m = a.length, n = b.length;
+      if (!m) return n; if (!n) return m;
+      var dp = new Array(n + 1);
+      for (var j = 0; j <= n; j++) dp[j] = j;
+      for (var i = 1; i <= m; i++) {
+        var prev = dp[0]; dp[0] = i;
+        for (var k = 1; k <= n; k++) {
+          var tmp = dp[k];
+          dp[k] = Math.min(dp[k] + 1, dp[k - 1] + 1, prev + (a[i - 1] === b[k - 1] ? 0 : 1));
+          prev = tmp;
+        }
+      }
+      return dp[n];
+    }
+    function similarityScore(a, b) {
+      if (!a || !b) return 0; if (a === b) return 1;
+      var charScore = 1 - (levenshteinDist(a, b) / Math.max(a.length, b.length));
+      var bA = new Set(), bB = new Set(), ov = 0;
+      for (var i = 0; i < a.length - 1; i++) bA.add(a.slice(i, i + 2));
+      for (var j = 0; j < b.length - 1; j++) bB.add(b.slice(j, j + 2));
+      bA.forEach(function(bg) { if (bB.has(bg)) ov++; });
+      var bgScore = (bA.size + bB.size) > 0 ? (2 * ov) / (bA.size + bB.size) : 0;
+      return (charScore * 0.6) + (bgScore * 0.4);
+    }
+    function buildMatchIndex() {
+      var list = [];
+      baseSavoryItems.forEach(function(name) { list.push({ name: name, norm: normalizeThaiForMatch(name), isSweet: false }); });
+      baseSweetItems.forEach(function(name) { list.push({ name: name, norm: normalizeThaiForMatch(name), isSweet: true }); });
+      list.sort(function(a, b) { return b.norm.length - a.norm.length; });
+      return list;
+    }
+    function findBestFuzzyMatch(phrase, catalog, seenNames) {
+      var normPhrase = normalizeThaiForMatch(phrase);
+      if (normPhrase.length < 4) return null;
+      var best = null, bestScore = 0;
+      for (var i = 0; i < catalog.length; i++) {
+        var item = catalog[i];
+        if (seenNames.has(item.name)) continue;
+        if (Math.abs(item.norm.length - normPhrase.length) > Math.max(3, Math.floor(item.norm.length * 0.35))) continue;
+        var score = similarityScore(normPhrase, item.norm);
+        if (score > bestScore) { bestScore = score; best = item; }
+      }
+      return (best && bestScore >= 0.62) ? { name: best.name, isSweet: best.isSweet, isGuess: true, price: "" } : null;
+    }
+    function extractTrailingPriceAt(compactStr, startIdx, usedCompact) {
+      var m = compactStr.slice(startIdx, startIdx + 10).match(/^(\d{2,3})(บาท|฿|\.-)?/);
+      if (!m) return { price: "", len: 0 };
+      var priceNum = parseInt(m[1], 10);
+      if (isNaN(priceNum) || priceNum < 5 || priceNum > 999) return { price: "", len: 0 };
+      for (var k = startIdx; k < startIdx + m[0].length; k++) if (usedCompact[k]) return { price: "", len: 0 };
+      for (var j = startIdx; j < startIdx + m[0].length; j++) usedCompact[j] = true;
+      return { price: String(priceNum), len: m[0].length };
+    }
+    function parseVoiceInputMatches(rawInput) {
+      var raw = String(rawInput || "").trim();
+      if (!raw) return { matches: [], leftover: "" };
+      var typoFixed = normalizeTextWithDisplay(raw);
+      var compact = "", mapIdx = [];
+      for (var i = 0; i < typoFixed.length; i++) {
+        if (!/\s/.test(typoFixed[i])) { compact += typoFixed[i].toLowerCase(); mapIdx.push(i); }
+      }
+      if (!compact) return { matches: [], leftover: "" };
 
-      if (itemPrices[name]) {
-        var pill = document.createElement("span");
-        pill.className = "price-pill";
-        pill.textContent = itemPrices[name] + ".-";
-        wrap.appendChild(pill);
+      var catalog = buildMatchIndex();
+      var used = new Array(compact.length).fill(false);
+      var found = [];
+      for (var c = 0; c < catalog.length; c++) {
+        var item = catalog[c]; if (!item.norm) continue;
+        var from = 0;
+        while (from <= compact.length - item.norm.length) {
+          var idx = compact.indexOf(item.norm, from);
+          if (idx === -1) break;
+          var ov = false;
+          for (var k = idx; k < idx + item.norm.length; k++) if (used[k]) { ov = true; break; }
+          if (!ov) {
+            for (var m = idx; m < idx + item.norm.length; m++) used[m] = true;
+            var pi = extractTrailingPriceAt(compact, idx + item.norm.length, used);
+            found.push({ pos: mapIdx[idx], name: item.name, isSweet: item.isSweet, isGuess: false, price: pi.price });
+            from = idx + item.norm.length + pi.len;
+          } else from = idx + item.norm.length;
+        }
       }
 
-      var rightWrap = document.createElement("span");
-      rightWrap.className = "chip-right-wrap";
-      var box = document.createElement("span");
-      box.className = "check-box";
-      box.textContent = "✓";
-      rightWrap.appendChild(box);
+      var seen = new Set();
+      found.sort(function(a, b) { return a.pos - b.pos; });
+      var allFound = [];
+      found.forEach(function(e) { if (!seen.has(e.name)) { seen.add(e.name); allFound.push(e); } });
 
-      btn.appendChild(wrap);
-      btn.appendChild(rightWrap);
+      var usedOrig = new Array(typoFixed.length).fill(false);
+      for (var u = 0; u < used.length; u++) if (used[u]) usedOrig[mapIdx[u]] = true;
+      var leftoverRaw = "";
+      for (var j = 0; j < typoFixed.length; j++) leftoverRaw += usedOrig[j] ? " " : typoFixed[j];
+      leftoverRaw = leftoverRaw.replace(/(^|\s+)(และ|แล้วก็|แล้ว|กับ|มี|เอา|ขอ|บาท)(?=\s+|$)/g, function(f) { return " ".repeat(f.length); });
 
-      btn.onpointerdown = function(ev) { startChipHold(btn, name, isSweet, ev); };
-      btn.onpointermove = function(ev) { checkChipHoldMove(btn, ev); };
-      btn.onpointerup = function() { cancelChipHold(); };
-      btn.onpointercancel = function() { cancelChipHold(); };
-      btn.oncontextmenu = function(ev) { ev.preventDefault(); cancelChipHold(); playDailySound("priceOpen"); openPriceModal(name, isSweet); };
-      btn.onclick = function() {
-        if (didJustCompleteHold) { didJustCompleteHold = false; return; }
-        if (tapMoved) { tapMoved = false; return; }
-        if (selectedSet.has(name)) { selectedSet.delete(name); playDailySound("unselect"); }
-        else { selectedSet.add(name); playDailySound("select"); }
-        renderAll();
+      var stillLeft = [], tokRe = /\S+/g, tokArr = [], tm;
+      while ((tm = tokRe.exec(leftoverRaw)) !== null) tokArr.push({ text: tm[0], pos: tm.index });
+      for (var t = 0; t < tokArr.length; t++) {
+        var tokObj = tokArr[t], tok = tokObj.text;
+        if (isInvalidPriceOnlyMenu(tok)) continue;
+        var baseTok = tok, tokPrice = "";
+        var m2 = tok.match(/^(.+?)(\d{2,3})(บาท|฿|\.-)?$/);
+        if (m2 && m2[1]) { baseTok = m2[1]; tokPrice = m2[2]; }
+        else if (t + 1 < tokArr.length && isInvalidPriceOnlyMenu(tokArr[t + 1].text)) {
+          var d = tokArr[t + 1].text.match(/\d{2,3}/);
+          if (d) { tokPrice = d[0]; t++; }
+        }
+        var fz = findBestFuzzyMatch(baseTok, catalog, seen);
+        if (fz) { fz.price = tokPrice; fz.pos = tokObj.pos; seen.add(fz.name); allFound.push(fz); }
+        else if (!isInvalidPriceOnlyMenu(baseTok)) stillLeft.push(tokPrice ? (baseTok + " " + tokPrice) : baseTok);
+      }
+
+      allFound.sort(function(a, b) { return a.pos - b.pos; });
+      return {
+        matches: allFound.map(function(e) { return { name: e.name, isSweet: e.isSweet, isGuess: e.isGuess, price: e.price }; }),
+        leftover: stillLeft.join(" ").trim()
       };
-      return btn;
     }
 
-    function renderGrid(containerId, items, selectedSet, isSweet) {
-      var grid = document.getElementById(containerId);
+    var customInputEl = document.getElementById("custom-input");
+    function autoResizeInput(el) {
+      el.style.height = "auto";
+      el.style.height = Math.min(180, Math.max(54, el.scrollHeight)) + "px";
+    }
+    function updateClearInputBtn() {
+      document.getElementById("btn-clear-input").classList.toggle("show", customInputEl.value.length > 0);
+    }
+
+    function renderSmartMatchPreview() {
+      autoResizeInput(customInputEl);
+      updateClearInputBtn();
+      var box = document.getElementById("smart-match-box");
+      var chips = document.getElementById("smart-match-chips");
+      var leftEl = document.getElementById("smart-leftover-note");
+      var selAllBtn = document.getElementById("btn-select-all-matched");
+      var parsed = parseVoiceInputMatches(customInputEl.value);
+
+      if (parsed.matches.length === 0) { box.classList.remove("show"); chips.innerHTML = ""; leftEl.style.display = "none"; return; }
+      box.classList.add("show");
+      chips.innerHTML = "";
+      var pending = 0;
+
+      parsed.matches.forEach(function(item) {
+        var isSel = item.isSweet ? selectedSweet.has(item.name) : selectedSavory.has(item.name);
+        var needsPrice = Boolean(item.price && itemPrices[item.name] !== item.price);
+        if (!isSel || needsPrice) pending++;
+
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "match-chip" + (item.isSweet ? " is-sweet" : "") + (item.isGuess ? " is-guess" : "") + (isSel ? " is-selected" : "");
+        chip.textContent = (isSel ? "✓ " : (item.isGuess ? "~ " : "")) + item.name;
+        if (item.price) {
+          var pTag = document.createElement("span");
+          pTag.className = "match-price-tag";
+          pTag.textContent = item.price + ".-";
+          chip.appendChild(pTag);
+        }
+        chip.addEventListener("click", function() {
+          if (item.price) itemPrices[item.name] = item.price;
+          var set = item.isSweet ? selectedSweet : selectedSavory;
+          if (set.has(item.name) && !needsPrice) { set.delete(item.name); playDailySound("unselect"); }
+          else { set.add(item.name); playDailySound("select"); }
+          renderAll();
+        });
+        chips.appendChild(chip);
+      });
+
+      document.getElementById("smart-match-label").textContent = "จับคู่เจอ " + parsed.matches.length + " อย่าง";
+      selAllBtn.disabled = pending === 0;
+      selAllBtn.textContent = pending > 0 ? ("เลือก " + parsed.matches.length + " อย่าง") : "เลือกครบแล้ว";
+      if (parsed.leftover) { leftEl.style.display = "block"; leftEl.textContent = 'ยังไม่เจอในรายการ: "' + parsed.leftover + '"'; }
+      else leftEl.style.display = "none";
+    }
+
+    function applyAllMatchedItems() {
+      var parsed = parseVoiceInputMatches(customInputEl.value);
+      if (parsed.matches.length === 0) return false;
+      parsed.matches.forEach(function(item) {
+        if (item.isSweet) selectedSweet.add(item.name); else selectedSavory.add(item.name);
+        if (item.price) itemPrices[item.name] = item.price;
+      });
+      playDailySound("confirm");
+      customInputEl.value = parsed.leftover || "";
+      renderAll();
+      showToast(parsed.leftover ? ("เลือก " + parsed.matches.length + " อย่างแล้ว • เหลือคำที่ไม่เจอ") : ("เลือก " + parsed.matches.length + " อย่างเรียบร้อย"));
+      return true;
+    }
+
+    // ===== ระบบไมค์ =====
+    var SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    var voiceRecog = null, isVoiceListening = false, voiceBaseText = "";
+    var btnVoiceBig = document.getElementById("btn-voice-big");
+    var voiceStatusText = document.getElementById("voice-status-text");
+
+    function updateVoiceUI(listening) {
+      isVoiceListening = listening;
+      btnVoiceBig.classList.toggle("is-listening", listening);
+      voiceStatusText.classList.toggle("is-listening", listening);
+      customInputEl.classList.toggle("is-listening", listening);
+      voiceStatusText.textContent = listening ? "กำลังฟัง... แตะอีกครั้งเพื่อหยุด" : "แตะไมค์เพื่อพูดชื่อเมนู";
+    }
+    function stopVoiceRecognition() {
+      if (voiceRecog) { try { voiceRecog.stop(); } catch (e) {} }
+      updateVoiceUI(false);
+    }
+    document.getElementById("btn-clear-input").addEventListener("click", function() {
+      stopVoiceRecognition(); voiceBaseText = ""; customInputEl.value = "";
+      renderSmartMatchPreview(); playDailySound("delete"); customInputEl.focus();
+    });
+    btnVoiceBig.addEventListener("click", function() {
+      if (isVoiceListening) { stopVoiceRecognition(); return; }
+      if (!SpeechRecognitionAPI) { showToast("เบราว์เซอร์นี้ไม่รองรับไมค์ ให้พิมพ์แทนครับ"); return; }
+      voiceBaseText = customInputEl.value.trim();
+      try {
+        voiceRecog = new SpeechRecognitionAPI();
+        voiceRecog.lang = "th-TH"; voiceRecog.continuous = true; voiceRecog.interimResults = true;
+        voiceRecog.onstart = function() { playDailySound("select"); updateVoiceUI(true); };
+        voiceRecog.onresult = function(event) {
+          var fin = "", intr = "";
+          for (var i = 0; i < event.results.length; i++) {
+            if (event.results[i].isFinal) fin += event.results[i][0].transcript + " ";
+            else intr += event.results[i][0].transcript;
+          }
+          customInputEl.value = ((voiceBaseText ? voiceBaseText + " " : "") + fin + intr).replace(/\s+/g, " ").trim();
+          customInputEl.scrollTop = customInputEl.scrollHeight;
+          renderSmartMatchPreview();
+        };
+        voiceRecog.onerror = function(e) {
+          if (e && e.error === "not-allowed") showToast("กรุณาอนุญาตการใช้ไมโครโฟนครับ");
+          updateVoiceUI(false);
+        };
+        voiceRecog.onend = function() { updateVoiceUI(false); renderSmartMatchPreview(); };
+        voiceRecog.start();
+      } catch (err) { updateVoiceUI(false); }
+    });
+
+    // ===== วาดกริด & ใบสรุป =====
+    document.getElementById("btn-toggle-all-menus").addEventListener("click", function() {
+      isAllMenusExpanded = !isAllMenusExpanded;
+      document.getElementById("all-menus-wrap").classList.toggle("show", isAllMenusExpanded);
+      document.getElementById("toggle-all-arrow").textContent = isAllMenusExpanded ? "▲" : "▼";
+    });
+
+    function renderGrid(id, items, selSet, isSweet) {
+      var grid = document.getElementById(id);
       grid.innerHTML = "";
       items.forEach(function(name) {
-        grid.appendChild(createMenuChip(name, selectedSet, isSweet));
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-chip" + (isSweet ? " sweet-chip" : "") + (selSet.has(name) ? " selected" : "");
+        var wrap = document.createElement("span"); wrap.className = "chip-label-wrap";
+        var lbl = document.createElement("span"); lbl.className = "chip-name";
+        appendThaiChunkedText(lbl, name);
+        wrap.appendChild(lbl);
+        if (itemPrices[name]) {
+          var pill = document.createElement("span"); pill.className = "price-pill"; pill.textContent = itemPrices[name] + ".-";
+          wrap.appendChild(pill);
+        }
+        if (itemDeposits[name]) {
+          var dp = document.createElement("span"); dp.className = "deposit-pill"; dp.textContent = "ฝาก+" + itemDeposits[name];
+          wrap.appendChild(dp);
+        }
+        var rw = document.createElement("span"); rw.className = "chip-right-wrap";
+        var box = document.createElement("span"); box.className = "check-box"; box.textContent = "✓";
+        rw.appendChild(box);
+        btn.appendChild(wrap); btn.appendChild(rw);
+        btn.addEventListener("click", function() {
+          if (selSet.has(name)) { selSet.delete(name); playDailySound("unselect"); }
+          else { selSet.add(name); playDailySound("select"); }
+          renderAll();
+        });
+        grid.appendChild(btn);
       });
     }
 
-    // เรียงลำดับตามที่พูดหรือแตะเลือก (Set คงลำดับการเพิ่ม)
-    function getOrderedCardList(isSweet) {
-      var selSet = isSweet ? selectedSweet : selectedSavory;
-      return Array.from(selSet);
-    }
-
-    function buildCardList(listEl, items, isSweet) {
+    function buildCardList(ul, items, isSweet) {
       var baseSet = isSweet ? baseSweetSet : baseSavorySet;
       items.forEach(function(item, i) {
         var li = document.createElement("li");
-
-        var left = document.createElement("div");
-        left.className = "cap-item-left";
-
-        var num = document.createElement("span");
-        num.className = "cap-num";
-        num.textContent = String(i + 1);
-        left.appendChild(num);
-
-        var nameSpan = document.createElement("span");
-        nameSpan.className = "cap-name";
+        var top = document.createElement("div"); top.className = "cap-item-top";
+        var left = document.createElement("div"); left.className = "cap-item-left";
+        var num = document.createElement("span"); num.className = "cap-num"; num.textContent = String(i + 1);
+        var col = document.createElement("div"); col.className = "cap-name-col";
+        var nameSpan = document.createElement("span"); nameSpan.className = "cap-name";
         appendThaiChunkedText(nameSpan, item);
-
         if (itemPrices[item]) {
-          var badge = document.createElement("span");
-          badge.className = "cap-price-badge";
-          badge.textContent = itemPrices[item] + ".-";
+          var badge = document.createElement("span"); badge.className = "cap-price-badge"; badge.textContent = itemPrices[item] + ".-";
           nameSpan.appendChild(badge);
         }
+        col.appendChild(nameSpan);
+        if (itemDeposits[item]) {
+          var depNote = document.createElement("span"); depNote.className = "cap-deposit-note";
+          depNote.textContent = "(ฝาก +" + itemDeposits[item] + " ถุง)";
+          col.appendChild(depNote);
+        }
+        left.appendChild(num); left.appendChild(col); top.appendChild(left); li.appendChild(top);
 
-        left.appendChild(nameSpan);
-        li.appendChild(left);
+        // แถวปุ่ม ราคา / +ฝาก / ลบ (ซ่อนอัตโนมัติตอนจับภาพส่ง LINE)
+        var actions = document.createElement("div"); actions.className = "cap-action-row";
+        var pBtn = document.createElement("button"); pBtn.type = "button";
+        pBtn.className = "cap-mini-btn" + (itemPrices[item] ? " has-val" : "");
+        pBtn.textContent = itemPrices[item] ? (itemPrices[item] + ".-") : "ราคา";
+        pBtn.addEventListener("click", function() { openPriceModal(item, isSweet); });
+
+        var dBtn = document.createElement("button"); dBtn.type = "button";
+        dBtn.className = "cap-mini-btn dep-btn" + (itemDeposits[item] ? " has-val" : "");
+        dBtn.textContent = itemDeposits[item] ? ("ฝาก +" + itemDeposits[item]) : "+ ฝาก";
+        dBtn.addEventListener("click", function() { openDepositModal(item); });
+
+        actions.appendChild(pBtn);
+        actions.appendChild(dBtn);
 
         if (!baseSet.has(item)) {
-          var delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-del-card-item";
-          delBtn.textContent = "×";
-          delBtn.setAttribute("aria-label", "ลบรายการที่เพิ่มเอง");
-          delBtn.addEventListener("click", function() { removeFromCard(item, isSweet); });
-          li.appendChild(delBtn);
+          var delBtn = document.createElement("button"); delBtn.type = "button";
+          delBtn.className = "cap-mini-btn del-btn"; delBtn.textContent = "ลบ";
+          delBtn.addEventListener("click", function() {
+            if (isSweet) { selectedSweet.delete(item); customSweetSet.delete(item); }
+            else { selectedSavory.delete(item); customSavorySet.delete(item); }
+            delete itemPrices[item]; delete itemDeposits[item];
+            playDailySound("delete"); renderAll();
+          });
+          actions.appendChild(delBtn);
         }
-
-        listEl.appendChild(li);
+        li.appendChild(actions);
+        ul.appendChild(li);
       });
     }
 
     function renderCard() {
       var body = document.getElementById("card-body");
-      var sList = getOrderedCardList(false);
-      var wList = getOrderedCardList(true);
-      var totalCount = sList.length + wList.length;
+      var sList = Array.from(selectedSavory);
+      var wList = Array.from(selectedSweet);
+      var total = sList.length + wList.length;
 
       document.getElementById("count-savory").textContent = sList.length + " รายการ";
       document.getElementById("count-sweet").textContent = wList.length + " รายการ";
-
       var refPill = document.getElementById("ref-count-pill");
-      if (refPill) refPill.textContent = "เลือกแล้ว " + totalCount;
+      if (refPill) refPill.textContent = "เลือกแล้ว " + total;
 
       body.innerHTML = "";
-
-      if (totalCount === 0) {
+      if (total === 0) {
         body.innerHTML = '<div class="empty-msg">แตะไมค์พูด หรือเลือกเมนูด้านบนได้เลย</div>';
         return;
       }
-
       if (sList.length > 0) {
         var g1 = document.createElement("div"); g1.className = "capture-group";
-        var t1 = document.createElement("div"); t1.className = "capture-group-title";
-        t1.innerHTML = '<span>แกง / ต้ม / ผัด</span><span class="cap-group-count">' + sList.length + ' อย่าง</span>';
+        g1.innerHTML = '<div class="capture-group-title"><span>แกง / ต้ม / ผัด</span><span class="cap-group-count">' + sList.length + ' อย่าง</span></div>';
         var ul1 = document.createElement("ul"); ul1.className = "capture-list";
-        buildCardList(ul1, sList, false);
-        g1.appendChild(t1); g1.appendChild(ul1); body.appendChild(g1);
+        buildCardList(ul1, sList, false); g1.appendChild(ul1); body.appendChild(g1);
       }
-
       if (wList.length > 0) {
         var g2 = document.createElement("div"); g2.className = "capture-group sweet-group";
-        var t2 = document.createElement("div"); t2.className = "capture-group-title sweet";
-        t2.innerHTML = '<span>ขนมหวาน</span><span class="cap-group-count">' + wList.length + ' อย่าง</span>';
+        g2.innerHTML = '<div class="capture-group-title sweet"><span>ขนมหวาน</span><span class="cap-group-count">' + wList.length + ' อย่าง</span></div>';
         var ul2 = document.createElement("ul"); ul2.className = "capture-list";
-        buildCardList(ul2, wList, true);
-        g2.appendChild(t2); g2.appendChild(ul2); body.appendChild(g2);
+        buildCardList(ul2, wList, true); g2.appendChild(ul2); body.appendChild(g2);
       }
     }
 
@@ -2412,197 +1769,164 @@
       renderSmartMatchPreview();
     }
 
-    document.querySelectorAll(".price-circle-btn").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        if (!activePriceItem) return;
-        var price = btn.getAttribute("data-price");
-        itemPrices[activePriceItem.name] = price;
-        if (activePriceItem.isSweet) selectedSweet.add(activePriceItem.name);
-        else selectedSavory.add(activePriceItem.name);
-        var label = activePriceItem.name;
-        closePriceModal();
-        playDailySound("confirm");
-        renderAll();
-        showToast("ใส่ราคา " + label + " (" + price + ".-) แล้ว");
-      });
-    });
-
-    document.getElementById("price-remove-btn").addEventListener("click", function() {
-      if (!activePriceItem) return;
-      delete itemPrices[activePriceItem.name];
-      closePriceModal();
-      playDailySound("unselect");
-      renderAll();
-      showToast("นำราคาออกแล้ว");
-    });
-
-    document.getElementById("price-cancel-btn").addEventListener("click", closePriceModal);
-    document.getElementById("price-backdrop").addEventListener("click", function(e) {
-      if (e.target.id === "price-backdrop") closePriceModal();
-    });
-
+    // ===== เพิ่มรายการจากช่องข้อความ =====
     function addCustomItem() {
       stopVoiceRecognition();
-      var input = document.getElementById("custom-input");
-      var val = input.value.trim();
+      var val = customInputEl.value.trim();
       if (!val) { showToast("แตะไมค์พูด หรือพิมพ์ชื่อเมนูก่อนนะครับ"); return; }
-
       if (applyAllMatchedItems()) return;
-
-      var rawTokens = normalizeTextWithDisplay(val).split(/\s+/).filter(Boolean);
-      var addedItems = [];
-
-      for (var i = 0; i < rawTokens.length; i++) {
-        var tok = rawTokens[i];
+      var tokens = normalizeTextWithDisplay(val).split(/\s+/).filter(Boolean);
+      var added = 0;
+      for (var i = 0; i < tokens.length; i++) {
+        var tok = tokens[i];
         if (isInvalidPriceOnlyMenu(tok)) continue;
-
-        var itemName = tok;
-        var itemPrice = "";
-        var embedded = tok.match(/^(.+?)(\d{2,3})(บาท|฿|\.-)?$/);
-        if (embedded && embedded[1] && !isInvalidPriceOnlyMenu(embedded[1])) {
-          itemName = embedded[1].trim();
-          itemPrice = embedded[2];
-        } else if (i + 1 < rawTokens.length && isInvalidPriceOnlyMenu(rawTokens[i + 1])) {
-          var nextDigits = rawTokens[i + 1].match(/\d{2,3}/);
-          if (nextDigits) {
-            itemPrice = nextDigits[0];
-            i += 1;
-          }
+        var name = tok, price = "";
+        var m = tok.match(/^(.+?)(\d{2,3})(บาท|฿|\.-)?$/);
+        if (m && m[1] && !isInvalidPriceOnlyMenu(m[1])) { name = m[1].trim(); price = m[2]; }
+        else if (i + 1 < tokens.length && isInvalidPriceOnlyMenu(tokens[i + 1])) {
+          var d = tokens[i + 1].match(/\d{2,3}/);
+          if (d) { price = d[0]; i++; }
         }
-
-        if (isInvalidPriceOnlyMenu(itemName)) continue;
-
-        var cat = detectMenuCategory(itemName);
-        if (cat === "sweet") {
-          if (!baseSweetSet.has(itemName)) customSweetSet.add(itemName);
-          selectedSweet.add(itemName);
+        if (detectMenuCategory(name) === "sweet") {
+          if (!baseSweetSet.has(name)) customSweetSet.add(name);
+          selectedSweet.add(name);
         } else {
-          if (!baseSavorySet.has(itemName)) customSavorySet.add(itemName);
-          selectedSavory.add(itemName);
+          if (!baseSavorySet.has(name)) customSavorySet.add(name);
+          selectedSavory.add(name);
         }
-        if (itemPrice) itemPrices[itemName] = itemPrice;
-        addedItems.push(itemName + (itemPrice ? " " + itemPrice + ".-" : ""));
+        if (price) itemPrices[name] = price;
+        added++;
       }
-
-      if (addedItems.length === 0) {
-        input.value = "";
-        renderAll();
-        showToast("ไม่พบชื่อเมนู (ตัวเลขราคาอย่างเดียวเพิ่มไม่ได้ครับ)");
-        return;
-      }
-
-      saveCustomLists();
-      input.value = "";
-      playDailySound("confirm");
+      customInputEl.value = "";
+      if (added > 0) { playDailySound("confirm"); showToast("เพิ่ม " + added + " อย่างลงใบสรุปแล้ว"); }
       renderAll();
-
-      if (addedItems.length === 1) {
-        showToast('เพิ่ม "' + addedItems[0] + '" ลงใบสรุปแล้ว');
-      } else {
-        showToast("เพิ่ม " + addedItems.length + " อย่างลงใบสรุปแล้ว");
-      }
     }
-
     customInputEl.addEventListener("input", renderSmartMatchPreview);
-    document.getElementById("btn-select-all-matched").addEventListener("click", function() {
-      stopVoiceRecognition();
-      applyAllMatchedItems();
-    });
+    document.getElementById("btn-select-all-matched").addEventListener("click", function() { stopVoiceRecognition(); applyAllMatchedItems(); });
     document.getElementById("btn-add-custom").addEventListener("click", addCustomItem);
-    customInputEl.addEventListener("keydown", function(e) {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        addCustomItem();
-      }
-    });
+    customInputEl.addEventListener("keydown", function(e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); addCustomItem(); } });
 
     document.getElementById("btn-clear").addEventListener("click", function() {
       stopVoiceRecognition();
-      selectedSavory.clear();
-      selectedSweet.clear();
-      customSavorySet.clear();
-      customSweetSet.clear();
-      saveCustomLists();
-      itemPrices = {};
-      playDailySound("delete");
-      renderAll();
-      showToast("ล้างเมนูที่เลือกแล้ว");
+      selectedSavory.clear(); selectedSweet.clear();
+      customSavorySet.clear(); customSweetSet.clear();
+      itemPrices = {}; itemDeposits = {};
+      playDailySound("delete"); renderAll(); showToast("ล้างรายการที่เลือกแล้ว");
     });
 
-    async function exportCardImage(cardEl, filenamePrefix, shareTitle) {
+    // ===== บันทึกภาพ + ส่งลงแท็บ บันทึกประจำวัน =====
+    function syncDailyLogToSheet(payload) {
+      try {
+        var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+        var hist = raw ? JSON.parse(raw) : {};
+        hist[payload.dateKey] = payload;
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(hist));
+      } catch (e) {}
+      if (!CURRY_SCRIPT_URL) return;
+      fetch(CURRY_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "save_daily",
+          dateKey: payload.dateKey,
+          savory: payload.savory,
+          sweet: payload.sweet,
+          prices: payload.prices,
+          deposits: payload.deposits
+        }),
+        keepalive: true
+      }).catch(function() {});
+    }
+
+    var saveBtn = document.getElementById("btn-save");
+    saveBtn.addEventListener("click", async function() {
+      stopVoiceRecognition();
+      var sList = Array.from(selectedSavory), wList = Array.from(selectedSweet);
+      if (sList.length === 0 && wList.length === 0) { showToast("กรุณาเลือกเมนูก่อนบันทึกภาพ"); return; }
+
+      var dateKey = getLocalDateKey();
+      syncDailyLogToSheet({ dateKey: dateKey, savory: sList, sweet: wList, prices: itemPrices, deposits: itemDeposits, updatedAt: Date.now() });
+
+      var cardEl = document.getElementById("capture-card");
+      saveBtn.disabled = true; saveBtn.textContent = "กำลังสร้างภาพ...";
       cardEl.classList.add("is-capturing");
       try {
         var canvas = await html2canvas(cardEl, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
         cardEl.classList.remove("is-capturing");
-        var filename = filenamePrefix + "-" + getLocalDateKey() + ".png";
-        canvas.toBlob(async function(blob) {
-          if (!blob) { showToast("บันทึกภาพไม่สำเร็จ"); return; }
-          playDailySound("saved");
-          var file = new File([blob], filename, { type: "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try { await navigator.share({ files: [file], title: shareTitle }); return; }
-            catch (shareErr) { if (shareErr.name === "AbortError") return; }
-          }
-          var url = URL.createObjectURL(blob);
-          var link = document.createElement("a");
-          link.download = filename; link.href = url; link.click();
-          setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-          showToast("บันทึกภาพเรียบร้อยแล้ว");
-        }, "image/png");
+        var filename = "menu-" + dateKey + ".png";
+        await new Promise(function(resolve) {
+          canvas.toBlob(async function(blob) {
+            try {
+              if (!blob) { showToast("บันทึกภาพไม่สำเร็จ"); return; }
+              playDailySound("saved");
+              var file = new File([blob], filename, { type: "image/png" });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try { await navigator.share({ files: [file], title: "รายการอาหารวันนี้" }); return; }
+                catch (err) { if (err.name === "AbortError") return; }
+              }
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement("a"); a.download = filename; a.href = url; a.click();
+              setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+              showToast("บันทึกภาพและลง Google Sheet แล้ว");
+            } finally { resolve(); }
+          }, "image/png");
+        });
       } catch (err) {
         cardEl.classList.remove("is-capturing");
         showToast("บันทึกภาพไม่สำเร็จ ลองแคปหน้าจอแทนครับ");
+      } finally {
+        saveBtn.disabled = false; saveBtn.textContent = "บันทึกภาพ";
       }
-    }
-
-    document.getElementById("btn-save").addEventListener("click", function() {
-      stopVoiceRecognition();
-      if (selectedSavory.size === 0 && selectedSweet.size === 0) {
-        showToast("กรุณาเลือกเมนูก่อนบันทึกภาพ");
-        return;
-      }
-      saveDailyHistory();
-      exportCardImage(document.getElementById("capture-card"), "menu", "รายการอาหารวันนี้");
     });
 
-    // ===== รีเซ็ตกลับหน้า index.html เมื่อพับแอปหรือเปิดค้างไว้เกิน 30 นาที =====
-    var hiddenSinceAt = 0;
-    var lastUserInteractionAt = Date.now();
-    var IDLE_REDIRECT_MS = 10 * 60 * 1000;
-
-    function goBackToIndexFresh() {
-      window.location.replace("index.html?v=" + Date.now());
+    // ===== แนบรูปใบรายการ =====
+    var refImages = [], refSlideIdx = 0, refFileInput = document.getElementById("ref-file-input");
+    var refFixedWrap = document.getElementById("ref-fixed-wrap"), refImgBox = document.getElementById("ref-img-box");
+    var refTrack = document.getElementById("ref-track"), refDotsWrap = document.getElementById("ref-dots");
+    var refToggleBtn = document.getElementById("ref-toggle-btn");
+    function updateRefOffset() {
+      document.documentElement.style.setProperty("--ref-panel-h", refFixedWrap.classList.contains("show") ? Math.ceil(refFixedWrap.getBoundingClientRect().height) + "px" : "0px");
     }
-
-    document.addEventListener("visibilitychange", function() {
-      if (document.hidden) {
-        hiddenSinceAt = Date.now();
-      } else {
-        var sleptMs = hiddenSinceAt > 0 ? (Date.now() - hiddenSinceAt) : 0;
-        hiddenSinceAt = 0;
-        if (sleptMs >= IDLE_REDIRECT_MS) {
-          goBackToIndexFresh();
+    function rebuildRef() {
+      refTrack.innerHTML = ""; refDotsWrap.innerHTML = "";
+      refImages.forEach(function(url, i) {
+        var s = document.createElement("div"); s.className = "ref-slide";
+        var img = document.createElement("img"); img.src = url; img.addEventListener("load", updateRefOffset);
+        s.appendChild(img); refTrack.appendChild(s);
+        if (refImages.length > 1) {
+          var d = document.createElement("button"); d.type = "button"; d.className = "ref-dot" + (i === refSlideIdx ? " active" : "");
+          d.addEventListener("click", function() { refSlideIdx = i; refTrack.style.transform = "translate3d(-" + (i * 100) + "%,0,0)"; rebuildRef(); });
+          refDotsWrap.appendChild(d);
         }
-      }
-    });
-
-    function resetCurryIdleTimer() {
-      lastUserInteractionAt = Date.now();
+      });
+      refDotsWrap.classList.toggle("show", refImages.length > 1);
+      refTrack.style.transform = "translate3d(-" + (refSlideIdx * 100) + "%,0,0)";
+      requestAnimationFrame(updateRefOffset);
     }
-    document.addEventListener("touchstart", resetCurryIdleTimer, { passive: true });
-    document.addEventListener("touchmove", resetCurryIdleTimer, { passive: true });
-    document.addEventListener("click", resetCurryIdleTimer, { passive: true });
-
-    setInterval(function() {
-      if (!document.hidden && (Date.now() - lastUserInteractionAt) >= IDLE_REDIRECT_MS) {
-        goBackToIndexFresh();
-      }
-    }, 60000);
+    document.getElementById("ref-upload-btn").addEventListener("click", function() { refFileInput.click(); });
+    document.getElementById("ref-add-more-btn").addEventListener("click", function() { refFileInput.click(); });
+    refFileInput.addEventListener("change", function(e) {
+      var files = e.target.files ? Array.from(e.target.files) : [];
+      if (!files.length) return;
+      files.forEach(function(f) { refImages.push(URL.createObjectURL(f)); });
+      refSlideIdx = refImages.length - 1;
+      refImgBox.classList.remove("collapsed"); refToggleBtn.textContent = "ย่อ";
+      refFixedWrap.classList.add("show"); rebuildRef(); refFileInput.value = "";
+    });
+    refToggleBtn.addEventListener("click", function() {
+      var c = refImgBox.classList.toggle("collapsed"); refToggleBtn.textContent = c ? "ดูรูป" : "ย่อ"; updateRefOffset();
+    });
+    document.getElementById("ref-close-btn").addEventListener("click", function() {
+      refFixedWrap.classList.remove("show"); updateRefOffset();
+      refImages.forEach(function(u) { URL.revokeObjectURL(u); });
+      refImages = []; refSlideIdx = 0; refTrack.innerHTML = ""; refDotsWrap.innerHTML = "";
+    });
 
     // ===== เริ่มต้นทำงาน =====
-    var thaiDate = formatThaiDate();
-    document.getElementById("card-date").textContent = thaiDate;
+    loadMenusCache();
+    document.getElementById("card-date").textContent = formatThaiDate();
     renderAll();
+    fetchMenusFromSheet();
   </script>
 </body>
 </html>
