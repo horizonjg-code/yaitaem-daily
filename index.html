@@ -153,8 +153,67 @@
     }
   </style>
 
-  <!-- แยก CSS ของหน้าต่างตั้งค่าออก ไม่ให้โดนปิดตอนสลับหน้า -->
+  <!-- แยก CSS ของหน้าต่างตั้งค่าและ Pull-to-Refresh ออก ไม่ให้โดนปิดตอนสลับหน้า -->
   <style id="home-modal-style">
+    /* ===== Pull-to-Refresh (ดึงลงเพื่ออัปเดตเมนู) ===== */
+    .pull-refresh-slot {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px));
+      left: 0;
+      right: 0;
+      height: 0px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    .pull-refresh-slot.is-snapping {
+      transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pull-refresh-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #64748b;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.55);
+      opacity: 0;
+      transition: opacity 0.14s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .pull-refresh-slot.is-active .pull-refresh-circle {
+      opacity: 1;
+    }
+
+    .pull-refresh-slot.is-ready .pull-refresh-circle {
+      color: #1e293b;
+      box-shadow: 0 6px 18px rgba(30, 41, 59, 0.22);
+    }
+
+    .pull-refresh-svg {
+      will-change: transform;
+    }
+
+    .pull-refresh-slot.is-refreshing .pull-refresh-svg {
+      animation: spinPtr 0.65s linear infinite;
+      color: #1e293b;
+    }
+
+    @keyframes spinPtr {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ===== หน้าต่างตั้งค่าและ Pattern Lock ===== */
     .thai-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -469,6 +528,15 @@
 </head>
 <body>
   <div id="home-view">
+    <div id="pullRefreshSlot" class="pull-refresh-slot" aria-hidden="true">
+      <div id="pullRefreshCircle" class="pull-refresh-circle">
+        <svg id="pullRefreshSpinner" class="pull-refresh-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <polyline points="21 3 21 9 15 9"></polyline>
+        </svg>
+      </div>
+    </div>
+
     <button type="button" id="adminGearBtn" title="ตั้งค่า" aria-label="ตั้งค่า">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"></circle>
@@ -1238,6 +1306,132 @@
     if (window.location.hash) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
+
+    // ===== Pull-to-Refresh หน้าแรก =====
+    (function setupHomePullToRefresh() {
+      var slotEl = document.getElementById("pullRefreshSlot");
+      var circleEl = document.getElementById("pullRefreshCircle");
+      var svgEl = document.getElementById("pullRefreshSpinner");
+      if (!slotEl || !circleEl || !svgEl) return;
+
+      var PTR_TRIGGER_PULL_PX = 66;
+      var ptrTopAnchorY = null;
+      var gestureTracking = false;
+      var isPullingRefresh = false;
+      var pullReadyToTrigger = false;
+      var isPtrRefreshingNow = false;
+      var ptrSafetyTimer = null;
+
+      function canPullNow() {
+        if (homeView.style.display === "none") return false;
+        if (adminLoginModal.style.display === "flex") return false;
+        if (adminPanelModal.style.display === "flex") return false;
+        return true;
+      }
+
+      function resetPtr() {
+        if (ptrSafetyTimer) { clearTimeout(ptrSafetyTimer); ptrSafetyTimer = null; }
+        isPtrRefreshingNow = false;
+        isPullingRefresh = false;
+        pullReadyToTrigger = false;
+        gestureTracking = false;
+        ptrTopAnchorY = null;
+
+        slotEl.classList.add("is-snapping");
+        slotEl.classList.remove("is-active", "is-ready", "is-refreshing");
+        slotEl.style.height = "0px";
+        circleEl.style.transform = "scale(0.55)";
+        svgEl.style.transform = "rotate(0deg)";
+      }
+
+      function doRefresh() {
+        if (!ICE_SCRIPT_URL) {
+          resetPtr();
+          return;
+        }
+        fetch(ICE_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" })
+          .then(function(res) { return res.json(); })
+          .then(function(json) {
+            if (json && json.ok && json.settings && typeof json.settings === "object") {
+              if (json.settings.visibleApps && typeof json.settings.visibleApps === "object") {
+                homeSettings.visibleApps = sanitizeVisibleApps(json.settings.visibleApps);
+              }
+              if (json.settings.patternCode) {
+                homeSettings.patternCode = String(json.settings.patternCode);
+              }
+              saveHomeSettingsLocal();
+              applyVisibleAppsToUI();
+            }
+            showHomeToast("อัปเดตล่าสุดแล้ว");
+          })
+          .catch(function() {
+            showHomeToast("เชื่อมต่อ Sheet ไม่ได้");
+          })
+          .finally(function() {
+            ptrSafetyTimer = setTimeout(resetPtr, 250);
+          });
+      }
+
+      document.addEventListener("touchstart", function(ev) {
+        if (!canPullNow()) return;
+        if (!ev.touches || ev.touches.length !== 1) return;
+        if (isPtrRefreshingNow) resetPtr();
+        var scrollTop = window.scrollY || window.pageYOffset || 0;
+        ptrTopAnchorY = scrollTop <= 2 ? ev.touches[0].clientY : null;
+        gestureTracking = true;
+        isPullingRefresh = false;
+        pullReadyToTrigger = false;
+      }, { passive: true });
+
+      document.addEventListener("touchmove", function(ev) {
+        if (!gestureTracking || !canPullNow() || !ev.touches || ev.touches.length !== 1) return;
+        var scrollTop = window.scrollY || window.pageYOffset || 0;
+        if (ptrTopAnchorY === null || (scrollTop > 3 && !isPullingRefresh)) return;
+
+        var dy = ev.touches[0].clientY - ptrTopAnchorY;
+        if (scrollTop <= 2 && dy > 6) {
+          if (ev.cancelable) ev.preventDefault();
+          isPullingRefresh = true;
+          var rawPull = dy - 6;
+          var progress = Math.min(1, rawPull / PTR_TRIGGER_PULL_PX);
+          var h = Math.min(76, Math.round(progress * 58 + Math.max(0, rawPull - PTR_TRIGGER_PULL_PX) * 0.22));
+
+          slotEl.classList.remove("is-snapping");
+          slotEl.classList.add("is-active");
+          slotEl.style.height = h + "px";
+          circleEl.style.transform = "scale(" + (0.55 + 0.45 * progress).toFixed(2) + ")";
+          svgEl.style.transform = "rotate(" + Math.round(progress * 270) + "deg)";
+
+          pullReadyToTrigger = progress >= 1;
+          slotEl.classList.toggle("is-ready", pullReadyToTrigger);
+        }
+      }, { passive: false });
+
+      function onTouchEnd() {
+        if (!gestureTracking && !isPullingRefresh) return;
+        gestureTracking = false;
+        ptrTopAnchorY = null;
+        if (!isPullingRefresh) return;
+        isPullingRefresh = false;
+
+        if (pullReadyToTrigger && !isPtrRefreshingNow) {
+          pullReadyToTrigger = false;
+          isPtrRefreshingNow = true;
+          slotEl.classList.add("is-snapping", "is-active", "is-refreshing");
+          slotEl.classList.remove("is-ready");
+          slotEl.style.height = "54px";
+          circleEl.style.transform = "scale(1)";
+          svgEl.style.transform = "";
+          ptrSafetyTimer = setTimeout(resetPtr, 4500);
+          doRefresh();
+        } else {
+          resetPtr();
+        }
+      }
+
+      document.addEventListener("touchend", onTouchEnd, { passive: true });
+      document.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    })();
 
     loadHomeSettings();
     applyVisibleAppsToUI();
