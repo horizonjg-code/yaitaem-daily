@@ -152,7 +152,7 @@
     .header-right-group {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
     .btn-header-icon {
       width: 38px; height: 38px; border-radius: 11px;
@@ -166,6 +166,37 @@
     .btn-header-icon .icon-off { display: none; }
     .btn-header-icon.is-muted .icon-on { display: none; }
     .btn-header-icon.is-muted .icon-off { display: block; }
+
+    /* ปุ่มตั้งค่าลักษณะเดียวกับแอปออเดอร์ */
+    #btn-open-settings {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      box-shadow: none;
+      color: #94a3b8;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+    #btn-open-settings:hover {
+      color: #64748b;
+      background: rgba(148, 163, 184, 0.10);
+    }
+    #btn-open-settings:active {
+      transform: scale(0.93);
+    }
+    @media (max-width: 560px) {
+      #btn-open-settings {
+        width: 28px;
+        height: 28px;
+      }
+    }
 
     .add-box {
       background: var(--surface-alt);
@@ -362,7 +393,7 @@
     .action-btn.save { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; font-size: 15.5px; }
     .action-btn.save:disabled { opacity: 0.7; cursor: wait; }
 
-    /* ===== ป๊อปอัปมาตรฐาน (ราคา / Pattern Lock / ตั้งค่า) ===== */
+    /* ===== ป๊อปอัปมาตรฐาน (ปรับสัดส่วนให้ตรงกับแอปออเดอร์และหน้าแรก) ===== */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 9999;
       background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(4px);
@@ -371,21 +402,21 @@
     }
     .modal-backdrop.is-visible { display: flex; }
     .modal-card {
-      width: 100%; max-width: 420px; max-height: 88vh;
+      width: 100%; max-width: 430px; max-height: 86vh; max-height: 86dvh;
       display: flex; flex-direction: column; background: #fff;
-      border-radius: 20px; padding: 18px 16px 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+      border-radius: 18px; padding: 18px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
       border: 1.5px solid var(--border);
     }
     .modal-header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding-bottom: 11px; margin-bottom: 12px;
+      gap: 8px; padding-bottom: 10px; margin-bottom: 10px;
       border-bottom: 1px solid #e2e8e4; flex-shrink: 0;
     }
-    .modal-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--accent-dark); }
+    .modal-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--accent-dark); }
     .btn-mini-pill {
       background: var(--accent-soft); color: var(--accent-dark); border: none;
-      border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 700;
+      border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 600;
       cursor: pointer; font-family: inherit; white-space: nowrap;
     }
 
@@ -414,27 +445,85 @@
     .preset-btn.is-active { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
     .modal-actions-2 { display: grid; grid-template-columns: auto 1fr; gap: 8px; margin-top: 8px; }
 
-    /* Pattern Lock */
-    .pattern-login-box { max-width: 340px; }
-    .pattern-pad-area { position: relative; width: 264px; height: 264px; margin: 6px auto 4px; touch-action: none; }
-    .pattern-svg-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .pattern-bolt-line { fill: none; stroke: var(--accent-dark); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.72; }
-    .pattern-pad-area.is-error .pattern-bolt-line { stroke: #ef4444; }
-    .pattern-grid-3x3 { position: relative; z-index: 2; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; }
-    .pattern-node-btn {
-      width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--border);
-      background: var(--accent-soft); color: var(--accent-dark); font-family: inherit;
-      font-size: 20px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; pointer-events: none;
+    /* Pattern Lock (356px / 312×312px เหมือนแอปออเดอร์) */
+    .modal-card.pattern-login-box {
+      max-width: 356px;
+      padding: 18px 16px 20px 16px;
+      touch-action: none;
     }
-    .pattern-node-btn.is-active { background: var(--accent-dark); border-color: #0f3d21; color: #fff; transform: scale(1.1); box-shadow: 0 0 0 6px rgba(20, 83, 45, 0.18); }
-    .pattern-pad-area.is-error .pattern-node-btn.is-active { background: #ef4444; border-color: #b91c1c; box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.2); }
-    .pattern-error-msg { display: none; margin-top: 8px; font-size: 13px; font-weight: 700; color: #dc2626; text-align: center; }
+    .pattern-login-box .modal-header {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 14px;
+    }
+    .pattern-pad-area {
+      position: relative;
+      width: 312px;
+      height: 312px;
+      margin: 0 auto;
+      padding: 8px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .pattern-svg-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .pattern-bolt-line {
+      fill: none;
+      stroke: var(--accent-dark);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px var(--accent-ring));
+    }
+    .pattern-pad-area.is-error .pattern-bolt-line {
+      stroke: #ef4444;
+      filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.4));
+    }
+    .pattern-grid-3x3 {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .pattern-node-btn {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .pattern-node-btn.is-active {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fff;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px var(--accent-ring);
+    }
+    .pattern-pad-area.is-error .pattern-node-btn.is-active {
+      background: #ef4444;
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+    }
+    .pattern-error-msg { display: none; margin-top: 10px; font-size: 13px; font-weight: 600; color: #dc2626; text-align: center; }
 
-    /* ตั้งค่ารายชื่อเมนู (ปกติล็อก • กดค้างเพื่อโชว์ − และแก้ชื่อเฉพาะเมนูนั้น) */
-    .settings-modal-card { max-width: 500px; }
+    /* ตั้งค่ารายชื่อเมนู */
+    .settings-modal-card { max-width: 430px; }
     .settings-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
     .settings-tab-btn {
-      font-family: inherit; font-size: 14px; font-weight: 800; padding: 9px 8px;
+      font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 8px;
       border-radius: 11px; border: 1.5px solid var(--border); background: #f8faf9;
       color: var(--text-secondary); cursor: pointer;
     }
@@ -449,7 +538,7 @@
     }
     .settings-input:focus { outline: none; border-color: var(--accent-dark); }
     .settings-add-btn {
-      font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 0 14px;
+      font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 0 14px;
       border-radius: 10px; border: none; background: var(--accent-dark); color: #fff; cursor: pointer; white-space: nowrap;
     }
     .settings-edit-bar {
@@ -470,7 +559,7 @@
     .btn-done-edit {
       font-family: inherit;
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
       border: none;
@@ -537,9 +626,7 @@
       -webkit-touch-callout: default !important;
       touch-action: manipulation;
     }
-    .settings-name-input:focus {
-      outline: none;
-    }
+    .settings-name-input:focus { outline: none; }
     .settings-del-badge {
       display: none;
       position: absolute;
@@ -562,19 +649,53 @@
       z-index: 3;
       touch-action: manipulation;
     }
-    .settings-menu-row.is-editing .settings-del-badge {
-      display: inline-flex;
+    .settings-menu-row.is-editing .settings-del-badge { display: inline-flex; }
+    .settings-del-badge:active { background: #fecaca; transform: scale(0.9); }
+
+    .settings-footer-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-shrink: 0;
     }
-    .settings-del-badge:active {
-      background: #fecaca;
-      transform: scale(0.9);
+    .btn-undo-settings {
+      flex: 0.55;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+    .btn-undo-settings:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     .btn-save-settings {
-      width: 100%; margin-top: 10px; font-family: inherit; font-size: 15.5px; font-weight: 800;
-      padding: 13px 16px; border-radius: var(--radius-md); border: none;
-      background: var(--accent-dark); color: #fff; cursor: pointer; flex-shrink: 0;
+      flex: 1;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent-dark);
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
     }
-    .btn-save-settings:disabled { background: #cbd5d0; color: #4b5d52; cursor: default; }
+    .btn-save-settings:disabled {
+      background: #c7c7cc;
+      color: #fff;
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
 
     .toast {
       position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%;
@@ -650,8 +771,8 @@
           </svg>
         </button>
 
-        <button type="button" class="btn-header-icon" id="btn-open-settings" title="ตั้งค่า" aria-label="ตั้งค่า">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" id="btn-open-settings" title="ตั้งค่า" aria-label="ตั้งค่า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
@@ -794,7 +915,7 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัปตั้งค่า (ปิดเฉพาะปุ่มปิด • กดค้างเพื่อแก้ไขเฉพาะใบนั้น) -->
+  <!-- ป๊อปอัปตั้งค่า (ปิดเฉพาะปุ่มปิด • กดค้างเพื่อแก้ไขเฉพาะใบนั้น • มีปุ่มย้อนกลับ) -->
   <div class="modal-backdrop" id="currySettingsModal">
     <div class="modal-card settings-modal-card">
       <div class="modal-header">
@@ -823,7 +944,10 @@
 
       <div class="settings-list-wrap" id="settings-list-wrap"></div>
 
-      <button type="button" class="btn-save-settings" id="btn-save-settings" disabled>บันทึกแล้ว</button>
+      <div class="settings-footer-actions">
+        <button type="button" class="btn-undo-settings" id="btn-undo-settings" disabled>ย้อนกลับ</button>
+        <button type="button" class="btn-save-settings" id="btn-save-settings" disabled>บันทึกแล้ว</button>
+      </div>
     </div>
   </div>
 
@@ -931,7 +1055,7 @@
 
     function fetchMenusFromSheet() {
       if (!CURRY_SCRIPT_URL) return;
-      fetch(CURRY_SCRIPT_URL, { cache: "no-cache" })
+      fetch(CURRY_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" })
         .then(function(res) { return res.json(); })
         .then(function(json) {
           if (!json || !json.ok) return;
@@ -1197,16 +1321,45 @@
     document.getElementById("btn-close-pattern").addEventListener("click", closePatternModal);
     patternModal.addEventListener("click", function(e) { if (e.target === patternModal) closePatternModal(); });
 
-    // ===== หน้าต่างตั้งค่าแก้ไขชื่อแกง / ขนมหวาน (ปกติล็อก • กดค้างเพื่อโชว์ − และแก้ชื่อเฉพาะใบนั้น) =====
+    // ===== หน้าต่างตั้งค่าแก้ไขชื่อแกง / ขนมหวาน + ระบบย้อนกลับ (Undo) =====
     var settingsModal = document.getElementById("currySettingsModal");
     var settingsTab = "savory";
     var draftSavory = [];
     var draftSweet = [];
+    var draftHistory = [];
     var settingsDirty = false;
     var activeEditIdx = null;
     var saveSettingsBtn = document.getElementById("btn-save-settings");
+    var undoSettingsBtn = document.getElementById("btn-undo-settings");
     var settingsSearchInput = document.getElementById("settings-search-input");
     var settingsNewInput = document.getElementById("settings-new-input");
+
+    function pushUndoSnapshot() {
+      draftHistory.push({
+        tab: settingsTab,
+        savory: draftSavory.slice(),
+        sweet: draftSweet.slice()
+      });
+      if (draftHistory.length > 40) draftHistory.shift();
+      updateUndoBtnUI();
+    }
+
+    function updateUndoBtnUI() {
+      if (undoSettingsBtn) {
+        undoSettingsBtn.disabled = draftHistory.length === 0;
+      }
+    }
+
+    function isDraftSameAsBase() {
+      var sA = draftSavory.map(function(s) { return s.trim(); }).filter(Boolean);
+      var sB = baseSavoryItems;
+      var wA = draftSweet.map(function(s) { return s.trim(); }).filter(Boolean);
+      var wB = baseSweetItems;
+      if (sA.length !== sB.length || wA.length !== wB.length) return false;
+      for (var i = 0; i < sA.length; i++) if (sA[i] !== sB[i]) return false;
+      for (var j = 0; j < wA.length; j++) if (wA[j] !== wB[j]) return false;
+      return true;
+    }
 
     function setSettingsDirty(flag) {
       settingsDirty = flag;
@@ -1235,9 +1388,11 @@
     function openSettingsModal() {
       draftSavory = baseSavoryItems.slice();
       draftSweet = baseSweetItems.slice();
+      draftHistory = [];
       settingsSearchInput.value = "";
       settingsNewInput.value = "";
       setSettingsDirty(false);
+      updateUndoBtnUI();
       setEditingItem(null);
       renderSettingsList();
       settingsModal.classList.add("is-visible");
@@ -1245,10 +1400,30 @@
     }
     function closeSettingsModal() {
       setEditingItem(null);
+      draftHistory = [];
+      updateUndoBtnUI();
       settingsModal.classList.remove("is-visible");
       document.body.classList.remove("modal-open");
     }
     document.getElementById("btn-close-settings").addEventListener("click", closeSettingsModal);
+
+    undoSettingsBtn.addEventListener("click", function() {
+      if (draftHistory.length === 0) return;
+      var prev = draftHistory.pop();
+      draftSavory = prev.savory;
+      draftSweet = prev.sweet;
+      if (prev.tab !== settingsTab) {
+        settingsTab = prev.tab;
+        document.getElementById("tab-savory").classList.toggle("is-active", settingsTab === "savory");
+        document.getElementById("tab-sweet").classList.toggle("is-active", settingsTab === "sweet");
+      }
+      setEditingItem(null);
+      setSettingsDirty(!isDraftSameAsBase());
+      updateUndoBtnUI();
+      playDailySound("unselect");
+      renderSettingsList();
+      showToast("ย้อนกลับเรียบร้อย");
+    });
 
     document.getElementById("tab-savory").addEventListener("click", function() {
       settingsTab = "savory";
@@ -1274,6 +1449,7 @@
       if (!name) return;
       var target = settingsTab === "sweet" ? draftSweet : draftSavory;
       if (target.indexOf(name) === -1) {
+        pushUndoSnapshot();
         target.unshift(name);
         setSettingsDirty(true);
         playDailySound("select");
@@ -1309,9 +1485,10 @@
         delBtn.setAttribute("aria-label", "ลบ " + name);
         delBtn.addEventListener("click", function(e) {
           e.stopPropagation();
+          pushUndoSnapshot();
           list.splice(idx, 1);
           setEditingItem(null);
-          setSettingsDirty(true);
+          setSettingsDirty(!isDraftSameAsBase());
           playDailySound("delete");
           renderSettingsList();
         });
@@ -1322,9 +1499,18 @@
         input.value = name;
         input.readOnly = !isThisEditing;
         input.setAttribute("autocomplete", "off");
+
+        var editStartedSnapshotPushed = false;
+        input.addEventListener("focus", function() {
+          editStartedSnapshotPushed = false;
+        });
         input.addEventListener("input", function() {
+          if (!editStartedSnapshotPushed) {
+            pushUndoSnapshot();
+            editStartedSnapshotPushed = true;
+          }
           list[idx] = this.value;
-          setSettingsDirty(true);
+          setSettingsDirty(!isDraftSameAsBase());
         });
         input.addEventListener("blur", function() {
           var trimmed = this.value.trim();
@@ -1335,6 +1521,7 @@
             this.value = trimmed;
             list[idx] = trimmed;
           }
+          setSettingsDirty(!isDraftSameAsBase());
         });
 
         var holdTimer = null, startX = 0, startY = 0;
@@ -1387,6 +1574,8 @@
       baseSweetItems = draftSweet.map(function(s) { return s.trim(); }).filter(Boolean);
       rebuildBaseSets();
       saveMenusCache();
+      draftHistory = [];
+      updateUndoBtnUI();
       setSettingsDirty(false);
       setEditingItem(null);
       playDailySound("saved");
