@@ -153,7 +153,6 @@
     }
   </style>
 
-  <!-- แยก CSS ของหน้าต่างตั้งค่าและ Pull-to-Refresh ออก ไม่ให้โดนปิดตอนสลับหน้า -->
   <style id="home-modal-style">
     /* ===== Pull-to-Refresh (ดึงลงเพื่ออัปเดตเมนู) ===== */
     .pull-refresh-slot {
@@ -578,18 +577,18 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า -->
+  <!-- ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า (เปลี่ยน id ไม่ให้ชนกับ ice.html) -->
   <div id="adminLoginModal" class="thai-modal-backdrop">
     <div class="thai-modal-box pattern-login-box">
       <div class="pattern-header-row">
         <h3 class="thai-modal-title">ปลดล็อกตั้งค่า</h3>
         <button type="button" class="btn-mini-pill" id="btnClosePatternModal">ปิด</button>
       </div>
-      <div id="patternPadArea" class="pattern-pad-area">
+      <div id="homePatternPadArea" class="pattern-pad-area">
         <svg class="pattern-svg-overlay" viewBox="0 0 312 312" aria-hidden="true">
-          <polyline id="patternBoltPolyline" class="pattern-bolt-line" points=""></polyline>
+          <polyline id="homePatternBoltPolyline" class="pattern-bolt-line" points=""></polyline>
         </svg>
-        <div class="pattern-grid-3x3" id="patternGrid">
+        <div class="pattern-grid-3x3" id="homePatternGrid">
           <button type="button" class="pattern-node-btn" data-num="1" tabindex="-1">1</button>
           <button type="button" class="pattern-node-btn" data-num="2" tabindex="-1">2</button>
           <button type="button" class="pattern-node-btn" data-num="3" tabindex="-1">3</button>
@@ -805,8 +804,8 @@
     var patternSuccessTimer = null;
 
     function getPatternNodeCenterInPad(numStr) {
-      var padEl = document.getElementById("patternPadArea");
-      var btnEl = document.querySelector('#patternGrid .pattern-node-btn[data-num="' + numStr + '"]');
+      var padEl = document.getElementById("homePatternPadArea");
+      var btnEl = document.querySelector('#homePatternGrid .pattern-node-btn[data-num="' + numStr + '"]');
       if (!padEl || !btnEl) return null;
       var padRect = padEl.getBoundingClientRect();
       var btnRect = btnEl.getBoundingClientRect();
@@ -819,7 +818,7 @@
     }
 
     function updatePatternBoltLine(currentPointerSvgPt) {
-      var polyEl = document.getElementById("patternBoltPolyline");
+      var polyEl = document.getElementById("homePatternBoltPolyline");
       if (!polyEl) return;
       var pts = [];
       for (var i = 0; i < patternSequence.length; i++) {
@@ -840,20 +839,20 @@
       activePatternPointerId = null;
       patternSequence = [];
 
-      var padEl = document.getElementById("patternPadArea");
+      var padEl = document.getElementById("homePatternPadArea");
       var errEl = document.getElementById("adminPassErrorMsg");
-      var polyEl = document.getElementById("patternBoltPolyline");
+      var polyEl = document.getElementById("homePatternBoltPolyline");
       if (padEl) padEl.classList.remove("is-error");
       if (errEl) errEl.style.display = "none";
       if (polyEl) polyEl.setAttribute("points", "");
 
-      document.querySelectorAll("#patternGrid .pattern-node-btn").forEach(function(n) {
+      document.querySelectorAll("#homePatternGrid .pattern-node-btn").forEach(function(n) {
         n.classList.remove("is-active");
       });
     }
 
     function findPatternNodeAtClientPoint(clientX, clientY) {
-      var nodes = document.querySelectorAll("#patternGrid .pattern-node-btn");
+      var nodes = document.querySelectorAll("#homePatternGrid .pattern-node-btn");
       for (var i = 0; i < nodes.length; i++) {
         var rect = nodes[i].getBoundingClientRect();
         if (clientX >= rect.left - 2 && clientX <= rect.right + 2 && clientY >= rect.top - 2 && clientY <= rect.bottom + 2) {
@@ -864,7 +863,7 @@
     }
 
     function clientToPatternSvgPoint(clientX, clientY) {
-      var padEl = document.getElementById("patternPadArea");
+      var padEl = document.getElementById("homePatternPadArea");
       if (!padEl) return null;
       var rect = padEl.getBoundingClientRect();
       return {
@@ -896,7 +895,7 @@
     }
 
     (function setupPatternLockEvents() {
-      var padEl = document.getElementById("patternPadArea");
+      var padEl = document.getElementById("homePatternPadArea");
       if (!padEl) return;
 
       padEl.addEventListener("pointerdown", function(ev) {
