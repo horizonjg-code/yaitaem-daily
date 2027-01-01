@@ -2835,7 +2835,7 @@
       showToast("ล้างจำนวนน้ำแข็งแล้ว");
     });
 
-    // ===== กันกดปุ่ม "บันทึกภาพ" เบิ้ล =====
+    // ===== กันกดปุ่ม "บันทึกภาพ" เบิ้ล + ส่งเข้า Google Sheet หลังแชร์/บันทึกสำเร็จเท่านั้น =====
     var saveIceBtn = document.getElementById("btn-ice-save");
     var saveIceBtnDefaultText = saveIceBtn ? saveIceBtn.textContent : "บันทึกภาพ";
 
@@ -2869,14 +2869,14 @@
 
       setSaveButtonBusy(true);
       var dateKey = getLocalDateKey();
-      syncIceToSheet({
+      var sheetPayload = {
         dateKey: dateKey,
         big: big,
         small: small,
         fine: fine,
         coarse: coarse,
         total: total
-      });
+      };
 
       var cardEl = document.getElementById("ice-capture-card");
       cardEl.classList.add("is-capturing");
@@ -2891,8 +2891,16 @@
               playIceSound("save");
               var file = new File([blob], filename, { type: "image/png" });
               if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                try { await navigator.share({ files: [file], title: "รายการสั่งน้ำแข็ง" }); return; }
-                catch (err) { if (err.name === "AbortError") return; }
+                try {
+                  await navigator.share({ files: [file], title: "รายการสั่งน้ำแข็ง" });
+                  syncIceToSheet(sheetPayload);
+                  return;
+                } catch (err) {
+                  if (err.name === "AbortError") {
+                    showToast("ยกเลิกการแชร์ (ยังไม่บันทึกลง Sheet)");
+                    return;
+                  }
+                }
               }
               var url = URL.createObjectURL(blob);
               var link = document.createElement("a");
@@ -2900,6 +2908,7 @@
               link.href = url;
               link.click();
               setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+              syncIceToSheet(sheetPayload);
               showToast("บันทึกภาพเรียบร้อยแล้ว");
             } finally {
               resolve();
