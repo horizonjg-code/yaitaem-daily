@@ -22,7 +22,6 @@
       --text-primary: #14171c;
       --text-secondary: #64748b;
       --green: #16a34a;
-      --green-soft: #dcfce7;
       --amber: #d97706;
       --amber-soft: #fef3c7;
       --red: #dc2626;
@@ -325,7 +324,7 @@
       cursor: pointer;
       border: none;
       background: transparent;
-      padding: 6px 6px;
+      padding: 6px;
       margin: -4px -4px;
       border-radius: 999px;
       font-family: inherit;
@@ -333,12 +332,10 @@
       font-weight: 700;
       color: var(--text-secondary);
       touch-action: manipulation;
-      transition: opacity 0.12s ease, background 0.12s ease;
+      transition: background 0.12s ease;
     }
 
-    .sync-status:active {
-      background: #e2e8f0;
-    }
+    .sync-status:active { background: #e2e8f0; }
 
     .sync-dot {
       width: 8px;
@@ -353,49 +350,41 @@
       box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
     }
 
-    .sync-status.is-syncing {
-      color: var(--amber);
-    }
+    .sync-status.is-syncing { color: var(--amber); }
     .sync-status.is-syncing .sync-dot {
       background: #f59e0b;
       animation: dotPulse 0.9s ease-in-out infinite;
     }
 
-    .sync-status.is-pending {
-      color: #b45309;
-    }
-    .sync-status.is-pending .sync-dot {
-      background: #f59e0b;
-    }
+    .sync-status.is-pending { color: #b45309; }
+    .sync-status.is-pending .sync-dot { background: #f59e0b; }
 
-    .sync-status.is-offline {
-      color: #64748b;
-    }
-    .sync-status.is-offline .sync-dot {
-      background: #94a3b8;
-    }
+    .sync-status.is-offline { color: #64748b; }
+    .sync-status.is-offline .sync-dot { background: #94a3b8; }
 
     /* ===== การ์ดสินค้าแต่ละรายการ ===== */
     .price-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .price-item-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
-      padding: 10px 12px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.025);
+      cursor: pointer;
+      transition: background 0.12s ease;
     }
 
-    .price-item-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
+    .price-item-card:active {
+      background: #f8fafc;
     }
 
     .item-info {
@@ -417,10 +406,26 @@
       font-weight: 500;
       color: var(--text-secondary);
       margin-top: 2px;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
+    }
+
+    .cost-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cost-tag.is-loss {
+      color: var(--red);
+      background: var(--red-soft);
     }
 
     .pending-badge {
@@ -437,10 +442,10 @@
       border: 1.5px solid var(--price-border);
       background: #ffffff;
       color: var(--price-dark);
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
@@ -461,128 +466,7 @@
       border-style: dashed;
       border-color: var(--price);
       color: var(--price-deep);
-    }
-
-    .price-item-bottom {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .price-item-bottom.is-single {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stock-summary-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .stock-summary-text {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .stock-summary-text strong {
-      color: var(--price-deep);
-      font-weight: 700;
-    }
-
-    .stock-badge-out {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--red);
-      background: var(--red-soft);
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-
-    .stock-unit-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .stock-unit-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .stock-unit-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .qty-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .qty-step-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1.5px solid var(--price-border);
-      background: var(--price-soft);
-      color: var(--price-dark);
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      touch-action: manipulation;
-    }
-
-    .qty-step-btn:active {
-      background: var(--price);
-      border-color: var(--price);
-      color: #ffffff;
-      transform: scale(0.92);
-    }
-
-    .qty-display-btn {
-      min-width: 44px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--price-deep);
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 7px;
-      cursor: pointer;
-    }
-
-    .qty-display-btn.is-zero {
-      color: var(--red);
-      border-color: #fecaca;
-      background: #fffafa;
+      padding: 6px 12px;
     }
 
     .empty-state {
@@ -640,6 +524,7 @@
     }
 
     .action-btn.clear { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
+    .action-btn.soft { background: var(--price-soft); border-color: var(--price-border); color: var(--price-deep); }
     .action-btn.save { background: var(--price); border-color: var(--price); color: #ffffff; font-size: 15px; }
     .action-btn:active { transform: scale(0.98); }
 
@@ -680,7 +565,7 @@
       justify-content: space-between;
       gap: 8px;
       padding-bottom: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid #e2e8f0;
       flex-shrink: 0;
     }
@@ -708,170 +593,194 @@
     .form-scroll {
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      padding-right: 1px;
     }
 
-    .form-sec {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+    .field-group {
+      margin-bottom: 12px;
     }
-    .form-sec:last-child { margin-bottom: 0; }
+    .field-group:last-child { margin-bottom: 0; }
 
-    .form-sec-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--price-dark);
-      margin-bottom: 6px;
-    }
-
-    .form-row {
+    .field-label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 6px 0;
-      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+      margin-bottom: 5px;
     }
-    .form-row:first-of-type { padding-top: 2px; }
-    .form-row:last-child { border-bottom: none; padding-bottom: 2px; }
 
-    .form-label {
-      font-size: 13.5px;
-      font-weight: 600;
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--text-primary);
-      flex-shrink: 0;
     }
 
-    .form-hint {
+    .field-id {
       font-size: 11.5px;
+      font-weight: 600;
       color: var(--text-secondary);
-      margin-top: 5px;
-      line-height: 1.4;
     }
 
     .form-input {
-      flex: 1;
-      min-width: 0;
+      width: 100%;
       border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      background: #ffffff;
-      padding: 7px 10px;
-      font-size: 14.5px;
+      border-radius: 11px;
+      background: #f8fafc;
+      padding: 9px 12px;
+      font-size: 15px;
       font-family: inherit;
       color: var(--text-primary);
       outline: none;
-      text-align: right;
       user-select: text !important;
       -webkit-user-select: text !important;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .form-input.left { text-align: left; }
-    .form-input.short { max-width: 96px; }
-    .form-input:focus { border-color: var(--price); }
+    .form-input:focus {
+      background: #ffffff;
+      border-color: var(--price);
+      box-shadow: 0 0 0 2px var(--price-ring);
+    }
+    .form-input.num {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .unit-pair {
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .input-suffix-wrap {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex: 1;
-      justify-content: flex-end;
     }
-
-    .inline-unit {
+    .input-suffix-wrap .form-input {
+      padding-right: 36px;
+    }
+    .input-suffix {
+      position: absolute;
+      right: 11px;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      min-width: 28px;
-    }
-
-    /* ===== กล่องคิดราคาขายขั้นต่ำ (แบบง่าย) ===== */
-    .profit-bar {
-      display: none;
-      margin-top: 7px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      font-size: 12.5px;
       font-weight: 700;
-      text-align: center;
+      color: var(--text-secondary);
+      pointer-events: none;
     }
-    .profit-bar.show { display: block; }
-    .profit-bar.is-profit { background: var(--green-soft); color: #15803d; }
-    .profit-bar.is-loss { background: var(--red-soft); color: var(--red); }
-    .profit-bar.is-even { background: var(--amber-soft); color: #b45309; }
 
-    .cost-quick-chips {
-      display: none;
+    /* ปุ่มเลือกหมวดหมู่ / หน่วย / เลขลัด */
+    .pick-chips {
+      display: flex;
       flex-wrap: wrap;
       gap: 5px;
       margin-top: 6px;
     }
-    .cost-quick-chips.show { display: flex; }
 
-    .cost-qchip {
+    .pick-chip {
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #475569;
       font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
-    .cost-qchip.active {
-      background: var(--price-soft);
+    .pick-chip:active { transform: scale(0.95); }
+    .pick-chip.active {
+      background: var(--price);
       border-color: var(--price);
-      color: var(--price-dark);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .cost-result-box {
+    .custom-unit-input {
+      display: none;
+      margin-top: 6px;
+    }
+    .custom-unit-input.show { display: block; }
+
+    /* ตัวช่วยหารจากลัง/แพ็ก (กางออกเมื่อแตะ) */
+    .btn-link-toggle {
+      border: none;
+      background: transparent;
+      color: var(--price-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .divider-box {
       display: none;
       margin-top: 8px;
-      padding: 9px 11px;
-      border-radius: 10px;
+      padding: 10px 11px;
       background: var(--price-soft);
       border: 1px solid var(--price-border);
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      border-radius: 12px;
     }
-    .cost-result-box.show { display: flex; }
+    .divider-box.show { display: block; }
 
-    .cost-result-text {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      min-width: 0;
+    .divider-result {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--price-deep);
+      text-align: center;
+      min-height: 19px;
     }
 
-    .cost-per-unit {
-      font-size: 12px;
+    .loss-warn {
+      display: none;
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .loss-warn.show { display: block; }
+
+    /* ป๊อปอัปเครื่องคิดเลข */
+    .calc-result-card {
+      background: var(--price-soft);
+      border: 1px solid var(--price-border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .calc-result-label {
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-secondary);
     }
-
-    .cost-min-sell {
-      font-size: 14.5px;
+    .calc-result-value {
+      font-size: 28px;
       font-weight: 800;
       color: var(--price-deep);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      margin-top: 2px;
     }
-
-    .btn-use-min {
-      flex-shrink: 0;
-      border: none;
-      background: var(--price);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 9px;
-      cursor: pointer;
-      white-space: nowrap;
+    .calc-result-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
-    .btn-use-min:active { transform: scale(0.95); }
 
     .big-num-input {
       width: 100%;
@@ -894,7 +803,7 @@
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .btn-full {
@@ -910,7 +819,18 @@
     .btn-full:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-full.primary { background: var(--price); color: #ffffff; }
     .btn-full.soft { background: var(--price-soft); color: var(--price-deep); margin-top: 8px; }
-    .btn-full.danger { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; margin-top: 8px; }
+    .btn-full.danger {
+      background: #fef2f2;
+      color: var(--red);
+      border: 1px solid #fecaca;
+      margin-top: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-full.danger.is-confirm {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+    }
 
     /* ===== Pattern Lock (356px / 312×312px) ===== */
     .modal-card.pattern-login-box {
@@ -1040,6 +960,21 @@
   <div class="top-nav">
     <a href="index.html" class="btn-back-home">← กลับหน้าแรก</a>
     <div class="top-nav-right">
+      <button type="button" class="btn-header-circle" id="openCalcBtn" title="เครื่องคิดเลขหารต้นทุน" aria-label="เครื่องคิดเลขหารต้นทุน">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <line x1="8" y1="6" x2="16" y2="6"></line>
+          <line x1="8" y1="11" x2="8.01" y2="11"></line>
+          <line x1="12" y1="11" x2="12.01" y2="11"></line>
+          <line x1="16" y1="11" x2="16.01" y2="11"></line>
+          <line x1="8" y1="15" x2="8.01" y2="15"></line>
+          <line x1="12" y1="15" x2="12.01" y2="15"></line>
+          <line x1="16" y1="15" x2="16.01" y2="15"></line>
+          <line x1="8" y1="19" x2="12" y2="19"></line>
+          <line x1="16" y1="19" x2="16.01" y2="19"></line>
+        </svg>
+      </button>
+
       <button type="button" class="btn-header-circle btn-sound-toggle" id="price-sound-toggle" title="เปิด/ปิดเสียง" aria-label="เปิด/ปิดเสียง">
         <svg class="icon-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1081,7 +1016,7 @@
     <div class="seg-bar" role="tablist">
       <button type="button" class="seg-btn active" id="segAll">ทั้งหมด</button>
       <button type="button" class="seg-btn" id="segUnpriced">ยังไม่ใส่ราคา</button>
-      <button type="button" class="seg-btn" id="segOutOfStock">สต๊อกหมด</button>
+      <button type="button" class="seg-btn" id="segUncosted">ยังไม่ใส่ต้นทุน</button>
     </div>
 
     <div class="chips" id="catChips"></div>
@@ -1109,10 +1044,11 @@
   <div class="modal-backdrop" id="quickPriceModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title">แก้ราคา</h3>
+        <h3 class="modal-title">แก้ราคาขาย</h3>
         <button type="button" class="btn-mini-pill" id="closeQuickPriceBtn">ปิด</button>
       </div>
-      <div id="quickPriceName" style="text-align:center; font-size:15px; font-weight:700; color:var(--text-secondary); margin-bottom:10px;"></div>
+      <div id="quickPriceName" style="text-align:center; font-size:15px; font-weight:700; color:var(--text-primary); margin-bottom:4px;"></div>
+      <div id="quickPriceCostHint" style="text-align:center; font-size:12.5px; font-weight:600; color:var(--text-secondary); margin-bottom:10px; min-height:18px;"></div>
       <input type="number" id="quickPriceInput" class="big-num-input" inputmode="decimal" min="0" step="any" placeholder="0" />
       <div class="modal-actions-2">
         <button type="button" class="action-btn clear" id="clearQuickPriceBtn">ล้างราคา</button>
@@ -1121,19 +1057,37 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัปแก้สต๊อกด่วน -->
-  <div class="modal-backdrop" id="quickStockModal">
+  <!-- ป๊อปอัปเครื่องคิดเลขหารต้นทุน -->
+  <div class="modal-backdrop" id="calcModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title" id="quickStockTitle">ปรับจำนวนสต๊อก</h3>
-        <button type="button" class="btn-mini-pill" id="closeQuickStockBtn">ปิด</button>
+        <h3 class="modal-title">หารต้นทุนต่อหน่วย</h3>
+        <button type="button" class="btn-mini-pill" id="closeCalcBtn">ปิด</button>
       </div>
-      <div id="quickStockName" style="text-align:center; font-size:15px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;"></div>
-      <div id="quickStockHint" style="text-align:center; font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;"></div>
-      <input type="number" id="quickStockInput" class="big-num-input" inputmode="numeric" min="0" step="1" placeholder="0" />
+      <div class="two-col">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="calcTotal">ราคารับมา</label>
+          <div class="input-suffix-wrap" style="margin-top:5px;">
+            <input type="number" id="calcTotal" class="form-input num" inputmode="decimal" min="0" step="any" placeholder="เช่น 320" />
+            <span class="input-suffix">฿</span>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="calcQty">จำนวนที่ได้</label>
+          <div style="margin-top:5px;">
+            <input type="number" id="calcQty" class="form-input num" inputmode="numeric" min="1" step="1" placeholder="เช่น 24" />
+          </div>
+        </div>
+      </div>
+      <div class="pick-chips" id="calcQtyChips"></div>
+      <div class="calc-result-card">
+        <div class="calc-result-label">ต้นทุนเฉลี่ยต่อขวด / ชิ้น</div>
+        <div class="calc-result-value" id="calcResultVal">—</div>
+        <div class="calc-result-sub" id="calcResultSub">ใส่ราคารับมาและจำนวนที่ได้</div>
+      </div>
       <div class="modal-actions-2">
-        <button type="button" class="action-btn clear" id="clearQuickStockBtn">ตั้งเป็น 0</button>
-        <button type="button" class="action-btn save" id="saveQuickStockBtn">บันทึก</button>
+        <button type="button" class="action-btn clear" id="clearCalcBtn">ล้าง</button>
+        <button type="button" class="action-btn save" id="doneCalcBtn">เสร็จสิ้น</button>
       </div>
     </div>
   </div>
@@ -1142,85 +1096,74 @@
   <div class="modal-backdrop" id="editModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title">รายละเอียดสินค้า</h3>
+        <h3 class="modal-title">แก้ไขสินค้า</h3>
         <button type="button" class="btn-mini-pill" id="closeEditBtn">ปิด</button>
       </div>
       <div class="form-scroll">
-        <div class="form-sec">
-          <div class="form-row">
-            <span class="form-label">รหัส</span>
-            <span id="editIdText" style="font-size:12.5px; color:var(--text-secondary); font-weight:700;"></span>
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-label" for="editNameInput">ชื่อสินค้า</label>
+            <span class="field-id" id="editIdText"></span>
           </div>
-          <div class="form-row">
-            <span class="form-label">ชื่อสินค้า</span>
-            <input type="text" id="editNameInput" class="form-input left" placeholder="ระบุชื่อสินค้า" />
-          </div>
-          <div class="form-row">
-            <span class="form-label">หมวดหมู่</span>
-            <input type="text" id="editCatInput" class="form-input left" list="categoryDatalist" placeholder="ทั่วไป" />
-          </div>
-          <div class="form-row">
-            <span class="form-label">ราคาขาย</span>
-            <div class="unit-pair">
-              <input type="number" id="editPriceInput" class="form-input short" inputmode="decimal" min="0" step="any" placeholder="ยังไม่ใส่" />
-              <span class="inline-unit">บาท</span>
-            </div>
-          </div>
-          <div id="editProfitBar" class="profit-bar"></div>
+          <input type="text" id="editNameInput" class="form-input" placeholder="ระบุชื่อสินค้า" />
         </div>
 
-        <div class="form-sec">
-          <div class="form-sec-title">คิดราคาขายขั้นต่ำ (ซ่อนจากหน้าหลัก)</div>
-          <div class="form-row">
-            <span class="form-label">รับมา</span>
-            <div class="unit-pair">
-              <input type="number" id="editCostTotal" class="form-input short" inputmode="decimal" min="0" step="any" placeholder="เช่น 320" />
-              <span class="inline-unit">บาท</span>
-            </div>
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-label" for="editCatInput">หมวดหมู่</label>
           </div>
-          <div class="form-row">
-            <span class="form-label">ได้ทั้งหมด</span>
-            <div class="unit-pair">
-              <input type="number" id="editCostQty" class="form-input short" inputmode="numeric" min="1" step="1" placeholder="เช่น 24" />
-              <span class="inline-unit" id="editCostQtyUnit">ชิ้น</span>
-            </div>
-          </div>
-          <div id="editCostQuickChips" class="cost-quick-chips"></div>
-          <div id="editCostResult" class="cost-result-box">
-            <div class="cost-result-text">
-              <span class="cost-per-unit" id="editCostPerUnit"></span>
-              <span class="cost-min-sell" id="editCostMinSell"></span>
-            </div>
-            <button type="button" class="btn-use-min" id="editUseMinBtn">ใช้ราคานี้</button>
-          </div>
-          <div id="editCostHint" class="form-hint" style="display:none;"></div>
+          <input type="text" id="editCatInput" class="form-input" placeholder="ทั่วไป" />
+          <div class="pick-chips" id="editCatChips"></div>
         </div>
 
-        <div class="form-sec">
-          <div class="form-sec-title">หน่วยนับ / สต๊อก (ไม่บังคับ)</div>
-          <div class="form-row">
-            <span class="form-label">หน่วยย่อยสุด</span>
-            <input type="text" id="editUnitLabel" class="form-input short" placeholder="ชิ้น/ขวด" />
+        <div class="field-group">
+          <div class="field-label-row">
+            <span class="field-label">หน่วยเรียก</span>
           </div>
-          <div class="form-row">
-            <span class="form-label">หน่วยแพ็ก</span>
-            <div class="unit-pair">
-              <input type="text" id="editPackLabel" class="form-input short" placeholder="แพ็ก" />
-              <input type="number" id="editUnitPerPack" class="form-input short" inputmode="numeric" min="0" placeholder="ชิ้น/แพ็ก" />
+          <div class="pick-chips" id="editUnitChips" style="margin-top:0;"></div>
+          <input type="text" id="editUnitCustom" class="form-input custom-unit-input" placeholder="พิมพ์ชื่อหน่วย เช่น ถุง, โหล" />
+        </div>
+
+        <div class="two-col">
+          <div class="field-group" style="margin-bottom:0;">
+            <div class="field-label-row">
+              <label class="field-label" for="editPriceInput" id="editPriceLabel">ราคาขาย</label>
+            </div>
+            <div class="input-suffix-wrap">
+              <input type="number" id="editPriceInput" class="form-input num" inputmode="decimal" min="0" step="any" placeholder="เว้นได้" />
+              <span class="input-suffix">฿</span>
             </div>
           </div>
-          <div class="form-row">
-            <span class="form-label">หน่วยลัง</span>
-            <div class="unit-pair">
-              <input type="text" id="editCaseLabel" class="form-input short" placeholder="ลัง" />
-              <input type="number" id="editPackPerCase" class="form-input short" inputmode="numeric" min="0" placeholder="แพ็ก/ลัง" />
+
+          <div class="field-group" style="margin-bottom:0;">
+            <div class="field-label-row">
+              <label class="field-label" for="editCostInput" id="editCostLabel">ต้นทุน</label>
+            </div>
+            <div class="input-suffix-wrap">
+              <input type="number" id="editCostInput" class="form-input num" inputmode="decimal" min="0" step="any" placeholder="เว้นได้" />
+              <span class="input-suffix">฿</span>
             </div>
           </div>
-          <div class="form-row">
-            <span class="form-label">สต๊อกรวม</span>
-            <input type="number" id="editStockInput" class="form-input short" inputmode="numeric" min="0" step="1" placeholder="0" />
+        </div>
+
+        <div id="editLossWarn" class="loss-warn">ราคาขายต่ำกว่าต้นทุน</div>
+
+        <div style="margin-top:8px;">
+          <button type="button" class="btn-link-toggle" id="editToggleDivider">หารต้นทุนจากลัง / แพ็ก ▾</button>
+          <div class="divider-box" id="editDividerBox">
+            <div class="two-col">
+              <div>
+                <label class="field-label" for="editDivTotal" style="font-size:12px;">รับมา (บาท)</label>
+                <input type="number" id="editDivTotal" class="form-input num" inputmode="decimal" min="0" step="any" placeholder="เช่น 320" style="margin-top:4px; background:#fff;" />
+              </div>
+              <div>
+                <label class="field-label" for="editDivQty" style="font-size:12px;">จำนวนที่ได้</label>
+                <input type="number" id="editDivQty" class="form-input num" inputmode="numeric" min="1" step="1" placeholder="เช่น 24" style="margin-top:4px; background:#fff;" />
+              </div>
+            </div>
+            <div class="pick-chips" id="editDivChips"></div>
+            <div class="divider-result" id="editDivResult"></div>
           </div>
-          <div class="form-hint">ถ้าไม่มีแพ็กให้เว้นช่องแพ็กเป็น 0 แล้วใส่จำนวนชิ้นต่อลังในช่อง “แพ็ก/ลัง” แทนได้</div>
         </div>
       </div>
       <button type="button" class="btn-full primary" id="saveEditBtn">บันทึกการแก้ไข</button>
@@ -1236,75 +1179,68 @@
         <button type="button" class="btn-mini-pill" id="closeAddBtn">ปิด</button>
       </div>
       <div class="form-scroll">
-        <div class="form-sec">
-          <div class="form-row">
-            <span class="form-label">ชื่อสินค้า</span>
-            <input type="text" id="newName" class="form-input left" placeholder="เช่น น้ำดื่มช้าง 600 มล." />
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-label" for="newName">ชื่อสินค้า</label>
           </div>
-          <div class="form-row">
-            <span class="form-label">หมวดหมู่</span>
-            <input type="text" id="newCat" class="form-input left" list="categoryDatalist" value="ทั่วไป" />
-          </div>
-          <div class="form-row">
-            <span class="form-label">ราคาขาย</span>
-            <div class="unit-pair">
-              <input type="number" id="newPrice" class="form-input short" inputmode="decimal" min="0" step="any" placeholder="เว้นได้" />
-              <span class="inline-unit">บาท</span>
-            </div>
-          </div>
-          <div id="newProfitBar" class="profit-bar"></div>
+          <input type="text" id="newName" class="form-input" placeholder="เช่น น้ำดื่มช้าง 600 มล." />
         </div>
 
-        <div class="form-sec">
-          <div class="form-sec-title">คิดราคาขายขั้นต่ำ (ซ่อนจากหน้าหลัก)</div>
-          <div class="form-row">
-            <span class="form-label">รับมา</span>
-            <div class="unit-pair">
-              <input type="number" id="newCostTotal" class="form-input short" inputmode="decimal" min="0" step="any" placeholder="เช่น 320" />
-              <span class="inline-unit">บาท</span>
-            </div>
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-label" for="newCat">หมวดหมู่</label>
           </div>
-          <div class="form-row">
-            <span class="form-label">ได้ทั้งหมด</span>
-            <div class="unit-pair">
-              <input type="number" id="newCostQty" class="form-input short" inputmode="numeric" min="1" step="1" placeholder="1" />
-              <span class="inline-unit" id="newCostQtyUnit">ชิ้น</span>
-            </div>
-          </div>
-          <div id="newCostQuickChips" class="cost-quick-chips"></div>
-          <div id="newCostResult" class="cost-result-box">
-            <div class="cost-result-text">
-              <span class="cost-per-unit" id="newCostPerUnit"></span>
-              <span class="cost-min-sell" id="newCostMinSell"></span>
-            </div>
-            <button type="button" class="btn-use-min" id="newUseMinBtn">ใช้ราคานี้</button>
-          </div>
-          <div id="newCostHint" class="form-hint" style="display:none;"></div>
+          <input type="text" id="newCat" class="form-input" value="ทั่วไป" placeholder="ทั่วไป" />
+          <div class="pick-chips" id="newCatChips"></div>
         </div>
 
-        <div class="form-sec">
-          <div class="form-sec-title">หน่วยนับ / สต๊อก (ไม่บังคับ)</div>
-          <div class="form-row">
-            <span class="form-label">หน่วยย่อยสุด</span>
-            <input type="text" id="newUnitLabel" class="form-input short" value="ชิ้น" placeholder="ชิ้น/ขวด" />
+        <div class="field-group">
+          <div class="field-label-row">
+            <span class="field-label">หน่วยเรียก</span>
           </div>
-          <div class="form-row">
-            <span class="form-label">หน่วยแพ็ก</span>
-            <div class="unit-pair">
-              <input type="text" id="newPackLabel" class="form-input short" placeholder="แพ็ก" />
-              <input type="number" id="newUnitPerPack" class="form-input short" inputmode="numeric" min="0" placeholder="ชิ้น/แพ็ก" />
+          <div class="pick-chips" id="newUnitChips" style="margin-top:0;"></div>
+          <input type="text" id="newUnitCustom" class="form-input custom-unit-input" placeholder="พิมพ์ชื่อหน่วย เช่น ถุง, โหล" />
+        </div>
+
+        <div class="two-col">
+          <div class="field-group" style="margin-bottom:0;">
+            <div class="field-label-row">
+              <label class="field-label" for="newPrice" id="newPriceLabel">ราคาขาย</label>
+            </div>
+            <div class="input-suffix-wrap">
+              <input type="number" id="newPrice" class="form-input num" inputmode="decimal" min="0" step="any" placeholder="เว้นได้" />
+              <span class="input-suffix">฿</span>
             </div>
           </div>
-          <div class="form-row">
-            <span class="form-label">หน่วยลัง</span>
-            <div class="unit-pair">
-              <input type="text" id="newCaseLabel" class="form-input short" placeholder="ลัง" />
-              <input type="number" id="newPackPerCase" class="form-input short" inputmode="numeric" min="0" placeholder="แพ็ก/ลัง" />
+
+          <div class="field-group" style="margin-bottom:0;">
+            <div class="field-label-row">
+              <label class="field-label" for="newCostInput" id="newCostLabel">ต้นทุน</label>
+            </div>
+            <div class="input-suffix-wrap">
+              <input type="number" id="newCostInput" class="form-input num" inputmode="decimal" min="0" step="any" placeholder="เว้นได้" />
+              <span class="input-suffix">฿</span>
             </div>
           </div>
-          <div class="form-row">
-            <span class="form-label">สต๊อกเริ่มต้น</span>
-            <input type="number" id="newStock" class="form-input short" inputmode="numeric" min="0" step="1" placeholder="0" />
+        </div>
+
+        <div id="newLossWarn" class="loss-warn">ราคาขายต่ำกว่าต้นทุน</div>
+
+        <div style="margin-top:8px;">
+          <button type="button" class="btn-link-toggle" id="newToggleDivider">หารต้นทุนจากลัง / แพ็ก ▾</button>
+          <div class="divider-box" id="newDividerBox">
+            <div class="two-col">
+              <div>
+                <label class="field-label" for="newDivTotal" style="font-size:12px;">รับมา (บาท)</label>
+                <input type="number" id="newDivTotal" class="form-input num" inputmode="decimal" min="0" step="any" placeholder="เช่น 320" style="margin-top:4px; background:#fff;" />
+              </div>
+              <div>
+                <label class="field-label" for="newDivQty" style="font-size:12px;">จำนวนที่ได้</label>
+                <input type="number" id="newDivQty" class="form-input num" inputmode="numeric" min="1" step="1" placeholder="เช่น 24" style="margin-top:4px; background:#fff;" />
+              </div>
+            </div>
+            <div class="pick-chips" id="newDivChips"></div>
+            <div class="divider-result" id="newDivResult"></div>
           </div>
         </div>
       </div>
@@ -1346,18 +1282,15 @@
         <h3 class="modal-title">ตั้งค่า</h3>
         <button type="button" class="btn-mini-pill" id="closeSettingsBtn">ปิด</button>
       </div>
-      <div class="form-sec">
-        <div class="form-row">
-          <span class="form-label">Sheet URL</span>
-          <input type="url" id="sheetUrlInput" class="form-input left" placeholder="https://script.google.com/..." />
-        </div>
+      <div class="field-group">
+        <label class="field-label" for="sheetUrlInput" style="margin-bottom:5px;">Sheet URL</label>
+        <input type="url" id="sheetUrlInput" class="form-input" placeholder="https://script.google.com/..." />
       </div>
       <button type="button" class="btn-full primary" id="saveSettingsBtn">บันทึกการตั้งค่า</button>
       <button type="button" class="btn-full soft" id="pushAllToSheetBtn">ส่งข้อมูลทั้งหมดขึ้น Google Sheet</button>
     </div>
   </div>
 
-  <datalist id="categoryDatalist"></datalist>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1368,6 +1301,9 @@
     const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbxhEBByK4jRmXTzA6wztnZntbW_4YsCR0RINqqxe5fwkJX--fOJQET4Wa1IFfvjgwJM5Q/exec";
     const PAGE_SIZE = 50;
     const AUTO_SYNC_INTERVAL_MS = 90 * 1000;
+
+    const UNIT_PRESETS = ["ขวด", "ชิ้น", "กระป๋อง", "ซอง", "กล่อง", "แบน"];
+    const QTY_PRESETS = [6, 12, 24, 30, 36, 48, 50];
 
     let searchLimit = PAGE_SIZE;
     let lastFilteredTotal = 0;
@@ -1380,25 +1316,27 @@
     let flushTimer = null;
 
     let activeCategory = "ทั้งหมด";
-    let filterMode = "all"; // "all" | "unpriced" | "out"
+    let filterMode = "all"; // "all" | "unpriced" | "uncosted"
     let editingId = null;
-    let quickStockCtx = null;
+    let deleteConfirmTimer = null;
+    let deleteArmed = false;
     let soundEnabled = true;
     let priceAudioCtx = null;
 
     const quickPriceModal = document.getElementById("quickPriceModal");
-    const quickStockModal = document.getElementById("quickStockModal");
+    const calcModal = document.getElementById("calcModal");
     const editModal = document.getElementById("editModal");
     const addModal = document.getElementById("addModal");
     const patternModal = document.getElementById("patternLoginModal");
     const settingsModal = document.getElementById("settingsModal");
-    const allModals = [quickPriceModal, quickStockModal, editModal, addModal, patternModal, settingsModal];
+    const allModals = [quickPriceModal, calcModal, editModal, addModal, patternModal, settingsModal];
 
     const searchInputEl = document.getElementById("searchInput");
     const searchListEl = document.getElementById("searchList");
     const catChipsEl = document.getElementById("catChips");
     const scrollSentinelEl = document.getElementById("scrollSentinel");
     const syncStatusEl = document.getElementById("syncStatus");
+    const deleteItemBtn = document.getElementById("deleteItemBtn");
 
     // ===== เสียง =====
     function playPriceSound(type) {
@@ -1420,9 +1358,7 @@
           osc.connect(g); g.connect(priceAudioCtx.destination);
           osc.start(now + offset); osc.stop(now + offset + dur + 0.02);
         };
-        if (type === "plus") tone(880, 0, 0.08, 0.11, "triangle");
-        else if (type === "minus") tone(523.25, 0, 0.08, 0.10, "triangle");
-        else if (type === "save") { tone(587.33, 0, 0.1, 0.11, "triangle"); tone(880, 0.07, 0.18, 0.12, "sine"); }
+        if (type === "save") { tone(587.33, 0, 0.1, 0.11, "triangle"); tone(880, 0.07, 0.18, 0.12, "sine"); }
         else if (type === "delete") tone(330, 0, 0.1, 0.10, "triangle");
         else tone(740, 0, 0.07, 0.09, "sine");
       } catch (e) {}
@@ -1486,6 +1422,7 @@
       return Number.isFinite(num) && num >= 0 ? Math.floor(num) : 0;
     }
 
+    // คงคอลัมน์สต๊อก/แพ็ก/ลังเดิมไว้ในข้อมูล เพื่อไม่ให้ทับค่าเก่าใน Google Sheet
     function normalizeProduct(p) {
       return {
         id: String(p?.id ?? "").trim(),
@@ -1494,52 +1431,11 @@
         price: normalizePrice(p?.price),
         cost: normalizeCost(p?.cost),
         stock: normalizeInt(p?.stock),
-        unitLabel: String(p?.unitLabel ?? "").trim() || "ชิ้น",
+        unitLabel: String(p?.unitLabel ?? "").trim() || "ขวด",
         packLabel: String(p?.packLabel ?? "").trim() || "แพ็ก",
         unitPerPack: normalizeInt(p?.unitPerPack),
         caseLabel: String(p?.caseLabel ?? "").trim() || "ลัง",
         packPerCase: normalizeInt(p?.packPerCase)
-      };
-    }
-
-    function getUnitSizes(p) {
-      const uPack = normalizeInt(p.unitPerPack);
-      const pCase = normalizeInt(p.packPerCase);
-      const hasPack = uPack > 0;
-      const caseSize = pCase > 0 ? (hasPack ? pCase * uPack : pCase) : 0;
-      const hasCase = caseSize > 0;
-      return { hasPack, packSize: hasPack ? uPack : 0, hasCase, caseSize };
-    }
-
-    function breakdownStock(p, overrideTotal) {
-      const total = normalizeInt(overrideTotal !== undefined ? overrideTotal : p.stock);
-      const sizes = getUnitSizes(p);
-      let rem = total;
-      let cases = 0;
-      let packs = 0;
-
-      if (sizes.hasCase) {
-        cases = Math.floor(rem / sizes.caseSize);
-        rem = rem % sizes.caseSize;
-      }
-      if (sizes.hasPack) {
-        packs = Math.floor(rem / sizes.packSize);
-        rem = rem % sizes.packSize;
-      }
-      const units = rem;
-
-      const parts = [];
-      if (sizes.hasCase && cases > 0) parts.push(`${cases} ${p.caseLabel}`);
-      if (sizes.hasPack && packs > 0) parts.push(`${packs} ${p.packLabel}`);
-      if (units > 0 || parts.length === 0) parts.push(`${units} ${p.unitLabel}`);
-
-      return {
-        total,
-        cases,
-        packs,
-        units,
-        sizes,
-        text: total === 0 ? `0 ${p.unitLabel}` : parts.join(" ")
       };
     }
 
@@ -1549,214 +1445,260 @@
       return "P" + Date.now().toString(36).toUpperCase() + rand;
     }
 
-    // ===== ตัวคิดราคาขายขั้นต่ำ (รับมา ___ บาท / ได้ ___ ชิ้น) =====
-    function createSimpleCostBox(ids) {
-      const priceEl = document.getElementById(ids.price);
-      const unitLabelEl = document.getElementById(ids.unitLabel);
-      const packLabelEl = document.getElementById(ids.packLabel);
-      const unitPerPackEl = document.getElementById(ids.unitPerPack);
-      const caseLabelEl = document.getElementById(ids.caseLabel);
-      const packPerCaseEl = document.getElementById(ids.packPerCase);
-      const totalEl = document.getElementById(ids.total);
-      const qtyEl = document.getElementById(ids.qty);
-      const qtyUnitEl = document.getElementById(ids.qtyUnit);
-      const chipsEl = document.getElementById(ids.chips);
-      const resultEl = document.getElementById(ids.result);
-      const perUnitEl = document.getElementById(ids.perUnit);
-      const minSellEl = document.getElementById(ids.minSell);
-      const useMinBtn = document.getElementById(ids.useMin);
-      const hintEl = document.getElementById(ids.hint);
-      const profitBarEl = document.getElementById(ids.profitBar);
+    // ===== ตัวช่วยฟอร์ม (แก้ไข / เพิ่มสินค้า) =====
+    function createProductForm(ids) {
+      const catInput = document.getElementById(ids.catInput);
+      const catChips = document.getElementById(ids.catChips);
+      const unitChips = document.getElementById(ids.unitChips);
+      const unitCustom = document.getElementById(ids.unitCustom);
+      const priceLabel = document.getElementById(ids.priceLabel);
+      const costLabel = document.getElementById(ids.costLabel);
+      const priceInput = document.getElementById(ids.priceInput);
+      const costInput = document.getElementById(ids.costInput);
+      const lossWarn = document.getElementById(ids.lossWarn);
+      const toggleDivider = document.getElementById(ids.toggleDivider);
+      const dividerBox = document.getElementById(ids.dividerBox);
+      const divTotal = document.getElementById(ids.divTotal);
+      const divQty = document.getElementById(ids.divQty);
+      const divChips = document.getElementById(ids.divChips);
+      const divResult = document.getElementById(ids.divResult);
 
+      let selectedUnit = "ขวด";
+      let isCustomUnit = false;
       let savedCost = null;
-      let dirty = false;
-      let currentMinPrice = null;
+      let exactCost = null;
+      let costDirty = false;
+      let dividerOpen = false;
 
-      function getMeta() {
-        const unitLabel = unitLabelEl.value.trim() || "ชิ้น";
-        const packLabel = packLabelEl.value.trim() || "แพ็ก";
-        const caseLabel = caseLabelEl.value.trim() || "ลัง";
-        const sizes = getUnitSizes({
-          unitPerPack: unitPerPackEl.value,
-          packPerCase: packPerCaseEl.value
-        });
-        return { unitLabel, packLabel, caseLabel, sizes };
+      // สร้างปุ่มเลขลัดหารต้นทุน
+      divChips.innerHTML = QTY_PRESETS.map(q =>
+        `<button type="button" class="pick-chip" data-qty="${q}">${q}</button>`
+      ).join("");
+
+      function getUnit() {
+        if (isCustomUnit) return unitCustom.value.trim() || "ชิ้น";
+        return selectedUnit || "ขวด";
       }
 
-      function renderQuickChips() {
-        const { unitLabel, packLabel, caseLabel, sizes } = getMeta();
-        qtyUnitEl.textContent = unitLabel;
-        const list = [];
-        if (sizes.hasPack || sizes.hasCase) {
-          list.push({ qty: 1, label: `1 ${unitLabel}` });
-          if (sizes.hasPack) list.push({ qty: sizes.packSize, label: `1 ${packLabel} (${sizes.packSize})` });
-          if (sizes.hasCase) list.push({ qty: sizes.caseSize, label: `1 ${caseLabel} (${sizes.caseSize})` });
-        }
-        if (!list.length) {
-          chipsEl.classList.remove("show");
-          chipsEl.innerHTML = "";
+      function updateUnitLabels() {
+        const u = getUnit();
+        priceLabel.textContent = `ราคาขาย / ${u}`;
+        costLabel.textContent = `ต้นทุน / ${u}`;
+        updateDividerResultText();
+      }
+
+      function renderUnitChips() {
+        const html = UNIT_PRESETS.map(u =>
+          `<button type="button" class="pick-chip ${!isCustomUnit && selectedUnit === u ? "active" : ""}" data-unit="${u}">${u}</button>`
+        ).join("") + `<button type="button" class="pick-chip ${isCustomUnit ? "active" : ""}" data-unit="__custom__">อื่นๆ</button>`;
+        unitChips.innerHTML = html;
+        unitCustom.classList.toggle("show", isCustomUnit);
+        updateUnitLabels();
+      }
+
+      function renderCatChips() {
+        const cats = getUniqueCategories();
+        if (!cats.includes("ทั่วไป")) cats.unshift("ทั่วไป");
+        const cur = catInput.value.trim();
+        catChips.innerHTML = cats.map(c =>
+          `<button type="button" class="pick-chip ${c === cur ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        ).join("");
+      }
+
+      function syncCatHighlight() {
+        const cur = catInput.value.trim();
+        catChips.querySelectorAll(".pick-chip").forEach(b => {
+          b.classList.toggle("active", b.dataset.cat === cur);
+        });
+      }
+
+      function getCurrentCost() {
+        if (!costDirty) return savedCost;
+        return exactCost;
+      }
+
+      function updateLossWarn() {
+        const p = normalizePrice(priceInput.value);
+        const c = getCurrentCost();
+        const show = p !== null && c !== null && !Number.isNaN(c) && p < c - 0.0001;
+        lossWarn.classList.toggle("show", show);
+      }
+
+      function updateDividerResultText() {
+        const rawT = divTotal.value.trim();
+        const rawQ = divQty.value.trim();
+        const qNum = Number(rawQ);
+        divChips.querySelectorAll(".pick-chip").forEach(b => {
+          b.classList.toggle("active", rawQ !== "" && Number(b.dataset.qty) === qNum);
+        });
+        if (rawT === "" || rawQ === "") {
+          divResult.textContent = "";
           return;
         }
-        const curQty = normalizeInt(qtyEl.value);
-        chipsEl.innerHTML = list.map(c =>
-          `<button type="button" class="cost-qchip ${curQty === c.qty ? "active" : ""}" data-q="${c.qty}">${escapeHtml(c.label)}</button>`
-        ).join("");
-        chipsEl.classList.add("show");
-      }
-
-      function getUnitCost() {
-        if (!dirty) return savedCost;
-        const rawTotal = totalEl.value.trim();
-        if (rawTotal === "") return null;
-        const total = Number(rawTotal);
-        if (!Number.isFinite(total) || total < 0) return NaN;
-        const qty = normalizeInt(qtyEl.value);
-        if (qty <= 0) return null;
-        return Math.round((total / qty) * 10000) / 10000;
-      }
-
-      function render() {
-        const { unitLabel } = getMeta();
-        const rawTotal = totalEl.value.trim();
-        const qty = normalizeInt(qtyEl.value);
-        const unitCost = getUnitCost();
-        const sellPrice = normalizePrice(priceEl.value);
-
-        // อัปเดตสถานะปุ่มลัด
-        chipsEl.querySelectorAll(".cost-qchip").forEach(b => {
-          b.classList.toggle("active", Number(b.dataset.q) === qty);
-        });
-
-        // แสดงผลราคาขายขั้นต่ำ
-        if (rawTotal !== "" && qty <= 0) {
-          resultEl.classList.remove("show");
-          hintEl.style.display = "block";
-          hintEl.textContent = `ใส่จำนวน${unitLabel}ที่ได้ เพื่อคำนวณราคาขายขั้นต่ำ`;
-          currentMinPrice = null;
-        } else if (unitCost !== null && !Number.isNaN(unitCost)) {
-          hintEl.style.display = "none";
-          perUnitEl.textContent = `ตก${unitLabel}ละ ${formatNum(unitCost, 2)} ฿`;
-          if (unitCost > 0) {
-            currentMinPrice = Math.floor(unitCost + 1e-6) + 1;
-            minSellEl.textContent = `ขายอย่างน้อย ${formatNum(currentMinPrice, 0)} ฿`;
-            useMinBtn.style.display = "inline-block";
-          } else {
-            currentMinPrice = null;
-            minSellEl.textContent = "ไม่มีต้นทุน";
-            useMinBtn.style.display = "none";
-          }
-          resultEl.classList.add("show");
-        } else {
-          resultEl.classList.remove("show");
-          hintEl.style.display = "none";
-          currentMinPrice = null;
+        const t = Number(rawT);
+        if (!Number.isFinite(t) || t < 0 || !Number.isFinite(qNum) || qNum <= 0) {
+          divResult.textContent = "";
+          return;
         }
-
-        // แถบกำไร/ขาดทุน ใต้ช่องราคาขาย
-        if (unitCost !== null && !Number.isNaN(unitCost) && sellPrice !== null) {
-          const diff = sellPrice - unitCost;
-          profitBarEl.className = "profit-bar show";
-          if (diff > 0.0001) {
-            profitBarEl.classList.add("is-profit");
-            profitBarEl.textContent = `กำไร${unitLabel}ละ +${formatNum(diff, 2)} ฿`;
-          } else if (diff < -0.0001) {
-            profitBarEl.classList.add("is-loss");
-            profitBarEl.textContent = `ขาดทุน${unitLabel}ละ ${formatNum(diff, 2)} ฿`;
-          } else {
-            profitBarEl.classList.add("is-even");
-            profitBarEl.textContent = "เท่าทุน (ยังไม่ได้กำไร)";
-          }
-        } else {
-          profitBarEl.className = "profit-bar";
-          profitBarEl.textContent = "";
-        }
+        const per = Math.round((t / qNum) * 10000) / 10000;
+        divResult.textContent = `${formatNum(t, 2)} ÷ ${formatNum(qNum, 0)} = ${formatNum(per, 2)} ฿/${getUnit()}`;
       }
 
-      totalEl.addEventListener("input", () => { dirty = true; render(); });
-      qtyEl.addEventListener("input", () => {
-        if (totalEl.value.trim() !== "") dirty = true;
-        render();
-      });
-      priceEl.addEventListener("input", render);
-      [unitLabelEl, packLabelEl, unitPerPackEl, caseLabelEl, packPerCaseEl].forEach(el => {
-        el.addEventListener("input", () => { renderQuickChips(); render(); });
-      });
+      function applyDivider() {
+        updateDividerResultText();
+        const rawT = divTotal.value.trim();
+        const rawQ = divQty.value.trim();
+        if (rawT === "" || rawQ === "") return;
+        const t = Number(rawT);
+        const q = Number(rawQ);
+        if (!Number.isFinite(t) || t < 0 || !Number.isFinite(q) || q <= 0) return;
+        exactCost = Math.round((t / q) * 10000) / 10000;
+        costDirty = true;
+        costInput.value = String(Math.round(exactCost * 100) / 100);
+        updateLossWarn();
+      }
 
-      chipsEl.addEventListener("click", e => {
-        const btn = e.target.closest(".cost-qchip");
+      function setDividerOpen(open) {
+        dividerOpen = open;
+        dividerBox.classList.toggle("show", open);
+        toggleDivider.textContent = open ? "ซ่อนช่องหารต้นทุน ▴" : "หารต้นทุนจากลัง / แพ็ก ▾";
+      }
+
+      catChips.addEventListener("click", e => {
+        const btn = e.target.closest("[data-cat]");
         if (!btn) return;
-        qtyEl.value = btn.dataset.q;
-        if (totalEl.value.trim() !== "") dirty = true;
+        catInput.value = btn.dataset.cat;
+        syncCatHighlight();
         playPriceSound("tick");
-        render();
       });
+      catInput.addEventListener("input", syncCatHighlight);
 
-      useMinBtn.addEventListener("click", () => {
-        if (currentMinPrice === null) return;
-        priceEl.value = String(currentMinPrice);
+      unitChips.addEventListener("click", e => {
+        const btn = e.target.closest("[data-unit]");
+        if (!btn) return;
+        const val = btn.dataset.unit;
+        if (val === "__custom__") {
+          isCustomUnit = true;
+          renderUnitChips();
+          unitCustom.focus();
+        } else {
+          isCustomUnit = false;
+          selectedUnit = val;
+          renderUnitChips();
+        }
         playPriceSound("tick");
-        render();
+      });
+      unitCustom.addEventListener("input", updateUnitLabels);
+
+      costInput.addEventListener("input", () => {
+        costDirty = true;
+        const raw = costInput.value.trim();
+        exactCost = raw === "" ? null : normalizeCost(raw);
+        updateLossWarn();
+      });
+      priceInput.addEventListener("input", updateLossWarn);
+
+      toggleDivider.addEventListener("click", () => {
+        setDividerOpen(!dividerOpen);
+        if (dividerOpen) setTimeout(() => divTotal.focus(), 60);
+      });
+      divTotal.addEventListener("input", applyDivider);
+      divQty.addEventListener("input", applyDivider);
+      divChips.addEventListener("click", e => {
+        const btn = e.target.closest("[data-qty]");
+        if (!btn) return;
+        divQty.value = btn.dataset.qty;
+        applyDivider();
+        playPriceSound("tick");
       });
 
       return {
-        open(itemCost) {
-          savedCost = normalizeCost(itemCost);
-          dirty = false;
-          const { sizes } = getMeta();
-          const defaultQty = sizes.hasCase ? sizes.caseSize : (sizes.hasPack ? sizes.packSize : 1);
-          qtyEl.value = String(defaultQty);
-          totalEl.value = savedCost !== null ? String(Math.round(savedCost * defaultQty * 100) / 100) : "";
-          renderQuickChips();
-          render();
-        },
-        getValue() {
-          const rawTotal = totalEl.value.trim();
-          if (dirty && rawTotal !== "") {
-            const num = Number(rawTotal);
-            if (!Number.isFinite(num) || num < 0) return { ok: false, error: "ใส่ราคารับมาที่ถูกต้อง" };
-            if (normalizeInt(qtyEl.value) <= 0) return { ok: false, error: "กรุณาใส่จำนวนที่ได้" };
+        open({ category, unitLabel, price, cost }) {
+          catInput.value = category || "ทั่วไป";
+          renderCatChips();
+
+          const u = String(unitLabel || "").trim() || "ขวด";
+          if (UNIT_PRESETS.includes(u)) {
+            isCustomUnit = false;
+            selectedUnit = u;
+            unitCustom.value = "";
+          } else {
+            isCustomUnit = true;
+            selectedUnit = "ขวด";
+            unitCustom.value = u;
           }
-          return { ok: true, value: getUnitCost() };
+          renderUnitChips();
+
+          priceInput.value = price === null || price === undefined ? "" : price;
+          savedCost = normalizeCost(cost);
+          exactCost = savedCost;
+          costDirty = false;
+          costInput.value = savedCost === null ? "" : String(Math.round(savedCost * 100) / 100);
+
+          divTotal.value = "";
+          divQty.value = "";
+          divResult.textContent = "";
+          divChips.querySelectorAll(".pick-chip").forEach(b => b.classList.remove("active"));
+          setDividerOpen(false);
+          updateLossWarn();
+        },
+        read() {
+          const rawPrice = priceInput.value.trim();
+          let price = null;
+          if (rawPrice !== "") {
+            const parsed = normalizePrice(rawPrice);
+            if (parsed === null) return { ok: false, error: "ใส่ราคาขายที่ถูกต้อง" };
+            price = parsed;
+          }
+          const rawCost = costInput.value.trim();
+          if (costDirty && rawCost !== "" && exactCost === null) {
+            return { ok: false, error: "ใส่ต้นทุนที่ถูกต้อง" };
+          }
+          return {
+            ok: true,
+            category: catInput.value.trim() || "ทั่วไป",
+            unitLabel: getUnit(),
+            price,
+            cost: costDirty ? exactCost : savedCost
+          };
         }
       };
     }
 
-    const editCostBox = createSimpleCostBox({
-      price: "editPriceInput",
-      unitLabel: "editUnitLabel",
-      packLabel: "editPackLabel",
-      unitPerPack: "editUnitPerPack",
-      caseLabel: "editCaseLabel",
-      packPerCase: "editPackPerCase",
-      total: "editCostTotal",
-      qty: "editCostQty",
-      qtyUnit: "editCostQtyUnit",
-      chips: "editCostQuickChips",
-      result: "editCostResult",
-      perUnit: "editCostPerUnit",
-      minSell: "editCostMinSell",
-      useMin: "editUseMinBtn",
-      hint: "editCostHint",
-      profitBar: "editProfitBar"
+    const editForm = createProductForm({
+      catInput: "editCatInput",
+      catChips: "editCatChips",
+      unitChips: "editUnitChips",
+      unitCustom: "editUnitCustom",
+      priceLabel: "editPriceLabel",
+      costLabel: "editCostLabel",
+      priceInput: "editPriceInput",
+      costInput: "editCostInput",
+      lossWarn: "editLossWarn",
+      toggleDivider: "editToggleDivider",
+      dividerBox: "editDividerBox",
+      divTotal: "editDivTotal",
+      divQty: "editDivQty",
+      divChips: "editDivChips",
+      divResult: "editDivResult"
     });
 
-    const addCostBox = createSimpleCostBox({
-      price: "newPrice",
-      unitLabel: "newUnitLabel",
-      packLabel: "newPackLabel",
-      unitPerPack: "newUnitPerPack",
-      caseLabel: "newCaseLabel",
-      packPerCase: "newPackPerCase",
-      total: "newCostTotal",
-      qty: "newCostQty",
-      qtyUnit: "newCostQtyUnit",
-      chips: "newCostQuickChips",
-      result: "newCostResult",
-      perUnit: "newCostPerUnit",
-      minSell: "newCostMinSell",
-      useMin: "newUseMinBtn",
-      hint: "newCostHint",
-      profitBar: "newProfitBar"
+    const addForm = createProductForm({
+      catInput: "newCat",
+      catChips: "newCatChips",
+      unitChips: "newUnitChips",
+      unitCustom: "newUnitCustom",
+      priceLabel: "newPriceLabel",
+      costLabel: "newCostLabel",
+      priceInput: "newPrice",
+      costInput: "newCostInput",
+      lossWarn: "newLossWarn",
+      toggleDivider: "newToggleDivider",
+      dividerBox: "newDividerBox",
+      divTotal: "newDivTotal",
+      divQty: "newDivQty",
+      divChips: "newDivChips",
+      divResult: "newDivResult"
     });
 
     // ===== Storage & Pending Queue =====
@@ -1888,6 +1830,13 @@
       syncFromSheet(true);
     });
 
+    function resetDeleteConfirm() {
+      clearTimeout(deleteConfirmTimer);
+      deleteArmed = false;
+      deleteItemBtn.classList.remove("is-confirm");
+      deleteItemBtn.textContent = "ลบสินค้านี้";
+    }
+
     function openModal(el) {
       el.classList.add("is-visible");
       document.body.classList.add("modal-open");
@@ -1896,8 +1845,8 @@
     function closeModal(el) {
       el.classList.remove("is-visible");
       if (el === patternModal) resetPatternLockState();
-      if (el === quickStockModal) quickStockCtx = null;
-      if (el === quickPriceModal || el === editModal) editingId = null;
+      if (el === editModal) { resetDeleteConfirm(); editingId = null; }
+      if (el === quickPriceModal) editingId = null;
       const anyOpen = allModals.some(m => m.classList.contains("is-visible"));
       if (!anyOpen) document.body.classList.remove("modal-open");
     }
@@ -1918,13 +1867,6 @@
       return [...new Set(products.map(p => p.category || "ทั่วไป").filter(Boolean))].sort(compareThai);
     }
 
-    function updateCategoryDatalist() {
-      const dl = document.getElementById("categoryDatalist");
-      const cats = getUniqueCategories();
-      if (!cats.includes("ทั่วไป")) cats.unshift("ทั่วไป");
-      dl.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}"></option>`).join("");
-    }
-
     function renderCategoryChips() {
       const cats = ["ทั้งหมด", ...getUniqueCategories()];
       catChipsEl.innerHTML = cats.map(c =>
@@ -1942,25 +1884,6 @@
       renderList();
     });
 
-    function buildStepperControls(id, labelText, value, unitSize, unitLevel, isZeroHighlight) {
-      return `
-        <div class="qty-stepper">
-          <button type="button" class="qty-step-btn" data-stock-id="${escapeHtml(id)}" data-delta="${-unitSize}" aria-label="ลด ${escapeHtml(labelText)}">−</button>
-          <button type="button" class="qty-display-btn ${isZeroHighlight ? "is-zero" : ""}" data-stock-edit="${escapeHtml(id)}" data-unit-level="${unitLevel}">${value}</button>
-          <button type="button" class="qty-step-btn" data-stock-id="${escapeHtml(id)}" data-delta="${unitSize}" aria-label="เพิ่ม ${escapeHtml(labelText)}">+</button>
-        </div>
-      `;
-    }
-
-    function buildStockUnitLine(id, labelText, value, unitSize, unitLevel, isZeroHighlight) {
-      return `
-        <div class="stock-unit-line">
-          <span class="stock-unit-label">${escapeHtml(labelText)}</span>
-          ${buildStepperControls(id, labelText, value, unitSize, unitLevel, isZeroHighlight)}
-        </div>
-      `;
-    }
-
     function renderList() {
       const q = (searchInputEl.value || "").trim().toLowerCase();
       document.getElementById("btnClearSearch").classList.toggle("show", q.length > 0);
@@ -1968,7 +1891,7 @@
       const filtered = products
         .filter(p => {
           if (filterMode === "unpriced" && p.price !== null) return false;
-          if (filterMode === "out" && normalizeInt(p.stock) > 0) return false;
+          if (filterMode === "uncosted" && p.cost !== null) return false;
           const matchCat = activeCategory === "ทั้งหมด" || p.category === activeCategory;
           const disp = cleanDisplayName(p.name).toLowerCase();
           const matchQ = !q || p.name.toLowerCase().includes(q) || disp.includes(q) || p.id.toLowerCase().includes(q);
@@ -1984,63 +1907,27 @@
         searchListEl.innerHTML = `<div class="empty-state">ไม่พบสินค้าที่ค้นหา</div>`;
       } else {
         searchListEl.innerHTML = shown.map(p => {
-          const bd = breakdownStock(p);
           const dispName = cleanDisplayName(p.name);
-          const multiUnit = bd.sizes.hasCase || bd.sizes.hasPack;
+          const unit = p.unitLabel || "ขวด";
           const isPending = Boolean(pendingChanges[p.id]);
-          const isZero = bd.total === 0;
-
-          let bottomHtml = "";
-          if (!multiUnit) {
-            bottomHtml = `
-              <div class="price-item-bottom is-single">
-                <span class="stock-summary-text">
-                  ${isZero
-                    ? `<span class="stock-badge-out">หมด</span><span>0 ${escapeHtml(p.unitLabel)}</span>`
-                    : `คงเหลือ <strong>${formatNum(bd.total, 0)}</strong> ${escapeHtml(p.unitLabel)}`}
-                </span>
-                ${buildStepperControls(p.id, p.unitLabel, bd.units, 1, "unit", isZero)}
-              </div>
-            `;
-          } else {
-            let steppersHtml = "";
-            if (bd.sizes.hasCase) {
-              steppersHtml += buildStockUnitLine(p.id, p.caseLabel, bd.cases, bd.sizes.caseSize, "case", isZero);
-            }
-            if (bd.sizes.hasPack) {
-              steppersHtml += buildStockUnitLine(p.id, p.packLabel, bd.packs, bd.sizes.packSize, "pack", isZero);
-            }
-            steppersHtml += buildStockUnitLine(p.id, p.unitLabel, bd.units, 1, "unit", isZero);
-
-            bottomHtml = `
-              <div class="price-item-bottom">
-                <div class="stock-summary-row">
-                  <span class="stock-summary-text">
-                    คงเหลือ <strong>${escapeHtml(bd.text)}</strong>
-                    <span style="font-weight:500;font-size:11.5px;">(${formatNum(bd.total, 0)} ${escapeHtml(p.unitLabel)})</span>
-                    ${isZero ? `<span class="stock-badge-out">หมด</span>` : ""}
-                  </span>
-                </div>
-                <div class="stock-unit-rows">${steppersHtml}</div>
-              </div>
-            `;
-          }
+          const isLoss = p.cost !== null && p.price !== null && p.price < p.cost - 0.0001;
+          const costHtml = p.cost !== null
+            ? `<span class="cost-tag ${isLoss ? "is-loss" : ""}">ต้นทุน ${escapeHtml(formatNum(p.cost, 2))} ฿/${escapeHtml(unit)}</span>`
+            : "";
 
           return `
-            <div class="price-item-card" data-id="${escapeHtml(p.id)}">
-              <div class="price-item-top" data-edit-id="${escapeHtml(p.id)}">
-                <div class="item-info">
-                  <div class="item-name">${escapeHtml(dispName)}</div>
-                  <div class="item-sub">
-                    <span>${escapeHtml(p.category)}</span>
-                    ${isPending ? `<span class="pending-badge">รอส่ง</span>` : ""}
-                  </div>
+            <div class="price-item-card" data-edit-id="${escapeHtml(p.id)}">
+              <div class="item-info">
+                <div class="item-name">${escapeHtml(dispName)}</div>
+                <div class="item-sub">
+                  <span>${escapeHtml(p.category)}</span>
+                  ${costHtml}
+                  ${isPending ? `<span class="pending-badge">รอส่ง</span>` : ""}
                 </div>
-                <button type="button" class="item-price-btn ${p.price === null ? "is-empty" : ""}" data-price-id="${escapeHtml(p.id)}">
-                  ${p.price === null ? "ใส่ราคา" : escapeHtml(formatPrice(p.price))}
-                </button>
               </div>
-              ${bottomHtml}
+              <button type="button" class="item-price-btn ${p.price === null ? "is-empty" : ""}" data-price-id="${escapeHtml(p.id)}">
+                ${p.price === null ? "ใส่ราคา" : escapeHtml(formatPrice(p.price))}
+              </button>
             </div>
           `;
         }).join("");
@@ -2053,14 +1940,8 @@
       const priceBtn = e.target.closest("[data-price-id]");
       if (priceBtn) { openQuickPriceModal(priceBtn.dataset.priceId); return; }
 
-      const stockBtn = e.target.closest("[data-stock-id]");
-      if (stockBtn) { adjustStock(stockBtn.dataset.stockId, Number(stockBtn.dataset.delta || 0)); return; }
-
-      const stockEditBtn = e.target.closest("[data-stock-edit]");
-      if (stockEditBtn) { openQuickStockModal(stockEditBtn.dataset.stockEdit, stockEditBtn.dataset.unitLevel); return; }
-
-      const editTop = e.target.closest("[data-edit-id]");
-      if (editTop) { openEditModal(editTop.dataset.editId); return; }
+      const card = e.target.closest("[data-edit-id]");
+      if (card) { openEditModal(card.dataset.editId); return; }
     });
 
     // ===== Infinite Scroll =====
@@ -2165,19 +2046,11 @@
       if (sentCount > 0) renderList();
 
       if (allOk && getPendingCount() > 0) {
-        scheduleFlush(250);
+        clearTimeout(flushTimer);
+        flushTimer = setTimeout(() => { flushPendingSync(false); }, 250);
       }
 
       return { ok: allOk, sent: sentCount, error: lastError };
-    }
-
-    function scheduleFlush(delayMs = 0) {
-      clearTimeout(flushTimer);
-      if (delayMs > 0) {
-        flushTimer = setTimeout(() => { flushPendingSync(false); }, delayMs);
-      } else {
-        flushPendingSync(false);
-      }
     }
 
     async function commitAndSync(successMsg) {
@@ -2190,19 +2063,6 @@
       if (!res.ok && !res.skipped) {
         showToast(res.error ? `ซิงก์ไม่สำเร็จ: ${res.error}` : "เก็บไว้ในเครื่องแล้ว แต่ส่งขึ้น Sheet ไม่สำเร็จ");
       }
-    }
-
-    function adjustStock(id, delta) {
-      const item = products.find(p => p.id === id);
-      if (!item || !delta) return;
-      const next = Math.max(0, normalizeInt(item.stock) + delta);
-      if (next === item.stock) return;
-      item.stock = next;
-      saveData();
-      queueChange("update_item", item);
-      playPriceSound(delta > 0 ? "plus" : "minus");
-      renderList();
-      scheduleFlush(600);
     }
 
     async function syncFromSheet(isManual = false) {
@@ -2244,7 +2104,6 @@
             activeCategory = "ทั้งหมด";
           }
           renderCategoryChips();
-          updateCategoryDatalist();
           renderList();
 
           if (isManual) {
@@ -2299,6 +2158,10 @@
       if (!item) return;
       editingId = id;
       document.getElementById("quickPriceName").textContent = cleanDisplayName(item.name);
+      const hintEl = document.getElementById("quickPriceCostHint");
+      hintEl.textContent = item.cost !== null
+        ? `ต้นทุน ${formatNum(item.cost, 2)} ฿/${item.unitLabel || "ขวด"}`
+        : "";
       quickPriceInput.value = item.price === null ? "" : item.price;
       openModal(quickPriceModal);
       setTimeout(() => { quickPriceInput.focus(); quickPriceInput.select(); }, 100);
@@ -2313,7 +2176,7 @@
       let newPrice = null;
       if (raw !== "") {
         const parsed = normalizePrice(raw);
-        if (parsed === null) return showToast("ใส่ราคาที่ถูกต้อง");
+        if (parsed === null) return showToast("ใส่ราคาขายที่ถูกต้อง");
         newPrice = parsed;
       }
       item.price = newPrice;
@@ -2325,81 +2188,62 @@
       commitAndSync(`อัปเดตราคา ${cleanDisplayName(item.name)} แล้ว`);
     });
 
-    // ===== Quick Stock Modal =====
-    const quickStockInput = document.getElementById("quickStockInput");
-    const quickStockHint = document.getElementById("quickStockHint");
+    // ===== Standalone Calculator Modal =====
+    const calcTotalEl = document.getElementById("calcTotal");
+    const calcQtyEl = document.getElementById("calcQty");
+    const calcQtyChipsEl = document.getElementById("calcQtyChips");
+    const calcResultValEl = document.getElementById("calcResultVal");
+    const calcResultSubEl = document.getElementById("calcResultSub");
 
-    function updateQuickStockPreview() {
-      if (!quickStockCtx) return;
-      const item = products.find(p => p.id === quickStockCtx.id);
-      if (!item) return;
-      const val = normalizeInt(quickStockInput.value.trim());
-      const newTotal = quickStockCtx.otherTotal + (val * quickStockCtx.unitSize);
-      const bd = breakdownStock(item, newTotal);
-      const multiUnit = bd.sizes.hasCase || bd.sizes.hasPack;
-      if (quickStockCtx.unitSize > 1) {
-        quickStockHint.textContent = `1 ${quickStockCtx.unitLabel} = ${quickStockCtx.unitSize} ${item.unitLabel} • รวมใหม่ ${bd.text} (${formatNum(bd.total, 0)} ${item.unitLabel})`;
-      } else if (multiUnit) {
-        quickStockHint.textContent = `หน่วยอื่นคงเดิม • รวมใหม่ ${bd.text} (${formatNum(bd.total, 0)} ${item.unitLabel})`;
-      } else {
-        quickStockHint.textContent = `รวมใหม่ ${formatNum(bd.total, 0)} ${item.unitLabel}`;
+    calcQtyChipsEl.innerHTML = QTY_PRESETS.map(q =>
+      `<button type="button" class="pick-chip" data-cqty="${q}">${q}</button>`
+    ).join("");
+
+    function updateCalc() {
+      const rawT = calcTotalEl.value.trim();
+      const rawQ = calcQtyEl.value.trim();
+      const q = Number(rawQ);
+      calcQtyChipsEl.querySelectorAll(".pick-chip").forEach(b => {
+        b.classList.toggle("active", rawQ !== "" && Number(b.dataset.cqty) === q);
+      });
+      if (rawT === "" || rawQ === "") {
+        calcResultValEl.textContent = "—";
+        calcResultSubEl.textContent = "ใส่ราคารับมาและจำนวนที่ได้";
+        return;
       }
+      const t = Number(rawT);
+      if (!Number.isFinite(t) || t < 0 || !Number.isFinite(q) || q <= 0) {
+        calcResultValEl.textContent = "—";
+        calcResultSubEl.textContent = "กรอกตัวเลขให้ถูกต้อง";
+        return;
+      }
+      const per = t / q;
+      calcResultValEl.textContent = `${formatNum(per, 2)} ฿`;
+      calcResultSubEl.textContent = `${formatNum(t, 2)} บาท ÷ ${formatNum(q, 0)}`;
     }
 
-    function openQuickStockModal(id, level) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
-      const bd = breakdownStock(item);
-      let unitSize = 1;
-      let unitLabel = item.unitLabel;
-      let currentVal = bd.units;
-
-      if (level === "case" && bd.sizes.hasCase) {
-        unitSize = bd.sizes.caseSize;
-        unitLabel = item.caseLabel;
-        currentVal = bd.cases;
-      } else if (level === "pack" && bd.sizes.hasPack) {
-        unitSize = bd.sizes.packSize;
-        unitLabel = item.packLabel;
-        currentVal = bd.packs;
-      }
-
-      quickStockCtx = {
-        id,
-        level: level || "unit",
-        unitSize,
-        unitLabel,
-        otherTotal: bd.total - (currentVal * unitSize)
-      };
-
-      document.getElementById("quickStockTitle").textContent = `ปรับจำนวน (${unitLabel})`;
-      document.getElementById("quickStockName").textContent = cleanDisplayName(item.name);
-      quickStockInput.value = currentVal;
-      updateQuickStockPreview();
-      openModal(quickStockModal);
-      setTimeout(() => { quickStockInput.focus(); quickStockInput.select(); }, 100);
-    }
-
-    quickStockInput.addEventListener("input", updateQuickStockPreview);
-    quickStockInput.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("saveQuickStockBtn").click(); });
-    document.getElementById("closeQuickStockBtn").addEventListener("click", () => closeModal(quickStockModal));
-    document.getElementById("clearQuickStockBtn").addEventListener("click", () => {
-      quickStockInput.value = "0";
-      updateQuickStockPreview();
-      quickStockInput.focus();
+    document.getElementById("openCalcBtn").addEventListener("click", () => {
+      playPriceSound("tick");
+      updateCalc();
+      openModal(calcModal);
+      setTimeout(() => calcTotalEl.focus(), 100);
     });
-    document.getElementById("saveQuickStockBtn").addEventListener("click", () => {
-      if (!quickStockCtx) return;
-      const item = products.find(p => p.id === quickStockCtx.id);
-      if (!item) return;
-      const val = normalizeInt(quickStockInput.value.trim());
-      item.stock = Math.max(0, quickStockCtx.otherTotal + (val * quickStockCtx.unitSize));
-      saveData();
-      queueChange("update_item", item);
-      closeModal(quickStockModal);
-      playPriceSound("save");
-      renderList();
-      commitAndSync(`อัปเดตสต๊อก ${cleanDisplayName(item.name)} แล้ว`);
+    document.getElementById("closeCalcBtn").addEventListener("click", () => closeModal(calcModal));
+    document.getElementById("doneCalcBtn").addEventListener("click", () => closeModal(calcModal));
+    document.getElementById("clearCalcBtn").addEventListener("click", () => {
+      calcTotalEl.value = "";
+      calcQtyEl.value = "";
+      updateCalc();
+      calcTotalEl.focus();
+    });
+    calcTotalEl.addEventListener("input", updateCalc);
+    calcQtyEl.addEventListener("input", updateCalc);
+    calcQtyChipsEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-cqty]");
+      if (!btn) return;
+      calcQtyEl.value = btn.dataset.cqty;
+      updateCalc();
+      playPriceSound("tick");
     });
 
     // ===== Full Edit Modal =====
@@ -2407,18 +2251,15 @@
       const item = products.find(p => p.id === id);
       if (!item) return;
       editingId = id;
-      updateCategoryDatalist();
+      resetDeleteConfirm();
       document.getElementById("editIdText").textContent = item.id;
       document.getElementById("editNameInput").value = item.name;
-      document.getElementById("editCatInput").value = item.category;
-      document.getElementById("editPriceInput").value = item.price === null ? "" : item.price;
-      document.getElementById("editUnitLabel").value = item.unitLabel || "ชิ้น";
-      document.getElementById("editPackLabel").value = item.packLabel || "";
-      document.getElementById("editUnitPerPack").value = item.unitPerPack || "";
-      document.getElementById("editCaseLabel").value = item.caseLabel || "";
-      document.getElementById("editPackPerCase").value = item.packPerCase || "";
-      document.getElementById("editStockInput").value = normalizeInt(item.stock);
-      editCostBox.open(item.cost);
+      editForm.open({
+        category: item.category,
+        unitLabel: item.unitLabel,
+        price: item.price,
+        cost: item.cost
+      });
       editModal.querySelector(".form-scroll").scrollTop = 0;
       openModal(editModal);
     }
@@ -2427,51 +2268,45 @@
       const item = products.find(p => p.id === editingId);
       if (!item) return;
       const newName = document.getElementById("editNameInput").value.trim();
-      const newCat = document.getElementById("editCatInput").value.trim() || "ทั่วไป";
-      const rawPrice = document.getElementById("editPriceInput").value.trim();
       if (!newName) return showToast("กรุณาใส่ชื่อสินค้า");
-      let newPrice = null;
-      if (rawPrice !== "") {
-        const parsed = normalizePrice(rawPrice);
-        if (parsed === null) return showToast("ใส่ราคาที่ถูกต้อง");
-        newPrice = parsed;
-      }
-      const costRes = editCostBox.getValue();
-      if (!costRes.ok) return showToast(costRes.error);
+      const data = editForm.read();
+      if (!data.ok) return showToast(data.error);
 
-      const catChanged = newCat !== item.category;
+      const catChanged = data.category !== item.category;
       item.name = newName;
-      item.category = newCat;
-      item.price = newPrice;
-      item.cost = costRes.value;
-      item.unitLabel = document.getElementById("editUnitLabel").value.trim() || "ชิ้น";
-      item.packLabel = document.getElementById("editPackLabel").value.trim() || "แพ็ก";
-      item.unitPerPack = normalizeInt(document.getElementById("editUnitPerPack").value);
-      item.caseLabel = document.getElementById("editCaseLabel").value.trim() || "ลัง";
-      item.packPerCase = normalizeInt(document.getElementById("editPackPerCase").value);
-      item.stock = normalizeInt(document.getElementById("editStockInput").value);
+      item.category = data.category;
+      item.unitLabel = data.unitLabel;
+      item.price = data.price;
+      item.cost = data.cost;
       saveData();
       queueChange("update_item", item);
       if (catChanged) {
         if (activeCategory !== "ทั้งหมด" && !products.some(p => p.category === activeCategory)) activeCategory = "ทั้งหมด";
         renderCategoryChips();
-        updateCategoryDatalist();
       }
       closeModal(editModal);
       playPriceSound("save");
       renderList();
       commitAndSync(`บันทึก ${cleanDisplayName(item.name)} แล้ว`);
     });
-    document.getElementById("deleteItemBtn").addEventListener("click", () => {
+
+    deleteItemBtn.addEventListener("click", () => {
       const item = products.find(p => p.id === editingId);
       if (!item) return;
-      if (!confirm(`ยืนยันลบสินค้า "${cleanDisplayName(item.name)}" ?`)) return;
+      if (!deleteArmed) {
+        deleteArmed = true;
+        deleteItemBtn.classList.add("is-confirm");
+        deleteItemBtn.textContent = "แตะอีกครั้งเพื่อยืนยันลบ";
+        playPriceSound("tick");
+        clearTimeout(deleteConfirmTimer);
+        deleteConfirmTimer = setTimeout(resetDeleteConfirm, 3000);
+        return;
+      }
       products = products.filter(p => p.id !== item.id);
       saveData();
       queueChange("delete_item", { id: item.id });
       if (activeCategory !== "ทั้งหมด" && !products.some(p => p.category === activeCategory)) activeCategory = "ทั้งหมด";
       renderCategoryChips();
-      updateCategoryDatalist();
       closeModal(editModal);
       playPriceSound("delete");
       renderList();
@@ -2480,8 +2315,13 @@
 
     // ===== Add Modal =====
     document.getElementById("openAddBtn").addEventListener("click", () => {
-      updateCategoryDatalist();
-      addCostBox.open(null);
+      document.getElementById("newName").value = "";
+      addForm.open({
+        category: activeCategory !== "ทั้งหมด" ? activeCategory : "ทั่วไป",
+        unitLabel: "ขวด",
+        price: null,
+        cost: null
+      });
       addModal.querySelector(".form-scroll").scrollTop = 0;
       openModal(addModal);
       setTimeout(() => document.getElementById("newName").focus(), 100);
@@ -2489,47 +2329,28 @@
     document.getElementById("closeAddBtn").addEventListener("click", () => closeModal(addModal));
     document.getElementById("saveAddBtn").addEventListener("click", () => {
       const name = document.getElementById("newName").value.trim();
-      const cat = document.getElementById("newCat").value.trim() || "ทั่วไป";
-      const rawPrice = document.getElementById("newPrice").value.trim();
       if (!name) return showToast("กรุณาใส่ชื่อสินค้า");
-      let price = null;
-      if (rawPrice !== "") {
-        const parsed = normalizePrice(rawPrice);
-        if (parsed === null) return showToast("ใส่ราคาที่ถูกต้อง");
-        price = parsed;
-      }
-      const costRes = addCostBox.getValue();
-      if (!costRes.ok) return showToast(costRes.error);
+      const data = addForm.read();
+      if (!data.ok) return showToast(data.error);
 
       const newItem = {
         id: generateProductId(),
         name,
-        category: cat,
-        price,
-        cost: costRes.value,
-        stock: normalizeInt(document.getElementById("newStock").value),
-        unitLabel: document.getElementById("newUnitLabel").value.trim() || "ชิ้น",
-        packLabel: document.getElementById("newPackLabel").value.trim() || "แพ็ก",
-        unitPerPack: normalizeInt(document.getElementById("newUnitPerPack").value),
-        caseLabel: document.getElementById("newCaseLabel").value.trim() || "ลัง",
-        packPerCase: normalizeInt(document.getElementById("newPackPerCase").value)
+        category: data.category,
+        price: data.price,
+        cost: data.cost,
+        stock: 0,
+        unitLabel: data.unitLabel,
+        packLabel: "แพ็ก",
+        unitPerPack: 0,
+        caseLabel: "ลัง",
+        packPerCase: 0
       };
       products.unshift(newItem);
       saveData();
       queueChange("add_product", newItem);
       renderCategoryChips();
-      updateCategoryDatalist();
       closeModal(addModal);
-      document.getElementById("newName").value = "";
-      document.getElementById("newCat").value = "ทั่วไป";
-      document.getElementById("newPrice").value = "";
-      document.getElementById("newStock").value = "";
-      document.getElementById("newUnitLabel").value = "ชิ้น";
-      document.getElementById("newPackLabel").value = "";
-      document.getElementById("newUnitPerPack").value = "";
-      document.getElementById("newCaseLabel").value = "";
-      document.getElementById("newPackPerCase").value = "";
-      addCostBox.open(null);
       playPriceSound("save");
       renderList();
       commitAndSync(`เพิ่ม ${cleanDisplayName(name)} แล้ว`);
@@ -2578,7 +2399,7 @@
       searchLimit = PAGE_SIZE;
       document.getElementById("segAll").classList.add("active");
       document.getElementById("segUnpriced").classList.remove("active");
-      document.getElementById("segOutOfStock").classList.remove("active");
+      document.getElementById("segUncosted").classList.remove("active");
       playPriceSound("delete");
       renderCategoryChips();
       renderList();
@@ -2588,14 +2409,14 @@
       filterMode = mode;
       document.getElementById("segAll").classList.toggle("active", mode === "all");
       document.getElementById("segUnpriced").classList.toggle("active", mode === "unpriced");
-      document.getElementById("segOutOfStock").classList.toggle("active", mode === "out");
+      document.getElementById("segUncosted").classList.toggle("active", mode === "uncosted");
       searchLimit = PAGE_SIZE;
       playPriceSound("tick");
       renderList();
     }
     document.getElementById("segAll").addEventListener("click", () => setFilterMode("all"));
     document.getElementById("segUnpriced").addEventListener("click", () => setFilterMode("unpriced"));
-    document.getElementById("segOutOfStock").addEventListener("click", () => setFilterMode("out"));
+    document.getElementById("segUncosted").addEventListener("click", () => setFilterMode("uncosted"));
 
     // ===== Pattern Lock (123568) =====
     let patternSequence = [], isDrawingPattern = false, activePatternPointerId = null;
@@ -2749,7 +2570,6 @@
     loadData();
     updateOnlineStatus();
     renderCategoryChips();
-    updateCategoryDatalist();
     renderList();
     syncFromSheet(false);
   </script>
