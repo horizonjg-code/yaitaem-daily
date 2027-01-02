@@ -118,6 +118,14 @@
       text-decoration: none;
       cursor: pointer;
       touch-action: manipulation;
+      overflow: hidden;
+      outline: none;
+      -webkit-appearance: none;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
       transition: transform 0.14s ease, box-shadow 0.18s ease;
     }
 
@@ -127,7 +135,15 @@
 
     .home-circle-btn:active,
     .home-circle-btn.is-pressed {
-      transform: scale(0.94);
+      transform: scale(0.94) translateZ(0);
+      -webkit-transform: scale(0.94) translateZ(0);
+    }
+
+    .home-circle-btn svg {
+      background: transparent;
+      border: none;
+      outline: none;
+      pointer-events: none;
     }
 
     .home-circle-btn.curry {
@@ -150,6 +166,8 @@
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.1;
+      background: transparent;
+      pointer-events: none;
     }
   </style>
 
