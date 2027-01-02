@@ -222,7 +222,7 @@
     .search-input {
       width: 100%;
       height: 42px;
-      padding: 0 36px 0 14px;
+      padding: 0 14px;
       border: 1.5px solid #e2e8f0;
       border-radius: 12px;
       font-size: 16px;
@@ -230,11 +230,17 @@
       color: var(--text-primary);
       font-family: inherit;
       outline: none;
+      -webkit-appearance: none;
+      appearance: none;
       user-select: text !important;
       -webkit-user-select: text !important;
       touch-action: manipulation;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input.has-value {
+      padding-right: 72px;
     }
 
     .search-input:focus {
@@ -244,26 +250,30 @@
 
     .btn-clear-input {
       position: absolute;
-      right: 8px;
+      right: 7px;
       top: 50%;
       transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
+      z-index: 5;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
       border: none;
       background: #e2e8f0;
-      color: #475569;
-      font-size: 15px;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1;
       display: none;
       align-items: center;
       justify-content: center;
+      gap: 3px;
       cursor: pointer;
-      padding: 0;
+      white-space: nowrap;
       touch-action: manipulation;
     }
     .btn-clear-input.show { display: inline-flex; }
+    .btn-clear-input:active { transform: translateY(-50%) scale(0.94); background: #cbd5e1; }
 
     .btn-add-top {
       height: 42px;
@@ -310,6 +320,7 @@
       right: 8px;
       top: 50%;
       transform: translateY(-50%);
+      z-index: 4;
       width: 22px;
       height: 22px;
       border-radius: 50%;
@@ -408,6 +419,44 @@
       border-color: var(--price);
       color: #ffffff;
     }
+
+    /* ===== แถบ "คุณหมายถึง ... ใช่ไหม?" (สไตล์ Google) ===== */
+    .did-you-mean-bar {
+      display: none;
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--price-soft);
+      border: 1px solid var(--price-border);
+      color: var(--price-deep);
+      font-size: 13px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .did-you-mean-bar.show { display: flex; }
+    .did-you-mean-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .btn-use-suggestion {
+      flex-shrink: 0;
+      border: none;
+      background: var(--price);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-use-suggestion:active { transform: scale(0.95); }
 
     /* ===== แถบแจ้งเตือนสินค้าขายต่ำกว่าทุน ===== */
     .loss-banner {
@@ -1093,70 +1142,6 @@
     .alert-box.is-loss { background: var(--red-soft); color: var(--red); }
     .alert-box.is-dup { background: var(--amber-soft); color: #b45309; }
 
-    /* กล่องเตือนสินค้าคล้ายกัน พร้อมปุ่มสลับไปแก้ตัวเดิม */
-    .similar-box {
-      display: none;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 9px 10px;
-      margin-bottom: 12px;
-    }
-    .similar-box.show { display: block; }
-    .similar-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: #b45309;
-      margin-bottom: 6px;
-    }
-    .similar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .similar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid #fef3c7;
-      border-radius: 9px;
-      padding: 6px 8px;
-    }
-    .similar-info {
-      min-width: 0;
-      flex: 1;
-    }
-    .similar-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.25;
-      word-break: break-word;
-    }
-    .similar-meta {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-top: 1px;
-    }
-    .btn-switch-edit {
-      flex-shrink: 0;
-      border: none;
-      background: var(--price-soft);
-      color: var(--price-dark);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-    }
-    .btn-switch-edit:active { transform: scale(0.95); }
-
     .big-num-input {
       width: 100%;
       border: none;
@@ -1415,8 +1400,8 @@
     <div class="sticky-search-inner">
       <div class="search-row">
         <div class="input-wrap">
-          <input type="search" id="searchInput" class="search-input" placeholder="ค้นหาชื่อสินค้า..." autocomplete="off" />
-          <button type="button" id="btnClearSearch" class="btn-clear-input" aria-label="ล้างคำค้นหา">×</button>
+          <input type="text" inputmode="search" enterkeyhint="search" id="searchInput" class="search-input" placeholder="ค้นหาชื่อสินค้า..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+          <button type="button" id="btnClearSearch" class="btn-clear-input" aria-label="ล้างคำค้นหาทั้งหมด">× ล้าง</button>
         </div>
         <button type="button" id="openAddBtn" class="btn-add-top" aria-label="เพิ่มสินค้าใหม่">+ เพิ่ม</button>
       </div>
@@ -1433,6 +1418,7 @@
   <!-- รายการสินค้า -->
   <div class="page-pad">
     <div class="list-wrap">
+      <div id="didYouMeanBar" class="did-you-mean-bar"></div>
       <button type="button" id="lossAlertBanner" class="loss-banner"></button>
       <div class="meta-row">
         <span id="searchCount">0 รายการ</span>
@@ -1530,7 +1516,7 @@
 
         <!-- ชื่อสินค้า -->
         <div class="field-group">
-          <label class="field-label" for="itemNameInput">ชื่อสินค้า (เช่น น้ำทิพย์ 550 มล.)</label>
+          <label class="field-label" for="itemNameInput">ชื่อสินค้า (ไม่มีวงเล็บ เช่น น้ำทิพย์ 550 มล.)</label>
           <div class="clearable-wrap">
             <input type="text" id="itemNameInput" class="clean-input" placeholder="ชื่อ/ยี่ห้อ รส/สูตร ขนาด" autocomplete="off" />
             <button type="button" class="btn-field-clear" data-clear-for="itemNameInput" aria-label="ล้างชื่อสินค้า">×</button>
@@ -1540,11 +1526,8 @@
         <!-- แนะนำคำสะกดที่ถูกต้อง -->
         <div id="typoSuggestBox" class="typo-suggest-box"></div>
 
-        <!-- แจ้งเตือนซ้ำตรงกัน -->
+        <!-- แจ้งเตือนซ้ำตรงกันเป๊ะ -->
         <div id="dupAlert" class="alert-box is-dup"></div>
-
-        <!-- แจ้งเตือนสินค้าคล้ายกัน (สลับคำ/ไม่เว้นวรรค) -->
-        <div id="similarAlert" class="similar-box"></div>
 
         <!-- หมวดหมู่ คู่กับ หน่วย -->
         <div class="grid-2 field-group">
@@ -1686,13 +1669,17 @@
     const ADD_NEW_VALUE = "__ADD_NEW__";
     const DEFAULT_UNITS = ["ชิ้น", "ขวด", "ซอง", "กล่อง", "กระป๋อง", "ถุง", "แพ็ก", "ลัง", "ห่อ", "แผง", "แท่ง", "กก."];
 
-    // คำพ้อง/ชื่อเรียกติดปากร้านโชห่วย
+    // คำพ้อง/คำเรียกติดปากร้านโชห่วย + คำแปลอังกฤษ-ไทยที่ใช้บ่อย
     const SYNONYM_GROUPS = [
-      ["โค้ก", "โคก", "coke", "cocacola", "โคล่า", "น้ำดำ"],
+      ["โค้ก", "โคก", "coke", "cocacola", "โคล่า", "cola", "น้ำดำ"],
       ["เป๊ปซี่", "เปปซี", "pepsi", "น้ำดำ"],
       ["เอส", "est", "น้ำดำ"],
       ["สไปรท์", "สไปร์ท", "sprite", "น้ำใส"],
       ["แฟนต้า", "fanta", "น้ำส้ม", "น้ำแดง", "น้ำเขียว"],
+      ["เซเว่นอัพ", "7up"],
+      ["ชเวปส์", "schweppes"],
+      ["โซดา", "soda"],
+      ["น้ำดื่ม", "น้ำเปล่า", "water", "น้ำทิพย์", "คริสตัล", "สิงห์", "ช้าง", "เนสท์เล่"],
       ["ซายน์", "ไซน์", "ซาย", "ไซ", "zine"],
       ["คริสตัล", "crystal"],
       ["สิงห์", "singha"],
@@ -1700,7 +1687,9 @@
       ["ลีโอ", "leo"],
       ["ไฮเนเก้น", "heineken"],
       ["เบียร์", "beer", "ช้าง", "สิงห์", "ลีโอ", "ไฮเนเก้น"],
-      ["เหล้า", "หงส์ทอง", "แสงโสม", "รีเจนซี่", "285", "เบลนด์"],
+      ["เหล้า", "สุรา", "liquor", "หงส์ทอง", "แสงโสม", "รีเจนซี่", "285", "เบลนด์", "เมอริเดียน"],
+      ["สปาย", "spy", "ไวน์", "wine"],
+      ["บุหรี่", "cigarette", "เอสเอ็มเอส", "sms", "แอลเอ็ม", "lm", "l&m", "มาร์ลโบโร", "มาโบโร่", "marlboro"],
       ["เอสเอ็มเอส", "sms"],
       ["แอลเอ็ม", "lm", "l&m"],
       ["มาร์ลโบโร", "มาโบโร่", "marlboro"],
@@ -1709,29 +1698,60 @@
       ["ลิโพ", "lipo", "ชูกำลัง"],
       ["คาราบาว", "carabao", "ชูกำลัง"],
       ["สปอนเซอร์", "sponsor", "เกลือแร่"],
-      ["โออิชิ", "oishi", "ชาเขียว"],
-      ["อิชิตัน", "ichitan", "ชาเขียว"],
+      ["โออิชิ", "oishi", "ชาเขียว", "greentea"],
+      ["อิชิตัน", "ichitan", "ชาเขียว", "greentea"],
+      ["ลิปตัน", "lipton", "ชา", "tea"],
       ["ซีวิท", "cvitt", "c-vitt"],
-      ["มาม่า", "mama", "บะหมี่"],
-      ["ไวไว", "waiwai", "บะหมี่"],
-      ["ยำยำ", "yumyum", "บะหมี่"],
-      ["นิชชิน", "nissin", "บะหมี่"],
-      ["ชูรส", "ผงชูรส", "อายิโนะโมะโต๊ะ", "อายิโนะ"],
+      ["มาม่า", "mama", "บะหมี่", "noodle"],
+      ["ไวไว", "waiwai", "บะหมี่", "noodle"],
+      ["ยำยำ", "yumyum", "บะหมี่", "noodle"],
+      ["นิชชิน", "nissin", "บะหมี่", "noodle"],
+      ["ชูรส", "ผงชูรส", "อายิโนะโมะโต๊ะ", "อายิโนะ", "ajinomoto"],
+      ["รสดี", "รถดี", "rosdee"],
+      ["ซีอิ๊ว", "ซีอิ้ว", "soysauce"],
+      ["น้ำปลา", "fishsauce", "ทิพรส"],
+      ["กะทิ", "coconutmilk", "ชาวเกาะ"],
       ["ดีน่า", "dna", "นมถั่วเหลือง", "น้ำเต้าหู้"],
       ["แลคตาซอย", "lactasoy", "นมถั่วเหลือง", "น้ำเต้าหู้"],
       ["ไวตามิ้ลค์", "ไวตามิลค์", "vitamilk", "นมถั่วเหลือง", "น้ำเต้าหู้"],
-      ["โฟร์โมสต์", "foremost", "นมกล่อง", "นมจืด"],
+      ["โฟร์โมสต์", "foremost", "นมกล่อง", "นมจืด", "milk"],
       ["ดัชมิลล์", "dutchmill", "นมเปรี้ยว"],
       ["ไมโล", "milo", "นมช็อกโกแลต"],
       ["โอวัลติน", "ovaltine", "นมช็อกโกแลต"],
+      ["เนสกาแฟ", "nescafe", "กาแฟ", "coffee"],
+      ["เบอร์ดี้", "birdy", "กาแฟ", "coffee"],
       ["บรีส", "breeze", "ผงซักฟอก", "แฟ้บ", "แฟ๊บ"],
       ["โอโม", "โอโม่", "omo", "ผงซักฟอก", "แฟ้บ", "แฟ๊บ"],
       ["เปา", "pao", "ผงซักฟอก", "แฟ้บ", "แฟ๊บ"],
       ["แอทแทค", "attack", "ผงซักฟอก", "แฟ้บ", "แฟ๊บ"],
       ["ซันไลต์", "ซันไลท์", "sunlight", "น้ำยาล้างจาน"],
-      ["เลย์", "lays", "lay", "มันฝรั่ง"],
+      ["เลย์", "lays", "lay", "มันฝรั่ง", "chips"],
+      ["โดริโทส", "doritos"],
       ["ปาปริก้า", "paprika"],
-      ["ดั้งเดิม", "ออริจินัล", "ออริจินอล", "original", "คลาสสิก", "คลาสสิค"]
+      ["ฮอลล์", "halls", "ลูกอม", "candy"],
+      ["เลมอน", "เลม่อน", "lemon", "มะนาว", "lime"],
+      ["น้ำผึ้ง", "ฮันนี่", "honey"],
+      ["แตงโม", "watermelon"],
+      ["ส้ม", "orange"],
+      ["องุ่น", "grape"],
+      ["ลิ้นจี่", "lychee"],
+      ["พีช", "peach"],
+      ["ยูซุ", "yuzu"],
+      ["สตรอว์เบอร์รี", "สตรอเบอร์รี่", "สตรอเบอรี่", "สตอเบอรี่", "strawberry"],
+      ["ช็อกโกแลต", "ช็อคโกแลต", "ชอคโกแลต", "chocolate"],
+      ["วานิลลา", "วนิลา", "vanilla"],
+      ["ชีส", "cheese"],
+      ["บาร์บีคิว", "บาบีคิว", "bbq", "barbecue"],
+      ["สาหร่าย", "โนริ", "seaweed", "nori"],
+      ["เผ็ด", "สไปซี่", "spicy"],
+      ["ดั้งเดิม", "ออริจินัล", "ออริจินอล", "original", "คลาสสิก", "คลาสสิค"],
+      ["ไม่มีน้ำตาล", "ซีโร่", "zero", "sugarfree"],
+      ["แดง", "red"],
+      ["เขียว", "green"],
+      ["เหลือง", "yellow"],
+      ["ชมพู", "พิ้งค์", "pink"],
+      ["ฟ้า", "น้ำเงิน", "blue"],
+      ["ม่วง", "purple"]
     ];
 
     // กฎแก้คำผิดที่เจอบ่อยตอนพูดไมค์หรือพิมพ์เร็ว (ปลอดภัย ไม่ทับคำอื่นมั่ว)
@@ -1746,15 +1766,23 @@
       { re: /กระเพรา/g, to: "กะเพรา" },
       { re: /สไปร์ท/g, to: "สไปรท์" },
       { re: /ซันไลท์/g, to: "ซันไลต์" },
-      { re: /ไวตามิลค์/g, to: "ไวตามิ้ลค์" }
+      { re: /ไวตามิลค์/g, to: "ไวตามิ้ลค์" },
+      { re: /ซีอิ้ว/g, to: "ซีอิ๊ว" }
     ];
 
-    // คำเสริมที่ตัดออกตอนเทียบความคล้ายของชื่อสินค้า
-    const SIMILAR_STOPWORDS = new Set([
-      "รส", "รถ", "กลิ่น", "สูตร", "ตรา", "ขนาด", "แบบ", "ชนิด", "รุ่น",
-      "ขวด", "กระป๋อง", "ซอง", "กล่อง", "ถุง", "ชิ้น", "แพ็ก", "แพ็ค", "ห่อ", "แผง", "ลัง", "แท่ง",
-      "มล", "ml", "ลิตร", "กรัม", "ก", "กก", "เล็ก", "กลาง", "ใหญ่"
-    ]);
+    // แปลงแป้นพิมพ์อังกฤษ -> ไทย (เกษมณี) สำหรับกรณีลืมเปลี่ยนภาษา
+    const EN_TO_TH_MAP = {
+      "`":"_","1":"ๅ","2":"/","3":"-","4":"ภ","5":"ถ","6":"ุ","7":"ึ","8":"ค","9":"ต","0":"จ","-":"ข","=":"ช",
+      "~":"%","!":"+","@":"๑","#":"๒","$":"๓","%":"๔","^":"ู","&":"฿","*":"๕","(":"๖",")":"๗","_":"๘","+":"๙",
+      "q":"ๆ","w":"ไ","e":"ำ","r":"พ","t":"ะ","y":"ั","u":"ี","i":"ร","o":"น","p":"ย","[":"บ","]":"ล","\\":"ฃ",
+      "Q":"๐","W":"\"","E":"ฎ","R":"ฑ","T":"ธ","Y":"ํ","U":"๊","I":"ณ","O":"ฯ","P":"ญ","{":"ฐ","}":",","|":"ฅ",
+      "a":"ฟ","s":"ห","d":"ก","f":"ด","g":"เ","h":"้","j":"่","k":"า","l":"ส",";":"ว","'":"ง",
+      "A":"ฤ","S":"ฆ","D":"ฏ","F":"โ","G":"ฌ","H":"็","J":"๋","K":"ษ","L":"ศ",":":"ซ","\"":".",
+      "z":"ผ","x":"ป","c":"แ","v":"อ","b":"ิ","n":"ื","m":"ท",",":"ม",".":"ใ","/":"ฝ",
+      "Z":"(","X":")","C":"ฉ","V":"ฮ","B":"ฺ","N":"์","M":"?","<":"ฒ",">":"ฬ","?":"ฦ"
+    };
+
+    const OPTIONAL_FILLER_WORDS = new Set(["รส", "รถ", "กลิ่น", "สูตร", "ตรา", "ขนาด", "แบบ", "ชนิด", "รุ่น"]);
 
     const thaiSegmenter = (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function")
       ? new Intl.Segmenter("th", { granularity: "word" })
@@ -1770,6 +1798,10 @@
     let isFlushing = false;
     let flushTimer = null;
 
+    let storeVocab = [];          // พจนานุกรมคำในร้าน (สร้างอัตโนมัติจากชื่อสินค้า)
+    let storeVocabExact = new Set();
+    let searchIndexMap = new Map();
+
     let activeCategory = "ทั้งหมด";
     let filterMode = "all"; // "all" | "unpriced" | "loss"
     let isEditMode = false;
@@ -1779,6 +1811,8 @@
     let soundEnabled = true;
     let priceAudioCtx = null;
     let isVoiceListening = false;
+    let activeRec = null;
+    let voiceSafetyTimer = null;
     let lockedScrollY = 0;
 
     const quickPriceModal = document.getElementById("quickPriceModal");
@@ -1794,6 +1828,8 @@
     const editModeSwitchEl = document.getElementById("editModeSwitch");
     const editModeStatusHintEl = document.getElementById("editModeStatusHint");
     const searchInputEl = document.getElementById("searchInput");
+    const btnClearSearchEl = document.getElementById("btnClearSearch");
+    const didYouMeanBarEl = document.getElementById("didYouMeanBar");
     const searchListEl = document.getElementById("searchList");
     const catChipsEl = document.getElementById("catChips");
     const scrollSentinelEl = document.getElementById("scrollSentinel");
@@ -1855,7 +1891,7 @@
 
     // ===== เสียง =====
     function playPriceSound(type) {
-      if (!soundEnabled) return;
+      if (!soundEnabled || isVoiceListening) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -1903,13 +1939,31 @@
         .trim();
     }
 
-    // ===== ระบบแก้คำผิด + เทียบเสียงพ้องภาษาไทย + ตัดคำไม่สนลำดับ =====
+    // ===== ระบบค้นหาอัจฉริยะในเครื่อง (สไตล์ Google: คำผิด/เสียงพ้อง/อังกฤษ-ไทย/ลืมเปลี่ยนภาษา/พจนานุกรมร้าน) =====
     function fixCommonTypos(str) {
       let out = cleanDisplayName(str);
       for (const rule of TYPO_RULES) {
         out = out.replace(rule.re, rule.to);
       }
       return out.replace(/\s+/g, " ").trim();
+    }
+
+    function convertEngToThaiKeyboard(str) {
+      const s = String(str || "");
+      if (!/[A-Za-z[\];',./\\`\-=]/.test(s) || /[\u0E00-\u0E7F]/.test(s)) return "";
+      let out = "";
+      let mappedCount = 0;
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (EN_TO_TH_MAP[ch]) {
+          out += EN_TO_TH_MAP[ch];
+          mappedCount++;
+        } else {
+          out += ch;
+        }
+      }
+      if (mappedCount < 2 || !/[\u0E01-\u0E2E]/.test(out)) return "";
+      return cleanDisplayName(out);
     }
 
     function stripThaiTones(str) {
@@ -1936,9 +1990,82 @@
         .replace(/ฎ/g, "ด")
         .replace(/ฏ/g, "ต")
         .replace(/ใ/g, "ไ")
-        .replace(/็/g, "")
+        .replace(/ะ/g, "")
+        .replace(/ั/g, "า")
+        .replace(/ิ/g, "ี")
+        .replace(/ุ/g, "ู")
+        .replace(/ึ/g, "ื")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    // โครงเสียงพยัญชนะข้ามภาษา อังกฤษ <-> ไทย (เช่น lemon <-> เลมอน = lmn, oishi <-> โออิชิ = @C)
+    function toPhoneticSkeleton(word) {
+      const raw = String(word || "").toLowerCase().trim();
+      if (!raw) return "";
+
+      if (/^[a-z0-9\-]+$/.test(raw)) {
+        let s = raw.replace(/[^a-z0-9]/g, "");
+        if (!s) return "";
+        const leadVowel = /^[aeiou]/.test(s) ? "@" : "";
+        s = s
+          .replace(/igh/g, "i")
+          .replace(/ph/g, "f")
+          .replace(/sh|ch|tch/g, "C")
+          .replace(/th/g, "t")
+          .replace(/ck|qu/g, "k")
+          .replace(/ng/g, "N")
+          .replace(/([a-z])\1+/g, "$1")
+          .replace(/g(?=[eiy])/g, "j")
+          .replace(/c(?=[eiy])/g, "s")
+          .replace(/[cgq]/g, "k")
+          .replace(/[rz]/g, m => (m === "r" ? "l" : "s"))
+          .replace(/v/g, "w")
+          .replace(/h(?=$|[aeiou])/g, m => m)
+          .replace(/(?<=.)h/g, "")
+          .replace(/[aeiou]/g, "");
+        return (leadVowel + s).replace(/(.)\1+/g, "$1");
+      }
+
+      // ภาษาไทย -> โครงเสียงกลาง
+      let th = raw
+        .replace(/[\u0E01-\u0E2E]\u0E4C/g, "")
+        .replace(/[\u0E47-\u0E4E]/g, "")
+        .replace(/ห([งญนมยรลว])/g, "$1");
+      if (!th) return "";
+
+      const leadVowel = /^[เแโไใ]?อ/.test(th) ? "@" : "";
+      const thMap = {
+        "ก":"k","ข":"k","ฃ":"k","ค":"k","ฅ":"k","ฆ":"k",
+        "ง":"N","จ":"j","ฉ":"C","ช":"C","ฌ":"C",
+        "ซ":"s","ศ":"s","ษ":"s","ส":"s","ญ":"y","ย":"y",
+        "ฎ":"d","ด":"d","ฏ":"t","ต":"t","ฐ":"t","ฑ":"t","ฒ":"t","ถ":"t","ท":"t","ธ":"t",
+        "ณ":"n","น":"n","บ":"b","ป":"p","ผ":"p","พ":"p","ภ":"p",
+        "ฝ":"f","ฟ":"f","ม":"m","ร":"l","ล":"l","ฬ":"l","ว":"w","ห":"h","ฮ":"h"
+      };
+      let out = leadVowel;
+      for (let i = 0; i < th.length; i++) {
+        const ch = th[i];
+        if (thMap[ch]) out += thMap[ch];
+        else if (/[0-9]/.test(ch)) out += ch;
+      }
+      return out.replace(/(.)\1+/g, "$1");
+    }
+
+    function segmentWordsPreserveCase(str) {
+      const cleaned = cleanDisplayName(str);
+      if (!cleaned) return [];
+      const tokens = [];
+      if (thaiSegmenter) {
+        for (const seg of thaiSegmenter.segment(cleaned)) {
+          const w = seg.segment.trim();
+          if (seg.isWordLike && w) tokens.push(w);
+        }
+      } else {
+        const parts = cleaned.match(/[a-zA-Z0-9]+|[\u0E00-\u0E7F]+/g) || [];
+        parts.forEach(w => { if (w) tokens.push(w); });
+      }
+      return tokens;
     }
 
     function segmentThaiWords(str) {
@@ -1959,7 +2086,7 @@
 
     const NORMALIZED_SYNONYM_MAP = (() => {
       const map = new Map();
-      SYNONYM_GROUPS.forEach((group, groupIdx) => {
+      SYNONYM_GROUPS.forEach(group => {
         const norms = [...new Set(
           group.flatMap(w => [
             stripThaiTones(w).replace(/\s+/g, ""),
@@ -1969,7 +2096,6 @@
         norms.forEach(key => {
           const set = map.get(key) || new Set();
           norms.forEach(n => set.add(n));
-          set.add("__g" + groupIdx);
           map.set(key, set);
         });
       });
@@ -1981,178 +2107,181 @@
       const phon = toThaiPhonetic(compact).replace(/\s+/g, "");
       const terms = new Set([compact, phon].filter(Boolean));
       const direct = NORMALIZED_SYNONYM_MAP.get(compact) || NORMALIZED_SYNONYM_MAP.get(phon);
-      if (direct) {
-        direct.forEach(t => { if (!t.startsWith("__g")) terms.add(t); });
-      }
+      if (direct) direct.forEach(t => terms.add(t));
       return [...terms];
     }
 
-    function canonicalToken(token) {
-      const phon = toThaiPhonetic(token).replace(/\s+/g, "");
-      if (!phon) return "";
-      const direct = NORMALIZED_SYNONYM_MAP.get(phon);
-      if (direct) {
-        for (const val of direct) {
-          if (val.startsWith("__g")) return val;
-        }
-      }
-      return phon;
-    }
-
-    function editDistance(a, b) {
+    // Damerau-Levenshtein (รองรับพิมพ์สลับตำแหน่งตัวอักษรติดกันเป็นระยะ 1)
+    function damerauDistance(a, b, maxDist = 2) {
       const m = a.length, n = b.length;
-      if (Math.abs(m - n) > 2) return 99;
-      let prev = Array.from({ length: n + 1 }, (_, j) => j);
+      if (Math.abs(m - n) > maxDist) return 99;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+
       for (let i = 1; i <= m; i++) {
-        const curr = [i];
-        let rowMin = i;
+        let rowMin = 99;
         for (let j = 1; j <= n; j++) {
           const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          const val = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
-          curr[j] = val;
+          let val = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+            val = Math.min(val, dp[i - 2][j - 2] + 1);
+          }
+          dp[i][j] = val;
           if (val < rowMin) rowMin = val;
         }
-        if (rowMin > 2) return 99;
-        prev = curr;
+        if (rowMin > maxDist) return 99;
       }
-      return prev[n];
+      return dp[m][n];
     }
 
-    function diceCoefficient(a, b) {
-      if (!a || !b) return 0;
-      if (a === b) return 1;
-      if (a.length < 2 || b.length < 2) return 0;
-      const mapA = new Map();
-      for (let i = 0; i < a.length - 1; i++) {
-        const bg = a.slice(i, i + 2);
-        mapA.set(bg, (mapA.get(bg) || 0) + 1);
-      }
-      let inter = 0;
-      for (let i = 0; i < b.length - 1; i++) {
-        const bg = b.slice(i, i + 2);
-        const cnt = mapA.get(bg) || 0;
-        if (cnt > 0) {
-          inter++;
-          mapA.set(bg, cnt - 1);
-        }
-      }
-      return (2 * inter) / ((a.length - 1) + (b.length - 1));
-    }
-
-    function extractMeaningfulTokens(str) {
-      const rawTokens = segmentThaiWords(str);
-      const out = [];
-      for (const t of rawTokens) {
-        if (SIMILAR_STOPWORDS.has(t)) continue;
-        if (/^\d+(?:\.\d+)?$/.test(t)) continue;
-        if (t.length < 2 && !/[a-z]/i.test(t)) continue;
-        const c = canonicalToken(t);
-        if (c) out.push(c);
-      }
-      return [...new Set(out)];
-    }
-
-    function extractSizes(str) {
-      return (String(str || "").match(/\d+(?:\.\d+)?/g) || []).map(Number);
-    }
-
-    function findSimilarProducts(rawName, excludeId) {
-      const cleaned = cleanDisplayName(rawName);
-      if (cleaned.length < 2) return [];
-
-      const qPhonCompact = toThaiPhonetic(cleaned).replace(/\s+/g, "");
-      if (qPhonCompact.length < 2) return [];
-
-      const qTokens = extractMeaningfulTokens(cleaned);
-      const qSizes = extractSizes(cleaned);
-      const results = [];
+    // สร้างพจนานุกรมคำศัพท์และดัชนีค้นหาจากรายการสินค้าในร้านอัตโนมัติ
+    function rebuildSearchData() {
+      const wordCounts = new Map();
+      const idxMap = new Map();
 
       for (const p of products) {
-        if (p.id === excludeId) continue;
-        const pName = cleanDisplayName(p.name);
-        const pPhonCompact = toThaiPhonetic(pName).replace(/\s+/g, "");
-        if (!pPhonCompact) continue;
+        const disp = cleanDisplayName(p.name);
+        const dispLower = disp.toLowerCase();
+        const catLower = String(p.category || "").toLowerCase();
+        const unitLower = String(p.unitLabel || "").toLowerCase();
+        const idLower = String(p.id || "").toLowerCase();
 
-        let score = 0;
-
-        // 1) เปรียบเทียบคำหลักแบบไม่สนลำดับ (เช่น โออิชิแตงโม <-> แตงโมโออิชิ)
-        const pTokens = extractMeaningfulTokens(pName);
-        if (qTokens.length > 0 && pTokens.length > 0) {
-          let matched = 0;
-          for (const qt of qTokens) {
-            const hit = pTokens.some(pt =>
-              pt === qt ||
-              (qt.length >= 3 && pt.length >= 3 && (pt.includes(qt) || qt.includes(pt) || editDistance(qt, pt) <= 1))
-            );
-            if (hit) matched++;
-          }
-          const containRatio = matched / Math.min(qTokens.length, pTokens.length);
-          const jaccard = matched / Math.max(1, (qTokens.length + pTokens.length - matched));
-
-          if (qTokens.length >= 2 && matched >= 2) {
-            score = Math.max(score, 0.55 + (containRatio * 0.25) + (jaccard * 0.2));
-          } else if (qTokens.length === 1 && pTokens.length === 1 && matched === 1) {
-            score = Math.max(score, 0.85);
-          } else if (matched >= 1 && jaccard >= 0.5) {
-            score = Math.max(score, 0.65);
-          }
+        const rawWords = segmentWordsPreserveCase(disp);
+        for (const w of rawWords) {
+          if (w.length < 2 || /^\d+$/.test(w)) continue;
+          const key = w.toLowerCase();
+          const prev = wordCounts.get(key);
+          if (prev) prev.count++;
+          else wordCounts.set(key, { word: w, count: 1 });
         }
 
-        // 2) เปรียบเทียบคู่ตัวอักษรสำรอง (จับกรณีคำติดกันหรือสะกดเพี้ยน)
-        const dice = diceCoefficient(qPhonCompact, pPhonCompact);
-        if (dice >= 0.62) {
-          score = Math.max(score, dice);
-        }
+        const hayNorm = stripThaiTones(`${disp} ${p.category} ${p.unitLabel} ${p.id}`);
+        const hayCompact = hayNorm.replace(/\s+/g, "");
+        const hayPhon = toThaiPhonetic(`${disp} ${p.category} ${p.unitLabel}`);
+        const hayPhonCompact = hayPhon.replace(/\s+/g, "");
+        const hayWords = [...new Set([...hayNorm.split(" "), ...segmentThaiWords(disp)])].filter(Boolean);
+        const hayPhonWords = [...new Set(hayWords.map(w => toThaiPhonetic(w).replace(/\s+/g, "")).filter(Boolean))];
+        const haySkeletons = [...new Set(hayWords.map(w => toPhoneticSkeleton(w)).filter(s => s.length >= 2))];
 
-        if (qPhonCompact === pPhonCompact) {
-          score = 1;
-        }
-
-        if (score >= 0.62) {
-          const pSizes = extractSizes(pName);
-          let sizeNote = "";
-          if (qSizes.length > 0 && pSizes.length > 0) {
-            const sameSize = qSizes.some(s => pSizes.includes(s));
-            if (sameSize) score += 0.08;
-            else sizeNote = "คนละขนาด";
-          }
-          results.push({ product: p, score, sizeNote });
-        }
+        idxMap.set(p.id, {
+          dispLower,
+          catLower,
+          unitLower,
+          idLower,
+          hayCompact,
+          hayPhonCompact,
+          hayPhonWords,
+          haySkeletons
+        });
       }
 
-      results.sort((a, b) => b.score - a.score);
-      return results.slice(0, 3);
+      searchIndexMap = idxMap;
+      storeVocabExact = new Set(wordCounts.keys());
+      storeVocab = [...wordCounts.values()]
+        .map(entry => ({
+          word: entry.word,
+          lower: entry.word.toLowerCase(),
+          norm: stripThaiTones(entry.word).replace(/\s+/g, ""),
+          phon: toThaiPhonetic(entry.word).replace(/\s+/g, ""),
+          skel: toPhoneticSkeleton(entry.word),
+          count: entry.count
+        }))
+        .sort((a, b) => b.count - a.count);
     }
 
-    function scoreProductMatch(p, rawQuery) {
+    // หาคำสะกดที่ใกล้เคียงที่สุดจากพจนานุกรมร้าน (ใช้ทั้งหน้าค้นหาและหน้าฟอร์ม)
+    function findClosestStoreWord(token, minFreq = 1) {
+      const lower = token.toLowerCase();
+      if (token.length < 2 || /^\d+$/.test(token)) return null;
+      if (storeVocabExact.has(lower)) return null;
+
+      const tNorm = stripThaiTones(token).replace(/\s+/g, "");
+      const tPhon = toThaiPhonetic(token).replace(/\s+/g, "");
+      const tSkel = toPhoneticSkeleton(token);
+
+      let best = null;
+      let bestRank = 0;
+
+      for (const entry of storeVocab) {
+        if (entry.count < minFreq) continue;
+        if (entry.lower === lower) return null;
+
+        let rank = 0;
+        if (tNorm && entry.norm === tNorm) {
+          rank = 100 + Math.min(entry.count, 20);
+        } else if (tPhon && tPhon.length >= 2 && entry.phon === tPhon) {
+          rank = 90 + Math.min(entry.count, 20);
+        } else if (tSkel.length >= 3 && entry.skel === tSkel) {
+          rank = 80 + Math.min(entry.count, 20);
+        } else if (tPhon.length >= 3 && entry.phon.length >= 3) {
+          const maxD = tPhon.length >= 6 ? 2 : 1;
+          const d = damerauDistance(tPhon, entry.phon, maxD);
+          if (d <= maxD) {
+            rank = (d === 1 ? 65 : 48) + Math.min(entry.count, 15);
+          }
+        }
+
+        if (rank > bestRank) {
+          bestRank = rank;
+          best = entry.word;
+        }
+      }
+      return best;
+    }
+
+    function suggestCorrectedText(rawText, minFreq = 1) {
+      const cleaned = cleanDisplayName(rawText);
+      if (!cleaned) return "";
+
+      // 1) เช็กกรณีลืมเปลี่ยนภาษาแป้นพิมพ์
+      const kbThai = convertEngToThaiKeyboard(cleaned);
+      if (kbThai) {
+        const directHits = products.some(p => scoreProductSingleQuery(p, cleaned) >= 150);
+        const kbHits = products.some(p => scoreProductSingleQuery(p, kbThai) >= 130);
+        if (!directHits && kbHits) return fixCommonTypos(kbThai);
+      }
+
+      // 2) แก้คำผิดที่เจอบ่อย (เช่น รถดั้งเดิม -> รสดั้งเดิม, ซีอิ้ว -> ซีอิ๊ว)
+      let working = fixCommonTypos(cleaned);
+
+      // 3) เทียบคำต่อคำกับพจนานุกรมจริงของร้าน
+      const words = working.split(" ");
+      let changedFromVocab = false;
+      const mapped = words.map(w => {
+        if (w.length < 2) return w;
+        const replacement = findClosestStoreWord(w, minFreq);
+        if (replacement && replacement.toLowerCase() !== w.toLowerCase()) {
+          changedFromVocab = true;
+          return replacement;
+        }
+        return w;
+      });
+
+      const finalText = cleanDisplayName(changedFromVocab ? mapped.join(" ") : working);
+      return finalText.toLowerCase() !== cleaned.toLowerCase() ? finalText : "";
+    }
+
+    function scoreProductSingleQuery(p, rawQuery) {
       const qClean = cleanDisplayName(rawQuery).toLowerCase();
       if (!qClean) return 1;
 
+      const idx = searchIndexMap.get(p.id);
+      if (!idx) return 0;
+
       const qFixed = fixCommonTypos(qClean).toLowerCase();
-      const dispLower = cleanDisplayName(p.name).toLowerCase();
-      const catLower = String(p.category || "").toLowerCase();
-      const unitLower = String(p.unitLabel || "").toLowerCase();
-      const idLower = String(p.id || "").toLowerCase();
 
-      if (dispLower === qClean || dispLower === qFixed || idLower === qClean) return 1000;
-      if (dispLower.startsWith(qClean) || dispLower.startsWith(qFixed)) return 850;
-      if (dispLower.includes(qClean) || dispLower.includes(qFixed)) return 700;
-
-      const hayNorm = stripThaiTones(`${p.name} ${p.category} ${p.unitLabel} ${p.id}`);
-      const hayCompact = hayNorm.replace(/\s+/g, "");
-      const hayPhon = toThaiPhonetic(`${p.name} ${p.category} ${p.unitLabel}`);
-      const hayPhonCompact = hayPhon.replace(/\s+/g, "");
-      const hayWords = [...new Set([...hayNorm.split(" "), ...segmentThaiWords(p.name)])].filter(Boolean);
-      const hayPhonWords = hayWords.map(w => toThaiPhonetic(w).replace(/\s+/g, "")).filter(Boolean);
+      if (idx.dispLower === qClean || idx.dispLower === qFixed || idx.idLower === qClean) return 1000;
+      if (idx.dispLower.startsWith(qClean) || idx.dispLower.startsWith(qFixed)) return 860;
+      if (idx.dispLower.includes(qClean) || idx.dispLower.includes(qFixed)) return 720;
 
       const qNorm = stripThaiTones(qFixed);
       const qCompact = qNorm.replace(/\s+/g, "");
       const qPhonCompact = toThaiPhonetic(qFixed).replace(/\s+/g, "");
 
-      if (qCompact && hayCompact.includes(qCompact)) return 640;
-      if (qPhonCompact && hayPhonCompact.includes(qPhonCompact)) return 590;
+      if (qCompact && idx.hayCompact.includes(qCompact)) return 650;
+      if (qPhonCompact && qPhonCompact.length >= 2 && idx.hayPhonCompact.includes(qPhonCompact)) return 600;
 
-      // แยกคำด้วย Intl.Segmenter เพื่อรองรับพิมพ์ติดกันหรือสลับลำดับ (เช่น แตงโมโออิชิ)
       let qTokens = segmentThaiWords(qFixed);
       if (!qTokens.length) qTokens = qNorm.split(" ").filter(Boolean);
       if (!qTokens.length) return 1;
@@ -2164,33 +2293,51 @@
         if (!tok) continue;
         const tokCompact = tok.replace(/\s+/g, "");
         const tokPhon = toThaiPhonetic(tokCompact).replace(/\s+/g, "");
+        const tokSkel = toPhoneticSkeleton(tokCompact);
         let bestTokScore = 0;
 
-        if (hayCompact.includes(tokCompact)) {
-          bestTokScore = Math.max(bestTokScore, dispLower.includes(tokCompact) ? 180 : 150);
+        // 1) ตรงตัวหรือตรงเสียง
+        if (idx.hayCompact.includes(tokCompact)) {
+          bestTokScore = Math.max(bestTokScore, idx.dispLower.includes(tokCompact) ? 185 : 155);
+        }
+        if (bestTokScore < 155 && tokPhon && idx.hayPhonCompact.includes(tokPhon)) {
+          bestTokScore = Math.max(bestTokScore, 145);
         }
 
-        if (bestTokScore < 150 && tokPhon && hayPhonCompact.includes(tokPhon)) {
-          bestTokScore = Math.max(bestTokScore, 140);
-        }
-
-        if (bestTokScore < 140) {
+        // 2) คำพ้อง/คำแปลอังกฤษ-ไทย
+        if (bestTokScore < 145) {
           const synonyms = getExpandedTerms(tokCompact);
           for (const syn of synonyms) {
-            if (syn !== tokCompact && (hayCompact.includes(syn) || hayPhonCompact.includes(syn))) {
-              bestTokScore = Math.max(bestTokScore, 130);
+            if (syn !== tokCompact && (idx.hayCompact.includes(syn) || idx.hayPhonCompact.includes(syn))) {
+              bestTokScore = Math.max(bestTokScore, 135);
               break;
             }
           }
         }
 
+        // 3) โครงเสียงข้ามภาษา (เช่น lemon -> lmn ตรงกับ เลมอน -> lmn)
+        if (bestTokScore < 130 && tokSkel.length >= 3) {
+          for (const sk of idx.haySkeletons) {
+            if (sk === tokSkel) {
+              bestTokScore = Math.max(bestTokScore, 128);
+              break;
+            }
+            if (sk.length >= 3 && (sk.startsWith(tokSkel) || tokSkel.startsWith(sk)) && Math.abs(sk.length - tokSkel.length) <= 1) {
+              bestTokScore = Math.max(bestTokScore, 108);
+            } else if (tokSkel.length >= 4 && sk.length >= 4 && damerauDistance(tokSkel, sk, 1) <= 1) {
+              bestTokScore = Math.max(bestTokScore, 96);
+            }
+          }
+        }
+
+        // 4) สะกดผิด/สลับตัวอักษร (Damerau-Levenshtein)
         if (bestTokScore === 0 && tokPhon.length >= 3) {
           const maxDist = tokPhon.length >= 6 ? 2 : 1;
-          for (const w of hayPhonWords) {
+          for (const w of idx.hayPhonWords) {
             if (w.length < 3) continue;
-            const d = editDistance(tokPhon, w);
+            const d = damerauDistance(tokPhon, w, maxDist);
             if (d <= maxDist) {
-              bestTokScore = Math.max(bestTokScore, d === 1 ? 95 : 70);
+              bestTokScore = Math.max(bestTokScore, d === 1 ? 92 : 68);
               break;
             }
           }
@@ -2199,8 +2346,7 @@
         if (bestTokScore > 0) {
           matchedTokens++;
           totalScore += bestTokScore;
-        } else if (SIMILAR_STOPWORDS.has(tokCompact)) {
-          // อนุโลมคำเสริมอย่าง "รส" / "กลิ่น" ถ้าไม่เจอ
+        } else if (OPTIONAL_FILLER_WORDS.has(tokCompact)) {
           continue;
         } else {
           return 0;
@@ -2208,8 +2354,17 @@
       }
 
       if (matchedTokens === 0) return 0;
-      if (catLower.includes(qClean) || unitLower.includes(qClean)) totalScore += 40;
+      if (idx.catLower.includes(qClean) || idx.unitLower.includes(qClean)) totalScore += 40;
       return totalScore;
+    }
+
+    function scoreProductMatch(p, rawQuery, kbConvertedQuery) {
+      let best = scoreProductSingleQuery(p, rawQuery);
+      if (kbConvertedQuery) {
+        const kbScore = Math.round(scoreProductSingleQuery(p, kbConvertedQuery) * 0.92);
+        if (kbScore > best) best = kbScore;
+      }
+      return best;
     }
 
     function normalizeCompareKey(name) {
@@ -2312,6 +2467,12 @@
     }
 
     // ===== ปุ่ม × ล้างข้อความในช่องกรอก =====
+    function syncSearchClearButton() {
+      const hasVal = (searchInputEl.value || "").length > 0;
+      btnClearSearchEl.classList.toggle("show", hasVal);
+      searchInputEl.classList.toggle("has-value", hasVal);
+    }
+
     function refreshClearButton(inputEl) {
       if (!inputEl || !inputEl.id) return;
       const btn = document.querySelector(`.btn-field-clear[data-clear-for="${inputEl.id}"]`);
@@ -2396,6 +2557,7 @@
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) {
             products = sortProductsThai(parsed.map(normalizeProduct).filter(p => p.id));
+            rebuildSearchData();
             return;
           }
         }
@@ -2406,6 +2568,7 @@
 
     function saveData() {
       sortProductsThai(products);
+      rebuildSearchData();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); } catch (e) {}
     }
 
@@ -2451,6 +2614,7 @@
 
     // ===== ล็อกพื้นหลังด้วย position: fixed + จำ scrollY (กันหน้าเลื่อนทะลุบน iOS) =====
     function openModal(el) {
+      stopVoiceSearch(true);
       if (!document.body.classList.contains("modal-open")) {
         lockedScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
         document.body.style.top = `-${lockedScrollY}px`;
@@ -2519,6 +2683,7 @@
 
     function resetAllFilters() {
       searchInputEl.value = "";
+      syncSearchClearButton();
       activeCategory = "ทั้งหมด";
       setFilterMode("all", true);
       renderCategoryChips();
@@ -2555,19 +2720,32 @@
       }
     });
 
+    didYouMeanBarEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-use-suggestion]");
+      if (!btn) return;
+      searchInputEl.value = btn.dataset.useSuggestion;
+      searchLimit = PAGE_SIZE;
+      syncSearchClearButton();
+      playPriceSound("tick");
+      renderList();
+    });
+
     function renderList() {
       updateLossBanner();
+      syncSearchClearButton();
+
       const rawQ = searchInputEl.value || "";
-      const hasQuery = cleanDisplayName(rawQ).length > 0;
+      const cleanQ = cleanDisplayName(rawQ);
+      const hasQuery = cleanQ.length > 0;
       const hasActiveFilter = hasQuery || activeCategory !== "ทั้งหมด" || filterMode !== "all";
-      document.getElementById("btnClearSearch").classList.toggle("show", rawQ.length > 0);
+      const kbConverted = hasQuery ? convertEngToThaiKeyboard(cleanQ) : "";
 
       const scored = [];
       for (const p of products) {
         if (filterMode === "unpriced" && p.price !== null) continue;
         if (filterMode === "loss" && !isSellingBelowCost(p)) continue;
         if (activeCategory !== "ทั้งหมด" && p.category !== activeCategory) continue;
-        const score = hasQuery ? scoreProductMatch(p, rawQ) : 1;
+        const score = hasQuery ? scoreProductMatch(p, cleanQ, kbConverted) : 1;
         if (score > 0) scored.push({ p, score });
       }
 
@@ -2578,6 +2756,29 @@
           if (cmp !== 0) return cmp;
           return String(a.p.unitLabel || "").localeCompare(String(b.p.unitLabel || ""), "th");
         });
+      }
+
+      // แสดงแถบ "คุณหมายถึง ... ใช่ไหม?" เมื่อพิมพ์ผิด/ลืมเปลี่ยนภาษา และมีคำแนะนำที่ค้นเจอจริง
+      let suggestion = "";
+      if (hasQuery && cleanQ.length >= 2) {
+        const topScore = scored.length > 0 ? scored[0].score : 0;
+        if (topScore < 720) {
+          const candidate = suggestCorrectedText(cleanQ, 1);
+          if (candidate && candidate.toLowerCase() !== cleanQ.toLowerCase()) {
+            const candidateHasHits = products.some(p => scoreProductSingleQuery(p, candidate) >= 130);
+            if (candidateHasHits) suggestion = candidate;
+          }
+        }
+      }
+
+      if (suggestion) {
+        didYouMeanBarEl.innerHTML =
+          `<span class="did-you-mean-text">คุณหมายถึง "${escapeHtml(suggestion)}" ใช่ไหม?</span>` +
+          `<button type="button" class="btn-use-suggestion" data-use-suggestion="${escapeHtml(suggestion)}">ใช้คำนี้</button>`;
+        didYouMeanBarEl.classList.add("show");
+      } else {
+        didYouMeanBarEl.classList.remove("show");
+        didYouMeanBarEl.innerHTML = "";
       }
 
       const filtered = scored.map(x => x.p);
@@ -2628,7 +2829,7 @@
         resetAllFilters();
         return;
       }
-      if (!isEditMode) return; // โหมดดูอย่างเดียว ป้องกันมือไปโดน
+      if (!isEditMode) return;
       const priceBtn = e.target.closest("[data-price-id]");
       if (priceBtn) {
         e.stopPropagation();
@@ -2821,6 +3022,7 @@
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") {
+        stopVoiceSearch(true);
         if (getPendingCount() > 0) { clearTimeout(flushTimer); flushPendingSync(true); }
       } else if (document.visibilityState === "visible" && navigator.onLine) {
         if (getPendingCount() > 0) flushPendingSync(false);
@@ -2831,6 +3033,7 @@
     });
 
     window.addEventListener("pagehide", () => {
+      stopVoiceSearch(true);
       if (getPendingCount() > 0) { clearTimeout(flushTimer); flushPendingSync(true); }
     });
 
@@ -2890,7 +3093,6 @@
     const deleteConfirmText = document.getElementById("deleteConfirmText");
     const typoSuggestBox = document.getElementById("typoSuggestBox");
     const dupAlert = document.getElementById("dupAlert");
-    const similarAlert = document.getElementById("similarAlert");
     const lossAlert = document.getElementById("lossAlert");
     const scanStatusEl = document.getElementById("scanStatus");
 
@@ -2978,13 +3180,13 @@
 
     function checkFormAlerts() {
       const rawName = cleanDisplayName(itemNameInput.value);
-      const fixedName = fixCommonTypos(rawName);
+      const suggestedName = rawName ? suggestCorrectedText(rawName, 2) : "";
 
-      // 1) แนะนำแก้คำผิด (ไม่แอบแก้เอง)
-      if (rawName && fixedName && fixedName !== rawName) {
+      // 1) แนะนำสะกดคำที่ถูกต้อง (ไม่แอบแก้เอง)
+      if (suggestedName && suggestedName !== rawName) {
         typoSuggestBox.innerHTML =
-          `<span>💡 น่าจะหมายถึง "${escapeHtml(fixedName)}"</span>` +
-          `<button type="button" class="btn-apply-typo" data-apply-typo="${escapeHtml(fixedName)}">แตะแก้</button>`;
+          `<span>💡 แนะนำสะกด: "${escapeHtml(suggestedName)}"</span>` +
+          `<button type="button" class="btn-apply-typo" data-apply-typo="${escapeHtml(suggestedName)}">แตะแก้</button>`;
         typoSuggestBox.classList.add("show");
       } else {
         typoSuggestBox.classList.remove("show");
@@ -3001,33 +3203,7 @@
         dupAlert.classList.remove("show");
       }
 
-      // 3) แจ้งเตือนสินค้าคล้ายกัน (สลับคำ / ไม่เว้นวรรค / เสียงพ้อง)
-      const similars = findSimilarProducts(rawName, editingId).filter(s => !dup || s.product.id !== dup.id);
-      if (similars.length > 0) {
-        similarAlert.innerHTML =
-          `<div class="similar-title">🔎 พบสินค้าคล้ายกัน (${similars.length} รายการ) — แตะ "แก้ตัวนี้" หรือบันทึกใหม่ได้</div>` +
-          `<div class="similar-list">` +
-          similars.map(({ product: sp, sizeNote }) => {
-            const pText = sp.price !== null ? formatPrice(sp.price) : "ยังไม่ใส่ราคา";
-            const meta = [sp.category, sp.unitLabel, pText, sizeNote].filter(Boolean).join(" · ");
-            return `
-              <div class="similar-row">
-                <div class="similar-info">
-                  <div class="similar-name">${escapeHtml(cleanDisplayName(sp.name))}</div>
-                  <div class="similar-meta">${escapeHtml(meta)}</div>
-                </div>
-                <button type="button" class="btn-switch-edit" data-switch-edit-id="${escapeHtml(sp.id)}">แก้ตัวนี้</button>
-              </div>
-            `;
-          }).join("") +
-          `</div>`;
-        similarAlert.classList.add("show");
-      } else {
-        similarAlert.classList.remove("show");
-        similarAlert.innerHTML = "";
-      }
-
-      // 4) แจ้งเตือนขายต่ำกว่าทุน
+      // 3) แจ้งเตือนขายต่ำกว่าทุน
       const pVal = normalizePrice(itemPriceInput.value);
       const cVal = normalizeCost(itemCostInput.value);
       const loss = pVal !== null && cVal !== null && pVal < cVal - 0.0001;
@@ -3047,13 +3223,6 @@
       refreshClearButton(itemNameInput);
       playPriceSound("tick");
       checkFormAlerts();
-    });
-
-    similarAlert.addEventListener("click", e => {
-      const btn = e.target.closest("[data-switch-edit-id]");
-      if (!btn) return;
-      playPriceSound("tick");
-      openItemModal(btn.dataset.switchEditId);
     });
 
     itemNameInput.addEventListener("input", checkFormAlerts);
@@ -3326,7 +3495,7 @@
     scanCameraInput.addEventListener("change", e => handleScanFile(e.target.files?.[0]));
     scanGalleryInput.addEventListener("change", e => handleScanFile(e.target.files?.[0]));
 
-    // ===== Voice Search (ปุ่มไมค์ลอยสีม่วง ขึ้นตลอดเวลา + แก้คำเพี้ยนอัตโนมัติ) =====
+    // ===== Voice Search (สร้าง instance ใหม่ + บังคับ abort คืนไมค์บน iPhone ทันที) =====
     const floatingVoiceDockEl = document.getElementById("floatingVoiceDock");
     const floatingVoiceBtn = document.getElementById("floatingVoiceBtn");
     const floatingVoicePillBar = document.getElementById("floatingVoicePillBar");
@@ -3336,51 +3505,124 @@
     function updateVoiceButtonsUI(listening) {
       isVoiceListening = listening;
       if (floatingVoicePillBar) floatingVoicePillBar.classList.toggle("is-listening", listening);
-      if (floatingVoiceLabel) floatingVoiceLabel.textContent = listening ? "กำลังฟัง..." : "พูดเพื่อค้นหาสินค้า";
+      if (floatingVoiceLabel) floatingVoiceLabel.textContent = listening ? "กำลังฟัง... (แตะหยุด)" : "พูดเพื่อค้นหาสินค้า";
+    }
+
+    function stopVoiceSearch(forceAbort = true) {
+      clearTimeout(voiceSafetyTimer);
+      voiceSafetyTimer = null;
+
+      const rec = activeRec;
+      activeRec = null;
+      updateVoiceButtonsUI(false);
+
+      if (rec) {
+        rec.onstart = null;
+        rec.onresult = null;
+        rec.onerror = null;
+        rec.onend = null;
+        rec.onspeechend = null;
+        try {
+          if (forceAbort && typeof rec.abort === "function") rec.abort();
+          else if (typeof rec.stop === "function") rec.stop();
+        } catch (e) {}
+      }
+    }
+
+    function startVoiceSearch() {
+      if (!SpeechRec) return;
+      stopVoiceSearch(true);
+
+      // ปิดเสียง AudioContext ชั่วคราวก่อนเปิดไมค์ เพื่อไม่ให้ iOS Safari ถือ audio session ค้าง
+      try {
+        if (priceAudioCtx && priceAudioCtx.state === "running" && typeof priceAudioCtx.suspend === "function") {
+          priceAudioCtx.suspend().catch(() => {});
+        }
+      } catch (e) {}
+
+      const rec = new SpeechRec();
+      rec.lang = "th-TH";
+      rec.continuous = false;
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      activeRec = rec;
+
+      rec.onstart = () => {
+        if (activeRec !== rec) return;
+        updateVoiceButtonsUI(true);
+        clearTimeout(voiceSafetyTimer);
+        voiceSafetyTimer = setTimeout(() => {
+          if (activeRec === rec) {
+            stopVoiceSearch(true);
+            showToast("หมดเวลารอเสียง ลองกดพูดใหม่อีกครั้ง");
+          }
+        }, 8000);
+      };
+
+      rec.onresult = e => {
+        const rawTranscript = (e.results?.[0]?.[0]?.transcript || "").replace(/[.\s]+$/, "");
+        stopVoiceSearch(true);
+        if (!rawTranscript) return;
+
+        const corrected = fixCommonTypos(rawTranscript);
+        searchInputEl.value = corrected;
+        searchLimit = PAGE_SIZE;
+        syncSearchClearButton();
+        renderList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      rec.onerror = e => {
+        const errCode = e && e.error ? e.error : "";
+        const wasCurrent = activeRec === rec;
+        stopVoiceSearch(true);
+        if (!wasCurrent || errCode === "aborted") return;
+        if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+          showToast("กรุณาอนุญาตการใช้ไมโครโฟนใน Safari");
+        } else {
+          showToast("ฟังเสียงไม่ชัด ลองอีกครั้งครับ");
+        }
+      };
+
+      rec.onend = () => {
+        if (activeRec === rec) {
+          stopVoiceSearch(true);
+        }
+      };
+
+      try {
+        updateVoiceButtonsUI(true);
+        rec.start();
+      } catch (e) {
+        stopVoiceSearch(true);
+        showToast("เปิดไมค์ไม่สำเร็จ ลองใหม่อีกครั้ง");
+      }
     }
 
     if (!SpeechRec) {
       if (floatingVoiceDockEl) floatingVoiceDockEl.style.display = "none";
     } else {
-      const rec = new SpeechRec();
-      rec.lang = "th-TH";
-      rec.interimResults = false;
-      rec.onstart = () => {
-        playPriceSound("tick");
-        updateVoiceButtonsUI(true);
-      };
-      rec.onend = () => {
-        updateVoiceButtonsUI(false);
-      };
-      rec.onerror = () => {
-        updateVoiceButtonsUI(false);
-        showToast("ฟังเสียงไม่ชัด ลองอีกครั้งครับ");
-      };
-      rec.onresult = e => {
-        const rawTranscript = (e.results?.[0]?.[0]?.transcript || "").replace(/[.\s]+$/, "");
-        const corrected = fixCommonTypos(rawTranscript);
-        searchInputEl.value = corrected;
-        searchLimit = PAGE_SIZE;
-        renderList();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-
       floatingVoiceBtn.addEventListener("click", () => {
-        try {
-          if (isVoiceListening) rec.stop();
-          else rec.start();
-        } catch (e) {}
+        if (isVoiceListening || activeRec) stopVoiceSearch(true);
+        else startVoiceSearch();
       });
     }
 
     // ===== Search, Clear & Segmented Control =====
-    searchInputEl.addEventListener("input", debounce(() => { searchLimit = PAGE_SIZE; renderList(); }, 120));
-    document.getElementById("btnClearSearch").addEventListener("click", () => {
+    const debouncedRenderList = debounce(() => { searchLimit = PAGE_SIZE; renderList(); }, 110);
+    searchInputEl.addEventListener("input", () => {
+      syncSearchClearButton();
+      debouncedRenderList();
+    });
+    searchInputEl.addEventListener("keydown", e => {
+      if (e.key === "Enter") searchInputEl.blur();
+    });
+    btnClearSearchEl.addEventListener("click", () => {
       searchInputEl.value = "";
       searchLimit = PAGE_SIZE;
+      syncSearchClearButton();
       playPriceSound("delete");
       renderList();
-      searchInputEl.focus();
     });
 
     function setFilterMode(mode, silent = false) {
