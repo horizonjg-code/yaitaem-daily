@@ -18,6 +18,7 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     html, body {
@@ -109,6 +110,8 @@
       height: clamp(144px, 38vw, 168px);
       border-radius: 50%;
       border: 4px solid #ffffff;
+      padding: 0;
+      font-family: inherit;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -121,6 +124,7 @@
       overflow: hidden;
       outline: none;
       -webkit-appearance: none;
+      -webkit-touch-callout: none;
       -webkit-mask-image: -webkit-radial-gradient(white, black);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
@@ -564,7 +568,7 @@
     <h1 class="home-title">ร้านยายแต้ม</h1>
 
     <div class="home-circles">
-      <a href="curry.html" class="home-circle-btn curry" data-sound="curry" data-page="curry">
+      <button type="button" data-href="curry.html" class="home-circle-btn curry" data-sound="curry" data-page="curry">
         <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3z"></path>
           <path d="M2 11h2"></path>
@@ -573,9 +577,9 @@
           <path d="M14 4c0 1.5 1 2 1 3.5"></path>
         </svg>
         <span class="home-circle-label">จดแกง</span>
-      </a>
+      </button>
 
-      <a href="ice.html" class="home-circle-btn ice" data-sound="ice" data-page="ice">
+      <button type="button" data-href="ice.html" class="home-circle-btn ice" data-sound="ice" data-page="ice">
         <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
           <path d="M12 12l8-4.5"></path>
@@ -583,19 +587,19 @@
           <path d="M12 12L4 7.5"></path>
         </svg>
         <span class="home-circle-label">จดน้ำแข็ง</span>
-      </a>
+      </button>
 
-      <a href="price.html" class="home-circle-btn price" data-sound="price" data-page="price">
+      <button type="button" data-href="price.html" class="home-circle-btn price" data-sound="price" data-page="price">
         <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
           <circle cx="12" cy="13" r="4"></circle>
         </svg>
         <span class="home-circle-label">เช็กราคา</span>
-      </a>
+      </button>
     </div>
   </div>
 
-  <!-- ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า (เปลี่ยน id ไม่ให้ชนกับ ice.html) -->
+  <!-- ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า (เปลี่ยน id ไม่ให้ชนกับหน้าย่อย) -->
   <div id="adminLoginModal" class="thai-modal-backdrop">
     <div class="thai-modal-box pattern-login-box">
       <div class="pattern-header-row">
@@ -1278,6 +1282,7 @@
     }
 
     document.querySelectorAll(".home-circle-btn").forEach(function(btn) {
+      btn.addEventListener("contextmenu", function(e) { e.preventDefault(); });
       btn.addEventListener("click", function(e) {
         if (isNavigating) {
           e.preventDefault();
@@ -1285,7 +1290,7 @@
         }
         e.preventDefault();
         isNavigating = true;
-        var targetUrl = btn.getAttribute("href");
+        var targetUrl = btn.getAttribute("data-href");
         var mode = btn.getAttribute("data-sound");
         var pageKey = btn.getAttribute("data-page");
         btn.classList.add("is-pressed");
