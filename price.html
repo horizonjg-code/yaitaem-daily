@@ -2039,7 +2039,7 @@
       }
     });
 
-    // ===== สแกนฉลากสินค้า (ย่อรูปก่อนส่งเข้า action: scan_product) =====
+    // ===== สแกนฉลากสินค้า (ย่อรูปเป็น 640px คุณภาพ 0.65 ก่อนส่ง) =====
     const btnScanCamera = document.getElementById("btnScanCamera");
     const btnScanGallery = document.getElementById("btnScanGallery");
     const scanCameraInput = document.getElementById("scanCameraInput");
@@ -2048,7 +2048,7 @@
     btnScanCamera.addEventListener("click", () => { scanCameraInput.value = ""; scanCameraInput.click(); });
     btnScanGallery.addEventListener("click", () => { scanGalleryInput.value = ""; scanGalleryInput.click(); });
 
-    function compressImageToBase64(file, maxSide = 1024, quality = 0.78) {
+    function compressImageToBase64(file, maxSide = 640, quality = 0.65) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("อ่านไฟล์รูปไม่สำเร็จ"));
@@ -2089,7 +2089,7 @@
       setScanStatus("loading", `<span class="spinner"></span><span>กำลังย่อรูปและอ่านฉลาก...</span>`);
 
       try {
-        const { base64, mimeType } = await compressImageToBase64(file, 1024, 0.78);
+        const { base64, mimeType } = await compressImageToBase64(file, 640, 0.65);
         const categories = getUniqueCategories();
         const samples = products.slice(0, 10).map(p => cleanDisplayName(p.name));
 
