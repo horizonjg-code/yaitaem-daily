@@ -58,11 +58,6 @@
       touch-action: none;
     }
 
-    @keyframes spinIcon {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
     /* ===== แถบด้านบนสไตล์เดียวกับจดแกง / จดน้ำแข็ง ===== */
     .top-nav {
       width: 100%;
@@ -116,10 +111,6 @@
     .btn-header-circle:active {
       transform: scale(0.93);
       background: var(--price-soft);
-    }
-
-    .btn-refresh.is-spinning svg {
-      animation: spinIcon 0.7s linear infinite;
     }
 
     .btn-sound-toggle.is-muted {
@@ -240,6 +231,11 @@
       100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
     }
 
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
     /* ===== แถบกรอง 3 ตัวเลือก ===== */
     .seg-bar {
       display: grid;
@@ -319,9 +315,18 @@
       cursor: pointer;
       border: none;
       background: transparent;
-      padding: 0;
+      padding: 2px 4px;
+      margin: -2px -4px;
+      border-radius: 8px;
       font: inherit;
       color: inherit;
+      touch-action: manipulation;
+      transition: opacity 0.12s ease, background 0.12s ease;
+    }
+
+    .sync-status:active {
+      opacity: 0.65;
+      background: #f1f5f9;
     }
 
     .sync-dot {
@@ -334,6 +339,10 @@
       flex-shrink: 0;
     }
     .sync-dot.offline { background: var(--amber); }
+    .sync-dot.syncing {
+      background: var(--amber);
+      animation: dotPulse 0.9s ease-in-out infinite;
+    }
 
     /* ===== การ์ดสินค้าแต่ละรายการ ===== */
     .price-list {
@@ -894,13 +903,6 @@
   <div class="top-nav">
     <a href="index.html" class="btn-back-home">← กลับหน้าแรก</a>
     <div class="top-nav-right">
-      <button type="button" class="btn-header-circle btn-refresh" id="refreshBtn" title="ซิงก์ข้อมูลล่าสุด" aria-label="ซิงก์ข้อมูลล่าสุด">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
-          <polyline points="21 3 21 9 15 9"></polyline>
-        </svg>
-      </button>
-
       <button type="button" class="btn-header-circle btn-sound-toggle" id="price-sound-toggle" title="เปิด/ปิดเสียง" aria-label="เปิด/ปิดเสียง">
         <svg class="icon-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -951,7 +953,7 @@
 
     <div class="meta-row">
       <span id="searchCount">0 รายการ</span>
-      <button type="button" id="syncStatus" class="sync-status" title="แตะเพื่อซิงก์รายการที่ค้าง"><span class="sync-dot"></span>ออนไลน์</button>
+      <button type="button" id="syncStatus" class="sync-status" title="แตะเพื่อซิงก์ข้อมูลล่าสุด" aria-label="แตะเพื่อซิงก์ข้อมูลล่าสุด"><span class="sync-dot"></span>ออนไลน์</button>
     </div>
   </div>
 
@@ -1169,12 +1171,14 @@
     const PATTERN_CODE = "123568";
     const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbxhEBByK4jRmXTzA6wztnZntbW_4YsCR0RINqqxe5fwkJX--fOJQET4Wa1IFfvjgwJM5Q/exec";
     const PAGE_SIZE = 50;
+    const AUTO_SYNC_INTERVAL_MS = 90 * 1000; // ซิงก์เงียบเมื่อสลับแอปกลับมาห่างกันเกิน 90 วินาที
 
     let searchLimit = PAGE_SIZE;
     let lastFilteredTotal = 0;
     let products = [];
     let pendingChanges = {}; // { [id]: { action, item?, id?, updatedAt } }
     let mutationSeq = 0;
+    let lastSyncAt = 0;
     let isSyncing = false;
     let isFlushing = false;
     let flushTimer = null;
@@ -1198,7 +1202,6 @@
     const searchListEl = document.getElementById("searchList");
     const catChipsEl = document.getElementById("catChips");
     const scrollSentinelEl = document.getElementById("scrollSentinel");
-    const refreshBtn = document.getElementById("refreshBtn");
     const syncStatusEl = document.getElementById("syncStatus");
 
     // ===== เสียง =====
@@ -1435,28 +1438,27 @@
           ? `<span class="sync-dot offline"></span>ออฟไลน์ (รอซิงก์ ${pendingCount})`
           : `<span class="sync-dot offline"></span>ออฟไลน์`;
       } else if (isFlushing || isSyncing) {
-        syncStatusEl.innerHTML = `<span class="sync-dot offline"></span>กำลังซิงก์...`;
+        syncStatusEl.innerHTML = `<span class="sync-dot syncing"></span>กำลังซิงก์...`;
       } else if (pendingCount > 0) {
         syncStatusEl.innerHTML = `<span class="sync-dot offline"></span>รอซิงก์ ${pendingCount} รายการ`;
       } else {
         syncStatusEl.innerHTML = `<span class="sync-dot"></span>ออนไลน์`;
       }
-      refreshBtn.classList.toggle("is-spinning", isSyncing || isFlushing);
     }
 
     window.addEventListener("online", () => {
       updateOnlineStatus();
       if (getPendingCount() > 0) flushPendingSync(false);
+      else if (Date.now() - lastSyncAt >= AUTO_SYNC_INTERVAL_MS) syncFromSheet(false);
     });
     window.addEventListener("offline", updateOnlineStatus);
 
-    syncStatusEl.addEventListener("click", async () => {
+    // แตะคำว่า "ออนไลน์" หรือ "รอซิงก์" เพื่อซิงก์เอง
+    syncStatusEl.addEventListener("click", () => {
       if (!navigator.onLine) return showToast("ออฟไลน์อยู่ ยังซิงก์ไม่ได้");
-      if (getPendingCount() > 0) {
-        const res = await flushPendingSync(false);
-        if (res.ok && !res.skipped) showToast("ซิงก์รายการที่ค้างเรียบร้อย");
-        else if (!res.skipped) showToast("ซิงก์ไม่สำเร็จ: " + (res.error || "ลองใหม่อีกครั้ง"));
-      }
+      if (isSyncing || isFlushing) return;
+      playPriceSound("tick");
+      syncFromSheet(true);
     });
 
     function openModal(el) {
@@ -1731,7 +1733,7 @@
       showToast(successMsg);
       const res = await flushPendingSync(false);
       if (!res.ok && !res.skipped) {
-        showToast("เก็บไว้ในเครื่องแล้ว แต่ส่งขึ้น Sheet ไม่สำเร็จ");
+        showToast(res.error ? `ซิงก์ไม่สำเร็จ: ${res.error}` : "เก็บไว้ในเครื่องแล้ว แต่ส่งขึ้น Sheet ไม่สำเร็จ");
       }
     }
 
@@ -1760,9 +1762,10 @@
       updateOnlineStatus();
 
       try {
-        // ส่งรายการที่ค้างอยู่ในเครื่องขึ้น Sheet ก่อนดึงข้อมูลล่าสุด
+        let flushError = null;
         if (getPendingCount() > 0) {
-          await flushPendingSync(false);
+          const fRes = await flushPendingSync(false);
+          if (!fRes.ok && !fRes.skipped) flushError = fRes.error;
         }
 
         const startSeq = mutationSeq;
@@ -1771,6 +1774,8 @@
         const data = await res.json();
 
         if (data && data.ok && Array.isArray(data.products)) {
+          lastSyncAt = Date.now();
+
           // กันการเขียนทับหากผู้ใช้เพิ่งแก้ไขข้อมูลระหว่างที่กำลังโหลด
           if (mutationSeq !== startSeq) {
             if (isManual) showToast("มีการแก้ไขใหม่ คงข้อมูลล่าสุดในเครื่องไว้");
@@ -1789,11 +1794,13 @@
           renderList();
 
           if (isManual) {
-            playPriceSound("save");
             const pendingCount = getPendingCount();
-            showToast(pendingCount > 0
-              ? `อัปเดตแล้ว (ยังรอซิงก์ ${pendingCount} รายการ)`
-              : `อัปเดตล่าสุดแล้ว (${products.length} รายการ)`);
+            if (pendingCount > 0) {
+              showToast(flushError ? `ซิงก์ไม่สำเร็จ: ${flushError}` : `อัปเดตแล้ว (ยังรอซิงก์ ${pendingCount} รายการ)`);
+            } else {
+              playPriceSound("save");
+              showToast(`อัปเดตล่าสุดแล้ว (${products.length} รายการ)`);
+            }
           }
           return true;
         }
@@ -1808,18 +1815,23 @@
       }
     }
 
-    refreshBtn.addEventListener("click", () => {
-      playPriceSound("tick");
-      syncFromSheet(true);
-    });
-
-    // ส่งคิวที่ค้างอยู่ก่อนสลับแอปหรือปิดหน้าจอ
+    // ส่งคิวเมื่อสลับออก / ซิงก์อัตโนมัติแบบเงียบๆ เมื่อสลับกลับมา
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden" && getPendingCount() > 0) {
-        clearTimeout(flushTimer);
-        flushPendingSync(true);
+      if (document.visibilityState === "hidden") {
+        if (getPendingCount() > 0) {
+          clearTimeout(flushTimer);
+          flushPendingSync(true);
+        }
+      } else if (document.visibilityState === "visible") {
+        if (!navigator.onLine) return;
+        if (getPendingCount() > 0) {
+          flushPendingSync(false);
+        } else if (!document.body.classList.contains("modal-open") && (Date.now() - lastSyncAt >= AUTO_SYNC_INTERVAL_MS)) {
+          syncFromSheet(false);
+        }
       }
     });
+
     window.addEventListener("pagehide", () => {
       if (getPendingCount() > 0) {
         clearTimeout(flushTimer);
@@ -2251,6 +2263,7 @@
       if (res.ok) {
         pendingChanges = {};
         savePendingChanges();
+        lastSyncAt = Date.now();
         updateOnlineStatus();
         renderList();
         playPriceSound("save");
