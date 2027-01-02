@@ -3,330 +3,872 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#F2F2F7" />
-  <title>เช็กราคาโชห่วย</title>
+  <meta name="theme-color" content="#fffbeb" />
+  <title>เช็กราคา</title>
+  <link rel="icon" type="image/png" href="images/daily-icon-192.png" />
+  <link rel="apple-touch-icon" href="images/daily-icon.png" />
   <style>
     :root {
-      --bg: #F2F2F7;
-      --surface: #FFFFFF;
-      --surface-muted: #E5E5EA;
-      --text-primary: #1C1C1E;
-      --text-secondary: #8E8E93;
-      --accent: #FF9500;
-      --accent-dark: #D97706;
-      --green: #34C759;
-      --red: #FF3B30;
-      --separator: rgba(60, 60, 67, 0.12);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.12);
+      --price: #f59e0b;
+      --price-dark: #d97706;
+      --price-deep: #92400e;
+      --price-soft: #fef3c7;
+      --price-bg: #fffbeb;
+      --price-border: #fde68a;
+      --price-ring: rgba(245, 158, 11, 0.24);
+      --text-primary: #1c1917;
+      --text-secondary: #78716c;
+      --green: #16a34a;
+      --red: #dc2626;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 11px;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
     html, body {
-      margin: 0; padding: 0; width: 100%; min-height: 100%;
-      background: var(--bg); color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* ===== Apple Large Header ===== */
-    .app-header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(242, 242, 247, 0.85);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 10px;
-      border-bottom: 0.5px solid var(--separator);
-    }
-    .header-top-row {
-      max-width: 640px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .app-title {
-      margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overscroll-behavior: none;
+      background: var(--price-bg);
       color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(14px, 1.8vw, 16px);
+      line-height: 1.35;
+      -webkit-text-size-adjust: 100%;
     }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .circle-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: none;
-      background: rgba(120, 120, 128, 0.12); color: var(--text-primary);
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; text-decoration: none; transition: background 0.15s ease, transform 0.1s ease;
+
+    body {
+      overflow-x: clip;
+      touch-action: pan-y;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) clamp(8px, 2.4vw, 20px) calc(88px + env(safe-area-inset-bottom, 0px));
     }
-    .circle-btn:active { background: rgba(120, 120, 128, 0.22); transform: scale(0.94); }
-    .circle-btn.is-primary { background: var(--accent); color: #fff; }
+
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* ===== แถบด้านบนสไตล์เดียวกับจดแกง / จดน้ำแข็ง ===== */
+    .top-nav {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top-nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--price-border);
+      background: #ffffff;
+      color: var(--price-dark);
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-header-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--price-border);
+      background: #ffffff;
+      color: var(--price-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-header-circle:active {
+      transform: scale(0.93);
+      background: var(--price-soft);
+    }
+
+    .btn-sound-toggle.is-muted {
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .btn-sound-toggle .icon-on { display: block; }
+    .btn-sound-toggle .icon-off { display: none; }
+    .btn-sound-toggle.is-muted .icon-on { display: none; }
+    .btn-sound-toggle.is-muted .icon-off { display: block; }
+
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .circle-btn.is-spinning svg { animation: spin 0.8s linear infinite; }
+    .btn-header-circle.is-spinning svg { animation: spin 0.8s linear infinite; }
 
-    /* ===== Main Container ===== */
-    .container {
-      max-width: 640px; margin: 0 auto;
-      padding: 12px 16px calc(96px + env(safe-area-inset-bottom, 0px));
+    /* ===== การ์ดหลัก ===== */
+    .card {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      padding: clamp(12px, 2.8vw, 16px) clamp(10px, 2.5vw, 14px);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
     }
 
-    /* ===== Search Bar + Voice ===== */
-    .search-bar-wrap {
-      position: relative; display: flex; align-items: center;
-      background: rgba(118, 118, 128, 0.12);
-      border-radius: var(--radius-md); padding: 0 8px 0 12px; height: 42px;
-      margin-bottom: 12px;
+    /* ===== กล่องค้นหา + ไมค์ (สไตล์เดียวกับหน้าจดแกง) ===== */
+    .add-box {
+      background: #fffdf5;
+      border: 1.5px solid var(--price-dark);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-bottom: 10px;
     }
-    .search-icon { color: var(--text-secondary); flex: 0 0 auto; margin-right: 8px; }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
     .search-input {
-      flex: 1; min-width: 0; border: none; background: transparent;
-      font-size: 16px; color: var(--text-primary); outline: none; font-family: inherit;
+      width: 100%;
+      height: 46px;
+      padding: 0 36px 0 12px;
+      border: 1.5px solid var(--price-border);
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      touch-action: manipulation;
     }
-    .search-input::placeholder { color: var(--text-secondary); }
-    .voice-btn {
-      width: 30px; height: 30px; border-radius: 50%; border: none;
-      background: transparent; color: var(--text-secondary);
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; flex: 0 0 auto;
-    }
-    .voice-btn.is-listening { background: var(--red); color: #fff; animation: pulse 1.2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
 
-    /* ===== iOS Segmented Control ===== */
-    .segmented {
-      display: flex; background: rgba(118, 118, 128, 0.12);
-      border-radius: 9px; padding: 2px; margin-bottom: 12px;
+    .search-input:focus {
+      border-color: var(--price-dark);
+      box-shadow: 0 0 0 2px var(--price-ring);
     }
+
+    .btn-clear-input {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #f3f4f6;
+      color: #57534e;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .btn-clear-input.show { display: inline-flex; }
+
+    .btn-voice-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: var(--price-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    .btn-voice-circle:active { transform: scale(0.93); }
+    .btn-voice-circle.is-listening {
+      background: var(--red);
+      animation: micPulse 1.3s infinite;
+    }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    /* ===== แถบกรอง 3 ตัวเลือก ===== */
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--price-soft);
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 10px;
+    }
+
     .seg-btn {
-      flex: 1; border: none; background: transparent;
-      padding: 6px 10px; border-radius: 7px;
-      font-size: 13px; font-weight: 600; color: var(--text-primary);
-      cursor: pointer; transition: all 0.18s ease; font-family: inherit;
-    }
-    .seg-btn.active {
-      background: var(--surface);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--price-deep);
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.16s ease;
     }
 
-    /* ===== Clean Category Pills ===== */
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--price-dark);
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.16);
+    }
+
+    /* ===== หมวดหมู่ ===== */
     .chips {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      margin-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
     .chips::-webkit-scrollbar { display: none; }
+
     .chip {
-      flex: 0 0 auto; padding: 6px 14px; border-radius: 999px;
-      border: none; background: var(--surface);
-      font-size: 13px; font-weight: 600; color: var(--text-secondary);
-      cursor: pointer; box-shadow: var(--shadow-sm); font-family: inherit;
-      transition: background 0.15s ease, color 0.15s ease;
+      flex: 0 0 auto;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--price-border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--price-deep);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .chip.active { background: var(--text-primary); color: #fff; }
 
-    /* ===== Meta Row ===== */
+    .chip.active {
+      background: var(--price-dark);
+      border-color: var(--price-dark);
+      color: #ffffff;
+    }
+
     .meta-row {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 12.5px; color: var(--text-secondary);
-      padding: 0 4px; margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 2px 2px 0;
     }
-    .sync-dot {
-      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-      background: var(--green); margin-right: 5px; vertical-align: middle;
-    }
-    .sync-dot.offline { background: var(--accent); }
 
-    /* ===== iOS Grouped List ===== */
-    .list-group {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
+    .sync-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 5px;
+      vertical-align: middle;
     }
-    .item-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 13px 16px; cursor: pointer;
-      transition: background 0.12s ease;
-      position: relative;
+    .sync-dot.offline { background: var(--price); }
+
+    /* ===== การ์ดสินค้าแต่ละรายการ (สไตล์เดียวกับหน้าน้ำแข็ง + มี Stepper สต๊อก) ===== */
+    .price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .item-row + .item-row::before {
-      content: ""; position: absolute; top: 0; left: 16px; right: 0;
-      height: 0.5px; background: var(--separator);
+
+    .price-item-card {
+      background: #fffdf7;
+      border: 1.5px solid var(--price-border);
+      border-radius: var(--radius-md);
+      padding: 12px 12px 11px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
-    .item-row:active { background: #F5F5F7; }
-    .item-info { flex: 1; min-width: 0; }
+
+    .price-item-card:active {
+      background: #fffbeb;
+    }
+
+    .price-item-card.is-out-of-stock {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .price-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
     .item-name {
-      font-size: 16px; font-weight: 600; color: var(--text-primary);
-      line-height: 1.3; word-break: break-word;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.28;
+      word-break: break-word;
     }
+
     .item-sub {
-      font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
+
     .item-price-btn {
-      flex: 0 0 auto; border: none; background: transparent;
-      padding: 6px 10px; border-radius: 10px; cursor: pointer;
-      font-family: inherit; text-align: right;
-      transition: background 0.12s ease;
+      flex-shrink: 0;
+      border: 1.5px solid var(--price-border);
+      background: #ffffff;
+      color: var(--price-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
     }
-    .item-price-btn:active { background: rgba(255, 149, 0, 0.12); }
-    .item-price-val {
-      font-size: 19px; font-weight: 700; color: var(--text-primary);
-      letter-spacing: -0.01em; white-space: nowrap;
+
+    .item-price-btn:active {
+      transform: scale(0.94);
+      background: var(--price-soft);
     }
-    .item-price-val.empty {
-      font-size: 13px; font-weight: 600; color: var(--accent-dark);
-      background: rgba(255, 149, 0, 0.12); padding: 4px 10px; border-radius: 999px;
+
+    .item-price-btn.is-empty {
+      font-size: 13px;
+      background: var(--price-soft);
+      border-style: dashed;
+      border-color: var(--price-dark);
+      color: var(--price-deep);
+    }
+
+    .price-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--price-border);
+    }
+
+    .stock-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stock-badge-out {
+      font-size: 11px;
+      font-weight: 800;
+      color: #dc2626;
+      background: #fee2e2;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--price-dark);
+      background: var(--price-soft);
+      color: var(--price-deep);
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    .qty-step-btn:active {
+      background: var(--price-dark);
+      color: #ffffff;
+      transform: scale(0.92);
+    }
+
+    .qty-display-btn {
+      min-width: 50px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--price-border);
+      background: #ffffff;
+      color: var(--price-deep);
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      cursor: pointer;
+    }
+
+    .qty-display-btn.is-zero {
+      color: #dc2626;
+      border-color: #fca5a5;
     }
 
     .empty-state {
-      text-align: center; padding: 48px 20px; color: var(--text-secondary);
-      font-size: 15px;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      font-weight: 600;
     }
+
     .load-more-btn {
-      width: 100%; margin-top: 12px; padding: 12px;
-      border: none; border-radius: var(--radius-md);
-      background: var(--surface); color: var(--accent-dark);
-      font-size: 14px; font-weight: 600; cursor: pointer;
-      box-shadow: var(--shadow-sm); font-family: inherit;
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border: 1.5px solid var(--price-border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: var(--price-dark);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
     }
 
-    /* ===== Floating Action Button (Quick Add) ===== */
-    .fab-add {
-      position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-      width: 56px; height: 56px; border-radius: 50%; border: none;
-      background: var(--text-primary); color: #fff;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; z-index: 30; transition: transform 0.12s ease;
+    /* ===== แถบด้านล่าง (สัดส่วนเดียวกับจดแกง / จดน้ำแข็ง) ===== */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: rgba(255, 251, 235, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--price-border);
+      padding: 9px clamp(8px, 2.4vw, 20px) calc(9px + env(safe-area-inset-bottom, 0px));
     }
-    .fab-add:active { transform: scale(0.92); }
 
-    /* ===== iOS Bottom Sheet Modals ===== */
+    .bottom-inner {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--price-border);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .action-btn.clear { background: #fff1f0; border-color: #ffccc7; color: #cf1322; }
+    .action-btn.save { background: var(--price-dark); border-color: var(--price-dark); color: #ffffff; font-size: 15.5px; }
+    .action-btn:active { transform: scale(0.98); }
+
+    /* ===== ป๊อปอัปมาตรฐาน (สัดส่วนเดียวกับทุกหน้า: 430px / Pattern 356px) ===== */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(0, 0, 0, 0.35);
-      display: none; align-items: flex-end; justify-content: center;
-      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-backdrop.is-center { align-items: center; padding: 16px; }
-    .sheet {
-      background: var(--bg); width: 100%; max-width: 520px;
-      border-radius: 22px 22px 0 0;
-      padding: 10px 16px calc(24px + env(safe-area-inset-bottom, 0px));
-      box-shadow: var(--shadow-sheet);
-      animation: slideUp 0.22s ease-out;
-    }
-    .modal-backdrop.is-center .sheet {
-      border-radius: 22px; padding: 18px;
-      max-width: 340px;
-    }
-    @keyframes slideUp { from { transform: translateY(24px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
-    .sheet-handle {
-      width: 36px; height: 4px; border-radius: 999px;
-      background: rgba(60, 60, 67, 0.25); margin: 0 auto 12px;
-    }
-    .sheet-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .sheet-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--text-primary); }
-    .text-btn {
-      border: none; background: transparent; padding: 6px 8px;
-      font-size: 15px; font-weight: 600; color: var(--accent-dark); cursor: pointer; font-family: inherit;
-    }
-    .text-btn.muted { color: var(--text-secondary); }
-    .text-btn.danger { color: var(--red); }
 
-    /* Form Card inside Sheet */
-    .form-card {
-      background: var(--surface); border-radius: var(--radius-lg);
-      overflow: hidden; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+    .modal-backdrop.is-visible { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 86vh;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      border: 1.5px solid var(--price-border);
     }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #f1ece1;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--price-deep);
+    }
+
+    .btn-mini-pill {
+      background: var(--price-soft);
+      color: var(--price-deep);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .form-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .form-sec {
+      background: #fffdf7;
+      border: 1.5px solid var(--price-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
     .form-row {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 16px; position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3ead3;
     }
-    .form-row + .form-row::before {
-      content: ""; position: absolute; top: 0; left: 16px; right: 0;
-      height: 0.5px; background: var(--separator);
-    }
+    .form-row:first-child { padding-top: 2px; }
+    .form-row:last-child { border-bottom: none; padding-bottom: 2px; }
+
     .form-label {
-      width: 78px; flex: 0 0 auto; font-size: 14.5px; font-weight: 500; color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--price-deep);
+      flex-shrink: 0;
     }
+
     .form-input {
-      flex: 1; min-width: 0; border: none; background: transparent;
-      font-size: 16px; color: var(--text-primary); outline: none; font-family: inherit;
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid var(--price-border);
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px 10px;
+      font-size: 15.5px;
+      font-family: inherit;
+      color: var(--text-primary);
+      outline: none;
       text-align: right;
+      user-select: text !important;
+      -webkit-user-select: text !important;
     }
     .form-input.left { text-align: left; }
-    .form-input.big-price {
-      font-size: 32px; font-weight: 800; text-align: center; color: var(--text-primary);
-      padding: 10px 0; width: 100%;
+    .form-input:focus { border-color: var(--price-dark); }
+
+    .big-num-input {
+      width: 100%;
+      border: 1.5px solid var(--price-border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 32px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--price-deep);
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+    .big-num-input:focus { border-color: var(--price-dark); }
+
+    .modal-actions-2 {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      margin-top: 10px;
     }
 
-    .btn {
-      width: 100%; border: none; border-radius: var(--radius-md);
-      padding: 14px 16px; font-size: 16px; font-weight: 700;
-      cursor: pointer; font-family: inherit;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    .btn-full {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-dark { background: var(--text-primary); color: #fff; }
-    .btn-soft { background: var(--surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
-    .btn-danger-soft { background: var(--surface); color: var(--red); box-shadow: var(--shadow-sm); margin-top: 8px; }
+    .btn-full.primary { background: var(--price-dark); color: #ffffff; }
+    .btn-full.soft { background: var(--price-soft); color: var(--price-deep); margin-top: 8px; }
+    .btn-full.danger { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; margin-top: 8px; }
 
-    /* Pattern Lock 3x3 */
-    .pattern-pad-area { position: relative; width: 256px; height: 256px; margin: 6px auto 4px; touch-action: none; }
-    .pattern-svg-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .pattern-bolt-line { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
-    .pattern-pad-area.is-error .pattern-bolt-line { stroke: var(--red); }
-    .pattern-grid-3x3 { position: relative; z-index: 2; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; }
+    /* ===== Pattern Lock (356px / 312×312px) ===== */
+    .modal-card.pattern-login-box {
+      max-width: 356px;
+      padding: 18px 16px 20px 16px;
+      touch-action: none;
+    }
+
+    .pattern-login-box .modal-header {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 14px;
+    }
+
+    .pattern-pad-area {
+      position: relative;
+      width: 312px;
+      height: 312px;
+      margin: 0 auto;
+      padding: 8px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .pattern-svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .pattern-bolt-line {
+      fill: none;
+      stroke: var(--price-dark);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px var(--price-ring));
+    }
+
+    .pattern-pad-area.is-error .pattern-bolt-line {
+      stroke: #ef4444;
+      filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.4));
+    }
+
+    .pattern-grid-3x3 {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 28px;
+    }
+
     .pattern-node-btn {
-      width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid #D1D1D6;
-      background: var(--surface); color: var(--text-primary); font-family: inherit;
-      font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; pointer-events: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--price-border);
+      background: var(--price-soft);
+      color: var(--price-deep);
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     }
-    .pattern-node-btn.is-active { background: var(--accent); border-color: var(--accent-dark); color: #fff; transform: scale(1.08); }
-    .pattern-pad-area.is-error .pattern-node-btn.is-active { background: var(--red); border-color: var(--red); }
-    .pattern-error-msg { display: none; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--red); text-align: center; }
+
+    .pattern-node-btn.is-active {
+      background: var(--price-dark);
+      border-color: var(--price-dark);
+      color: #ffffff;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px var(--price-ring);
+    }
+
+    .pattern-pad-area.is-error .pattern-node-btn.is-active {
+      background: #ef4444;
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+    }
+
+    .pattern-error-msg {
+      display: none;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #dc2626;
+      text-align: center;
+    }
 
     /* Toast */
     .toast {
-      position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
-      background: rgba(28, 28, 30, 0.92); color: #fff;
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      padding: 10px 18px; border-radius: 999px;
-      font-size: 13.5px; font-weight: 600; z-index: 90; display: none;
-      max-width: 90vw; text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(146, 64, 14, 0.94);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 10002;
+      white-space: nowrap;
+      max-width: 90vw;
     }
-    .toast.show { display: block; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
-  <header class="app-header">
-    <div class="header-top-row">
-      <h1 class="app-title">เช็กราคา</h1>
-      <div class="header-actions">
-        <button type="button" class="circle-btn" id="refreshSheetBtn" title="ซิงก์ข้อมูล">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-        </button>
-        <button type="button" class="circle-btn" id="openSettingsBtn" title="ตั้งค่า">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+  <!-- แถบด้านบนสไตล์เดียวกับจดแกง / จดน้ำแข็ง -->
+  <div class="top-nav">
+    <a href="index.html" class="btn-back-home">← กลับหน้าแรก</a>
+    <div class="top-nav-right">
+      <button type="button" class="btn-header-circle" id="refreshSheetBtn" title="ซิงก์ข้อมูล" aria-label="ซิงก์ข้อมูล">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="btn-header-circle btn-sound-toggle" id="price-sound-toggle" title="เปิด/ปิดเสียง" aria-label="เปิด/ปิดเสียง">
+        <svg class="icon-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg class="icon-off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="btn-header-circle" id="openSettingsBtn" title="ตั้งค่า" aria-label="ตั้งค่า">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- การ์ดค้นหา + ตัวกรอง -->
+  <div class="card">
+    <div class="add-box">
+      <div class="search-row">
+        <div class="input-wrap">
+          <input type="search" id="searchInput" class="search-input" placeholder="ค้นหาชื่อสินค้า หรือรหัส..." autocomplete="off" />
+          <button type="button" id="btnClearSearch" class="btn-clear-input" aria-label="ล้างคำค้นหา">×</button>
+        </div>
+        <button type="button" id="voiceBtn" class="btn-voice-circle" title="ค้นหาด้วยเสียง" aria-label="ค้นหาด้วยเสียง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
         </button>
       </div>
     </div>
-  </header>
 
-  <main class="container">
-    <div class="search-bar-wrap">
-      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input type="search" id="searchInput" class="search-input" placeholder="ค้นหาชื่อสินค้า หรือรหัส..." />
-      <button type="button" id="voiceBtn" class="voice-btn" title="ค้นหาด้วยเสียง">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
-      </button>
-    </div>
-
-    <div class="segmented" role="tablist">
+    <div class="seg-bar" role="tablist">
       <button type="button" class="seg-btn active" id="segAll">ทั้งหมด</button>
       <button type="button" class="seg-btn" id="segUnpriced">ยังไม่ใส่ราคา</button>
+      <button type="button" class="seg-btn" id="segOutOfStock">สต๊อกหมด</button>
     </div>
 
     <div class="chips" id="catChips"></div>
@@ -335,101 +877,133 @@
       <span id="searchCount">0 รายการ</span>
       <span id="syncStatus"><span class="sync-dot"></span>ออนไลน์</span>
     </div>
+  </div>
 
-    <div class="list-group" id="searchList"></div>
+  <!-- การ์ดรายการสินค้า -->
+  <div class="card">
+    <div class="price-list" id="searchList"></div>
     <button type="button" class="load-more-btn" id="loadMoreBtn" style="display:none;">แสดงเพิ่มเติม</button>
-  </main>
+  </div>
 
-  <button type="button" class="fab-add" id="openAddBtn" title="เพิ่มสินค้าใหม่">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-  </button>
+  <!-- แถบล่าง (สัดส่วนเดียวกับจดแกง / จดน้ำแข็ง) -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="action-btn clear" id="btnResetFilter">ล้างค้นหา</button>
+      <button type="button" class="action-btn save" id="openAddBtn">+ เพิ่มสินค้าใหม่</button>
+    </div>
+  </div>
 
-  <!-- Sheet แก้ราคาด่วน -->
+  <!-- ป๊อปอัปแก้ราคาด่วน -->
   <div class="modal-backdrop" id="quickPriceModal">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <button type="button" class="text-btn muted" id="closeQuickPriceBtn">ยกเลิก</button>
-        <h3 class="sheet-title">แก้ราคา</h3>
-        <button type="button" class="text-btn" id="saveQuickPriceBtn">บันทึก</button>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="quickPriceTitle">แก้ราคา</h3>
+        <button type="button" class="btn-mini-pill" id="closeQuickPriceBtn">ปิด</button>
       </div>
-      <div id="quickPriceName" style="text-align:center; font-size:15px; font-weight:600; color:var(--text-secondary); margin-bottom:10px;"></div>
-      <div class="form-card" style="padding:8px 16px;">
-        <input type="number" id="quickPriceInput" class="form-input big-price" inputmode="decimal" min="0" step="any" placeholder="0" />
+      <div id="quickPriceName" style="text-align:center; font-size:15px; font-weight:700; color:var(--text-secondary); margin-bottom:10px;"></div>
+      <input type="number" id="quickPriceInput" class="big-num-input" inputmode="decimal" min="0" step="any" placeholder="0" />
+      <div class="modal-actions-2">
+        <button type="button" class="action-btn clear" id="clearQuickPriceBtn">ล้างราคา</button>
+        <button type="button" class="action-btn save" id="saveQuickPriceBtn">บันทึก</button>
       </div>
-      <button type="button" class="btn btn-soft" id="clearQuickPriceBtn" style="color:var(--text-secondary);">ล้างราคา (ยังไม่ระบุ)</button>
     </div>
   </div>
 
-  <!-- Sheet แก้ไขสินค้าเต็มรูปแบบ -->
+  <!-- ป๊อปอัปแก้สต๊อกด่วน -->
+  <div class="modal-backdrop" id="quickStockModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">ปรับจำนวนสต๊อก</h3>
+        <button type="button" class="btn-mini-pill" id="closeQuickStockBtn">ปิด</button>
+      </div>
+      <div id="quickStockName" style="text-align:center; font-size:15px; font-weight:700; color:var(--text-secondary); margin-bottom:10px;"></div>
+      <input type="number" id="quickStockInput" class="big-num-input" inputmode="numeric" min="0" step="1" placeholder="0" />
+      <div class="modal-actions-2">
+        <button type="button" class="action-btn clear" id="clearQuickStockBtn">ตั้งเป็น 0</button>
+        <button type="button" class="action-btn save" id="saveQuickStockBtn">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ป๊อปอัปแก้ไขสินค้าเต็มรูปแบบ -->
   <div class="modal-backdrop" id="editModal">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <button type="button" class="text-btn muted" id="closeEditBtn">ยกเลิก</button>
-        <h3 class="sheet-title">รายละเอียดสินค้า</h3>
-        <button type="button" class="text-btn" id="saveEditBtn">บันทึก</button>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">รายละเอียดสินค้า</h3>
+        <button type="button" class="btn-mini-pill" id="closeEditBtn">ปิด</button>
       </div>
-      <div class="form-card">
-        <div class="form-row">
-          <span class="form-label">รหัส</span>
-          <span id="editIdText" style="flex:1; text-align:right; font-size:14px; color:var(--text-secondary); font-weight:600;"></span>
-        </div>
-        <div class="form-row">
-          <span class="form-label">ชื่อสินค้า</span>
-          <input type="text" id="editNameInput" class="form-input" placeholder="ระบุชื่อสินค้า" />
-        </div>
-        <div class="form-row">
-          <span class="form-label">หมวดหมู่</span>
-          <input type="text" id="editCatInput" class="form-input" list="categoryDatalist" placeholder="ทั่วไป" />
-        </div>
-        <div class="form-row">
-          <span class="form-label">ราคา (฿)</span>
-          <input type="number" id="editPriceInput" class="form-input" inputmode="decimal" min="0" step="any" placeholder="ยังไม่ใส่" />
+      <div class="form-scroll">
+        <div class="form-sec">
+          <div class="form-row">
+            <span class="form-label">รหัส</span>
+            <span id="editIdText" style="font-size:13.5px; color:var(--text-secondary); font-weight:700;"></span>
+          </div>
+          <div class="form-row">
+            <span class="form-label">ชื่อสินค้า</span>
+            <input type="text" id="editNameInput" class="form-input left" placeholder="ระบุชื่อสินค้า" />
+          </div>
+          <div class="form-row">
+            <span class="form-label">หมวดหมู่</span>
+            <input type="text" id="editCatInput" class="form-input left" list="categoryDatalist" placeholder="ทั่วไป" />
+          </div>
+          <div class="form-row">
+            <span class="form-label">ราคา (฿)</span>
+            <input type="number" id="editPriceInput" class="form-input" inputmode="decimal" min="0" step="any" placeholder="ยังไม่ใส่" />
+          </div>
+          <div class="form-row">
+            <span class="form-label">สต๊อก (ชิ้น)</span>
+            <input type="number" id="editStockInput" class="form-input" inputmode="numeric" min="0" step="1" placeholder="0" />
+          </div>
         </div>
       </div>
-      <button type="button" class="btn btn-danger-soft" id="deleteItemBtn">ลบสินค้านี้</button>
+      <button type="button" class="btn-full primary" id="saveEditBtn">บันทึกการแก้ไข</button>
+      <button type="button" class="btn-full danger" id="deleteItemBtn">ลบสินค้านี้</button>
     </div>
   </div>
 
-  <!-- Sheet เพิ่มสินค้าใหม่ -->
+  <!-- ป๊อปอัปเพิ่มสินค้าใหม่ -->
   <div class="modal-backdrop" id="addModal">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <button type="button" class="text-btn muted" id="closeAddBtn">ยกเลิก</button>
-        <h3 class="sheet-title">เพิ่มสินค้าใหม่</h3>
-        <button type="button" class="text-btn" id="saveAddBtn">เพิ่ม</button>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">เพิ่มสินค้าใหม่</h3>
+        <button type="button" class="btn-mini-pill" id="closeAddBtn">ปิด</button>
       </div>
-      <div class="form-card">
-        <div class="form-row">
-          <span class="form-label">ชื่อสินค้า</span>
-          <input type="text" id="newName" class="form-input" placeholder="เช่น น้ำดื่มช้าง 600 มล." />
-        </div>
-        <div class="form-row">
-          <span class="form-label">หมวดหมู่</span>
-          <input type="text" id="newCat" class="form-input" list="categoryDatalist" value="ทั่วไป" />
-        </div>
-        <div class="form-row">
-          <span class="form-label">ราคา (฿)</span>
-          <input type="number" id="newPrice" class="form-input" inputmode="decimal" min="0" step="any" placeholder="เว้นว่างได้" />
+      <div class="form-scroll">
+        <div class="form-sec">
+          <div class="form-row">
+            <span class="form-label">ชื่อสินค้า</span>
+            <input type="text" id="newName" class="form-input left" placeholder="เช่น น้ำดื่มช้าง 600 มล." />
+          </div>
+          <div class="form-row">
+            <span class="form-label">หมวดหมู่</span>
+            <input type="text" id="newCat" class="form-input left" list="categoryDatalist" value="ทั่วไป" />
+          </div>
+          <div class="form-row">
+            <span class="form-label">ราคา (฿)</span>
+            <input type="number" id="newPrice" class="form-input" inputmode="decimal" min="0" step="any" placeholder="เว้นว่างได้" />
+          </div>
+          <div class="form-row">
+            <span class="form-label">สต๊อก (ชิ้น)</span>
+            <input type="number" id="newStock" class="form-input" inputmode="numeric" min="0" step="1" placeholder="0" />
+          </div>
         </div>
       </div>
+      <button type="button" class="btn-full primary" id="saveAddBtn">เพิ่มสินค้า</button>
     </div>
   </div>
 
-  <!-- Modal Pattern Lock 3x3 -->
-  <div class="modal-backdrop is-center" id="patternLoginModal">
-    <div class="sheet">
-      <div class="sheet-header">
-        <h3 class="sheet-title">ปลดล็อกตั้งค่า</h3>
-        <button type="button" class="text-btn muted" id="btn-close-pattern">ปิด</button>
+  <!-- ป๊อปอัปลากนิ้วปลดล็อกตั้งค่า (แยก id เป็น pricePattern* ไม่ให้ชนหน้าอื่น) -->
+  <div class="modal-backdrop" id="patternLoginModal">
+    <div class="modal-card pattern-login-box">
+      <div class="modal-header">
+        <h3 class="modal-title">ปลดล็อกตั้งค่า</h3>
+        <button type="button" class="btn-mini-pill" id="btn-close-pattern">ปิด</button>
       </div>
-      <div id="patternPadArea" class="pattern-pad-area">
+      <div id="pricePatternPadArea" class="pattern-pad-area">
         <svg class="pattern-svg-overlay" viewBox="0 0 312 312" aria-hidden="true">
-          <polyline id="patternBoltPolyline" class="pattern-bolt-line" points=""></polyline>
+          <polyline id="pricePatternBoltPolyline" class="pattern-bolt-line" points=""></polyline>
         </svg>
-        <div class="pattern-grid-3x3" id="patternGrid">
+        <div class="pattern-grid-3x3" id="pricePatternGrid">
           <button type="button" class="pattern-node-btn" data-num="1" tabindex="-1">1</button>
           <button type="button" class="pattern-node-btn" data-num="2" tabindex="-1">2</button>
           <button type="button" class="pattern-node-btn" data-num="3" tabindex="-1">3</button>
@@ -441,26 +1015,25 @@
           <button type="button" class="pattern-node-btn" data-num="9" tabindex="-1">9</button>
         </div>
       </div>
-      <div id="passErrorMsg" class="pattern-error-msg">รหัสไม่ถูกต้อง ลองลากใหม่</div>
+      <div id="passErrorMsg" class="pattern-error-msg">รหัสไม่ถูกต้อง ลองลากใหม่อีกครั้ง</div>
     </div>
   </div>
 
-  <!-- Sheet ตั้งค่า -->
+  <!-- ป๊อปอัปตั้งค่า -->
   <div class="modal-backdrop" id="settingsModal">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <button type="button" class="text-btn muted" id="closeSettingsBtn">ปิด</button>
-        <h3 class="sheet-title">ตั้งค่า</h3>
-        <button type="button" class="text-btn" id="saveSettingsBtn">บันทึก</button>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">ตั้งค่า</h3>
+        <button type="button" class="btn-mini-pill" id="closeSettingsBtn">ปิด</button>
       </div>
-      <div class="form-card">
+      <div class="form-sec">
         <div class="form-row">
-          <span class="form-label" style="width:96px;">Sheet URL</span>
+          <span class="form-label">Sheet URL</span>
           <input type="url" id="sheetUrlInput" class="form-input left" placeholder="https://script.google.com/..." />
         </div>
       </div>
-      <button type="button" class="btn btn-soft" id="pushAllToSheetBtn">ส่งข้อมูลทั้งหมดขึ้น Google Sheet</button>
+      <button type="button" class="btn-full primary" id="saveSettingsBtn">บันทึกการตั้งค่า</button>
+      <button type="button" class="btn-full soft" id="pushAllToSheetBtn">ส่งข้อมูลทั้งหมดขึ้น Google Sheet</button>
     </div>
   </div>
 
@@ -477,15 +1050,53 @@
     let searchLimit = PAGE_SIZE;
     let products = [];
     let activeCategory = "ทั้งหมด";
-    let onlyUnpriced = false;
+    let filterMode = "all"; // "all" | "unpriced" | "out"
     let editingId = null;
+    let soundEnabled = true;
+    let priceAudioCtx = null;
 
     const refreshSheetBtn = document.getElementById("refreshSheetBtn");
     const quickPriceModal = document.getElementById("quickPriceModal");
+    const quickStockModal = document.getElementById("quickStockModal");
     const editModal = document.getElementById("editModal");
     const addModal = document.getElementById("addModal");
     const patternModal = document.getElementById("patternLoginModal");
     const settingsModal = document.getElementById("settingsModal");
+    const searchInputEl = document.getElementById("searchInput");
+
+    // ===== เสียงกดสไตล์เดียวกับจดแกง/จดน้ำแข็ง =====
+    function playPriceSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!priceAudioCtx || priceAudioCtx.state === "closed") priceAudioCtx = new AudioCtx();
+        if (priceAudioCtx.state === "suspended" && priceAudioCtx.resume) priceAudioCtx.resume().catch(() => {});
+        const now = priceAudioCtx.currentTime + 0.005;
+        const tone = (freq, offset, dur, vol, wave) => {
+          const osc = priceAudioCtx.createOscillator();
+          const g = priceAudioCtx.createGain();
+          osc.type = wave || "triangle";
+          osc.frequency.setValueAtTime(freq, now + offset);
+          g.gain.setValueAtTime(0.0001, now + offset);
+          g.gain.exponentialRampToValueAtTime(vol, now + offset + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
+          osc.connect(g); g.connect(priceAudioCtx.destination);
+          osc.start(now + offset); osc.stop(now + offset + dur + 0.02);
+        };
+        if (type === "plus") tone(880, 0, 0.08, 0.11, "triangle");
+        else if (type === "minus") tone(523.25, 0, 0.08, 0.10, "triangle");
+        else if (type === "save") { tone(587.33, 0, 0.1, 0.11, "triangle"); tone(880, 0.07, 0.18, 0.12, "sine"); }
+        else if (type === "delete") tone(330, 0, 0.1, 0.10, "triangle");
+        else tone(740, 0, 0.07, 0.09, "sine");
+      } catch (e) {}
+    }
+
+    document.getElementById("price-sound-toggle").addEventListener("click", function() {
+      soundEnabled = !soundEnabled;
+      this.classList.toggle("is-muted", !soundEnabled);
+      if (soundEnabled) playPriceSound("tick");
+    });
 
     function getSheetUrl() { return localStorage.getItem(SHEET_URL_STORE) || DEFAULT_SHEET_URL; }
 
@@ -502,7 +1113,13 @@
       if (val === "" || val === null || val === undefined) return null;
       if (typeof val === "string" && val.trim() === "") return null;
       const num = Number(val);
-      return Number.isFinite(num) ? num : null;
+      return Number.isFinite(num) && num >= 0 ? num : null;
+    }
+
+    function normalizeStock(val) {
+      if (val === "" || val === null || val === undefined) return 0;
+      const num = Number(val);
+      return Number.isFinite(num) && num >= 0 ? Math.floor(num) : 0;
     }
 
     function normalizeProduct(p) {
@@ -510,7 +1127,8 @@
         id: String(p?.id ?? "").trim(),
         name: String(p?.name ?? "").trim(),
         category: String(p?.category ?? "").trim() || "ทั่วไป",
-        price: normalizePrice(p?.price)
+        price: normalizePrice(p?.price),
+        stock: normalizeStock(p?.stock)
       };
     }
 
@@ -553,14 +1171,23 @@
 
     function updateOnlineStatus() {
       const el = document.getElementById("syncStatus");
-      if (navigator.onLine) {
-        el.innerHTML = `<span class="sync-dot"></span>ออนไลน์`;
-      } else {
-        el.innerHTML = `<span class="sync-dot offline"></span>ออฟไลน์`;
-      }
+      el.innerHTML = navigator.onLine
+        ? `<span class="sync-dot"></span>ออนไลน์`
+        : `<span class="sync-dot offline"></span>ออฟไลน์`;
     }
     window.addEventListener("online", updateOnlineStatus);
     window.addEventListener("offline", updateOnlineStatus);
+
+    function openModal(el) {
+      el.classList.add("is-visible");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeModal(el) {
+      el.classList.remove("is-visible");
+      const anyOpen = [quickPriceModal, quickStockModal, editModal, addModal, patternModal, settingsModal].some(m => m.classList.contains("is-visible"));
+      if (!anyOpen) document.body.classList.remove("modal-open");
+    }
 
     function debounce(fn, ms) {
       let timer;
@@ -588,6 +1215,7 @@
         ch.addEventListener("click", () => {
           activeCategory = ch.dataset.cat;
           searchLimit = PAGE_SIZE;
+          playPriceSound("tick");
           wrap.querySelectorAll(".chip").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCategory));
           renderList();
         });
@@ -595,9 +1223,12 @@
     }
 
     function renderList() {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const q = (searchInputEl.value || "").trim().toLowerCase();
+      document.getElementById("btnClearSearch").classList.toggle("show", q.length > 0);
+
       const filtered = products.filter(p => {
-        if (onlyUnpriced && p.price !== null) return false;
+        if (filterMode === "unpriced" && p.price !== null) return false;
+        if (filterMode === "out" && (p.stock || 0) > 0) return false;
         const matchCat = activeCategory === "ทั้งหมด" || p.category === activeCategory;
         const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
         return matchCat && matchQ;
@@ -609,34 +1240,78 @@
       if (!shown.length) {
         wrap.innerHTML = `<div class="empty-state">ไม่พบสินค้าที่ค้นหา</div>`;
       } else {
-        wrap.innerHTML = shown.map(p => `
-          <div class="item-row" data-id="${escapeHtml(p.id)}">
-            <div class="item-info">
-              <div class="item-name">${escapeHtml(p.name)}</div>
-              <div class="item-sub">${escapeHtml(p.category)} • ${escapeHtml(p.id)}</div>
+        wrap.innerHTML = shown.map(p => {
+          const stock = normalizeStock(p.stock);
+          return `
+            <div class="price-item-card ${stock === 0 ? "is-out-of-stock" : ""}" data-id="${escapeHtml(p.id)}">
+              <div class="price-item-top" data-edit-id="${escapeHtml(p.id)}">
+                <div class="item-info">
+                  <div class="item-name">${escapeHtml(p.name)}</div>
+                  <div class="item-sub">${escapeHtml(p.category)} • ${escapeHtml(p.id)}</div>
+                </div>
+                <button type="button" class="item-price-btn ${p.price === null ? "is-empty" : ""}" data-price-id="${escapeHtml(p.id)}">
+                  ${p.price === null ? "ใส่ราคา" : escapeHtml(p.price + " ฿")}
+                </button>
+              </div>
+              <div class="price-item-bottom">
+                <span class="stock-label">
+                  สต๊อกคงเหลือ
+                  ${stock === 0 ? `<span class="stock-badge-out">หมด</span>` : ""}
+                </span>
+                <div class="qty-stepper">
+                  <button type="button" class="qty-step-btn" data-stock-dec="${escapeHtml(p.id)}" aria-label="ลดสต๊อก">−</button>
+                  <button type="button" class="qty-display-btn ${stock === 0 ? "is-zero" : ""}" data-stock-edit="${escapeHtml(p.id)}">${stock}</button>
+                  <button type="button" class="qty-step-btn" data-stock-inc="${escapeHtml(p.id)}" aria-label="เพิ่มสต๊อก">+</button>
+                </div>
+              </div>
             </div>
-            <button type="button" class="item-price-btn" data-price-id="${escapeHtml(p.id)}" title="แตะเพื่อแก้ราคา">
-              <span class="item-price-val ${p.price === null ? "empty" : ""}">
-                ${p.price === null ? "ใส่ราคา" : escapeHtml(p.price + " ฿")}
-              </span>
-            </button>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
       const moreBtn = document.getElementById("loadMoreBtn");
       moreBtn.style.display = filtered.length > searchLimit ? "block" : "none";
       moreBtn.textContent = `แสดงเพิ่มเติม (เหลืออีก ${filtered.length - searchLimit} รายการ)`;
 
-      wrap.querySelectorAll(".item-row").forEach(row => {
-        row.addEventListener("click", () => openEditModal(row.dataset.id));
+      wrap.querySelectorAll("[data-edit-id]").forEach(el => {
+        el.addEventListener("click", () => openEditModal(el.dataset.editId));
       });
-      wrap.querySelectorAll(".item-price-btn").forEach(btn => {
+      wrap.querySelectorAll("[data-price-id]").forEach(btn => {
         btn.addEventListener("click", e => {
           e.stopPropagation();
           openQuickPriceModal(btn.dataset.priceId);
         });
       });
+      wrap.querySelectorAll("[data-stock-dec]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          adjustStock(btn.dataset.stockDec, -1);
+        });
+      });
+      wrap.querySelectorAll("[data-stock-inc]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          adjustStock(btn.dataset.stockInc, 1);
+        });
+      });
+      wrap.querySelectorAll("[data-stock-edit]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          openQuickStockModal(btn.dataset.stockEdit);
+        });
+      });
+    }
+
+    function adjustStock(id, delta) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      const next = Math.max(0, normalizeStock(item.stock) + delta);
+      if (next === item.stock) return;
+      item.stock = next;
+      saveData();
+      playPriceSound(delta > 0 ? "plus" : "minus");
+      renderList();
+      postToSheet({ action: "update_item", id: item.id, name: item.name, category: item.category, price: item.price, stock: item.stock });
     }
 
     async function syncFromSheet(isManual = false) {
@@ -651,7 +1326,7 @@
       }
       try {
         const sep = url.includes("?") ? "&" : "?";
-        const res = await fetch(`${url}${sep}_t=${Date.now()}`);
+        const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.products)) {
           products = data.products.map(normalizeProduct).filter(p => p.id);
@@ -662,7 +1337,10 @@
           renderCategoryChips();
           updateCategoryDatalist();
           renderList();
-          if (isManual) showToast(`ซิงก์แล้ว (${products.length} รายการ)`);
+          if (isManual) {
+            playPriceSound("save");
+            showToast(`ซิงก์แล้ว (${products.length} รายการ)`);
+          }
         } else if (isManual) {
           showToast("ซิงก์ไม่สำเร็จ");
         }
@@ -696,11 +1374,11 @@
       document.getElementById("quickPriceName").textContent = item.name;
       const inp = document.getElementById("quickPriceInput");
       inp.value = item.price === null ? "" : item.price;
-      quickPriceModal.classList.add("open");
+      openModal(quickPriceModal);
       setTimeout(() => { inp.focus(); inp.select(); }, 100);
     }
     document.getElementById("closeQuickPriceBtn").addEventListener("click", () => {
-      quickPriceModal.classList.remove("open");
+      closeModal(quickPriceModal);
       editingId = null;
     });
     document.getElementById("clearQuickPriceBtn").addEventListener("click", () => {
@@ -713,16 +1391,49 @@
       let newPrice = null;
       if (raw !== "") {
         const parsed = normalizePrice(raw);
-        if (parsed === null || parsed < 0) return showToast("ใส่ราคาที่ถูกต้อง");
+        if (parsed === null) return showToast("ใส่ราคาที่ถูกต้อง");
         newPrice = parsed;
       }
       item.price = newPrice;
       saveData();
-      quickPriceModal.classList.remove("open");
+      closeModal(quickPriceModal);
       editingId = null;
+      playPriceSound("save");
       renderList();
       notifySave(`อัปเดตราคา ${item.name} แล้ว`);
-      postToSheet({ action: "update_item", id: item.id, name: item.name, category: item.category, price: item.price });
+      postToSheet({ action: "update_item", id: item.id, name: item.name, category: item.category, price: item.price, stock: item.stock });
+    });
+
+    // ===== Quick Stock Modal =====
+    function openQuickStockModal(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      editingId = id;
+      document.getElementById("quickStockName").textContent = item.name;
+      const inp = document.getElementById("quickStockInput");
+      inp.value = normalizeStock(item.stock);
+      openModal(quickStockModal);
+      setTimeout(() => { inp.focus(); inp.select(); }, 100);
+    }
+    document.getElementById("closeQuickStockBtn").addEventListener("click", () => {
+      closeModal(quickStockModal);
+      editingId = null;
+    });
+    document.getElementById("clearQuickStockBtn").addEventListener("click", () => {
+      document.getElementById("quickStockInput").value = "0";
+    });
+    document.getElementById("saveQuickStockBtn").addEventListener("click", () => {
+      const item = products.find(p => p.id === editingId);
+      if (!item) return;
+      const newStock = normalizeStock(document.getElementById("quickStockInput").value.trim());
+      item.stock = newStock;
+      saveData();
+      closeModal(quickStockModal);
+      editingId = null;
+      playPriceSound("save");
+      renderList();
+      notifySave(`อัปเดตสต๊อก ${item.name} เป็น ${newStock} แล้ว`);
+      postToSheet({ action: "update_item", id: item.id, name: item.name, category: item.category, price: item.price, stock: item.stock });
     });
 
     // ===== Full Edit Modal =====
@@ -735,10 +1446,11 @@
       document.getElementById("editNameInput").value = item.name;
       document.getElementById("editCatInput").value = item.category;
       document.getElementById("editPriceInput").value = item.price === null ? "" : item.price;
-      editModal.classList.add("open");
+      document.getElementById("editStockInput").value = normalizeStock(item.stock);
+      openModal(editModal);
     }
     document.getElementById("closeEditBtn").addEventListener("click", () => {
-      editModal.classList.remove("open");
+      closeModal(editModal);
       editingId = null;
     });
     document.getElementById("saveEditBtn").addEventListener("click", () => {
@@ -747,28 +1459,31 @@
       const newName = document.getElementById("editNameInput").value.trim();
       const newCat = document.getElementById("editCatInput").value.trim() || "ทั่วไป";
       const rawPrice = document.getElementById("editPriceInput").value.trim();
+      const newStock = normalizeStock(document.getElementById("editStockInput").value.trim());
       if (!newName) return showToast("กรุณาใส่ชื่อสินค้า");
       let newPrice = null;
       if (rawPrice !== "") {
         const parsed = normalizePrice(rawPrice);
-        if (parsed === null || parsed < 0) return showToast("ใส่ราคาที่ถูกต้อง");
+        if (parsed === null) return showToast("ใส่ราคาที่ถูกต้อง");
         newPrice = parsed;
       }
       const catChanged = newCat !== item.category;
       item.name = newName;
       item.category = newCat;
       item.price = newPrice;
+      item.stock = newStock;
       saveData();
       if (catChanged) {
         if (activeCategory !== "ทั้งหมด" && !products.some(p => p.category === activeCategory)) activeCategory = "ทั้งหมด";
         renderCategoryChips();
         updateCategoryDatalist();
       }
-      editModal.classList.remove("open");
+      closeModal(editModal);
       editingId = null;
+      playPriceSound("save");
       renderList();
       notifySave(`บันทึก ${item.name} แล้ว`);
-      postToSheet({ action: "update_item", id: item.id, name: item.name, category: item.category, price: item.price });
+      postToSheet({ action: "update_item", id: item.id, name: item.name, category: item.category, price: item.price, stock: item.stock });
     });
     document.getElementById("deleteItemBtn").addEventListener("click", () => {
       const item = products.find(p => p.id === editingId);
@@ -779,8 +1494,9 @@
       if (activeCategory !== "ทั้งหมด" && !products.some(p => p.category === activeCategory)) activeCategory = "ทั้งหมด";
       renderCategoryChips();
       updateCategoryDatalist();
-      editModal.classList.remove("open");
+      closeModal(editModal);
       editingId = null;
+      playPriceSound("delete");
       renderList();
       notifySave(`ลบ ${item.name} แล้ว`);
       postToSheet({ action: "delete_item", id: item.id });
@@ -789,33 +1505,36 @@
     // ===== Add Modal =====
     document.getElementById("openAddBtn").addEventListener("click", () => {
       updateCategoryDatalist();
-      addModal.classList.add("open");
+      openModal(addModal);
       setTimeout(() => document.getElementById("newName").focus(), 100);
     });
-    document.getElementById("closeAddBtn").addEventListener("click", () => addModal.classList.remove("open"));
+    document.getElementById("closeAddBtn").addEventListener("click", () => closeModal(addModal));
     document.getElementById("saveAddBtn").addEventListener("click", () => {
       const name = document.getElementById("newName").value.trim();
       const cat = document.getElementById("newCat").value.trim() || "ทั่วไป";
       const rawPrice = document.getElementById("newPrice").value.trim();
+      const stock = normalizeStock(document.getElementById("newStock").value.trim());
       if (!name) return showToast("กรุณาใส่ชื่อสินค้า");
       let price = null;
       if (rawPrice !== "") {
         const parsed = normalizePrice(rawPrice);
-        if (parsed === null || parsed < 0) return showToast("ใส่ราคาที่ถูกต้อง");
+        if (parsed === null) return showToast("ใส่ราคาที่ถูกต้อง");
         price = parsed;
       }
       const id = generateProductId();
-      products.unshift({ id, name, category: cat, price });
+      products.unshift({ id, name, category: cat, price, stock });
       saveData();
       renderCategoryChips();
       updateCategoryDatalist();
-      addModal.classList.remove("open");
+      closeModal(addModal);
       document.getElementById("newName").value = "";
       document.getElementById("newCat").value = "ทั่วไป";
       document.getElementById("newPrice").value = "";
+      document.getElementById("newStock").value = "";
+      playPriceSound("save");
       renderList();
       notifySave(`เพิ่ม ${name} แล้ว`);
-      postToSheet({ action: "add_product", id, name, category: cat, price });
+      postToSheet({ action: "add_product", id, name, category: cat, price, stock });
     });
 
     // ===== Voice Search =====
@@ -827,12 +1546,12 @@
       const rec = new SpeechRec();
       rec.lang = "th-TH";
       rec.interimResults = false;
-      rec.onstart = () => voiceBtn.classList.add("is-listening");
+      rec.onstart = () => { playPriceSound("tick"); voiceBtn.classList.add("is-listening"); };
       rec.onend = () => voiceBtn.classList.remove("is-listening");
       rec.onerror = () => { voiceBtn.classList.remove("is-listening"); showToast("ฟังเสียงไม่ชัด ลองอีกครั้งครับ"); };
       rec.onresult = e => {
         const txt = e.results?.[0]?.[0]?.transcript || "";
-        document.getElementById("searchInput").value = txt;
+        searchInputEl.value = txt;
         searchLimit = PAGE_SIZE;
         renderList();
       };
@@ -841,38 +1560,57 @@
       });
     }
 
-    // ===== Search & Segmented Control =====
-    document.getElementById("searchInput").addEventListener("input", debounce(() => {
+    // ===== Search, Clear & Segmented Control =====
+    searchInputEl.addEventListener("input", debounce(() => {
       searchLimit = PAGE_SIZE;
       renderList();
     }, 120));
+    document.getElementById("btnClearSearch").addEventListener("click", () => {
+      searchInputEl.value = "";
+      searchLimit = PAGE_SIZE;
+      playPriceSound("delete");
+      renderList();
+      searchInputEl.focus();
+    });
+    document.getElementById("btnResetFilter").addEventListener("click", () => {
+      searchInputEl.value = "";
+      activeCategory = "ทั้งหมด";
+      filterMode = "all";
+      searchLimit = PAGE_SIZE;
+      document.getElementById("segAll").classList.add("active");
+      document.getElementById("segUnpriced").classList.remove("active");
+      document.getElementById("segOutOfStock").classList.remove("active");
+      playPriceSound("delete");
+      renderCategoryChips();
+      renderList();
+    });
     document.getElementById("loadMoreBtn").addEventListener("click", () => {
       searchLimit += PAGE_SIZE;
       renderList();
     });
-    document.getElementById("segAll").addEventListener("click", () => {
-      onlyUnpriced = false;
-      document.getElementById("segAll").classList.add("active");
-      document.getElementById("segUnpriced").classList.remove("active");
+
+    function setFilterMode(mode) {
+      filterMode = mode;
+      document.getElementById("segAll").classList.toggle("active", mode === "all");
+      document.getElementById("segUnpriced").classList.toggle("active", mode === "unpriced");
+      document.getElementById("segOutOfStock").classList.toggle("active", mode === "out");
       searchLimit = PAGE_SIZE;
+      playPriceSound("tick");
       renderList();
-    });
-    document.getElementById("segUnpriced").addEventListener("click", () => {
-      onlyUnpriced = true;
-      document.getElementById("segUnpriced").classList.add("active");
-      document.getElementById("segAll").classList.remove("active");
-      searchLimit = PAGE_SIZE;
-      renderList();
-    });
+    }
+    document.getElementById("segAll").addEventListener("click", () => setFilterMode("all"));
+    document.getElementById("segUnpriced").addEventListener("click", () => setFilterMode("unpriced"));
+    document.getElementById("segOutOfStock").addEventListener("click", () => setFilterMode("out"));
+
     refreshSheetBtn.addEventListener("click", () => syncFromSheet(true));
 
-    // ===== Pattern Lock & Settings =====
+    // ===== Pattern Lock (123568) =====
     let patternSequence = [], isDrawingPattern = false, activePatternPointerId = null;
     let patternErrorResetTimer = null, patternSuccessTimer = null;
 
     function getPatternNodeCenterInPad(numStr) {
-      const padEl = document.getElementById("patternPadArea");
-      const btnEl = document.querySelector(`#patternGrid .pattern-node-btn[data-num="${numStr}"]`);
+      const padEl = document.getElementById("pricePatternPadArea");
+      const btnEl = document.querySelector(`#pricePatternGrid .pattern-node-btn[data-num="${numStr}"]`);
       if (!padEl || !btnEl) return null;
       const pr = padEl.getBoundingClientRect(), br = btnEl.getBoundingClientRect();
       return {
@@ -881,7 +1619,7 @@
       };
     }
     function updatePatternBoltLine(pt) {
-      const poly = document.getElementById("patternBoltPolyline");
+      const poly = document.getElementById("pricePatternBoltPolyline");
       const pts = [];
       patternSequence.forEach(n => {
         const c = getPatternNodeCenterInPad(n);
@@ -895,13 +1633,13 @@
     function resetPatternLockState() {
       clearTimeout(patternErrorResetTimer); clearTimeout(patternSuccessTimer);
       isDrawingPattern = false; activePatternPointerId = null; patternSequence = [];
-      document.getElementById("patternPadArea").classList.remove("is-error");
+      document.getElementById("pricePatternPadArea").classList.remove("is-error");
       document.getElementById("passErrorMsg").style.display = "none";
-      document.getElementById("patternBoltPolyline").setAttribute("points", "");
-      document.querySelectorAll("#patternGrid .pattern-node-btn").forEach(b => b.classList.remove("is-active"));
+      document.getElementById("pricePatternBoltPolyline").setAttribute("points", "");
+      document.querySelectorAll("#pricePatternGrid .pattern-node-btn").forEach(b => b.classList.remove("is-active"));
     }
     function findNodeAt(x, y) {
-      const nodes = document.querySelectorAll("#patternGrid .pattern-node-btn");
+      const nodes = document.querySelectorAll("#pricePatternGrid .pattern-node-btn");
       for (let i = 0; i < nodes.length; i++) {
         const r = nodes[i].getBoundingClientRect();
         if (x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 2 && y <= r.bottom + 2) return nodes[i];
@@ -909,28 +1647,29 @@
       return null;
     }
     function toSvgPt(x, y) {
-      const r = document.getElementById("patternPadArea").getBoundingClientRect();
+      const r = document.getElementById("pricePatternPadArea").getBoundingClientRect();
       return { x: ((x - r.left) / Math.max(1, r.width)) * 312, y: ((y - r.top) / Math.max(1, r.height)) * 312 };
     }
     function addNode(el, pt) {
       const num = el.getAttribute("data-num");
-      if (!num || patternSequence.includes(num)) return;
+      if (!num || patternSequence[patternSequence.length - 1] === num) return;
       patternSequence.push(num);
       el.classList.add("is-active");
       updatePatternBoltLine(pt);
       if (patternSequence.join("") === PATTERN_CODE) {
         isDrawingPattern = false;
         updatePatternBoltLine(null);
+        playPriceSound("save");
         patternSuccessTimer = setTimeout(() => {
-          patternModal.classList.remove("open");
+          closeModal(patternModal);
           resetPatternLockState();
           document.getElementById("sheetUrlInput").value = getSheetUrl();
-          settingsModal.classList.add("open");
+          openModal(settingsModal);
         }, 120);
       }
     }
     (function bindPattern() {
-      const pad = document.getElementById("patternPadArea");
+      const pad = document.getElementById("pricePatternPadArea");
       pad.addEventListener("pointerdown", ev => {
         ev.preventDefault();
         resetPatternLockState();
@@ -960,7 +1699,7 @@
           updatePatternBoltLine(null);
           pad.classList.add("is-error");
           document.getElementById("passErrorMsg").style.display = "block";
-          patternErrorResetTimer = setTimeout(resetPatternLockState, 600);
+          patternErrorResetTimer = setTimeout(resetPatternLockState, 500);
         } else {
           resetPatternLockState();
         }
@@ -971,16 +1710,17 @@
 
     document.getElementById("openSettingsBtn").addEventListener("click", () => {
       resetPatternLockState();
-      patternModal.classList.add("open");
+      openModal(patternModal);
     });
     document.getElementById("btn-close-pattern").addEventListener("click", () => {
-      patternModal.classList.remove("open");
+      closeModal(patternModal);
       resetPatternLockState();
     });
-    document.getElementById("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => closeModal(settingsModal));
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
       localStorage.setItem(SHEET_URL_STORE, document.getElementById("sheetUrlInput").value.trim());
-      settingsModal.classList.remove("open");
+      closeModal(settingsModal);
+      playPriceSound("save");
       showToast("บันทึกการตั้งค่าแล้ว");
       syncFromSheet(false);
     });
@@ -994,11 +1734,10 @@
       postToSheet({ action: "bulk_init", products });
     });
 
-    // ปิด Bottom Sheet เมื่อแตะพื้นหลัง
-    [quickPriceModal, editModal, addModal, patternModal, settingsModal].forEach(m => {
+    [quickPriceModal, quickStockModal, editModal, addModal, patternModal, settingsModal].forEach(m => {
       m.addEventListener("click", e => {
         if (e.target === m) {
-          m.classList.remove("open");
+          closeModal(m);
           editingId = null;
         }
       });
