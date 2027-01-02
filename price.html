@@ -31,6 +31,7 @@
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 11px;
+      --vvh: 100dvh;
     }
 
     * {
@@ -57,12 +58,16 @@
     body {
       overflow-x: clip;
       touch-action: pan-y;
-      padding: calc(10px + env(safe-area-inset-top, 0px)) clamp(10px, 2.6vw, 20px) calc(84px + env(safe-area-inset-bottom, 0px));
+      padding: calc(10px + env(safe-area-inset-top, 0px)) clamp(10px, 2.6vw, 20px) calc(150px + env(safe-area-inset-bottom, 0px));
     }
 
     body.modal-open {
       overflow: hidden;
       touch-action: none;
+    }
+
+    body.modal-open #floatingVoiceDock {
+      display: none !important;
     }
 
     /* ===== แถบด้านบน ===== */
@@ -282,10 +287,10 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ===== แถบกรอง 3 ตัวเลือก ===== */
+    /* ===== แถบกรอง 2 ตัวเลือก ===== */
     .seg-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 4px;
       background: var(--price-soft);
       border-radius: 11px;
@@ -298,7 +303,7 @@
       background: transparent;
       padding: 7px 6px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--price-deep);
       cursor: pointer;
@@ -340,6 +345,48 @@
     .chip.active {
       background: var(--price);
       border-color: var(--price);
+      color: #ffffff;
+    }
+
+    /* ===== แถบแจ้งเตือนสินค้าขายต่ำกว่าทุน ===== */
+    .loss-banner {
+      display: none;
+      width: 100%;
+      margin-bottom: 9px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      border: 1.5px solid #fecaca;
+      background: #fff5f5;
+      color: var(--red);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .loss-banner.show { display: flex; }
+    .loss-banner:active { transform: scale(0.99); }
+    .loss-banner.is-active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+    .loss-banner-pill {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: var(--red);
+    }
+    .loss-banner.is-active .loss-banner-pill {
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
 
@@ -526,6 +573,93 @@
       cursor: pointer;
     }
 
+    /* ===== แถบลอยปุ่มไมค์สีเหลือง (สไตล์และจังหวะเดียวกับปุ่มตะกร้าร้านยายแต้ม) ===== */
+    .fb-floating-dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      z-index: 910;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px 8px 12px;
+      pointer-events: none;
+      opacity: 1;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      -webkit-transition: -webkit-transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fb-floating-dock-wrap.is-dock-hidden {
+      opacity: 0;
+      transform: translate3d(0, 125%, 0);
+      -webkit-transform: translate3d(0, 125%, 0);
+    }
+    .fb-floating-pill-bar {
+      position: relative;
+      pointer-events: auto;
+      width: 70%;
+      max-width: 480px;
+      min-width: 240px;
+      padding: 5px;
+      border-radius: 34px;
+      background: #FFC72C;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 18px rgba(39, 37, 31, 0.18), 0 1px 3px rgba(0, 0, 0, 0.08);
+      transform: translateZ(0);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .fb-floating-pill-bar.is-listening {
+      background: var(--red);
+      animation: micPulse 1.3s infinite;
+    }
+    .fb-floating-dock-wrap.is-dock-hidden .fb-floating-pill-bar {
+      pointer-events: none;
+    }
+    .floating-cart-dock-btn {
+      width: 100%;
+      height: 52px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 28px;
+      background: transparent;
+      color: #27251F;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      touch-action: manipulation;
+      transition: transform 0.14s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .fb-floating-pill-bar.is-listening .floating-cart-dock-btn {
+      color: #ffffff;
+    }
+    .floating-cart-dock-btn:active {
+      transform: scale(0.97);
+      background: rgba(39, 37, 31, 0.08);
+    }
+    .fb-nav-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .fb-nav-label {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
     /* ===== แถบด้านล่าง ===== */
     .bottom-bar {
       position: fixed;
@@ -564,7 +698,7 @@
     .action-btn.save { background: var(--price); border-color: var(--price); color: #ffffff; font-size: 15px; }
     .action-btn:active { transform: scale(0.98); }
 
-    /* ===== ป๊อปอัป (คลีนสุด พื้นเทาอ่อนไร้ขอบ) ===== */
+    /* ===== ป๊อปอัป (รองรับดันขึ้นเหนือคีย์บอร์ด iOS) ===== */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -579,6 +713,11 @@
       overflow: hidden;
     }
     .modal-backdrop.is-visible { display: flex; }
+    .modal-backdrop.is-kb-open {
+      align-items: flex-start;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
+      height: var(--vvh, 100dvh);
+    }
 
     .modal-card {
       width: 100%;
@@ -591,6 +730,10 @@
       border-radius: 22px;
       padding: 18px 16px 16px;
       box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+    }
+    .modal-backdrop.is-kb-open .modal-card {
+      max-height: calc(var(--vvh, 100dvh) - 16px - env(safe-area-inset-top, 0px));
+      padding: 14px 14px 12px;
     }
 
     .modal-header {
@@ -676,6 +819,8 @@
     }
 
     .form-scroll {
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding-bottom: 4px;
@@ -901,6 +1046,7 @@
       font-weight: 700;
       cursor: pointer;
       margin-top: 6px;
+      flex-shrink: 0;
     }
     .btn-full:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-full.primary { background: var(--price); color: #ffffff; }
@@ -1063,7 +1209,6 @@
     <div class="seg-bar" role="tablist">
       <button type="button" class="seg-btn active" id="segAll">ทั้งหมด</button>
       <button type="button" class="seg-btn" id="segUnpriced">ยังไม่ใส่ราคา</button>
-      <button type="button" class="seg-btn" id="segLoss">ต่ำกว่าทุน</button>
     </div>
 
     <div class="chips" id="catChips"></div>
@@ -1071,12 +1216,30 @@
 
   <!-- รายการสินค้า -->
   <div class="list-wrap">
+    <button type="button" id="lossAlertBanner" class="loss-banner"></button>
     <div class="meta-row">
       <span id="searchCount">0 รายการ</span>
       <button type="button" id="syncStatus" class="sync-status is-idle" title="แตะเพื่อซิงก์ข้อมูลล่าสุด" aria-label="ซิงก์ข้อมูลล่าสุด"></button>
     </div>
     <div class="price-list" id="searchList"></div>
     <div id="scrollSentinel" class="scroll-sentinel" style="display:none;">แตะหรือเลื่อนลงเพื่อโหลดเพิ่มเติม...</div>
+  </div>
+
+  <!-- แถบลอยปุ่มไมค์สีเหลืองด้านล่าง -->
+  <div class="fb-floating-dock-wrap is-dock-hidden" id="floatingVoiceDock">
+    <div class="fb-floating-pill-bar" id="floatingVoicePillBar">
+      <button type="button" class="floating-cart-dock-btn" id="floatingVoiceBtn" aria-label="พูดค้นหาสินค้า">
+        <span class="fb-nav-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+        </span>
+        <span class="fb-nav-label" id="floatingVoiceLabel">พูดค้นหา</span>
+      </button>
+    </div>
   </div>
 
   <!-- แถบล่าง -->
@@ -1351,6 +1514,7 @@
     let isDeleteArmed = false;
     let soundEnabled = true;
     let priceAudioCtx = null;
+    let isVoiceListening = false;
 
     const quickPriceModal = document.getElementById("quickPriceModal");
     const itemModal = document.getElementById("itemModal");
@@ -1363,6 +1527,7 @@
     const catChipsEl = document.getElementById("catChips");
     const scrollSentinelEl = document.getElementById("scrollSentinel");
     const syncStatusEl = document.getElementById("syncStatus");
+    const lossAlertBannerEl = document.getElementById("lossAlertBanner");
 
     // ===== เสียง =====
     function playPriceSound(type) {
@@ -1407,7 +1572,6 @@
         .replace(/'/g, "&#39;");
     }
 
-    // ตัดวงเล็บ () ออกทั้งหมด แต่เก็บขนาด/ปริมาณไว้
     function cleanDisplayName(rawName) {
       return String(rawName || "")
         .replace(/[()]/g, " ")
@@ -1415,7 +1579,6 @@
         .trim();
     }
 
-    // ตัดวรรณยุกต์ไทยและเครื่องหมายเพื่อเทียบคำเฉียด
     function stripThaiTones(str) {
       return String(str || "")
         .toLowerCase()
@@ -1425,7 +1588,6 @@
         .trim();
     }
 
-    // สร้างตารางคำพ้องที่ตัดวรรณยุกต์ไว้ล่วงหน้า
     const NORMALIZED_SYNONYM_MAP = (() => {
       const map = new Map();
       SYNONYM_GROUPS.forEach(group => {
@@ -1447,7 +1609,6 @@
       return [...terms];
     }
 
-    // คำนวณระยะพิมพ์ผิด (Levenshtein) สำหรับ Fuzzy Match
     function editDistance(a, b) {
       const m = a.length, n = b.length;
       if (Math.abs(m - n) > 2) return 99;
@@ -1467,7 +1628,6 @@
       return prev[n];
     }
 
-    // ให้คะแนนความตรงของการค้นหา (0 = ไม่ตรง, ยิ่งมากยิ่งตรง)
     function scoreProductMatch(p, rawQuery) {
       const qClean = cleanDisplayName(rawQuery).toLowerCase();
       if (!qClean) return 1;
@@ -1495,12 +1655,10 @@
       for (const tok of qTokens) {
         let bestTokScore = 0;
 
-        // 1. ตรงคำตรงๆ (ไม่สนวรรณยุกต์)
         if (hayCompact.includes(tok)) {
           bestTokScore = Math.max(bestTokScore, dispLower.includes(tok) ? 180 : 150);
         }
 
-        // 2. ตรงผ่านชุดคำพ้อง/คำเรียกติดปาก
         if (bestTokScore < 150) {
           const synonyms = getExpandedTerms(tok);
           for (const syn of synonyms) {
@@ -1511,7 +1669,6 @@
           }
         }
 
-        // 3. จับคำพิมพ์เฉียด/สะกดเพี้ยน (Fuzzy)
         if (bestTokScore === 0 && tok.length >= 3) {
           const maxDist = tok.length >= 6 ? 2 : 1;
           for (const w of hayWords) {
@@ -1532,7 +1689,6 @@
       return totalScore;
     }
 
-    // คีย์สำหรับตรวจชื่อซ้ำ (คู่กับหน่วยขาย เพื่อแยก ขวด/แพ็ก ได้ไม่เตือนซ้ำ)
     function normalizeCompareKey(name) {
       return cleanDisplayName(name).toLowerCase().replace(/\s+/g, "");
     }
@@ -1593,7 +1749,6 @@
       });
     }
 
-    // เช็กซ้ำเฉพาะกรณี "ชื่อสินค้า + หน่วยขาย" ตรงกันทั้งคู่
     function findDuplicateProduct(name, unitLabel, excludeId) {
       const key = normalizeCompareKey(name);
       const unitKey = String(unitLabel || "").trim().toLowerCase();
@@ -1609,6 +1764,30 @@
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       const rand = chars[Math.floor(Math.random() * chars.length)] + chars[Math.floor(Math.random() * chars.length)];
       return "P" + Date.now().toString(36).toUpperCase() + rand;
+    }
+
+    // ===== แก้คีย์บอร์ดบังปุ่มบันทึกบน iPhone (visualViewport) =====
+    function syncVisualViewportForModals() {
+      const vv = window.visualViewport;
+      if (!vv) return;
+      const vvh = Math.round(vv.height);
+      document.documentElement.style.setProperty("--vvh", vvh + "px");
+      const isKbOpen = (window.innerHeight - vv.height) > 120;
+      allModals.forEach(m => {
+        const active = isKbOpen && m.classList.contains("is-visible");
+        m.classList.toggle("is-kb-open", active);
+        if (active) {
+          m.style.top = Math.round(vv.offsetTop) + "px";
+          m.style.bottom = "auto";
+        } else {
+          m.style.top = "";
+          m.style.bottom = "";
+        }
+      });
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncVisualViewportForModals);
+      window.visualViewport.addEventListener("scroll", syncVisualViewportForModals);
     }
 
     // ===== ปุ่ม × ล้างข้อความในช่องกรอก =====
@@ -1637,6 +1816,119 @@
         target.focus();
       });
     });
+
+    // ===== แถบลอยปุ่มไมค์สีเหลือง (จังหวะเดียวกับปุ่มตะกร้าร้านยายแต้ม) =====
+    let hasScrolledDownOnce = false;
+    let allowUnlockDockOnScroll = false;
+    let lastDockScrollY = 0;
+    let dockScrollAccum = 0;
+    let isDockHiddenState = true;
+    let dockIdleHideTimer = null;
+    const floatingVoiceDockEl = document.getElementById("floatingVoiceDock");
+    const DOCK_IDLE_HIDE_DELAY_MS = 2750;
+
+    function applyDockVisibility(shouldHide) {
+      if (!floatingVoiceDockEl) return;
+      if (isVoiceListening) {
+        shouldHide = false;
+      } else if (!hasScrolledDownOnce) {
+        shouldHide = true;
+      }
+      if (isDockHiddenState !== shouldHide) {
+        isDockHiddenState = shouldHide;
+        floatingVoiceDockEl.classList.toggle("is-dock-hidden", shouldHide);
+      }
+    }
+
+    function scheduleDockIdleAutoHide() {
+      if (dockIdleHideTimer) {
+        clearTimeout(dockIdleHideTimer);
+        dockIdleHideTimer = null;
+      }
+      if (!hasScrolledDownOnce || isVoiceListening) return;
+      dockIdleHideTimer = setTimeout(() => {
+        dockIdleHideTimer = null;
+        if (document.body.classList.contains("modal-open") || isVoiceListening) return;
+        applyDockVisibility(true);
+      }, DOCK_IDLE_HIDE_DELAY_MS);
+    }
+
+    function setupDockAutoHideOnScroll() {
+      hasScrolledDownOnce = false;
+      allowUnlockDockOnScroll = false;
+      dockScrollAccum = 0;
+      lastDockScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      applyDockVisibility(true);
+
+      let touchStartYForDock = null;
+
+      document.addEventListener("touchstart", ev => {
+        if (ev && ev.touches && ev.touches.length === 1) {
+          touchStartYForDock = ev.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      document.addEventListener("touchmove", ev => {
+        if (!hasScrolledDownOnce && touchStartYForDock !== null && ev && ev.touches && ev.touches.length === 1) {
+          const movedUpToScrollDown = touchStartYForDock - ev.touches[0].clientY;
+          if (movedUpToScrollDown > 12) {
+            allowUnlockDockOnScroll = true;
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener("wheel", ev => {
+        if (!hasScrolledDownOnce && ev && ev.deltaY > 6) {
+          allowUnlockDockOnScroll = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener("scroll", () => {
+        const curY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        const deltaY = curY - lastDockScrollY;
+        lastDockScrollY = curY;
+
+        if (!hasScrolledDownOnce) {
+          if (allowUnlockDockOnScroll && (curY > 8 || deltaY > 4)) {
+            hasScrolledDownOnce = true;
+            allowUnlockDockOnScroll = false;
+            dockScrollAccum = 0;
+            applyDockVisibility(false);
+            scheduleDockIdleAutoHide();
+          } else {
+            applyDockVisibility(true);
+          }
+          return;
+        }
+
+        if (curY <= 16) {
+          dockScrollAccum = 0;
+          applyDockVisibility(false);
+          scheduleDockIdleAutoHide();
+          return;
+        }
+
+        if ((deltaY > 0 && dockScrollAccum < 0) || (deltaY < 0 && dockScrollAccum > 0)) {
+          dockScrollAccum = 0;
+        }
+        dockScrollAccum += deltaY;
+
+        if (dockScrollAccum > 14 && !isDockHiddenState) {
+          dockScrollAccum = 0;
+          if (dockIdleHideTimer) {
+            clearTimeout(dockIdleHideTimer);
+            dockIdleHideTimer = null;
+          }
+          applyDockVisibility(true);
+        } else if (dockScrollAccum < -10) {
+          dockScrollAccum = 0;
+          applyDockVisibility(false);
+          scheduleDockIdleAutoHide();
+        } else if (!isDockHiddenState) {
+          scheduleDockIdleAutoHide();
+        }
+      }, { passive: true });
+    }
 
     // ===== Storage & Pending Queue =====
     function loadPendingChanges() {
@@ -1752,10 +2044,13 @@
     function openModal(el) {
       el.classList.add("is-visible");
       document.body.classList.add("modal-open");
+      syncVisualViewportForModals();
     }
 
     function closeModal(el) {
-      el.classList.remove("is-visible");
+      el.classList.remove("is-visible", "is-kb-open");
+      el.style.top = "";
+      el.style.bottom = "";
       if (el === patternModal) resetPatternLockState();
       if (el === quickPriceModal || el === itemModal) editingId = null;
       if (el === itemModal) resetDeleteButton();
@@ -1803,7 +2098,38 @@
       renderList();
     });
 
+    function updateLossBanner() {
+      const lossCount = products.filter(isSellingBelowCost).length;
+      if (lossCount === 0) {
+        lossAlertBannerEl.classList.remove("show", "is-active");
+        if (filterMode === "loss") {
+          filterMode = "all";
+          document.getElementById("segAll").classList.add("active");
+          document.getElementById("segUnpriced").classList.remove("active");
+        }
+        return;
+      }
+
+      lossAlertBannerEl.classList.add("show");
+      const isViewingLoss = filterMode === "loss";
+      lossAlertBannerEl.classList.toggle("is-active", isViewingLoss);
+      lossAlertBannerEl.innerHTML = isViewingLoss
+        ? `<span>⚠ กำลังแสดงสินค้าขายต่ำกว่าทุน ${lossCount} รายการ</span><span class="loss-banner-pill">ดูทั้งหมด</span>`
+        : `<span>⚠ พบสินค้าขายต่ำกว่าทุน ${lossCount} รายการ</span><span class="loss-banner-pill">แตะเพื่อดู</span>`;
+    }
+
+    lossAlertBannerEl.addEventListener("click", () => {
+      if (filterMode === "loss") {
+        setFilterMode("all");
+      } else {
+        activeCategory = "ทั้งหมด";
+        renderCategoryChips();
+        setFilterMode("loss");
+      }
+    });
+
     function renderList() {
+      updateLossBanner();
       const rawQ = searchInputEl.value || "";
       const hasQuery = cleanDisplayName(rawQ).length > 0;
       document.getElementById("btnClearSearch").classList.toggle("show", rawQ.length > 0);
@@ -2164,7 +2490,6 @@
 
     itemUnitCustom.addEventListener("input", checkFormAlerts);
 
-    // ปุ่มคัดลอกสินค้า -> เปลี่ยนเป็นโหมดเพิ่มใหม่ คงชื่อ/หมวด/หน่วย ล้างราคาและต้นทุน
     copyItemBtn.addEventListener("click", () => {
       if (!editingId) return;
       editingId = null;
@@ -2188,7 +2513,6 @@
       setTimeout(() => itemNameInput.focus(), 80);
     });
 
-    // ปุ่ม ÷ หาร ชิดหัวข้อต้นทุน
     btnDivToggle.addEventListener("click", () => {
       const open = !divPanel.classList.contains("show");
       divPanel.classList.toggle("show", open);
@@ -2215,7 +2539,6 @@
     });
 
     function checkFormAlerts() {
-      // เตือนซ้ำเฉพาะกรณี ชื่อ + หน่วยขาย ตรงกันทั้งคู่
       const currentUnit = getSelectValue(itemUnitSelect, itemUnitCustom, "ชิ้น");
       const dup = findDuplicateProduct(itemNameInput.value, currentUnit, editingId);
       if (dup) {
@@ -2225,7 +2548,6 @@
         dupAlert.classList.remove("show");
       }
 
-      // เตือนขายต่ำกว่าทุน
       const pVal = normalizePrice(itemPriceInput.value);
       const cVal = normalizeCost(itemCostInput.value);
       const loss = pVal !== null && cVal !== null && pVal < cVal - 0.0001;
@@ -2386,7 +2708,7 @@
       }
     });
 
-    // ===== สแกนฉลากสินค้า (ย่อรูป 640px คุณภาพ 0.65 / ตัดแถบเหลืองเตือนขนาดออก) =====
+    // ===== สแกนฉลากสินค้า =====
     const btnScanCamera = document.getElementById("btnScanCamera");
     const btnScanGallery = document.getElementById("btnScanGallery");
     const scanCameraInput = document.getElementById("scanCameraInput");
@@ -2507,28 +2829,60 @@
     scanCameraInput.addEventListener("change", e => handleScanFile(e.target.files?.[0]));
     scanGalleryInput.addEventListener("change", e => handleScanFile(e.target.files?.[0]));
 
-    // ===== Voice Search =====
+    // ===== Voice Search (ปุ่มบน + ปุ่มไมค์ลอยสีเหลือง) =====
     const voiceBtn = document.getElementById("voiceBtn");
+    const floatingVoiceBtn = document.getElementById("floatingVoiceBtn");
+    const floatingVoicePillBar = document.getElementById("floatingVoicePillBar");
+    const floatingVoiceLabel = document.getElementById("floatingVoiceLabel");
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function updateVoiceButtonsUI(listening) {
+      isVoiceListening = listening;
+      voiceBtn.classList.toggle("is-listening", listening);
+      if (floatingVoicePillBar) floatingVoicePillBar.classList.toggle("is-listening", listening);
+      if (floatingVoiceLabel) floatingVoiceLabel.textContent = listening ? "กำลังฟัง..." : "พูดค้นหา";
+      if (listening) {
+        if (dockIdleHideTimer) { clearTimeout(dockIdleHideTimer); dockIdleHideTimer = null; }
+        applyDockVisibility(false);
+      } else {
+        scheduleDockIdleAutoHide();
+      }
+    }
+
     if (!SpeechRec) {
       voiceBtn.style.display = "none";
+      if (floatingVoiceDockEl) floatingVoiceDockEl.style.display = "none";
     } else {
-      let isListening = false;
       const rec = new SpeechRec();
       rec.lang = "th-TH";
       rec.interimResults = false;
-      rec.onstart = () => { isListening = true; playPriceSound("tick"); voiceBtn.classList.add("is-listening"); };
-      rec.onend = () => { isListening = false; voiceBtn.classList.remove("is-listening"); };
-      rec.onerror = () => { isListening = false; voiceBtn.classList.remove("is-listening"); showToast("ฟังเสียงไม่ชัด ลองอีกครั้งครับ"); };
+      rec.onstart = () => {
+        playPriceSound("tick");
+        updateVoiceButtonsUI(true);
+      };
+      rec.onend = () => {
+        updateVoiceButtonsUI(false);
+      };
+      rec.onerror = () => {
+        updateVoiceButtonsUI(false);
+        showToast("ฟังเสียงไม่ชัด ลองอีกครั้งครับ");
+      };
       rec.onresult = e => {
         const transcript = (e.results?.[0]?.[0]?.transcript || "").replace(/[.\s]+$/, "");
         searchInputEl.value = transcript;
         searchLimit = PAGE_SIZE;
         renderList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       };
-      voiceBtn.addEventListener("click", () => {
-        try { if (isListening) rec.stop(); else rec.start(); } catch (e) {}
-      });
+
+      const toggleVoice = () => {
+        try {
+          if (isVoiceListening) rec.stop();
+          else rec.start();
+        } catch (e) {}
+      };
+      voiceBtn.addEventListener("click", toggleVoice);
+      if (floatingVoiceBtn) floatingVoiceBtn.addEventListener("click", toggleVoice);
     }
 
     // ===== Search, Clear & Segmented Control =====
@@ -2552,14 +2906,12 @@
       filterMode = mode;
       document.getElementById("segAll").classList.toggle("active", mode === "all");
       document.getElementById("segUnpriced").classList.toggle("active", mode === "unpriced");
-      document.getElementById("segLoss").classList.toggle("active", mode === "loss");
       searchLimit = PAGE_SIZE;
       if (!silent) playPriceSound("tick");
       renderList();
     }
     document.getElementById("segAll").addEventListener("click", () => setFilterMode("all"));
     document.getElementById("segUnpriced").addEventListener("click", () => setFilterMode("unpriced"));
-    document.getElementById("segLoss").addEventListener("click", () => setFilterMode("loss"));
 
     // ===== Pattern Lock (123568) =====
     let patternSequence = [], isDrawingPattern = false, activePatternPointerId = null;
@@ -2716,6 +3068,7 @@
     updateOnlineStatus();
     renderCategoryChips();
     renderList();
+    setupDockAutoHideOnScroll();
     syncFromSheet(false);
   </script>
 </body>
