@@ -2091,14 +2091,14 @@
       try {
         const { base64, mimeType } = await compressImageToBase64(file, 1024, 0.78);
         const categories = getUniqueCategories();
-        const sampleNames = products.slice(0, 30).map(p => cleanDisplayName(p.name));
+        const samples = products.slice(0, 10).map(p => cleanDisplayName(p.name));
 
         const res = await sendToSheet({
           action: "scan_product",
           imageBase64: base64,
           mimeType,
           categories,
-          sampleNames
+          samples
         }, false);
 
         if (!res.ok || !res.data) {
@@ -2106,12 +2106,11 @@
           return;
         }
 
-        const result = res.data.product || res.data.result || res.data;
+        const result = res.data.result || {};
         const scannedName = cleanDisplayName(result.name || "");
         const scannedCat = String(result.category || "").trim();
-        const scannedUnit = String(result.unitLabel || result.unit || "").trim();
-        const warning = String(result.warning || res.data.warning || "").trim();
-        const sizeMissing = result.sizeVisible === false || /ไม่เห็นขนาด|มองไม่เห็นขนาด/.test(warning);
+        const scannedUnit = String(result.unitLabel || "").trim();
+        const sizeMissing = result.hasSize === false;
 
         if (scannedName) itemNameInput.value = scannedName;
 
@@ -2145,10 +2144,10 @@
         checkFormAlerts();
         playPriceSound("save");
 
-        if (warning || sizeMissing) {
-          setScanStatus("warn", `⚠ ${escapeHtml(warning || "มองไม่เห็นขนาดบนฉลาก กรุณาตรวจสอบและเติมขนาดเอง")}`);
+        if (sizeMissing) {
+          setScanStatus("warn", "⚠ มองไม่เห็นขนาดบนฉลาก กรุณาตรวจสอบและเติมขนาดเอง");
         } else if (scannedName) {
-          setScanStatus("ok", `✓ อ่านฉลากแล้ว กรุณาตรวจสอบชื่อ หมวดหมู่ และหน่วยก่อนบันทึก`);
+          setScanStatus("ok", "✓ อ่านฉลากแล้ว กรุณาตรวจสอบชื่อ หมวดหมู่ และหน่วยก่อนบันทึก");
         } else {
           setScanStatus("warn", "อ่านชื่อสินค้าไม่ชัด กรุณาพิมพ์เองหรือถ่ายใหม่อีกครั้ง");
         }
