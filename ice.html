@@ -1140,15 +1140,15 @@
       -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       padding-right: 2px;
     }
 
     .history-item {
       background: #f8fbfe;
       border: 1px solid var(--ice-border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 12px;
     }
 
     .history-item-top {
@@ -1156,40 +1156,50 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .history-date {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
       color: #0c4a6e;
     }
 
     .history-total {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--ice-dark);
       background: var(--ice-soft);
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
 
     .history-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
       color: #334155;
     }
 
     .history-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 2px 8px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14.5px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
+    }
+
+    .history-chip-qty {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ice-dark);
     }
 
     .toast {
@@ -2161,9 +2171,15 @@
         ].forEach(function(lb) {
           var q = Number(item[lb.key] || 0);
           if (q > 0) {
-            var sp = document.createElement("span");
+            var sp = document.createElement("div");
             sp.className = "history-chip";
-            sp.textContent = lb.name + " " + q;
+            var nameEl = document.createElement("span");
+            nameEl.textContent = lb.name;
+            var qtyEl = document.createElement("span");
+            qtyEl.className = "history-chip-qty";
+            qtyEl.textContent = String(q);
+            sp.appendChild(nameEl);
+            sp.appendChild(qtyEl);
             chips.appendChild(sp);
           }
         });
