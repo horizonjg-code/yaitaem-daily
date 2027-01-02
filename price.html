@@ -202,6 +202,48 @@
     }
     .btn-clear-input.show { display: inline-flex; }
 
+    /* ปุ่ม × สำหรับช่องกรอกในฟอร์ม */
+    .clearable-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .clearable-wrap .clean-input {
+      padding-right: 36px;
+    }
+    .clearable-wrap.is-left .clean-input {
+      padding-right: 13px;
+      padding-left: 34px;
+    }
+    .btn-field-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: #cbd5e1;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+    .clearable-wrap.is-left .btn-field-clear {
+      right: auto;
+      left: 8px;
+    }
+    .btn-field-clear.show { display: inline-flex; }
+    .btn-field-clear:active { transform: translateY(-50%) scale(0.9); }
+
     .btn-voice-circle {
       width: 44px;
       height: 44px;
@@ -431,7 +473,7 @@
       border: 1.5px solid var(--price-border);
       background: #ffffff;
       color: var(--price-dark);
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 15.5px;
@@ -441,6 +483,12 @@
       white-space: nowrap;
       touch-action: manipulation;
       transition: transform 0.1s ease, background 0.12s ease;
+    }
+    .item-price-btn .price-unit {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.78;
+      margin-left: 1px;
     }
     .item-price-btn:active {
       transform: scale(0.94);
@@ -578,6 +626,29 @@
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
+    }
+
+    /* ปุ่มคัดลอกสินค้า มุมขวาบนข้างถังขยะ */
+    .btn-copy-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: none;
+      background: var(--price-soft);
+      color: var(--price-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-copy-item:active {
+      transform: scale(0.94);
     }
 
     /* ปุ่มถังขยะ แตะ 2 ครั้งยืนยัน */
@@ -1033,12 +1104,19 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัปเพิ่ม/แก้ไขสินค้า (คลีนสุด พื้นเทาอ่อนไร้ขอบ) -->
+  <!-- ป๊อปอัปเพิ่ม/แก้ไขสินค้า -->
   <div class="modal-backdrop" id="itemModal">
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title" id="itemModalTitle">เพิ่มสินค้าใหม่</h3>
         <div class="header-actions">
+          <button type="button" class="btn-copy-item" id="copyItemBtn" style="display:none;" aria-label="คัดลอกสินค้า">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>คัดลอก</span>
+          </button>
           <button type="button" class="btn-trash" id="deleteItemBtn" style="display:none;" aria-label="ลบสินค้า">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="3 6 5 6 21 6"></polyline>
@@ -1077,28 +1155,37 @@
 
         <div id="scanStatus" class="scan-status"></div>
 
-        <!-- ชื่อสินค้า (ไม่มีวงเล็บ เก็บขนาดไว้) -->
+        <!-- ชื่อสินค้า -->
         <div class="field-group">
           <label class="field-label" for="itemNameInput">ชื่อสินค้า (ไม่มีวงเล็บ เช่น น้ำทิพย์ 550 มล.)</label>
-          <input type="text" id="itemNameInput" class="clean-input" placeholder="ชื่อ/ยี่ห้อ รส/สูตร ขนาด" autocomplete="off" />
+          <div class="clearable-wrap">
+            <input type="text" id="itemNameInput" class="clean-input" placeholder="ชื่อ/ยี่ห้อ รส/สูตร ขนาด" autocomplete="off" />
+            <button type="button" class="btn-field-clear" data-clear-for="itemNameInput" aria-label="ล้างชื่อสินค้า">×</button>
+          </div>
         </div>
 
         <div id="dupAlert" class="alert-box is-dup"></div>
 
-        <!-- หมวดหมู่ คู่กับ หน่วย (Dropdown + เพิ่มใหม่ได้) -->
+        <!-- หมวดหมู่ คู่กับ หน่วย -->
         <div class="grid-2 field-group">
           <div>
             <label class="field-label" for="itemCatSelect">หมวดหมู่</label>
             <select id="itemCatSelect" class="clean-select"></select>
             <div id="itemCatCustomWrap" class="custom-inline">
-              <input type="text" id="itemCatCustom" class="clean-input" placeholder="พิมพ์หมวดหมู่ใหม่" />
+              <div class="clearable-wrap">
+                <input type="text" id="itemCatCustom" class="clean-input" placeholder="พิมพ์หมวดหมู่ใหม่" />
+                <button type="button" class="btn-field-clear" data-clear-for="itemCatCustom" aria-label="ล้างหมวดหมู่ใหม่">×</button>
+              </div>
             </div>
           </div>
           <div>
             <label class="field-label" for="itemUnitSelect">หน่วยขาย</label>
             <select id="itemUnitSelect" class="clean-select"></select>
             <div id="itemUnitCustomWrap" class="custom-inline">
-              <input type="text" id="itemUnitCustom" class="clean-input" placeholder="พิมพ์หน่วยใหม่" />
+              <div class="clearable-wrap">
+                <input type="text" id="itemUnitCustom" class="clean-input" placeholder="พิมพ์หน่วยใหม่" />
+                <button type="button" class="btn-field-clear" data-clear-for="itemUnitCustom" aria-label="ล้างหน่วยใหม่">×</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1107,14 +1194,20 @@
         <div class="grid-2 field-group">
           <div>
             <label class="field-label" for="itemPriceInput">ราคาขาย (฿)</label>
-            <input type="number" id="itemPriceInput" class="clean-input num" inputmode="decimal" min="0" step="any" placeholder="เว้นว่างได้" />
+            <div class="clearable-wrap is-left">
+              <input type="number" id="itemPriceInput" class="clean-input num" inputmode="decimal" min="0" step="any" placeholder="เว้นว่างได้" />
+              <button type="button" class="btn-field-clear" data-clear-for="itemPriceInput" aria-label="ล้างราคาขาย">×</button>
+            </div>
           </div>
           <div>
             <div class="field-label-row">
               <label class="field-label" for="itemCostInput">ต้นทุน/หน่วย (฿)</label>
               <button type="button" class="btn-div-toggle" id="btnDivToggle">÷ หาร</button>
             </div>
-            <input type="number" id="itemCostInput" class="clean-input num" inputmode="decimal" min="0" step="any" placeholder="0" />
+            <div class="clearable-wrap is-left">
+              <input type="number" id="itemCostInput" class="clean-input num" inputmode="decimal" min="0" step="any" placeholder="0" />
+              <button type="button" class="btn-field-clear" data-clear-for="itemCostInput" aria-label="ล้างต้นทุน">×</button>
+            </div>
           </div>
         </div>
 
@@ -1171,7 +1264,10 @@
       </div>
       <div class="field-group">
         <label class="field-label" for="sheetUrlInput">Google Apps Script URL</label>
-        <input type="url" id="sheetUrlInput" class="clean-input" placeholder="https://script.google.com/..." />
+        <div class="clearable-wrap">
+          <input type="url" id="sheetUrlInput" class="clean-input" placeholder="https://script.google.com/..." />
+          <button type="button" class="btn-field-clear" data-clear-for="sheetUrlInput" aria-label="ล้าง URL">×</button>
+        </div>
       </div>
       <button type="button" class="btn-full primary" id="saveSettingsBtn">บันทึกการตั้งค่า</button>
       <button type="button" class="btn-full soft" id="pushAllToSheetBtn">ส่งข้อมูลทั้งหมดขึ้น Google Sheet</button>
@@ -1190,6 +1286,53 @@
     const AUTO_SYNC_INTERVAL_MS = 90 * 1000;
     const ADD_NEW_VALUE = "__ADD_NEW__";
     const DEFAULT_UNITS = ["ชิ้น", "ขวด", "ซอง", "กล่อง", "กระป๋อง", "ถุง", "แพ็ก", "ลัง", "ห่อ", "แผง", "แท่ง", "กก."];
+
+    // ชุดคำพ้อง/คำเรียกติดปากร้านโชห่วย (ใช้ทั้งตอนพิมพ์และพูดใส่ไมค์)
+    const SYNONYM_GROUPS = [
+      ["โค้ก", "โคก", "coke", "cocacola", "โคล่า", "น้ำดำ"],
+      ["เป๊ปซี่", "เปปซี", "pepsi", "น้ำดำ"],
+      ["เอส", "est", "น้ำดำ"],
+      ["สไปรท์", "สไปร์ท", "sprite", "น้ำใส"],
+      ["แฟนต้า", "fanta", "น้ำส้ม", "น้ำแดง", "น้ำเขียว"],
+      ["ซายน์", "ไซน์", "ซาย", "ไซ", "zine"],
+      ["คริสตัล", "crystal"],
+      ["สิงห์", "singha"],
+      ["ช้าง", "chang"],
+      ["ลีโอ", "leo"],
+      ["ไฮเนเก้น", "heineken"],
+      ["เบียร์", "beer", "ช้าง", "สิงห์", "ลีโอ", "ไฮเนเก้น"],
+      ["เหล้า", "หงส์ทอง", "แสงโสม", "รีเจนซี่", "285", "เบลนด์"],
+      ["เอสเอ็มเอส", "sms"],
+      ["แอลเอ็ม", "lm", "l&m"],
+      ["มาร์ลโบโร", "มาโบโร่", "marlboro"],
+      ["เอ็มร้อย", "เอ็ม150", "m150", "m-150", "ชูกำลัง"],
+      ["กระทิงแดง", "redbull", "เรดบูล", "ชูกำลัง"],
+      ["ลิโพ", "lipo", "ชูกำลัง"],
+      ["คาราบาว", "carabao", "ชูกำลัง"],
+      ["สปอนเซอร์", "sponsor", "เกลือแร่"],
+      ["โออิชิ", "oishi", "ชาเขียว"],
+      ["อิชิตัน", "ichitan", "ชาเขียว"],
+      ["ซีวิท", "cvitt", "c-vitt"],
+      ["มาม่า", "mama", "บะหมี่"],
+      ["ไวไว", "waiwai", "บะหมี่"],
+      ["ยำยำ", "yumyum", "บะหมี่"],
+      ["นิชชิน", "nissin", "บะหมี่"],
+      ["ชูรส", "ผงชูรส", "อายิโนะโมะโต๊ะ", "อายิโนะ"],
+      ["ดีน่า", "dna", "นมถั่วเหลือง", "น้ำเต้าหู้"],
+      ["แลคตาซอย", "lactasoy", "นมถั่วเหลือง", "น้ำเต้าหู้"],
+      ["ไวตามิ้ลค์", "ไวตามิลค์", "vitamilk", "นมถั่วเหลือง", "น้ำเต้าหู้"],
+      ["โฟร์โมสต์", "foremost", "นมกล่อง", "นมจืด"],
+      ["ดัชมิลล์", "dutchmill", "นมเปรี้ยว"],
+      ["ไมโล", "milo", "นมช็อกโกแลต"],
+      ["โอวัลติน", "ovaltine", "นมช็อกโกแลต"],
+      ["บรีส", "breeze", "ผงซักฟอก", "แฟ้บ", "แฟ๊บ"],
+      ["โอโม", "โอโม่", "omo", "ผงซักฟอก", "แฟ้บ", "แฟ๊บ"],
+      ["เปา", "pao", "ผงซักฟอก", "แฟ้บ", "แฟ๊บ"],
+      ["แอทแทค", "attack", "ผงซักฟอก", "แฟ้บ", "แฟ๊บ"],
+      ["ซันไลต์", "ซันไลท์", "sunlight", "น้ำยาล้างจาน"],
+      ["เลย์", "lays", "lay", "มันฝรั่ง"],
+      ["ปาปริก้า", "paprika"]
+    ];
 
     let searchLimit = PAGE_SIZE;
     let lastFilteredTotal = 0;
@@ -1272,7 +1415,124 @@
         .trim();
     }
 
-    // คีย์สำหรับตรวจชื่อ+ขนาดซ้ำ (ไม่สนช่องว่าง/ตัวพิมพ์เล็กใหญ่/วงเล็บ)
+    // ตัดวรรณยุกต์ไทยและเครื่องหมายเพื่อเทียบคำเฉียด
+    function stripThaiTones(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[\u0E47-\u0E4E]/g, "")
+        .replace(/[()\-_./,+]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // สร้างตารางคำพ้องที่ตัดวรรณยุกต์ไว้ล่วงหน้า
+    const NORMALIZED_SYNONYM_MAP = (() => {
+      const map = new Map();
+      SYNONYM_GROUPS.forEach(group => {
+        const norms = [...new Set(group.map(w => stripThaiTones(w).replace(/\s+/g, "")).filter(Boolean))];
+        norms.forEach(key => {
+          const set = map.get(key) || new Set();
+          norms.forEach(n => set.add(n));
+          map.set(key, set);
+        });
+      });
+      return map;
+    })();
+
+    function getExpandedTerms(token) {
+      const compact = token.replace(/\s+/g, "");
+      const terms = new Set([compact]);
+      const direct = NORMALIZED_SYNONYM_MAP.get(compact);
+      if (direct) direct.forEach(t => terms.add(t));
+      return [...terms];
+    }
+
+    // คำนวณระยะพิมพ์ผิด (Levenshtein) สำหรับ Fuzzy Match
+    function editDistance(a, b) {
+      const m = a.length, n = b.length;
+      if (Math.abs(m - n) > 2) return 99;
+      let prev = Array.from({ length: n + 1 }, (_, j) => j);
+      for (let i = 1; i <= m; i++) {
+        const curr = [i];
+        let rowMin = i;
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          const val = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          curr[j] = val;
+          if (val < rowMin) rowMin = val;
+        }
+        if (rowMin > 2) return 99;
+        prev = curr;
+      }
+      return prev[n];
+    }
+
+    // ให้คะแนนความตรงของการค้นหา (0 = ไม่ตรง, ยิ่งมากยิ่งตรง)
+    function scoreProductMatch(p, rawQuery) {
+      const qClean = cleanDisplayName(rawQuery).toLowerCase();
+      if (!qClean) return 1;
+
+      const dispLower = cleanDisplayName(p.name).toLowerCase();
+      const catLower = String(p.category || "").toLowerCase();
+      const unitLower = String(p.unitLabel || "").toLowerCase();
+      const idLower = String(p.id || "").toLowerCase();
+
+      if (dispLower === qClean || idLower === qClean) return 1000;
+      if (dispLower.startsWith(qClean)) return 850;
+      if (dispLower.includes(qClean)) return 700;
+
+      const qNorm = stripThaiTones(qClean);
+      const qTokens = qNorm.split(" ").filter(Boolean);
+      if (!qTokens.length) return 1;
+
+      const hayNorm = stripThaiTones(`${p.name} ${p.category} ${p.unitLabel} ${p.id}`);
+      const hayCompact = hayNorm.replace(/\s+/g, "");
+      const hayWords = hayNorm.split(" ").filter(Boolean);
+
+      if (hayCompact.includes(qNorm.replace(/\s+/g, ""))) return 620;
+
+      let totalScore = 0;
+      for (const tok of qTokens) {
+        let bestTokScore = 0;
+
+        // 1. ตรงคำตรงๆ (ไม่สนวรรณยุกต์)
+        if (hayCompact.includes(tok)) {
+          bestTokScore = Math.max(bestTokScore, dispLower.includes(tok) ? 180 : 150);
+        }
+
+        // 2. ตรงผ่านชุดคำพ้อง/คำเรียกติดปาก
+        if (bestTokScore < 150) {
+          const synonyms = getExpandedTerms(tok);
+          for (const syn of synonyms) {
+            if (syn !== tok && hayCompact.includes(syn)) {
+              bestTokScore = Math.max(bestTokScore, 130);
+              break;
+            }
+          }
+        }
+
+        // 3. จับคำพิมพ์เฉียด/สะกดเพี้ยน (Fuzzy)
+        if (bestTokScore === 0 && tok.length >= 3) {
+          const maxDist = tok.length >= 6 ? 2 : 1;
+          for (const w of hayWords) {
+            if (w.length < 3) continue;
+            const d = editDistance(tok, w);
+            if (d <= maxDist) {
+              bestTokScore = Math.max(bestTokScore, d === 1 ? 90 : 65);
+              break;
+            }
+          }
+        }
+
+        if (bestTokScore === 0) return 0;
+        totalScore += bestTokScore;
+      }
+
+      if (catLower.includes(qClean) || unitLower.includes(qClean)) totalScore += 40;
+      return totalScore;
+    }
+
+    // คีย์สำหรับตรวจชื่อซ้ำ (คู่กับหน่วยขาย เพื่อแยก ขวด/แพ็ก ได้ไม่เตือนซ้ำ)
     function normalizeCompareKey(name) {
       return cleanDisplayName(name).toLowerCase().replace(/\s+/g, "");
     }
@@ -1326,13 +1586,23 @@
     }
 
     function sortProductsThai(list) {
-      return list.sort((a, b) => cleanDisplayName(a.name).localeCompare(cleanDisplayName(b.name), "th"));
+      return list.sort((a, b) => {
+        const cmp = cleanDisplayName(a.name).localeCompare(cleanDisplayName(b.name), "th");
+        if (cmp !== 0) return cmp;
+        return String(a.unitLabel || "").localeCompare(String(b.unitLabel || ""), "th");
+      });
     }
 
-    function findDuplicateProduct(name, excludeId) {
+    // เช็กซ้ำเฉพาะกรณี "ชื่อสินค้า + หน่วยขาย" ตรงกันทั้งคู่
+    function findDuplicateProduct(name, unitLabel, excludeId) {
       const key = normalizeCompareKey(name);
+      const unitKey = String(unitLabel || "").trim().toLowerCase();
       if (!key) return null;
-      return products.find(p => p.id !== excludeId && normalizeCompareKey(p.name) === key) || null;
+      return products.find(p =>
+        p.id !== excludeId &&
+        normalizeCompareKey(p.name) === key &&
+        String(p.unitLabel || "").trim().toLowerCase() === unitKey
+      ) || null;
     }
 
     function generateProductId() {
@@ -1340,6 +1610,33 @@
       const rand = chars[Math.floor(Math.random() * chars.length)] + chars[Math.floor(Math.random() * chars.length)];
       return "P" + Date.now().toString(36).toUpperCase() + rand;
     }
+
+    // ===== ปุ่ม × ล้างข้อความในช่องกรอก =====
+    function refreshClearButton(inputEl) {
+      if (!inputEl || !inputEl.id) return;
+      const btn = document.querySelector(`.btn-field-clear[data-clear-for="${inputEl.id}"]`);
+      if (btn) btn.classList.toggle("show", String(inputEl.value || "").length > 0);
+    }
+
+    function refreshAllFormClearButtons() {
+      document.querySelectorAll(".btn-field-clear[data-clear-for]").forEach(btn => {
+        const target = document.getElementById(btn.dataset.clearFor);
+        if (target) btn.classList.toggle("show", String(target.value || "").length > 0);
+      });
+    }
+
+    document.querySelectorAll(".btn-field-clear[data-clear-for]").forEach(btn => {
+      const target = document.getElementById(btn.dataset.clearFor);
+      if (!target) return;
+      target.addEventListener("input", () => refreshClearButton(target));
+      btn.addEventListener("click", () => {
+        target.value = "";
+        refreshClearButton(target);
+        playPriceSound("delete");
+        if (target.closest("#itemModal")) checkFormAlerts();
+        target.focus();
+      });
+    });
 
     // ===== Storage & Pending Queue =====
     function loadPendingChanges() {
@@ -1507,17 +1804,29 @@
     });
 
     function renderList() {
-      const q = cleanDisplayName(searchInputEl.value || "").toLowerCase();
-      document.getElementById("btnClearSearch").classList.toggle("show", (searchInputEl.value || "").length > 0);
+      const rawQ = searchInputEl.value || "";
+      const hasQuery = cleanDisplayName(rawQ).length > 0;
+      document.getElementById("btnClearSearch").classList.toggle("show", rawQ.length > 0);
 
-      const filtered = products.filter(p => {
-        if (filterMode === "unpriced" && p.price !== null) return false;
-        if (filterMode === "loss" && !isSellingBelowCost(p)) return false;
-        const matchCat = activeCategory === "ทั้งหมด" || p.category === activeCategory;
-        const disp = cleanDisplayName(p.name).toLowerCase();
-        const matchQ = !q || disp.includes(q) || p.id.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+      const scored = [];
+      for (const p of products) {
+        if (filterMode === "unpriced" && p.price !== null) continue;
+        if (filterMode === "loss" && !isSellingBelowCost(p)) continue;
+        if (activeCategory !== "ทั้งหมด" && p.category !== activeCategory) continue;
+        const score = hasQuery ? scoreProductMatch(p, rawQ) : 1;
+        if (score > 0) scored.push({ p, score });
+      }
+
+      if (hasQuery) {
+        scored.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          const cmp = cleanDisplayName(a.p.name).localeCompare(cleanDisplayName(b.p.name), "th");
+          if (cmp !== 0) return cmp;
+          return String(a.p.unitLabel || "").localeCompare(String(b.p.unitLabel || ""), "th");
+        });
+      }
+
+      const filtered = scored.map(x => x.p);
       lastFilteredTotal = filtered.length;
       const shown = filtered.slice(0, searchLimit);
       document.getElementById("searchCount").textContent = `${filtered.length} รายการ`;
@@ -1533,6 +1842,10 @@
             ? `ทุน ${formatNum(p.cost, 2)} ฿/${escapeHtml(p.unitLabel)}`
             : `ยังไม่ใส่ทุน`;
 
+          const priceHtml = p.price === null
+            ? `ใส่ราคา`
+            : `${escapeHtml(formatPrice(p.price))}<span class="price-unit">/${escapeHtml(p.unitLabel)}</span>`;
+
           return `
             <div class="price-item-card ${isLoss ? "is-loss" : ""}" data-edit-id="${escapeHtml(p.id)}">
               <div class="item-info">
@@ -1544,7 +1857,7 @@
                 </div>
               </div>
               <button type="button" class="item-price-btn ${p.price === null ? "is-empty" : ""} ${isLoss ? "is-loss" : ""}" data-price-id="${escapeHtml(p.id)}">
-                ${p.price === null ? "ใส่ราคา" : escapeHtml(formatPrice(p.price))}
+                ${priceHtml}
               </button>
             </div>
           `;
@@ -1766,10 +2079,10 @@
       const item = products.find(p => p.id === id);
       if (!item) return;
       editingId = id;
-      document.getElementById("quickPriceName").textContent = cleanDisplayName(item.name);
+      document.getElementById("quickPriceName").textContent = `${cleanDisplayName(item.name)} (${item.unitLabel})`;
       document.getElementById("quickPriceCostHint").textContent = item.cost !== null
         ? `ต้นทุน ${formatNum(item.cost, 2)} ฿/${item.unitLabel}`
-        : "ยังไม่ได้ใส่ต้นทุน";
+        : `หน่วยขาย: ${item.unitLabel} · ยังไม่ได้ใส่ต้นทุน`;
       quickPriceInput.value = item.price === null ? "" : item.price;
       openModal(quickPriceModal);
       setTimeout(() => { quickPriceInput.focus(); quickPriceInput.select(); }, 100);
@@ -1796,7 +2109,7 @@
       commitAndSync(`อัปเดตราคา ${cleanDisplayName(item.name)} แล้ว`);
     });
 
-    // ===== Add / Edit Modal (คลีนสุด) =====
+    // ===== Add / Edit Modal =====
     const itemNameInput = document.getElementById("itemNameInput");
     const itemCatSelect = document.getElementById("itemCatSelect");
     const itemCatCustomWrap = document.getElementById("itemCatCustomWrap");
@@ -1810,6 +2123,7 @@
     const divPanel = document.getElementById("divPanel");
     const divTotalInput = document.getElementById("divTotalInput");
     const divQtyInput = document.getElementById("divQtyInput");
+    const copyItemBtn = document.getElementById("copyItemBtn");
     const deleteItemBtn = document.getElementById("deleteItemBtn");
     const deleteConfirmText = document.getElementById("deleteConfirmText");
     const dupAlert = document.getElementById("dupAlert");
@@ -1836,13 +2150,42 @@
     itemCatSelect.addEventListener("change", () => {
       const isNew = itemCatSelect.value === ADD_NEW_VALUE;
       itemCatCustomWrap.classList.toggle("show", isNew);
+      refreshClearButton(itemCatCustom);
       if (isNew) setTimeout(() => itemCatCustom.focus(), 50);
     });
 
     itemUnitSelect.addEventListener("change", () => {
       const isNew = itemUnitSelect.value === ADD_NEW_VALUE;
       itemUnitCustomWrap.classList.toggle("show", isNew);
+      refreshClearButton(itemUnitCustom);
+      checkFormAlerts();
       if (isNew) setTimeout(() => itemUnitCustom.focus(), 50);
+    });
+
+    itemUnitCustom.addEventListener("input", checkFormAlerts);
+
+    // ปุ่มคัดลอกสินค้า -> เปลี่ยนเป็นโหมดเพิ่มใหม่ คงชื่อ/หมวด/หน่วย ล้างราคาและต้นทุน
+    copyItemBtn.addEventListener("click", () => {
+      if (!editingId) return;
+      editingId = null;
+      document.getElementById("itemModalTitle").textContent = "เพิ่มสินค้าใหม่ (คัดลอก)";
+      copyItemBtn.style.display = "none";
+      deleteItemBtn.style.display = "none";
+      resetDeleteButton();
+
+      itemPriceInput.value = "";
+      itemCostInput.value = "";
+      divPanel.classList.remove("show");
+      btnDivToggle.classList.remove("active");
+      divTotalInput.value = "";
+      divQtyInput.value = "";
+
+      setScanStatus(null, "");
+      refreshAllFormClearButtons();
+      checkFormAlerts();
+      playPriceSound("tick");
+      showToast("คัดลอกแล้ว แก้ขนาดหรือหน่วยแล้วกดบันทึกได้เลย");
+      setTimeout(() => itemNameInput.focus(), 80);
     });
 
     // ปุ่ม ÷ หาร ชิดหัวข้อต้นทุน
@@ -1866,15 +2209,17 @@
       itemCostInput.value = String(perUnit);
       divPanel.classList.remove("show");
       btnDivToggle.classList.remove("active");
+      refreshClearButton(itemCostInput);
       playPriceSound("tick");
       checkFormAlerts();
     });
 
     function checkFormAlerts() {
-      // เตือนชื่อ+ขนาดซ้ำ
-      const dup = findDuplicateProduct(itemNameInput.value, editingId);
+      // เตือนซ้ำเฉพาะกรณี ชื่อ + หน่วยขาย ตรงกันทั้งคู่
+      const currentUnit = getSelectValue(itemUnitSelect, itemUnitCustom, "ชิ้น");
+      const dup = findDuplicateProduct(itemNameInput.value, currentUnit, editingId);
       if (dup) {
-        dupAlert.textContent = `⚠ พบชื่อสินค้าซ้ำกับของเดิม: "${cleanDisplayName(dup.name)}" (${dup.category})`;
+        dupAlert.textContent = `⚠ พบสินค้าซ้ำกับของเดิม: "${cleanDisplayName(dup.name)}" (หน่วย: ${dup.unitLabel})`;
         dupAlert.classList.add("show");
       } else {
         dupAlert.classList.remove("show");
@@ -1945,6 +2290,7 @@
 
       editingId = isEdit ? item.id : null;
       document.getElementById("itemModalTitle").textContent = isEdit ? "แก้ไขสินค้า" : "เพิ่มสินค้าใหม่";
+      copyItemBtn.style.display = isEdit ? "inline-flex" : "none";
       deleteItemBtn.style.display = isEdit ? "inline-flex" : "none";
       resetDeleteButton();
 
@@ -1968,6 +2314,7 @@
       divQtyInput.value = "";
 
       setScanStatus(null, "");
+      refreshAllFormClearButtons();
       checkFormAlerts();
       itemModal.querySelector(".form-scroll").scrollTop = 0;
       openModal(itemModal);
@@ -2039,7 +2386,7 @@
       }
     });
 
-    // ===== สแกนฉลากสินค้า (ย่อรูปเป็น 640px คุณภาพ 0.65 ก่อนส่ง) =====
+    // ===== สแกนฉลากสินค้า (ย่อรูป 640px คุณภาพ 0.65 / ตัดแถบเหลืองเตือนขนาดออก) =====
     const btnScanCamera = document.getElementById("btnScanCamera");
     const btnScanGallery = document.getElementById("btnScanGallery");
     const scanCameraInput = document.getElementById("scanCameraInput");
@@ -2110,7 +2457,6 @@
         const scannedName = cleanDisplayName(result.name || "");
         const scannedCat = String(result.category || "").trim();
         const scannedUnit = String(result.unitLabel || "").trim();
-        const sizeMissing = result.hasSize === false;
 
         if (scannedName) itemNameInput.value = scannedName;
 
@@ -2141,13 +2487,12 @@
           }
         }
 
+        refreshAllFormClearButtons();
         checkFormAlerts();
         playPriceSound("save");
 
-        if (sizeMissing) {
-          setScanStatus("warn", "⚠ มองไม่เห็นขนาดบนฉลาก กรุณาตรวจสอบและเติมขนาดเอง");
-        } else if (scannedName) {
-          setScanStatus("ok", "✓ อ่านฉลากแล้ว กรุณาตรวจสอบชื่อ หมวดหมู่ และหน่วยก่อนบันทึก");
+        if (scannedName) {
+          setScanStatus("ok", "✓ อ่านฉลากแล้ว ตรวจสอบชื่อ หมวดหมู่ และหน่วยก่อนบันทึก");
         } else {
           setScanStatus("warn", "อ่านชื่อสินค้าไม่ชัด กรุณาพิมพ์เองหรือถ่ายใหม่อีกครั้ง");
         }
@@ -2274,7 +2619,9 @@
         playPriceSound("save");
         patternSuccessTimer = setTimeout(() => {
           closeModal(patternModal);
-          document.getElementById("sheetUrlInput").value = getSheetUrl();
+          const urlInput = document.getElementById("sheetUrlInput");
+          urlInput.value = getSheetUrl();
+          refreshClearButton(urlInput);
           openModal(settingsModal);
         }, 120);
       }
